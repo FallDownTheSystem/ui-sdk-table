@@ -26,14 +26,7 @@ jobs:
 
       - run: vp install
 
-      # Relative asset URLs work under the repository path and at a custom domain root.
-      - run: vp build --base ./
-        working-directory: apps/docs
-
-      - name: Include the standalone Web Components module
-        run: |
-          pnpm --filter ui-sdk-table-web build
-          cp packages/web/dist/table{,-reference}.js packages/web/dist/table{,-reference}-licenses.md apps/docs/dist/
+      - run: pnpm docs:build
 
       - uses: actions/upload-pages-artifact@v5
         with:

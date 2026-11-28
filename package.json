@@ -10,7 +10,8 @@
 		"type-check": "vue-tsc --build && pnpm --filter ui-sdk-table-svelte type-check && pnpm --filter docs exec svelte-check --tsconfig ./src/docs/framework-examples/svelte/tsconfig.json",
 		"test": "vp test",
 		"test:e2e": "pnpm --filter docs test:e2e && pnpm --filter adapter-tests test:e2e && pnpm --filter ui-sdk-table-web test:e2e",
-		"docs:write": "node apps/docs/plugins/docs/write.ts"
+		"docs:write": "node apps/docs/plugins/docs/write.ts",
+		"docs:build": "pnpm --filter docs exec vp build --base ./ && pnpm --filter ui-sdk-table-web build && node apps/docs/copy-web-modules.mjs"
 	},
 	"devDependencies": {
 		"@tsconfig/node24": "^24.0.6",

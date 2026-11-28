@@ -1,0 +1,9 @@
+{
+	"name": "ui-sdk-table-docs",
+	"compatibility_date": "2026-11-28",
+	"workers_dev": true,
+	"routes": [{ "pattern": "ui-sdk-table.fdts.dev", "custom_domain": true }],
+	"assets": {
+		"directory": "./dist",
+	},
+}
