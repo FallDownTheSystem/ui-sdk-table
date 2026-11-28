@@ -27,7 +27,9 @@ The styled table is the work of the consumer. The library renders elements with 
 
 ## Docs
 
-The GitHub Pages site is the docs. `vp run dev` opens it on the Introduction. Each page is Markdown in `apps/docs/src/docs/pages`, and each example a `.vue` file in `apps/docs/src/docs/examples`. The same pages ship in the package as `packages/vue/docs`, with `llms.txt` for an agent; `pnpm docs:write` writes them after a change, and a test fails while they are stale.
+The docs live at <https://ui-sdk-table.fdts.dev/>. Cloudflare builds pushes to `master` with `pnpm docs:build` from the repository root. It deploys the site and both standalone Web Components modules using `apps/docs/wrangler.jsonc`. Publishing docs does not publish an npm version.
+
+Run `vp run dev` to preview the site locally. The guide sources are in `apps/docs/src/docs/pages`, and the examples are in `apps/docs/src/docs/examples` and `apps/docs/src/docs/framework-examples`. Run `pnpm docs:write` to update the Markdown and `llms.txt` files shipped with the adapters.
 
 To add a page:
 
