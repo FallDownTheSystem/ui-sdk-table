@@ -9,7 +9,12 @@ const columns: ColumnDef<Order>[] = [
 	// The column of the groups is in the table and out of view: the group rows say its values.
 	{ id: 'city', header: 'City' },
 	{ id: 'customer', header: 'Customer', sortable: true },
-	{ id: 'status', header: 'Status' },
+	{
+		id: 'status',
+		header: 'Status',
+		aggregate: (values) =>
+			`${values.filter((value) => value === 'Open').length}/${values.length} Open`,
+	},
 	{ id: 'items', header: 'Items', aggregate: 'sum', format: 'integer', sortable: true },
 	{
 		id: 'total',

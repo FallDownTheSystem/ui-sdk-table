@@ -2,7 +2,7 @@
 
 Let a person change the value of a cell, check it first, and put it into your rows.
 
-The table never writes a row. It reports each edit through `@cell-edit`, and the app puts the value into its rows. `applyEdits` does that for plain rows.
+The table never writes a row. It reports the edits, and the app decides whether to apply them to its rows. `applyEdits` does that for plain rows.
 
 ```vue title="prices.vue"
 <script setup lang="ts">
@@ -81,8 +81,10 @@ Double-press a price, type 7, and press Enter. The line under the table says wha
 ## Turn it on
 
 - `editable` on the table lets a person edit every cell. `editable` on a column says otherwise for its cells: `false`, or a function `(row) => boolean` for some rows.
-- `@cell-edit` gets `(edits, details)`. Each edit has `rowId`, `columnId`, `row` (your object, as it was before), `column`, `value` and `previous`. `details.reason` says how it came: `enter-key`, `tab-key`, `focus-out`, `paste` or `imperative`. `details.cancel()` refuses the edit.
+- The core `onCellEdit` callback gets `(edits, details)`. Each edit has `rowId`, `columnId`, `row` (your object, as it was before), `column`, `value` and `previous`. `details.reason` says how it came: `enter-key`, `tab-key`, `focus-out`, `paste` or `imperative`. `details.cancel()` refuses the edit.
 - `applyEdits(rows, edits, getRowId?)` returns a new array with a new object for each row that changed. The other rows stay the same objects. It finds the row of an edit by its object, and by its id when the object was replaced already. Pass the `getRowId` of the table when it has one. It reads the top level only: the child rows of a tree need your own code.
+
+Listen for `@cell-edit` on `Table` to receive the edits and details.
 
 ## Keys
 
@@ -110,7 +112,7 @@ A check can answer with a promise. The editor then waits (`data-checking`), and 
 
 ## Your own editor
 
-`#editor` and `#edit-{column id}` fill the editor of a cell. They get `row`, `column`, `value`, `text`, `error`, `checking`, `mode`, `typed`, `inputMode`, `save(value, event)` and `cancel()`. The control must take focus itself. A `save` goes through the same check as the field of the table.
+In the [reference implementation](./reference-implementation.md), `editor` and `edit-{column id}` replace the built-in editor for every column or just one. They get `row`, `column`, `value`, `text`, `error`, `checking`, `mode`, `typed`, `inputMode`, `save(value, event)` and `cancel()`. The control must take focus itself. A `save` goes through the same check as the field of the table.
 
 ## From code
 
@@ -206,9 +208,11 @@ const cellAttrs = (context: CellAttrsContext<Shift>) =>
 Press Edit, then press a day: its editor opens. Type Sunday and press Tab: the day is saved and focus goes to the hours, where typing 7 replaces the value. Press Tab, then Save. Cancel puts every cell back.
 
 - **Tab and Shift+Tab** on a cell and in the editor go to the next and the previous cell that can be edited, in reading order and across the rows. They pass over a cell that cannot be edited, a group row and a column that leads. From the last such cell Tab leaves the table, and from the first Shift+Tab: the table is never a trap. Inside a selected range of more than one cell, Tab walks the range.
-- **One press** on a cell that can be edited opens its editor. A press with Shift, Control, Command or Alt, and a drag, keep their meaning, also with `cell-selection`.
+- **One press** on a cell that can be edited opens its editor. A press with Shift, Control, Command or Alt, and a drag, keep their meaning, also with `cellSelection`.
 - **A character** on a cell replaces its value, and Tab, Enter or a press elsewhere saves it, as without the mode.
 - The root has `data-entry`, so a style can show which cells take input: `[data-entry] [data-editable]`.
+
+Keep a draft when the app needs Save and Cancel: display the rows with pending edits applied, commit them on Save, and discard them on Cancel. The example above shows how to keep this state in your framework. If the table accepts formulas, draft `cellFormulas` alongside the values so cancelling restores both.
 
 `useEditDraft(rows, { getRowId?, formulas? })` holds the edits until a person saves them. It never changes one of your row objects. It reads the top level of your rows only, as `applyEdits` does, and finds a row by `getRowId`, else by its `id`, else by its place: pass the `getRowId` of the table when it has one.
 
@@ -237,8 +241,12 @@ function save() {
 
 ## Names
 
-- **Exports:** `applyEdits`, `cellValue`, `emptyValue`, `useEditDraft`, and the types `EditDraft`, `EditDraftOptions`, `EditDraftSave`, `TableEditDetails`, `TableEditReason`, `StandardSchemaV1`.
+- **Exports:** `applyEdits`, `cellValue`, `emptyValue`, and the types `TableEditDetails`, `TableEditReason`, `StandardSchemaV1`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+- **Draft helper:** `useEditDraft`, `EditDraft`, `EditDraftOptions`, `EditDraftSave`.
 
-See the [Edit tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=edit).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).
+
+See the [Edit tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=edit).

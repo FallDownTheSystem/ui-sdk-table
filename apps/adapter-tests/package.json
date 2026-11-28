@@ -1,0 +1,31 @@
+{
+	"name": "adapter-tests",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vp dev",
+		"test:e2e": "playwright test"
+	},
+	"devDependencies": {
+		"@playwright/test": "catalog:",
+		"@solidjs/compiler": "catalog:",
+		"@solidjs/vite-plugin": "catalog:",
+		"@solidjs/web": "catalog:",
+		"@sveltejs/vite-plugin-svelte": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@ui-sdk/core": "catalog:",
+		"@ui-sdk/react": "catalog:",
+		"@ui-sdk/solid": "catalog:",
+		"@ui-sdk/svelte": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"solid-js": "catalog:",
+		"svelte": "catalog:",
+		"ui-sdk-table-react": "workspace:*",
+		"ui-sdk-table-solid": "workspace:*",
+		"ui-sdk-table-svelte": "workspace:*",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
+	}
+}

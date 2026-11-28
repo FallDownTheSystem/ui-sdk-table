@@ -1,18 +1,35 @@
+import {
+	architectureGuide,
+	commonReferences,
+	frameworkChoices,
+	markdownFilename,
+	type FrameworkId,
+} from '../../src/docs/nav.ts'
+import { splitFrameworkProse } from './framework-prose.ts'
 import { MARKER, type DocPage, type Docs } from './source.ts'
+import { readExampleVariants } from './variants.ts'
 
-/** The folder of the package that ships the docs as Markdown. */
-export const PACKAGE_DOCS = new URL('../../../../packages/vue/docs/', import.meta.url)
+export function docsFolder(adapter: string): URL {
+	return new URL(`../../../../packages/${adapter}/docs/`, import.meta.url)
+}
 
 /** The line of `readme.md` that the list of the pages replaces. */
 const PAGES = '<!-- pages -->'
 
 /** A page as Markdown for a reader without the site: each example marker gives the code of the example and its caption. */
-export function pageMarkdown(page: DocPage): string {
-	const text = page.source.replace(MARKER, (_, name: string, caption: string) => {
-		const example = page.examples.find((item) => item.name === name)
-		if (!example)
-			throw new Error(`pages/${page.id}.md names the example "${name}", which was not read.`)
-		return `\`\`\`vue title="${example.file}"\n${example.code}\n\`\`\`\n\n${caption}`
+export function pageMarkdown(page: DocPage, framework: FrameworkId = 'vue'): string {
+	const source = splitFrameworkProse(page.source)
+		.filter((section) => !section.framework || section.framework === framework)
+		.map((section) => section.text.trim())
+		.join('\n\n')
+	const text = source.replace(MARKER, (_, name: string, caption: string) => {
+		const example =
+			framework === 'vue'
+				? page.examples.find((item) => item.name === name)
+				: readExampleVariants(name).find((variant) => variant.framework === framework)
+		if (!example) throw new Error(`pages/${page.id}.md has no ${framework} example "${name}".`)
+		const lang = 'lang' in example ? example.lang : 'vue'
+		return `\`\`\`${lang} title="${example.file}"\n${example.code}\n\`\`\`\n\n${caption}`
 	})
 	return `${text.trim()}\n`
 }
@@ -37,7 +54,7 @@ function list(docs: Docs, level: string): string {
 		.join('\n\n')
 }
 
-/** Every file of `packages/vue/docs`, by file name. */
+/** The site serves these Markdown files directly; the Vue package includes them too. */
 export function packageFiles(docs: Docs): Map<string, string> {
 	const files = new Map<string, string>()
 	for (const page of docs.pages) files.set(`${page.id}.md`, pageMarkdown(page))
@@ -54,4 +71,149 @@ export function packageFiles(docs: Docs): Map<string, string> {
 		throw new Error(`readme.md holds the line ${PAGES} where the list of the pages goes.`)
 	files.set('README.md', `${docs.readme.replace(PAGES, list(docs, '##'))}\n`)
 	return files
+}
+
+export function siteFiles(docs: Docs) {
+	const files = packageFiles(docs)
+	const guides = new Map(
+		docs.pages.filter((page) => page.frameworkMarkdown).map((page) => [page.id, page]),
+	)
+	for (const { id } of frameworkChoices) {
+		if (id === 'vue') continue
+		for (const page of guides.values()) {
+			const text = pageMarkdown(page, id).replace(
+				/\]\(\.\/([\w-]+)\.md(?=[#)])/g,
+				(link, slug: string) => {
+					const target = guides.get(slug)
+					return target ? `](./${markdownFilename(target, id)}` : link
+				},
+			)
+			files.set(markdownFilename(page, id), text)
+		}
+	}
+	return files
+}
+
+function exampleTopics(docs: Docs) {
+	// A guide may reuse another topic's example. Keep one canonical link per source file.
+	return docs.pages.flatMap((page) => {
+		const examples = page.examples
+			.filter(({ name }) => name.startsWith(`${page.id}/`))
+			.map(({ name }) => ({
+				name,
+				label: name.slice(page.id.length + 1),
+				variants: readExampleVariants(name),
+			}))
+		return examples.length ? [{ page, examples }] : []
+	})
+}
+
+function addExamples(
+	files: Map<string, string>,
+	topics: ReturnType<typeof exampleTopics>,
+	framework: (typeof frameworkChoices)[number]['id'],
+	title: string,
+) {
+	const index = [`# ${title} examples`]
+	if (framework !== 'vue') {
+		index.push(
+			`Start with the [${title} parts](./${framework}.md). Each link opens a complete example source file. Examples that import the adapter's \`/reference\` entry demonstrate the opt-in complete table. Install any packages the file imports directly, including \`ui-sdk-table-core\` if present.`,
+		)
+	}
+	if (framework === 'web-components') {
+		const firstTable = files.has('first-table.md')
+			? 'first-table.md'
+			: 'examples-first-table.md#people'
+		index.push(
+			`Use a TypeScript bundler for these modules. Save the [first table](./${firstTable}) as \`people.ts\`. Put an element with \`id="people"\` on the page, then call the module’s default export with that element:`,
+			"```ts\nimport mount from './people'\n\nconst host = document.getElementById('people')\nif (host) mount(host)\n```",
+			'If an example returns a cleanup function, call it before you remove the host. For a standalone HTML page without npm imports, follow the [Web Components guide](./web-components.md).',
+		)
+	}
+	for (const { page, examples } of topics) {
+		const inGuide = framework === 'vue' || page.frameworkMarkdown
+		const filename = inGuide ? `${page.id}.md` : `examples-${page.id}.md`
+		const links: string[] = []
+		const sections = [`# ${title}: ${page.title}`, '[All examples and setup](./examples.md)']
+		for (const { name, label, variants } of examples) {
+			const target = inGuide ? filename : `${filename}#${label}`
+			links.push(`- [${name}](./${target})`)
+			if (inGuide) continue
+			const variant = variants.find((v) => v.framework === framework)
+			if (!variant) throw new Error(`Missing ${title} example: ${name}`)
+			sections.push(
+				`## ${label}`,
+				`\`\`\`${variant.lang} title="${variant.file}"\n${variant.code}\n\`\`\``,
+			)
+		}
+		index.push(`## ${page.title}\n\n${links.join('\n')}`)
+		if (!inGuide) files.set(filename, `${sections.join('\n\n')}\n`)
+	}
+	files.set('examples.md', `${index.join('\n\n')}\n`)
+}
+
+export function installedDocs(docs: Docs): Map<string, Map<string, string>> {
+	const allPages = packageFiles(docs)
+	const topics = exampleTopics(docs)
+	const guides = new Map(
+		docs.pages.filter((page) => page.frameworkMarkdown).map((page) => [`${page.id}.md`, page]),
+	)
+	addExamples(allPages, topics, 'vue', 'Vue')
+	allPages.set(
+		'llms.txt',
+		`${allPages.get('llms.txt') ?? ''}\n[Vue examples by topic](./examples.md)\n`,
+	)
+	const packages = new Map([['vue', allPages]])
+	for (const { adapter, id } of frameworkChoices) {
+		if (adapter === 'vue') continue
+		const page = docs.pages.find((item) => item.id === id)
+		if (!page) throw new Error(`Missing ${adapter} guide: ${id}.md`)
+		const local = [
+			id,
+			`api-${id}`,
+			'installation',
+			'skills',
+			'reference-implementation',
+			...commonReferences,
+		].map((slug) => `${slug}.md`)
+		const filenames = new Set([...local, ...guides.keys()])
+		const files = new Map<string, string>()
+		for (const filename of filenames) {
+			const guide = guides.get(filename)
+			const text = guide ? pageMarkdown(guide, id) : allPages.get(filename)
+			if (!text) throw new Error(`Missing installed guide: ${filename}`)
+			// Optional links to other frameworks must also work outside the monorepo.
+			files.set(
+				filename,
+				text
+					.replace(
+						/^```bash setup-install\n[\s\S]*?^```$/m,
+						`\`\`\`bash\nnpm install ui-sdk-table-${adapter}\n\`\`\``,
+					)
+					.replace(/\]\(\.\/([\w-]+\.md)(?=[#)])/g, (link, target: string) =>
+						filenames.has(target) ? link : `](https://ui-sdk-table.fdts.dev/docs/${target}`,
+					),
+			)
+		}
+		addExamples(files, topics, id, page.title)
+		files.set(
+			'llms.txt',
+			`# ui-sdk-table for ${page.title}
+
+Build the app’s table from [${page.title} parts](./${id}.md). Read [Table components](./${architectureGuide}.md) to choose a part and look up its inputs, events and behaviors. For peer dependencies and TypeScript setup see [Installation](./installation.md).
+
+Look up imports, parts and types in the [${page.title} API reference](./api-${id}.md).
+
+For shared behavior, read the local [column types](./reference-columns.md), [controller methods](./reference-controller.md), [view and row types](./reference-view.md), [messages](./reference-messages.md), [formulas](./reference-formulas.md) and [export types](./reference-export.md).
+
+Read the [${page.title} examples by topic](./examples.md) for complete native source files, from a first table to a formula writer.
+
+To study a complete composition, follow the \`./reference\` export in the installed \`ui-sdk-table-${adapter}\` package.json to its source. The [reference implementation](./reference-implementation.md) is a working example, not the default renderer.
+
+To have a coding agent build the table, see [Skills](./skills.md). For controls around the grid, use the ui-sdk skill and the docs/llms.txt in the installed @ui-sdk/${adapter} package.
+`,
+		)
+		packages.set(adapter, files)
+	}
+	return packages
 }

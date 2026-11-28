@@ -8,13 +8,27 @@ A toolbar, a search field, a filter control and the pages of a table live outsid
 
 ## The controller
 
-```ts
-import { createTableController } from 'ui-sdk-table-vue'
+<!-- framework:react -->
+Import `createTableController` from `ui-sdk-table-react`. Keep the controller across renders (`const [controller] = useState(createTableController)`) and pass it as `controller`.
+<!-- /framework -->
 
-const controller = createTableController()
-```
+<!-- framework:svelte -->
+Import `createTableController` from `ui-sdk-table-svelte`. Create the controller in the component’s script and pass it to the table as `{controller}`.
+<!-- /framework -->
 
-Pass it as the `controller` prop. Then call its methods from anywhere:
+<!-- framework:solid -->
+Import `createTableController` from `ui-sdk-table-solid`. Create the controller in the component and pass it as `controller={controller}`.
+<!-- /framework -->
+
+<!-- framework:vue -->
+Import `createTableController` from `ui-sdk-table-vue`. Create the controller in setup and pass it as `:controller="controller"`.
+<!-- /framework -->
+
+<!-- framework:web-components -->
+Read `table.api` after the element is connected. There’s no separate controller to create or pass to the element.
+<!-- /framework -->
+
+Use these methods to build controls:
 
 - **Sort and filter:** `sortBy`, `toggleSort`, `setSearch`, `inputSearch`, `flushSearch`, `setColumnFilter`, `clearFilters`, `clearColumnFilters`.
 - **Groups and pages:** `setGroupBy`, `setPage`, `setPageSize`, `nextPage`, `previousPage`, `firstPage`, `lastPage`.
@@ -25,11 +39,13 @@ Pass it as the `controller` prop. Then call its methods from anywhere:
 
 A method that gets a wrong argument throws a message that lists the valid values, such as `No column "age" to sort by. Columns: name, score.`
 
-A controller can be made before the table mounts. Before the table exists, a call does nothing and answers `undefined`. `subscribe` is safe to call early: its listener waits for the table, runs once when the table is there, and then after each change. A table that comes in place of another (a new `key`) takes over every listener.
+<!-- framework:vue -->
+Vue’s reference table also supports subscribing before mount. The listener runs once when the table arrives and again after changes. If you mount a replacement table with the same controller, the listener follows it.
+<!-- /framework -->
 
 ## The view
 
-`useTableView(controller)` is a ref of `getView()` that follows the table. It holds `undefined` until the table is there.
+Call `getView()` for the current state. To keep a control in sync, read once when the table is ready, then read again in a `subscribe` listener. Call the returned function when the control is removed.
 
 | Field | What it holds |
 | --- | --- |
@@ -43,15 +59,21 @@ A controller can be made before the table mounts. Before the table exists, a cal
 | `loading` | The `loading` prop |
 | `activeCell`, `cellSelection`, `canUndo`, `canRedo` | For a sheet |
 
-A read that depends on the table, such as `controller.getFacets(id)`, goes in a `computed` that reads the view first. It is then asked again after each change.
+The listener receives the keys that changed when state, rows or columns change. Use it to refresh other reads too, such as `getFacets(id)` for a filter control.
 
-Without Vue, `controller.subscribe(listener)` runs the listener after each change of the state, the rows or the columns, with the keys that changed. It returns the function that stops it.
+<!-- framework:vue -->
+`useTableView(controller)` returns a ref that starts as `undefined` and follows the mounted table. For derived data such as facets, read that ref inside a `computed` before calling `controller.getFacets(id)`.
+<!-- /framework -->
 
 ## Names
 
+<!-- framework:vue -->
 - **Vue:** `createTableController`, `useTableView`, `useTableSearch`, `useSelectionSummary`.
+<!-- /framework -->
 - **Types:** `PageUnit`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 
-See the [More tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=more).
+<AdapterReference />
+
+See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=more).

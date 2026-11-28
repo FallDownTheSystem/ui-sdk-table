@@ -2,7 +2,9 @@
 
 Put your own content in a header, a cell, a footer or the empty table, and give rows and cells your own attributes.
 
-Every cell of the table is a Vue slot. A slot gets the row, the column, the value and its text, and the functions that act on its row. Without a slot, a cell shows the text of its value.
+When composing the parts yourself, put your content inside the cell part. The [reference implementation](./reference-implementation.md) also lets you replace content by name. For example, `col-state` replaces only the cells of the `state` column; all other data cells still show their formatted text.
+
+Use a named slot such as `#col-state="{ row }"` on the reference `Table`.
 
 ```vue title="slots.vue"
 <script setup lang="ts">
@@ -84,19 +86,19 @@ The State column shows a badge from its own slot. The Hours header has its own t
 
 ## The slots
 
-| Slot | Fills | Gets |
+| Content name | Fills | Gets |
 | --- | --- | --- |
-| `#cell`, `#col-{column id}` | A body cell | `row`, `node`, `column`, `value`, `text`, `format`, `selected`, `expanded`, `expandable`, `level`, `pinned`, `toggleSelected`, `toggleExpanded`, `formula` |
-| `#header`, `#header-{column id}` | A header cell | `column`, `label`, `leaf`, `sort`, `sortIndex`, `toggleSort`, `pin`, `selectColumn`, `formula` |
-| `#foot`, `#foot-{column id}` | A footer cell | `column`, `value`, `text`, `totals`, `aggregate`, `setAggregate` |
-| `#group` | The label cell of a group row | See [Groups and totals](./groups-and-totals.md) |
-| `#group-total`, `#group-total-{column id}` | A cell of a group row under a column | See [Groups and totals](./groups-and-totals.md) |
-| `#detail` | The detail row of a row | `row`, `node`, `toggleExpanded` |
-| `#editor`, `#edit-{column id}` | The editor of a cell | See [Editing](./cell-editing.md) |
-| `#empty` | The body, when no row passes the filters | Nothing |
-| `#loading` | The body, while `loading` is set and the table has no rows | Nothing |
+| `cell`, `col-{column id}` | A body cell | `row`, `node`, `column`, `value`, `text`, `format`, `selected`, `expanded`, `expandable`, `level`, `pinned`, `toggleSelected`, `toggleExpanded`, `formula` |
+| `header`, `header-{column id}` | A header cell | `column`, `label`, `leaf`, `sort`, `sortIndex`, `toggleSort`, `pin`, `selectColumn`, `formula` |
+| `foot`, `foot-{column id}` | A footer cell | `column`, `value`, `text`, `totals`, `aggregate`, `setAggregate` |
+| `group` | The label cell of a group row | See [Groups and totals](./groups-and-totals.md) |
+| `group-total`, `group-total-{column id}` | A cell of a group row under a column | See [Groups and totals](./groups-and-totals.md) |
+| `detail` | The detail row of a row | `row`, `node`, `toggleExpanded` |
+| `editor`, `edit-{column id}` | The editor of a cell | See [Editing](./cell-editing.md) |
+| `empty` | The body, when no row passes the filters | Nothing |
+| `loading` | The body, while `loading` is set and the table has no rows | Nothing |
 
-A slot for one column wins over the slot for every column: `#col-state` wins over `#cell`.
+A column-specific name wins over the general name: `col-state` wins over `cell`.
 
 - `text` is the value with the format of the cell, else of its column. Show `text` unless the cell needs more.
 - `row` is your own row object. `node` is the place of the row in the table: its `id`, its `depth` and its `parentId`.
@@ -120,6 +122,8 @@ A scoped style of your component does not reach the elements that the table rend
 
 - **Attribute types:** `RowAttrsContext`, `CellAttrsContext`, `PartAttrs`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 
-See the [More tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=more).
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).
+
+See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=more).

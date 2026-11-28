@@ -1,5 +1,6 @@
 import { createParts } from '@ui-sdk/vue/primitive'
 import { table } from 'ui-sdk-table-core'
+import { tableElements } from 'ui-sdk-table-core/elements'
 
 /**
  * The parts of the table, one for each element. Use them when the `Table`
@@ -21,22 +22,7 @@ export const {
 	EditError: TableEditError,
 	FillHandle: TableFillHandle,
 	Resizer: TableResizer,
-} = createParts(table, {
-	root: 'table',
-	head: 'thead',
-	body: 'tbody',
-	foot: 'tfoot',
-	col: 'col',
-	'header-row': 'tr',
-	'plain-row': 'tr',
-	spacer: 'tr',
-	row: 'tr',
-	cell: 'td',
-	editor: 'input',
-	'edit-error': 'span',
-	'fill-handle': 'span',
-	resizer: 'span',
-})
+} = createParts(table, tableElements)
 
 // A slot has one element. A header cell is the same slot as a body cell, so a
 // second set of parts gives it the `th` element.

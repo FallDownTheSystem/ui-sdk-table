@@ -1,8 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { groups } from '../../src/docs/nav.ts'
+import { frameworkChoices, groups } from '../../src/docs/nav.ts'
+import { adapterReference } from './adapter-reference.ts'
+import { componentPage } from './component-pages.ts'
 import { expandMembers } from './reference.ts'
+import { hasFrameworkProse } from './framework-prose.ts'
 
 /** The folder of the docs in the docs app: `pages/`, `examples/`, `nav.ts` and the heads of the generated files. */
 export const DOCS_ROOT = fileURLToPath(new URL('../../src/docs', import.meta.url))
@@ -21,6 +24,7 @@ export type Example = {
 
 export type DocPage = {
 	id: string
+	frameworkMarkdown: boolean
 	title: string
 	/** The first paragraph of the page: one sentence that says what the page is for. */
 	description: string
@@ -50,12 +54,17 @@ export const slug = (text: string) =>
 		.trim()
 		.replace(/\s+/g, '-')
 
+export function readText(path: string | URL): string {
+	return readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
+}
+
 function readPage(root: string, id: string, group: string): DocPage {
 	const path = join(root, 'pages', `${id}.md`)
-	if (!existsSync(path))
+	const native = frameworkChoices.find((choice) => `api-${choice.id}` === id)
+	const generated = native ? adapterReference(native.adapter) : componentPage(id)
+	if (!generated && !existsSync(path))
 		throw new Error(`The docs list the page "${id}", and pages/${id}.md is missing.`)
-	// A reference list in a page comes from the types of the package.
-	const source = expandMembers(readFileSync(path, 'utf8'))
+	const source = generated ?? expandMembers(readText(path))
 	const head = /^# (.+)\n\n(.+)\n/.exec(source)
 	if (!head?.[1] || !head[2]) {
 		throw new Error(
@@ -73,11 +82,19 @@ function readPage(root: string, id: string, group: string): DocPage {
 			name,
 			file: `${name.split('/').at(-1)}.vue`,
 			path: file,
-			code: readFileSync(file, 'utf8').trim(),
+			code: readText(file).trim(),
 			caption,
 		}
 	})
-	return { id, title: head[1], description: head[2], group, source, examples }
+	return {
+		id,
+		frameworkMarkdown: hasFrameworkProse(source),
+		title: head[1],
+		description: head[2],
+		group,
+		source,
+		examples,
+	}
 }
 
 /** Every example file, by name. */
@@ -106,7 +123,7 @@ export function readDocs(root = DOCS_ROOT): Docs {
 	return {
 		pages: read.flatMap((group) => group.pages),
 		groups: read,
-		llms: readFileSync(join(root, 'llms.md'), 'utf8').trim(),
-		readme: readFileSync(join(root, 'readme.md'), 'utf8').trim(),
+		llms: readText(join(root, 'llms.md')).trim(),
+		readme: readText(join(root, 'readme.md')).trim(),
 	}
 }

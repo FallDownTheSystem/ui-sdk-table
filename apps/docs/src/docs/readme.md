@@ -8,4 +8,4 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 
 ## Source and licence
 
-The format of these pages, the layout of `llms.txt` and parts of the text of Introduction, Installation and First table follow the docs of UI SDK (`@ui-sdk/vue/docs`, https://ui-sdk.dev), which are licensed under the Apache License 2.0.
+The site adapts the homepage, design tokens and documentation components from [the UI SDK source](https://github.com/vercel-labs/ui/tree/0049e249c84e2157a00e39c9c7ff3f4f7e74240f/apps/docs), under the [Apache License 2.0](https://github.com/vercel-labs/ui/blob/0049e249c84e2157a00e39c9c7ff3f4f7e74240f/LICENSE). The Vue markup, table examples and explanations describe this independent extension. The layout of `llms.txt` follows the upstream package docs.

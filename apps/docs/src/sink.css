@@ -96,6 +96,7 @@ input {
 /* The pages of the docs app, above every page. */
 .pages {
 	display: flex;
+	align-items: center;
 	flex-wrap: wrap;
 	gap: 4px 20px;
 	max-inline-size: 1480px;

@@ -1,0 +1,13 @@
+# ui-sdk-table for Svelte
+
+Build the app’s table from [Svelte parts](./svelte.md). Read [Table components](./table-components.md) to choose a part and look up its inputs, events and behaviors. For peer dependencies and TypeScript setup see [Installation](./installation.md).
+
+Look up imports, parts and types in the [Svelte API reference](./api-svelte.md).
+
+For shared behavior, read the local [column types](./reference-columns.md), [controller methods](./reference-controller.md), [view and row types](./reference-view.md), [messages](./reference-messages.md), [formulas](./reference-formulas.md) and [export types](./reference-export.md).
+
+Read the [Svelte examples by topic](./examples.md) for complete native source files, from a first table to a formula writer.
+
+To study a complete composition, follow the `./reference` export in the installed `ui-sdk-table-svelte` package.json to its source. The [reference implementation](./reference-implementation.md) is a working example, not the default renderer.
+
+To have a coding agent build the table, see [Skills](./skills.md). For controls around the grid, use the ui-sdk skill and the docs/llms.txt in the installed @ui-sdk/svelte package.

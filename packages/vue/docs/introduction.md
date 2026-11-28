@@ -1,37 +1,48 @@
 # Introduction
 
-A headless table for Vue: the logic of a data table, and no looks.
+Choose your framework, give your coding agent a setup prompt, and build your first table.
 
-`ui-sdk-table` renders a real `<table>` with the roles, the keyboard and the state of a grid. It gives sort, search, filters, groups with totals, pages, row selection, a row window for many rows, pinned and resized columns, cell editing, copy and paste, an export, and the rules of a data sheet. It gives no colours, no fonts and no toolbar.
+UI SDK Table combines row and column logic with [UI SDK’s behaviors](https://ui-sdk.dev/docs). **New to UI SDK?** Start with its guide to primitives and framework parts. Prefer to install by hand? Go to [Installation](./installation.md).
 
-Every cell is a slot. Every state has a `v-model`. A controller gives each action to code outside the table, and to an agent.
-
-## The layers
-
-A styled table stands on three layers. Each one builds on the one under it.
-
-- [UI SDK](https://ui-sdk.dev) gives the logic primitives: focus in a grid, a range of cells, resize, inline edit, popups. It also ships the controls around a table, such as a select, a slider or a pagination.
-- This library builds the headless table on them. It holds the state, the data for the controls (`getView`, `getFacets`, `getTotals`, `subscribe`), and the attributes and CSS variables that a style reads.
-- Your app builds the styled table on this library: the looks, the toolbar, the search field, the filter controls and the column menu of its own design system.
-
-A feature that only gives looks belongs to your app. The library has the logic that the looks need.
+> **Independent project.** UI SDK Table is not affiliated with Vercel or the original UI SDK project.
 
 ## Quick start
 
-Copy this prompt into your agent:
+Vue is selected on your first visit. Choose another framework in the header or below. The site remembers your choice in this browser. Switching frameworks updates the examples without leaving the guide. The homepage’s **Copy Prompt** button uses the same framework.
 
-```text prompt
-Set up ui-sdk-table in this Vue project. It needs Vue 3.5 or newer.
+```text prompt setup
+Set up UI SDK and the independent UI SDK Table extension in this project.
 
-1. Add ui-sdk-table-vue and ui-sdk-table-core from GitHub, pinned to one commit, as Installation in node_modules/ui-sdk-table-vue/docs/installation.md says. Add @ui-sdk/vue and @ui-sdk/core at the exact version that it names. If a release-age policy blocks the install, stop and ask me instead of changing it.
-2. Add a note to AGENTS.md, creating it if needed: before building a table, follow the ui-sdk skill and the ui-sdk-table skill if they are installed, and read node_modules/ui-sdk-table-vue/docs/llms.txt and node_modules/@ui-sdk/vue/docs/llms.txt.
-3. If you support skills, run: npx skills@latest add vercel-labs/ui --skill ui-sdk
-4. If you support skills, run: npx skills@latest add FallDownTheSystem/ui-sdk-table --skill ui-sdk-table
+Inspect the project first. Use its existing framework, package manager and lockfile. Install only the matching adapter pair:
+React: @ui-sdk/react and ui-sdk-table-react
+Vue: @ui-sdk/vue and ui-sdk-table-vue
+Svelte: @ui-sdk/svelte and ui-sdk-table-svelte
+Solid: @ui-sdk/solid and ui-sdk-table-solid
+Web Components with a bundler: @ui-sdk/web and ui-sdk-table-web
+
+Use the npm latest release of the table adapter. Read its published peerDependencies and those of its table core. Install @ui-sdk/core and the matching UI SDK adapter at the versions those peers require. Honor exact peer versions. Reuse compatible framework packages. If a release is missing or incompatible, stop and explain; do not force peer resolution or change release-age settings.
+
+For plain HTML without a bundler, do not add a framework or package manager. Load https://ui-sdk.dev/web.js and https://cdn.jsdelivr.net/npm/ui-sdk-table-web@latest/dist/table.js as modules, or serve the local table build’s dist/table.js next to the HTML. Check that both modules are available. The UI SDK module alone does not register the table. Read the Web Components guide for the plain HTML setup.
+
+Follow the ui-sdk and ui-sdk-table skills if installed. If the project uses npm packages, read the installed adapters’ docs/llms.txt files. Report which packages or browser modules you used.
 ```
 
-It installs the table and points your `AGENTS.md` at the docs that ship with the package. The skill of this library lives in `skills/ui-sdk-table` of the repository.
+Then ask your agent to build something small enough to verify:
+
+```text prompt
+Build a table of orders using the native table parts for my framework. Give it an accessible name, stable order IDs, and Customer, Status and Total columns. Let me sort by Total and select an order with the keyboard. Use the app’s existing styles. Check that sorting keeps the same order selected.
+```
+
+## How the table works
+
+Sorting changes row order. Selection tracks row IDs, so it stays with the same records after a sort. Grid focus follows the visible cells. A person can sort with a key or a click; an agent can request the same change through a named action. Both use the table’s rules and state.
+
+## The layers
+
+- UI SDK supplies interaction behaviors such as focus, range selection and inline editing, plus controls such as pagination.
+- UI SDK Table connects those behaviors to rows and columns. Its controller exposes views, facets, totals and subscriptions.
+- Your app composes the framework parts and styles them. The [reference implementation](./reference-implementation.md) is one complete composition, not a required design. The guides show how to use it in the selected framework.
 
 ## Set it up yourself
 
-- [Installation](./installation.md): Add the packages to your Vue app.
-- [First table](./first-table.md): Put a table on a page and give it looks.
+Use [Installation](./installation.md) for manual commands and peer dependencies. Follow the guide for [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md) or [Web Components](./web-components.md) for a first table written in that framework.

@@ -1,31 +1,32 @@
 # Installation
 
-Add the packages to your Vue app.
+Choose the table package for your framework.
 
-Start with an app that uses Vue 3.5 or newer and a bundler that compiles TypeScript, such as Vite.
+Using a coding agent? [Copy the setup prompt](./introduction.md#quick-start) instead. To install by hand, choose your framework and package manager below. If behaviors and primitives are new to you, the [UI SDK docs](https://ui-sdk.dev/docs) explain how they fit together.
 
 ## Add the packages
 
-```bash
-pnpm add ui-sdk-table-vue @ui-sdk/core@0.1.0-beta.13 @ui-sdk/vue@0.1.0-beta.13
+Run the command for the framework your app uses. An unversioned package name installs the latest release by default. The adapter brings `ui-sdk-table-core` with it.
+
+```bash setup-install
+npm install ui-sdk-table-vue
 ```
 
-With another package manager, add the same three names.
+The React package is `ui-sdk-table-react`. Use `ui-sdk-table-vue`, `ui-sdk-table-svelte`, `ui-sdk-table-solid` or `ui-sdk-table-web` for the other frameworks. Then build your first table in [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md) or [Web Components](./web-components.md).
 
-`ui-sdk-table-vue` brings `ui-sdk-table-core` with it. The two packages always have the same version, so an update of one is an update of both.
+These commands target released packages. If you use docs from an unreleased branch, use the workspace packages until the matching release reaches npm.
+
+With npm, use `npm install` instead of `pnpm add`. For a plain HTML page without a bundler, see [Web Components](./web-components.md).
 
 ## Peer dependencies
 
-- `@ui-sdk/core` and `@ui-sdk/vue` at `0.1.0-beta.13`, the exact beta that the library is built on. Another version can break the table.
-- `vue` 3.5 or newer.
-
-The table uses the same copy of UI SDK as the controls of your app. Install UI SDK once, at the top of your app.
+The adapter and your app must share one compatible copy of UI SDK. npm and pnpm normally install missing peers automatically. If your project disables automatic peer installation, check the adapter’s `peerDependencies` and install the listed peers. Resolve any conflict before you continue.
 
 ## TypeScript source
 
-The packages ship TypeScript source: `exports` points at `src`, and there is no build. Your bundler compiles the files with the rest of your app. Your type check reads them with your own compiler options.
+The package entries expose TypeScript source. Use a bundler that compiles TypeScript, such as Vite. Follow your framework guide for its compiler setup.
 
-The source uses built-ins of ES2023, such as `toSorted`. A new Vue project has `lib` at ES2022, and its type check then fails inside the packages. Set `lib` to ES2023 or newer:
+The source uses ES2023 built-ins, such as `toSorted`. Set `lib` to ES2023 or newer:
 
 ```jsonc title="tsconfig.app.json"
 {
@@ -35,22 +36,23 @@ The source uses built-ins of ES2023, such as `toSorted`. A new Vue project has `
 }
 ```
 
-## Entries
+## Package entries
 
-- `ui-sdk-table-vue` holds `Table`, its parts, `createTableController` and the helpers.
-- `ui-sdk-table-vue/export` holds the CSV and Excel writers. Load it with `import()` where a person asks for a file, so a page without an export does not carry it.
-- `ui-sdk-table-vue/formulas` holds the formula engine, for a table with the `formulas` option.
+Use the adapter’s main entry to compose native parts. Its `/reference` entry provides an optional [complete composition](./reference-implementation.md). The [formula engine](./sheet-formulas.md) and [file writers](./export.md) are separate from the parts; import them only when you use them:
 
 ```ts
-const { toCsv } = await import('ui-sdk-table-vue/export')
+import { createFormulaEngine } from 'ui-sdk-table-core/formulas'
+
+// In the download handler:
+const { toCsv } = await import('ui-sdk-table-core/export')
 ```
 
-## A component with the same name
+## Vue entries
 
-The export is named `Table`. An app that registers a component of its own with that name, for example by its file name, imports this one under another name:
+See the [Vue guide](./vue.md) for Vue-specific imports.
+
+`ui-sdk-table-vue` exports the parts, `createTableController` and the Vue helpers. `ui-sdk-table-vue/formulas` also exports `useFormulaBar`; `ui-sdk-table-vue/export` re-exports the file writers. If your app already uses the name `Table`, alias the reference component:
 
 ```ts
-import { Table as HeadlessTable } from 'ui-sdk-table-vue'
+import { Table as ReferenceTable } from 'ui-sdk-table-vue/reference'
 ```
-
-Continue with [First table](./first-table.md) to put a table on a page.

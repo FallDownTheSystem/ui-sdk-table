@@ -1,0 +1,52 @@
+{
+	"name": "ui-sdk-table-web",
+	"version": "0.2.6",
+	"description": "Headless Web Components for the ui-sdk-table primitive.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/FallDownTheSystem/ui-sdk-table.git",
+		"directory": "packages/web"
+	},
+	"files": [
+		"docs",
+		"dist/table.js",
+		"dist/table-licenses.md",
+		"dist/table-reference.js",
+		"dist/table-reference-licenses.md",
+		"src",
+		"!src/**/*.test.ts"
+	],
+	"type": "module",
+	"sideEffects": [
+		"./dist/table.js",
+		"./dist/table-reference.js"
+	],
+	"exports": {
+		".": "./src/index.ts",
+		"./browser": "./dist/table.js",
+		"./reference": "./src/reference.ts",
+		"./reference/browser": "./dist/table-reference.js"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "vp build && vp build --mode reference",
+		"test:e2e": "pnpm run build && playwright test"
+	},
+	"dependencies": {
+		"ui-sdk-table-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@playwright/test": "catalog:",
+		"@ui-sdk/core": "catalog:",
+		"@ui-sdk/web": "catalog:",
+		"jsdom": "catalog:",
+		"vite-plus": "catalog:"
+	},
+	"peerDependencies": {
+		"@ui-sdk/core": "0.1.0-beta.13",
+		"@ui-sdk/web": "0.1.0-beta.13"
+	}
+}

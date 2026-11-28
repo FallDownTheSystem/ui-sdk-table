@@ -1,0 +1,104 @@
+# Controller and view
+
+Change the table from a control beside it, and read what it shows now.
+
+A toolbar, a search field, a filter control and the pages of a table live outside the table. They act through a controller and read a view. The same controller is what an agent calls.
+
+```tsx title="outside.tsx"
+'use client'
+
+import { useEffect, useState } from 'react'
+import { createTableController } from 'ui-sdk-table-react'
+import { Table } from 'ui-sdk-table-react/reference'
+import type { ColumnDef, TableView } from 'ui-sdk-table-core'
+import { Button } from '@ui-sdk/react/button'
+
+type Flight = { id: string; flight: string; to: string; gate: string; delay: number }
+
+const flights: Flight[] = [
+	{ id: 'f1', flight: 'SK 411', to: 'Oslo', gate: 'A4', delay: 0 },
+	{ id: 'f2', flight: 'LH 870', to: 'Frankfurt', gate: 'B12', delay: 25 },
+	{ id: 'f3', flight: 'AY 132', to: 'Helsinki', gate: 'A9', delay: 5 },
+	{ id: 'f4', flight: 'BA 795', to: 'London', gate: 'C2', delay: 40 },
+	{ id: 'f5', flight: 'KL 1170', to: 'Amsterdam', gate: 'B3', delay: 0 },
+]
+
+const columns: ColumnDef<Flight>[] = [
+	{ id: 'flight', header: 'Flight', sortable: true },
+	{ id: 'to', header: 'To', sortable: true },
+	{ id: 'gate', header: 'Gate' },
+	{ id: 'delay', header: 'Delay, min', sortable: true, format: 'integer' },
+]
+
+export default function Outside() {
+	const [controller] = useState(createTableController)
+	const [view, setView] = useState<TableView>()
+	useEffect(() => {
+		const read = () => setView(controller.getView())
+		const stop = controller.subscribe(read)
+		read()
+		return stop
+	}, [controller])
+	return (
+		<>
+			<div>
+				<Button onClick={() => controller.sortBy('delay', 'desc')}>Most delayed first</Button>
+				<Button onClick={() => controller.setColumnFilter('delay', { min: 1 })}>
+					Only delayed
+				</Button>
+				<Button onClick={() => controller.clearFilters()}>Every flight</Button>
+			</div>
+			<p role="status">
+				{view?.dataRowCount ?? 0} of {flights.length} flights
+				{view?.sort[0] && `, sorted by ${view.sort[0].id}`}
+			</p>
+			<Table rows={flights} columns={columns} aria-label="Departures" controller={controller} />
+		</>
+	)
+}
+```
+
+Press Most delayed first, then Only delayed. The line above the table reads the view: how many flights pass and the sort. Every flight brings the rows back.
+
+## The controller
+
+Import `createTableController` from `ui-sdk-table-react`. Keep the controller across renders (`const [controller] = useState(createTableController)`) and pass it as `controller`.
+
+Use these methods to build controls:
+
+- **Sort and filter:** `sortBy`, `toggleSort`, `setSearch`, `inputSearch`, `flushSearch`, `setColumnFilter`, `clearFilters`, `clearColumnFilters`.
+- **Groups and pages:** `setGroupBy`, `setPage`, `setPageSize`, `nextPage`, `previousPage`, `firstPage`, `lastPage`.
+- **Rows:** `expand`, `collapse`, `toggleExpanded`, `expandAll`, `collapseAll`, `select`, `toggleSelected`, `selectAll`, `selectRows`, `deselectRows`, `clearSelection`, `pinRow`, `scrollToRow`.
+- **Columns:** `setColumnVisibility`, `toggleColumnVisibility`, `showAllColumns`, `hideAllColumns`, `moveColumn`, `setColumnOrder`, `setColumnWidth`, `pinColumn`, the `reset…` methods, `setColumnAggregate`.
+- **Cells:** `editCell`, `startEdit`, `cancelEdit`, `selectCells`, `copyCells`, `pasteCells` and the methods of the data sheet.
+- **Reads:** `getView`, `getFacets`, `getTotals`, `getSelectionSummary`, `exportData`, `subscribe`.
+
+A method that gets a wrong argument throws a message that lists the valid values, such as `No column "age" to sort by. Columns: name, score.`
+
+## The view
+
+Call `getView()` for the current state. To keep a control in sync, read once when the table is ready, then read again in a `subscribe` listener. Call the returned function when the control is removed.
+
+| Field | What it holds |
+| --- | --- |
+| `sort`, `filter`, `groupBy`, `expanded`, `selected` | The state |
+| `search`, `searchPending` | The text of a search field, and whether it waits for a pause |
+| `page`, `pageSize`, `pageCount`, `rowCount`, `pageUnit`, `lastPageKnown` | The pages |
+| `dataRowCount` | How many data rows pass the filters, child rows too |
+| `columns`, `visibleColumns` | Every column that holds cells, and the columns in view in their order |
+| `selectable` | The ids of the rows that `selectAll` selects |
+| `hasExpandable`, `hasExpanded` | Whether something can open, and whether something is open |
+| `loading` | The `loading` prop |
+| `activeCell`, `cellSelection`, `canUndo`, `canRedo` | For a sheet |
+
+The listener receives the keys that changed when state, rows or columns change. Use it to refresh other reads too, such as `getFacets(id)` for a filter control.
+
+## Names
+
+- **Types:** `PageUnit`.
+
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+For props, callbacks and render functions, see the [React API reference](./api-react.md).
+
+See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=more).

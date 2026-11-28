@@ -1,8 +1,8 @@
 # View
 
-Every field of `getView()`, the plain data that the controls beside a table read.
+The shared `getView()` result and row types, plus the Vue helpers for search and edit drafts.
 
-Read the view again in `subscribe`, or with `useTableView(controller)`. See [Controller and view](./controller-and-view.md).
+Read the view again in `subscribe`. Vue also provides `useTableView(controller)`; see [Controller and view](./controller-and-view.md).
 
 ## TableView
 
@@ -18,17 +18,19 @@ Read the view again in `subscribe`, or with `useTableView(controller)`. See [Con
 
 ## TableSearch
 
-What `useTableSearch(controller)` gives.
+Vue only: the result of `useTableSearch(controller)` from `ui-sdk-table-vue`.
 
 <Members of="TableSearch" />
 
 ## EditDraft
 
-What `useEditDraft` gives.
+Vue only: the result of `useEditDraft` from `ui-sdk-table-vue`.
 
 <Members of="EditDraft" />
 
 ## EditDraftOptions
+
+Vue only: the options for `useEditDraft`.
 
 <Members of="EditDraftOptions" />
 

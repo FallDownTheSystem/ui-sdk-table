@@ -1,8 +1,8 @@
 # View
 
-Every field of `getView()`, the plain data that the controls beside a table read.
+The shared `getView()` result and row types, plus the Vue helpers for search and edit drafts.
 
-Read the view again in `subscribe`, or with `useTableView(controller)`. See [Controller and view](./controller-and-view.md).
+Read the view again in `subscribe`. Vue also provides `useTableView(controller)`; see [Controller and view](./controller-and-view.md).
 
 ## TableView
 
@@ -56,7 +56,7 @@ Read the view again in `subscribe`, or with `useTableView(controller)`. See [Con
 
 ## TableSearch
 
-What `useTableSearch(controller)` gives.
+Vue only: the result of `useTableSearch(controller)` from `ui-sdk-table-vue`.
 
 - `text` (`WritableComputedRef<string>`): The text of the search field, for `v-model`. A new text shows at once, and the table filters when the typing pauses (`searchDebounce` of the table). A search text that the table gets from elsewhere shows here too.
 - `pending` (`Readonly<ShallowRef<boolean>>`): Whether a text waits for its pause, so the rows do not follow the field yet.
@@ -65,7 +65,7 @@ What `useTableSearch(controller)` gives.
 
 ## EditDraft
 
-What `useEditDraft` gives.
+Vue only: the result of `useEditDraft` from `ui-sdk-table-vue`.
 
 - `rows` (`ComputedRef<Row[]>`): The rows to pass to the table: the rows of the owner with the values of the draft in them.
 - `formulas` (`ComputedRef<CellFormulas>`): The formulas to pass to the table as `cell-formulas`: the formulas of the owner with those of the draft over them. Without the `formulas` option, those of the draft alone.
@@ -78,6 +78,8 @@ What `useEditDraft` gives.
 - `cancel` (`() => void`): Empties the draft: the values and the formulas together.
 
 ## EditDraftOptions
+
+Vue only: the options for `useEditDraft`.
 
 - `getRowId?` (`(row: Row, index: number, parent: null) => string | number`): The `getRowId` of the table, when it has one. Without it, a row is found by its `id`, else by its place.
 - `formulas?` (`MaybeRefOrGetter<CellFormulas | undefined>`): The formulas of the owner, for a table with `formulas`. The draft then holds the formulas that a person types as it holds the values: pass `formulas` of the draft as the `cell-formulas` of the table and its `onCellFormulasChange` as the listener, and the formulas of the owner stay as they are until Save.

@@ -2,7 +2,7 @@
 
 Let a person select a block of cells, copy it, paste into it and read its sum.
 
-Use it with `cell-selection` for any table whose cells a person compares or moves to a spreadsheet, and with `editable` too for a table that takes a paste.
+Use it with `cellSelection` for any table whose cells a person compares or moves to a spreadsheet, and with `editable` too for a table that takes a paste.
 
 ```vue title="range.vue"
 <script setup lang="ts">
@@ -72,29 +72,35 @@ Press 7.50 under Mon and press Shift with the right arrow twice: three cells are
 - A copy holds the plain value of a cell, as the editor shows it, so a paste into the same columns gives the same values.
 - Control or Command with V pastes. A block repeats over a range that it fits a whole number of times: copy two cells, select six, paste, and there are three copies.
 - A paste is all or nothing. Each value passes the `parse` and the schema of its column; one refusal stops the paste before any cell changes.
-- A paste is one report through `@cell-edit` with the reason `paste`, and one step of the history.
+- A paste is one report to the cell edit listener with the reason `paste`, and one step of the history.
 - Control or Command with X cuts: the text of a copy, then a clear (reason `cut`). A cut and a paste in another place move the block.
 - A cell that cannot be edited keeps its value.
 
 ## A summary of the selected cells
 
-`useSelectionSummary(controller, { debounce = 100 })` is a ref with `{ cells, count, numbers, sum, mean, min, max, texts }` or `null`.
+`getSelectionSummary()` returns `{ cells, count, numbers, sum, mean, min, max, texts }` or `null`.
 
 - `cells` is how many cells of data rows are selected, `count` how many hold a value, `numbers` how many hold a number. The rest is of the numbers.
-- It counts after the selection rests, so a drag over 50,000 rows counts one time. It follows an edit inside the selection.
+- Request the summary after the selection rests rather than on every step of a drag. Refresh it after an edit inside the selection.
 - `texts` are in the format of the column when the selection is inside one column of numbers. Else they are plain numbers of the locale, where the average has two decimals more than the values have (`35,391.67` for whole amounts) and six at most.
 - Show it in a plain element and not in a live region.
-- `controller.getSelectionSummary()` is the same answer on request, kept for the same selection and rows.
+- The table keeps the answer for the same selection and rows.
+
+`useSelectionSummary(controller, { debounce: 100 })` returns a ref that follows the selection and waits for a pause before counting.
 
 ## Attributes
 
 - `data-cell-selection` on the table, `data-active` on the active cell.
 - `data-selected` and `data-range-edge` on the cells of a range.
 
-See the [Sheet tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=sheet).
+See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=sheet).
 
 ## Names
 
-- **Exports:** `useSelectionSummary`, `summarize`, and the type `SelectionSummaryOptions`.
+- **Exports:** `summarize`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+- **Vue helper:** `useSelectionSummary`, with options of type `SelectionSummaryOptions`.
+
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).

@@ -4,7 +4,7 @@ Give the table the looks of your app with CSS that reads its parts and its state
 
 The table has no looks of its own: no class, no colour and no inline style for state. Every element carries a `data-slot`, and its state shows as `aria-*` and `data-*` attributes and a few CSS variables. A style reads those. Write it in plain CSS, in Tailwind CSS or in the tokens of your design system.
 
-<Example name="styling/sticky" caption="Scroll the frame down and to the side. The header and the footer stay at their edges, and the Station column stays at the start. Each sticky cell has a background, so the rows under it do not show through." />
+<Example name="styling/sticky" caption="Scroll down to compare each station with the Extremes row: it shows the lowest low, highest high, most rain in a day and strongest gust across all readings. The headings and extremes stay in view. Scroll sideways on a phone, or turn on Wide columns on a larger screen: station names stay pinned while the measures move." />
 
 ## Parts
 
@@ -23,7 +23,7 @@ The table has no looks of its own: no class, no colour and no inline style for s
 | The handle of a resize | `table-resizer` | `span` |
 | The fill handle of a sheet | `table-fill-handle` | `span` |
 
-A header cell of a sortable column holds a `button` without a `data-slot`. A cell that your slot fills holds what the slot gives.
+In the reference table, the default header of a sortable column contains a `button` without a `data-slot`. When you replace the header content, you supply the button too.
 
 ## State as attributes
 
@@ -72,7 +72,7 @@ The table marks what sticks. The style makes it stick:
 [data-slot='table'] tr[data-sticky] > * {
 	position: sticky;
 	z-index: 2;
-	background: white;
+	background: var(--background, Canvas);
 }
 [data-slot='table'] tr[data-sticky='top'] > * {
 	inset-block-start: var(--table-sticky-offset, 0);
@@ -83,7 +83,7 @@ The table marks what sticks. The style makes it stick:
 [data-slot='table-cell'][data-pinned] {
 	position: sticky;
 	z-index: 1;
-	background: white;
+	background: var(--background, Canvas);
 }
 [data-slot='table-cell'][data-pinned='start'] {
 	inset-inline-start: var(--table-pin-offset);
@@ -91,17 +91,21 @@ The table marks what sticks. The style makes it stick:
 [data-slot='table-cell'][data-pinned='end'] {
 	inset-inline-end: var(--table-pin-offset);
 }
+[data-slot='table'] tr[data-sticky] > [data-pinned] {
+	z-index: 3;
+}
 ```
 
 - A sticky cell needs an opaque background, so the rows that scroll under it stay hidden.
-- A row sticks to the nearest parent that scrolls. A frame with `overflow-x: auto` alone leaves the page as the frame of the rows.
+- A row sticks inside its nearest scroll container. Give that container a height limit and `overflow: auto` to keep the headings in view as you scroll through the readings.
+- Where a pinned column meets a sticky row, draw their shared cell above both layers. Otherwise a heading can slide over the station name.
 - A cell that gets focus scrolls into view. Give the cells `scroll-margin-block: var(--table-sticky-top-size, 0) var(--table-sticky-bottom-size, 0)` and `scroll-margin-inline: var(--table-pin-start-size, 0) var(--table-pin-end-size, 0)`, so it stops beside what sticks and not under it.
 
 ## Right to left
 
 Set `dir="rtl"` on the page or a parent. The arrow keys follow the reading direction, and a pin to the start sticks at the right edge. Use logical properties, such as `inset-inline-start`, in your style.
 
-See the [Style tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=style): four looks of the same table, each in CSS of its own.
+See the [Style tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=style): four looks of the same table, each in CSS of its own.
 
 ## Keep going
 

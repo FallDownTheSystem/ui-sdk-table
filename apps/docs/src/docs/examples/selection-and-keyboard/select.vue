@@ -51,9 +51,21 @@ const all = computed(() => {
 					(on) => (on === true ? controller.selectAll() : controller.clearSelection())
 				"
 			>
-				<CheckboxIndicator v-slot="{ state }">{{
-					state.indeterminate ? '–' : '✓'
-				}}</CheckboxIndicator>
+				<CheckboxIndicator v-slot="{ state }">
+					<svg
+						aria-hidden="true"
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path :d="state.indeterminate ? 'M4 8h8' : 'M3.5 8.5 6.5 11.5 12.5 4.5'" />
+					</svg>
+				</CheckboxIndicator>
 			</Checkbox>
 		</template>
 		<template #col-pick="{ row, selected: on, toggleSelected }">
@@ -63,7 +75,21 @@ const all = computed(() => {
 				:aria-label="`Pick the mail from ${row.from}`"
 				@checked-change="toggleSelected()"
 			>
-				<CheckboxIndicator>✓</CheckboxIndicator>
+				<CheckboxIndicator>
+					<svg
+						aria-hidden="true"
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+					</svg>
+				</CheckboxIndicator>
 			</Checkbox>
 		</template>
 	</Table>

@@ -15,7 +15,7 @@ type Page = {
 	  }
 	| {
 			/** The sink page, or a test page: a page that a browser test opens. The menu lists it under "Test pages". */
-			kind: 'sink' | 'test'
+			kind: 'landing' | 'sink' | 'test'
 			load: () => Promise<{ default: Component }>
 			/** A page that a test opens by its address, and that the menu does not list. */
 			hidden?: boolean
@@ -38,6 +38,12 @@ export const pages: Record<string, Page> = {
 			]),
 		),
 	),
+	home: {
+		kind: 'landing',
+		title: 'UI SDK Table',
+		load: () => import('./landing/LandingPage.vue'),
+		styles: () => import('./landing/landing.css'),
+	},
 	sink: {
 		kind: 'sink',
 		title: 'Sink',
@@ -125,24 +131,9 @@ for (const id of groups.flatMap((group) => group.pages.map((page) => page.id))) 
 	}
 }
 
-/** The first page of the docs, which `/` opens. */
-export const HOME = groups[0]?.pages[0]?.id ?? 'sink'
+const requested = query.get('page') ?? 'home'
 
-const requested = query.get('page') ?? HOME
+/** Unknown page links still open the introduction. */
+export const currentPage = Object.hasOwn(pages, requested) ? requested : 'introduction'
 
-/** The id of the page in view. An id that no page has gives the first page of the docs. */
-export const currentPage = requested in pages ? requested : HOME
-
-/** The groups of the sidebar: the groups of the docs, then the test pages. */
-export const menu: { title: string; pages: { id: string; title: string }[] }[] = [
-	...groups.map((group) => ({
-		title: group.title,
-		pages: group.pages.map(({ id, title }) => ({ id, title })),
-	})),
-	{
-		title: 'Test pages',
-		pages: Object.entries(pages)
-			.filter(([, page]) => page.kind === 'test' && !page.hidden)
-			.map(([id, page]) => ({ id, title: page.title })),
-	},
-]
+export const menu = groups

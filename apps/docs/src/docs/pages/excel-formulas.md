@@ -8,8 +8,9 @@ Use it for a sheet with formulas that a person goes on with in a spreadsheet. Wi
 
 ## Turn it on
 
+Load the writer when the person asks for the file, and pass it `excelFormulas()`:
+
 ```ts
-const { downloadXlsx } = await import('ui-sdk-table-vue/export')
 await downloadXlsx(controller.exportData(), 'profit', { formula: excelFormulas() })
 ```
 
@@ -36,11 +37,17 @@ A function that came after Excel 2007 (`CONCAT`, `IFS`, `SWITCH`, `IFNA`, `TEXTJ
 
 Else the cell holds its result, as without the option. A file without the option holds the same bytes as the file of a table without formulas.
 
-See the [Formula tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=formula) and the page [Export](./export.md).
+See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=formula) and the page [Export](./export.md).
 
 ## Names
 
-- **Exports of the formulas entry:** `excelFormulas`, `EXCEL_FUNCTIONS`.
-- **Exports of the export entry:** the type `XlsxFormulas`.
+- `ui-sdk-table-core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
+- `ui-sdk-table-core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+<!-- framework:vue -->
+The Vue package re-exports those names from `ui-sdk-table-vue/formulas` and `ui-sdk-table-vue/export`, respectively, as in the example above.
+<!-- /framework -->
+
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+<AdapterReference />

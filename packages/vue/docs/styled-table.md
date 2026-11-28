@@ -2,7 +2,7 @@
 
 Build the table component of your design system on the headless table: the order of the work, and for each control what the library gives and what your app writes.
 
-Read it when you write the one table that every page of an app uses. A page of the app then passes rows, columns and a few options, and gets the looks and the controls of the design system.
+The example uses the [reference table](./reference-implementation.md) to show how search, column visibility and pagination work together. For your own design system, build on the [native parts](./table-components.md). Each page can then pass rows and columns to the same styled table.
 
 ```vue title="toolbar.vue"
 <script setup lang="ts">
@@ -45,52 +45,116 @@ const pageCount = () => view.value?.pageCount ?? 1
 </script>
 
 <template>
-	<div role="toolbar" aria-label="Books">
-		<Input
-			type="search"
-			aria-label="Search the books"
-			:value="search.text.value"
-			@value-change="(text) => (search.text.value = text)"
-		/>
-		<label
-			v-for="column in view?.columns.filter((each) => each.hideable !== false)"
-			:key="column.id"
-		>
-			<Checkbox
-				:checked="view?.visibleColumns.includes(column) ?? true"
-				@checked-change="(next) => controller.setColumnVisibility(column.id, next === true)"
+	<div class="book-shelf">
+		<div role="toolbar" aria-label="Books">
+			<Input
+				type="search"
+				aria-label="Search the books"
+				:value="search.text.value"
+				@value-change="(text) => (search.text.value = text)"
+			/>
+			<label
+				v-for="column in view?.columns.filter((each) => each.hideable !== false)"
+				:key="column.id"
 			>
-				<CheckboxIndicator>✓</CheckboxIndicator>
-			</Checkbox>
-			{{ column.header }}
-		</label>
+				<Checkbox
+					:checked="view?.visibleColumns.includes(column) ?? true"
+					@checked-change="(next) => controller.setColumnVisibility(column.id, next === true)"
+				>
+					<CheckboxIndicator>
+						<svg
+							aria-hidden="true"
+							width="16"
+							height="16"
+							viewBox="0 0 16 16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+						</svg>
+					</CheckboxIndicator>
+				</Checkbox>
+				{{ column.header }}
+			</label>
+		</div>
+		<Table
+			:rows="books"
+			:columns="columns"
+			:controller="controller"
+			:default-page="firstPage"
+			aria-label="Books"
+		/>
+		<nav aria-label="Pages of the books">
+			<Button :disabled="page() === 1" @click="controller.setPage(page() - 1)">Previous</Button>
+			<span role="status">Page {{ page() }} of {{ pageCount() }}</span>
+			<Button :disabled="page() === pageCount()" @click="controller.setPage(page() + 1)"
+				>Next</Button
+			>
+		</nav>
 	</div>
-	<Table
-		:rows="books"
-		:columns="columns"
-		:controller="controller"
-		:default-page="firstPage"
-		aria-label="Books"
-	/>
-	<nav aria-label="Pages of the books">
-		<Button :disabled="page() === 1" @click="controller.setPage(page() - 1)">Previous</Button>
-		<span role="status">Page {{ page() }} of {{ pageCount() }}</span>
-		<Button :disabled="page() === pageCount()" @click="controller.setPage(page() + 1)">Next</Button>
-	</nav>
 </template>
 
-<style scoped>
-/* The looks of the controls are the app's. Here they only get room. */
-[role='toolbar'],
-nav {
-	display: flex;
-	gap: 12px;
-	align-items: center;
+<style>
+.book-shelf {
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	inline-size: 100%;
 }
-label {
+.book-shelf :where([role='toolbar'], nav, label) {
 	display: flex;
-	gap: 6px;
+	flex-wrap: wrap;
 	align-items: center;
+	gap: 8px 12px;
+}
+.book-shelf label {
+	gap: 6px;
+	cursor: pointer;
+}
+.book-shelf input[type='search'] {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	flex: 1 1 12rem;
+}
+@container (max-width: 26rem) {
+	.book-shelf [role='toolbar'] > :first-child {
+		flex: 1 0 100%;
+		inline-size: 100%;
+	}
+}
+.book-shelf [data-slot='table'] {
+	inline-size: 100%;
+}
+.book-shelf nav {
+	justify-content: flex-end;
+}
+.book-shelf [data-slot='checkbox'] {
+	box-sizing: border-box;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 18px;
+	block-size: 18px;
+	padding: 0;
+	border: 1px solid var(--control-line, GrayText);
+	border-radius: 4px;
+	background: var(--surface-1, Canvas);
+	cursor: pointer;
+}
+.book-shelf [data-slot='checkbox'][aria-checked='true'] {
+	border-color: var(--ink, CanvasText);
+	background: var(--ink, CanvasText);
+	color: var(--surface-1, Canvas);
+}
+.book-shelf [aria-checked='true'] [data-slot='checkbox-indicator'] {
+	display: grid;
+}
+.book-shelf [data-slot='checkbox']:focus-visible {
+	outline: 2px solid var(--accent-line, Highlight);
+	outline-offset: 2px;
 }
 </style>
 ```
@@ -99,20 +163,22 @@ Type an author into the search field, take Year out of the table with its box, a
 
 ## The order of the work
 
-1. **The wrapper.** One component that renders `Table` and passes its props, its events, its slots and a `controller` through. Take the controller from a prop, else make one with `createTableController()`, and expose it.
+1. **The wrapper.** Wrap your renderer’s table and forward its options, change events and custom cell content. Expose its controller so the controls can read and change the same table.
 2. **The looks of the table.** Style the parts by `data-slot` and the state by `data-*` and `aria-*` attributes. See [Styling](./styling.md).
-3. **The controls beside the table.** A toolbar, a search field, filters, a column menu, the pages, an export menu. Each reads `useTableView(controller)` and calls a method of the controller.
+3. **The controls beside the table.** A toolbar, a search field, filters, a column menu, the pages, an export menu. Read the current view with `getView()`, follow changes with `subscribe()`, and call the controller when a control changes.
 4. **The sheet controls**, when the app needs them: a sheet toolbar, a formula bar, a summary of the selected cells.
 5. **The words.** Pass `messages` with the texts of your language.
 
 ## The wrapper
 
-- **What the library gives:** `Table` with its props, events and slots; `createTableController`; `rowAttrs`, `cellAttrs` and `sectionAttrs` for classes.
-- **What the app writes:** the list of props it passes through, the events it sends on, the slots it forwards, and its own lead columns, such as a checkbox column (`lead: true`).
-- An option that a page does not set must reach the table as not set, so the table keeps its own default. Vue reads a boolean prop that is not set as `false`: give each boolean prop of the wrapper the default `undefined`.
+- **What the library gives:** the reference table and its controller; `rowAttrs`, `cellAttrs` and `sectionAttrs` for classes.
+- **What the app writes:** the options, change notifications and custom content it forwards, and its own lead columns, such as a checkbox column (`lead: true`).
+- An option that a page does not set must reach the table as not set, so the table keeps its own default.
 - Keep `rowAttrs` and `cellAttrs` the same functions for the life of the table, and read the props inside them. A new function is a new option, and the table renders again.
-- Pass arrays and objects as constants, not as literals in a template: a literal is a new value at each render.
-- The export is named `Table`. A design system that has a `Table` of its own imports this one under another name: `import { Table as HeadlessTable } from 'ui-sdk-table-vue'`.
+- Keep arrays and objects stable while their contents are unchanged.
+- If your design system also exports a table, give the imported table a local alias. On the web, wrap `ui-reference-table` in your own element.
+
+Vue reads an absent boolean prop as `false`. Give boolean props on the wrapper a default of `undefined` to preserve the table’s defaults.
 
 ## Looks
 
@@ -123,8 +189,8 @@ Type an author into the search field, take Year out of the table with its box, a
 
 ## The toolbar and the search field
 
-- **What the library gives:** `useTableSearch(controller)` with `text`, `pending`, `clear()` and `flush()`; the option `searchDebounce`.
-- **What the app writes:** the field of the design system, bound to `search.text`. Escape calls `clear()` and Enter `flush()`. See [Sort, filter and search](./sort-filter-and-search.md).
+- **What the library gives:** the current search text in the view, `inputSearch`, `setSearch`, `flushSearch` and the option `searchDebounce`.
+- **What the app writes:** the field of the design system, bound to the view’s `search`. Send input to `inputSearch`; let Escape clear the search and Enter flush the pending text. See [Sort, filter and search](./sort-filter-and-search.md).
 - The table says nothing to a screen reader about a search. Announce the rows found when `filter` changes.
 
 ## Filter controls
@@ -146,12 +212,12 @@ Type an author into the search field, take Year out of the table with its box, a
 
 ## The export menu
 
-- **What the library gives:** `controller.exportData(options)`; `toCsv`, `toXlsx`, `downloadCsv` and `downloadXlsx` in the entry `ui-sdk-table-vue/export`; `excelFormulas()` in `ui-sdk-table-vue/formulas`.
+- **What the library gives:** `controller.exportData(options)`; `toCsv`, `toXlsx`, `downloadCsv` and `downloadXlsx` in `ui-sdk-table-core/export`; `excelFormulas()` in `ui-sdk-table-core/formulas`.
 - **What the app writes:** the menu, and a message when the file fails. Load the entry with `import()` when a person asks for a file, never with a static import. See [Export](./export.md).
 
 ## The sheet toolbar, the formula bar and the summary
 
-- **What the library gives:** `formatCells`, `toggleCellFormat`, `clearCellFormats`, `getCellFormat`, `undo`, `redo`; the view fields `activeCell`, `cellSelection`, `canUndo`, `canRedo`; `useFormulaBar(controller)`; `useSelectionSummary(controller)`; `getColumnFormula`, `setColumnFormula`, `getFormulaFunctions`.
+- **What the library gives:** `formatCells`, `toggleCellFormat`, `clearCellFormats`, `getCellFormat`, `undo`, `redo`; the view fields `activeCell`, `cellSelection`, `canUndo`, `canRedo`; `getSelectionSummary`; `getColumnFormula`, `setColumnFormula`, `getFormulaFunctions`.
 - **What the app writes:** the buttons and lists, their pressed state from `getCellFormat` of the active cell, and focus back to the active cell (`[data-active]`) after a choice. A method that refuses throws: show the `cause` of the error when it is a text, else its `message`. See [Formats](./formats.md), [History](./history.md) and [Formulas](./sheet-formulas.md).
 - Show the summary in a plain element, not in a live region: a new sum at each step of a selection is noise.
 
@@ -160,4 +226,4 @@ Type an author into the search field, take Year out of the table with its box, a
 - **What the library gives:** `defaultMessages` and the type `TableMessages`. Pass your own as `messages`. `describeFormulaIssue` of the formulas entry gives the English words of a formula issue.
 - **What the app writes:** the texts of its own controls in its language, and the texts of the table it wants other than English.
 
-See the [More tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=more): `more-app` is one table with many options in one scene.
+See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=more): `more-app` is one table with many options in one scene.

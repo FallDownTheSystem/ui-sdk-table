@@ -1,8 +1,10 @@
 # ui-sdk-table for Vue
 
-> ui-sdk-table-vue is a headless table for Vue, built on UI SDK. It renders a real `<table>` with the roles, the keyboard and the state of a grid, and no looks. A styled table is the work of the app.
+> UI SDK Table composes table behaviors into a shared primitive. Vue parts connect those behaviors to your markup. A person uses the keyboard or pointer; an agent operates the same table through its actions.
 
 This file is the context an agent needs to build a table with ui-sdk-table-vue: what the library is and the conventions every page shares, then the pages of "Get started", then every page with one line. Read the pages of the features you use. It is generated from the docs of the repository, for this commit.
+
+Start with `TableRoot` and the native Vue parts in [Vue](./vue.md). The full `Table` in `ui-sdk-table-vue/reference` is a [reference implementation](./reference-implementation.md), not the final table for your app. The slot names below describe that reference.
 
 ## Conventions
 
@@ -15,6 +17,6 @@ This file is the context an agent needs to build a table with ui-sdk-table-vue: 
 - An action that gets a wrong argument throws a message that lists the valid values.
 - The controls around a table, such as a search field, a select or a pagination, come from the design system of the app. UI SDK ships them as headless components too.
 
-The pages of the group "Reference" list every prop, event, slot, controller method, view field and column key with its type, from the types of the package.
+Use the [Vue API reference](./api-vue.md) for exports and native parts. Only the [Vue reference Table](./reference-table.md) has the complete Vue prop, event and slot list. All adapters share the [column types](./reference-columns.md), [controller methods](./reference-controller.md), [view and row types](./reference-view.md), [messages](./reference-messages.md), [formulas](./reference-formulas.md) and [export types](./reference-export.md).
 
 The UI SDK docs for Vue are at `node_modules/@ui-sdk/vue/docs/llms.txt`.

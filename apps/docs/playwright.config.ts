@@ -1,13 +1,16 @@
 import process from 'node:process'
 import { defineConfig, devices } from '@playwright/test'
 
+// Some tests intercept source modules, so they must not reuse a built docs preview.
+const port = 5186
+
 export default defineConfig({
 	testDir: './e2e',
 	timeout: 60_000,
 	forbidOnly: !!process.env.CI,
 	reporter: 'list',
 	use: {
-		baseURL: 'http://localhost:5180',
+		baseURL: `http://localhost:${port}`,
 		trace: 'on-first-retry',
 	},
 	projects: [
@@ -22,8 +25,8 @@ export default defineConfig({
 			: []),
 	],
 	webServer: {
-		command: 'pnpm dev',
-		port: 5180,
-		reuseExistingServer: !process.env.CI,
+		command: `pnpm exec vp dev --port ${port} --strictPort`,
+		port,
+		reuseExistingServer: false,
 	},
 })

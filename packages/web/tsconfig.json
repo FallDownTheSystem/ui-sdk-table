@@ -1,0 +1,10 @@
+{
+	"extends": "@vue/tsconfig/tsconfig.dom.json",
+	"include": ["src/**/*.ts", "e2e/**/*.ts"],
+	"compilerOptions": {
+		"lib": ["ESNext", "DOM", "DOM.Iterable"],
+		"noUncheckedIndexedAccess": true,
+		"types": ["node"],
+		"tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.web.tsbuildinfo"
+	}
+}

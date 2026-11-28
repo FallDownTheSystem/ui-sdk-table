@@ -2,7 +2,11 @@
 
 Let an agent find a table on the page, read it and act on it, with the same actions that a person has.
 
-The table is a UI SDK primitive with an agent part. The agent of UI SDK (`createAgent` of `@ui-sdk/vue/agent`) sees every component of the page that has an accessible name, with its state and its actions. A table is found by its `aria-label`.
+## Connect an agent
+
+Start with UI SDK’s [Connect an agent](https://ui-sdk.dev/docs/agents/connect-an-agent) guide to connect your agent to a running app. Tables built with `ui-sdk-table` use the same connection as other UI SDK components. Give the table an `aria-label` so the agent can find it by name.
+
+The example below runs an agent inside this page. It demonstrates table actions; it does not connect an external agent. To have a coding agent build the table instead, see [Skills](./skills.md).
 
 ```vue title="agent.vue"
 <script setup lang="ts">
@@ -65,7 +69,6 @@ A change that an agent made reaches the events as any change does, with `details
 
 ## Keep going
 
-- The UI SDK docs for agents are at `node_modules/@ui-sdk/vue/docs/agents.md`: the bridge, the WebMCP tools and the rules of what an agent may do.
 - [Controller and view](./controller-and-view.md) lists every method.
 
-See the [More tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=more).
+See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=more).

@@ -1,0 +1,52 @@
+# Installation
+
+Choose the table package for your framework.
+
+Using a coding agent? [Copy the setup prompt](https://ui-sdk-table.fdts.dev/docs/introduction.md#quick-start) instead. To install by hand, choose your framework and package manager below. If behaviors and primitives are new to you, the [UI SDK docs](https://ui-sdk.dev/docs) explain how they fit together.
+
+## Add the packages
+
+Run the command for the framework your app uses. An unversioned package name installs the latest release by default. The adapter brings `ui-sdk-table-core` with it.
+
+```bash
+npm install ui-sdk-table-web
+```
+
+The React package is `ui-sdk-table-react`. Use `ui-sdk-table-vue`, `ui-sdk-table-svelte`, `ui-sdk-table-solid` or `ui-sdk-table-web` for the other frameworks. Then build your first table in [React](https://ui-sdk-table.fdts.dev/docs/react.md), [Vue](https://ui-sdk-table.fdts.dev/docs/vue.md), [Svelte](https://ui-sdk-table.fdts.dev/docs/svelte.md), [Solid](https://ui-sdk-table.fdts.dev/docs/solid.md) or [Web Components](./web-components.md).
+
+These commands target released packages. If you use docs from an unreleased branch, use the workspace packages until the matching release reaches npm.
+
+With npm, use `npm install` instead of `pnpm add`. For a plain HTML page without a bundler, see [Web Components](./web-components.md).
+
+## Peer dependencies
+
+The adapter and your app must share one compatible copy of UI SDK. npm and pnpm normally install missing peers automatically. If your project disables automatic peer installation, check the adapter’s `peerDependencies` and install the listed peers. Resolve any conflict before you continue.
+
+## TypeScript source
+
+The package entries expose TypeScript source. Use a bundler that compiles TypeScript, such as Vite. Follow your framework guide for its compiler setup.
+
+The source uses ES2023 built-ins, such as `toSorted`. Set `lib` to ES2023 or newer:
+
+```jsonc title="tsconfig.app.json"
+{
+	"compilerOptions": {
+		"lib": ["ES2023", "DOM", "DOM.Iterable"]
+	}
+}
+```
+
+## Package entries
+
+Use the adapter’s main entry to compose native parts. Its `/reference` entry provides an optional [complete composition](./reference-implementation.md). The [formula engine](./sheet-formulas.md) and [file writers](./export.md) are separate from the parts; import them only when you use them:
+
+```ts
+import { createFormulaEngine } from 'ui-sdk-table-core/formulas'
+
+// In the download handler:
+const { toCsv } = await import('ui-sdk-table-core/export')
+```
+
+## Vue entries
+
+See the [Vue guide](https://ui-sdk-table.fdts.dev/docs/vue.md) for Vue-specific imports.

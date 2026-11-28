@@ -57,11 +57,11 @@ Press a price and type 5: the editor opens with that character. Press Enter to s
 
 ## Turn it on
 
-- `sheet` is a preset: `editable`, `cell-selection`, `history` and `fill-handle` are on unless one is set to false.
-- Each of them also works alone, so `<Table editable history>` is a table with undo.
+- `sheet` is a preset: `editable`, `cellSelection`, `history` and `fillHandle` are on unless one is set to false.
+- Each of them also works alone, so enabling `editable` and `history` gives an editable table with undo.
 - Without these options, a table behaves as before. The keys of a sheet do nothing in a plain table.
 - The table has `data-sheet` with the option.
-- The owner applies every change. Pass `@cell-edit` and put the edits into your rows, for example with `applyEdits`. See [Editing](./cell-editing.md).
+- The owner applies every change. Handle the cell edit report and put the edits into your rows, for example with `applyEdits`. See [Editing](./cell-editing.md).
 
 ## Keys
 
@@ -76,7 +76,7 @@ Press a price and type 5: the editor opens with that character. Press Enter to s
 | Control or Command with X | Cuts: the text of a copy, then a clear (reason `cut`) |
 | Control or Command with V | Pastes. A block repeats over a range that it fits a whole number of times |
 | Control or Command with Z; with Y or Shift+Z | Undo and redo, with `history` |
-| Control or Command with D; with R | Fills the selected cells down from their first row; forward from their first column, with `fill-handle`. With one line selected the keys stay the browser's |
+| Control or Command with D; with R | Fills the selected cells down from their first row; forward from their first column, with `fillHandle`. With one line selected the keys stay the browser's |
 | Control or Command with B; with I | Makes the selected cells bold; italic. On, unless every selected cell has it, and then off |
 
 Delete and Backspace inside an open editor remove a character. A key in a control inside a cell belongs to that control.
@@ -141,21 +141,21 @@ const choices: AggregateName[] = ['sum', 'mean', 'max']
 
 Press mean under Nights: the footer shows the average. Press sum to go back.
 
-- `columnAggregates` is a record by column id: `'sum' | 'mean' | 'min' | 'max' | 'count' | 'uniqueCount' | 'first'`, or `null` for no total. Use `v-model:column-aggregates` or `default-column-aggregates`.
+- `columnAggregates` is a record by column id: `'sum' | 'mean' | 'min' | 'max' | 'count' | 'uniqueCount' | 'first'`, or `null` for no total. Pass `columnAggregates` to control it, or `defaultColumnAggregates` to set its initial value.
 - An entry wins over the `aggregate` of the column definition. A column without an entry keeps its definition.
 - The footer, the group rows, `getTotals` and an export follow. The footer row goes away with its last total.
-- `setAggregate(name | null | undefined, event?)` of the `#foot` slot and `controller.setColumnAggregate(columnId, name)` change it. `undefined` gives the definition back.
-- `#foot` and `#group-total` get `aggregate`: a name, `custom` for a function of the column, or `undefined`.
+- `setAggregate(name | null | undefined, event?)` in custom `foot` content and `controller.setColumnAggregate(columnId, name)` change it. `undefined` gives the definition back.
+- `foot` and `group-total` get `aggregate`: a name, `custom` for a function of the column, or `undefined`.
 - A footer cell has `data-aggregate`. A cell whose function a person chose has the name "Average: 12.40" (messages `aggregateLabel`, `totalLabel`).
 - A change of the function is no step of the history.
 
 ## Your own editor
 
-`#editor` and `#edit-{column id}` get `mode` (`replace` or `edit`) and `typed`, the character that opened the editor. `save(value, event)` with an Enter key moves down. `#header` gets `selectColumn(event?)`, for a control that selects the cells of the column, with Shift from the active cell on.
+`editor` and `edit-{column id}` get `mode` (`replace` or `edit`) and `typed`, the character that opened the editor. `save(value, event)` with an Enter key moves down. `header` gets `selectColumn(event?)`, for a control that selects the cells of the column, with Shift from the active cell on.
 
 ## A number keyboard on a phone
 
-A column with `numberKeyboard: true` gives the field of its editor `inputmode="decimal"`. The `#editor` and `#edit-{id}` slots get the same answer as `inputMode` (`'decimal'` or `undefined`).
+A column with `numberKeyboard: true` gives the field of its editor `inputmode="decimal"`. Custom editors (`editor` or `edit-{id}` in the reference table) receive the same answer as `inputMode` (`'decimal'` or `undefined`).
 
 The table holds the attribute back where the number keyboard has no key that a person needs:
 
@@ -166,13 +166,15 @@ The field stays a text field and never `type="number"`: such a field refuses a d
 
 ## The view
 
-`getView()` and `useTableView` hold `canUndo`, `canRedo`, `activeCell` (`{ rowId, columnId }` or `null`), `cellSelection` (`{ from, to, rows, columns }`, by id, data rows only) and `columnAggregates`.
+`getView()` returns `canUndo`, `canRedo`, `activeCell` (`{ rowId, columnId }` or `null`), `cellSelection` (`{ from, to, rows, columns }`, by id, data rows only) and `columnAggregates`.
 
-See the [Sheet tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=sheet).
+See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=sheet).
 
 ## Names
 
 - **Attributes:** `data-sheet`, `data-aggregate`.
 - **Exports:** `emptyValue`, `aggregateName`, and the types `ColumnAggregates`, `AggregateName`, `TableStepReason`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).

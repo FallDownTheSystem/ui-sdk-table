@@ -20,8 +20,9 @@ type Node = {
  * 210 bytes of the number keyboard (`numberKeyboard`), 1,155 bytes of the entry mode
  * (`entry`), 2,501 bytes of the pick mode (`pickCells`, with a press that picks nothing) and
  * 1,673 bytes of a pick with the arrow keys (`movePick`), which are no glue of the formulas.
+ * With the body slot's row and header reads alone, 165,337 bytes at de4857a become 165,422 (+85).
  */
-const BEFORE = 153_067
+const BEFORE = 153_152
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 
@@ -38,11 +39,13 @@ test('the main entry and its chunks grow by at most `LIMIT` over the build befor
 	const out = mkdtempSync(`${tmpdir()}/formulas-size-`)
 	try {
 		// The tests run in the folder of the package, or in the root of the repository.
-		const cwd = (globalThis as unknown as { process: { cwd(): string } }).process.cwd()
+		const { process } = globalThis as unknown as { process: { cwd(): string; execPath: string } }
+		const cwd = process.cwd()
 		const root = existsSync(`${cwd}/packages/core`) ? `${cwd}/packages/core/` : `${cwd}/`
 		execFileSync(
-			`${root}node_modules/.bin/vp`,
+			process.execPath,
 			[
+				`${root}node_modules/vite-plus/bin/vp`,
 				'pack',
 				'src/index.ts',
 				'src/export/index.ts',

@@ -2,6 +2,7 @@ import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
 	fmt: {
+		endOfLine: process.platform === 'win32' ? 'crlf' : 'lf',
 		semi: false,
 		singleQuote: true,
 		useTabs: true,
@@ -25,6 +26,6 @@ export default defineConfig({
 		},
 	},
 	test: {
-		projects: ['packages/core', 'packages/vue', 'apps/docs'],
+		projects: ['packages/*', 'apps/docs'],
 	},
 })

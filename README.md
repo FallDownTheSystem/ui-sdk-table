@@ -1,16 +1,18 @@
 # ui-sdk-table
 
-A headless table for Vue, built on [UI SDK](https://ui-sdk.dev) behaviors. Work in progress: the name and the packages are not published.
+A library of composable table and data grid behaviors for React, Vue, Svelte, Solid and Web Components. People use the keyboard or pointer; agents can operate the same primitive through its actions.
+
+Start with the [UI SDK docs](https://ui-sdk.dev/docs) to learn about reusable interaction behaviors. UI SDK Table adds row and column logic, then connects it to those behaviors. It is an independent extension, not an official UI SDK or Vercel project. See [Installation](https://ui-sdk-table.fdts.dev/?page=installation) to choose an adapter.
 
 ## What it gives
 
 The logic of a data table, and no looks:
 
 - A real `<table>` with the roles, the keyboard and the state of a grid: sort with one or several columns, a search with a pause, column filters with facets, groups with totals under their columns, a footer with totals, tree rows, detail rows, pages, row selection, a row window for large lists, sticky and pinned rows, hidden, moved, resized and pinned columns, cell editing, cell ranges with copy and paste, rows from a server, a CSV and Excel export, and the rules of a data sheet as options (sheet keys, clear and cut, undo and redo, row numbers, a fill handle with series, a summary of the selected cells, totals whose function changes at run time, and formats of cells as data).
-- Every cell is a slot, every state has a `v-model`, and a controller gives each action to code outside the table and to an agent.
+- Compose your app's table with the native parts. Each adapter also exposes a complete table through `/reference`. This is an example implementation to inspect or adapt, not a finished product or the recommended default.
 - Plain data for the controls around a table: `getView`, `getFacets`, `getTotals`, `subscribe`.
 
-The styled table is the work of the consumer. The library renders elements with `data-slot`, `data-*` and `aria-*` attributes and a few CSS variables, and a consumer gives them the looks and the controls of its own design system: a toolbar, a search field, filter controls, a column menu, the pages. The pages [Styling](https://falldownthesystem.github.io/ui-sdk-table/?page=styling) and [A styled table for an app](https://falldownthesystem.github.io/ui-sdk-table/?page=styled-table) of the docs say what a styled table builds on.
+The styled table is the work of the consumer. The library renders elements with `data-slot`, `data-*` and `aria-*` attributes and a few CSS variables, and a consumer gives them the looks and the controls of its own design system: a toolbar, a search field, filter controls, a column menu, the pages. The pages [Styling](https://ui-sdk-table.fdts.dev/?page=styling) and [A styled table for an app](https://ui-sdk-table.fdts.dev/?page=styled-table) of the docs say what a styled table builds on.
 
 ## Layout
 
@@ -18,6 +20,8 @@ The styled table is the work of the consumer. The library renders elements with 
 | --- | --- |
 | `packages/core` | Framework-free: the table primitive, behaviors and pure row helpers. Depends on `@ui-sdk/core` only. |
 | `packages/vue` | Vue parts for the primitive: slots, `v-model`, controllers. |
+| `packages/react`, `packages/svelte`, `packages/solid` | Native table parts for each framework, built with its UI SDK renderer. |
+| `packages/web` | Custom elements and a standalone browser module. |
 | `apps/docs` | The docs site: the pages of the docs, the sink page, test pages with plain CSS, the benchmark page and browser tests. |
 | `docs/proof` | A frozen copy of the feasibility proof for UI SDK behaviors on a real `<table>`. |
 

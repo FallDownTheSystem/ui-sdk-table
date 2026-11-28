@@ -1,0 +1,50 @@
+<script setup lang="ts">
+import { onMounted, useTemplateRef } from 'vue'
+import { menu } from '../page'
+
+defineProps<{
+	current: string
+	headings?: readonly { id: string; text: string; level: number }[]
+	active?: string
+}>()
+const list = useTemplateRef('list')
+
+onMounted(() => {
+	const el = list.value
+	const current = el?.querySelector('[aria-current="page"]')
+	if (!el || !current) return
+	const frame = el.getBoundingClientRect()
+	const link = current.getBoundingClientRect()
+	// Scroll only the page list: a deep link must not move the article.
+	if (link.bottom > frame.bottom || link.top < frame.top)
+		el.scrollTop += link.top - frame.top - (frame.height - link.height) / 2
+})
+</script>
+
+<template>
+	<nav ref="list" class="page-list" aria-label="Docs">
+		<div v-for="group in menu" :key="group.title" class="group">
+			<p class="group-title">{{ group.title }}</p>
+			<ul :aria-label="group.title">
+				<li v-for="page in group.pages" :key="page.id">
+					<a :href="`?page=${page.id}`" :aria-current="page.id === current ? 'page' : undefined">
+						{{ page.title }}
+					</a>
+					<ul
+						v-if="page.id === current && headings && headings.length > 1"
+						class="sidebar-outline"
+						aria-label="On this page"
+					>
+						<li v-for="heading in headings" :key="heading.id">
+							<a
+								:href="`#${heading.id}`"
+								:aria-current="heading.id === active ? 'location' : undefined"
+								>{{ heading.text }}</a
+							>
+						</li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+	</nav>
+</template>

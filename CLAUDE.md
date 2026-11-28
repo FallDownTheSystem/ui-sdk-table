@@ -2,7 +2,7 @@
 
 ## What this is
 
-A headless table for Vue, built on UI SDK (`@ui-sdk/core`, `@ui-sdk/vue`, public beta). UI SDK gives the logic primitives, this library builds the headless table on them, and a consumer builds its styled table on this library. Work in progress. The two packages are on npm as `ui-sdk-table-core` and `ui-sdk-table-vue`, as TypeScript source, always at the same version.
+A headless table built on UI SDK. One framework-free table primitive serves React, Vue, Svelte, Solid and Web Components. A consumer builds its styled table on the parts of its renderer. The table packages share a release version.
 
 ## Layers
 
@@ -11,6 +11,7 @@ The folder borders are the design. Do not import against the arrows.
 ```
 packages/core    framework-free: table primitive, behaviors, pure row helpers   → @ui-sdk/core only
 packages/vue     Vue parts, slots, v-model, controllers                         → core, @ui-sdk/vue, vue
+packages/react, packages/svelte, packages/solid, packages/web                  → core and the matching renderer
 apps/docs        docs site, sink page, test pages with plain CSS, benchmark, tests → everything
 docs/proof       frozen feasibility proof; reference only, not built or linted
 ```
@@ -171,8 +172,8 @@ The GitHub Pages site is the docs. A page is written once, as Markdown, and the 
 - `plugins/docs` turns the Markdown into HTML at build time (markdown-it, Shiki), so the browser carries no Markdown parser. The site serves the package files at `docs/<file>`, which "Open as Markdown" opens.
 - Run `pnpm docs:write` after a change of a page, an example, `nav.ts`, `llms.md` or `readme.md`. It writes `packages/vue/docs`: each page with the code of its examples inline, `llms.txt` and `README.md`. `plugins/docs/docs.test.ts` fails while those files are stale, and for a link that goes nowhere.
 - The skill `skills/ui-sdk-table` (`SKILL.md` and `references/`) sends a model to `llms.txt` and the pages, and holds only what the pages do not: when to use the table, the order of the work, the rules an app breaks most easily and which page to read. It names pages as `docs/<id>.md`; `docs.test.ts` fails for a page, a heading or a reference file that does not exist. Never copy an API list into it: a fact for a consumer has one home, its page.
-- `/` opens the first page of the docs. The sink and the test pages get the bar only, in the looks of their own stylesheet; the sidebar lists the test pages under "Test pages".
-- A control of the shell is a UI SDK component: the Preview and Code views are Tabs, the menu of a narrow screen is a Collapsible. Light theme only.
+- `/` opens the behavior-first landing page; `?page=introduction` opens the first guide. The sink and test pages have their own styles. The sidebar lists the test pages under "Test pages".
+- Build the shell controls from UI SDK parts. `docs-tokens.css` owns the upstream light and dark color pairs. Use the semantic tokens for the shell, articles and landing page; keep the project name and independent-project notice.
 - The pages copy the format of the docs of UI SDK (Apache-2.0); `readme.md` names the source and the licence.
 
 ## Sink page (`apps/docs/src/sink`, `pages/SinkPage.vue`, `sink.css`, `plugins/sink-uses.ts`)
@@ -213,9 +214,9 @@ Run `vp check`, `vp run type-check` and `vp test` before you call work done; add
 
 ## Releases (`.github/workflows/release.yml`, `release-please-config.json`)
 
-- The two packages are released together at one version by release-please. Do not change a `version`, `.release-please-manifest.json` or `CHANGELOG.md` by hand, do not make a `vX.Y.Z` tag, and do not run `npm publish`.
+- The core and all five adapters are released together at one version by release-please. Do not change a `version`, `.release-please-manifest.json` or `CHANGELOG.md` by hand, do not make a `vX.Y.Z` tag, and do not run `npm publish`.
 - A commit subject starts with a Conventional Commits type: `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `deps:` and `chore:` are in the changelog and release; `test:`, `ci:` and `build:` are hidden and release nothing. A commit that changes only `apps`, `docs`, `.github` or `.agents` is no part of a release.
-- A push to `master` that changes `packages/` starts the workflow. In one run, release-please opens the pull request `chore(master): release X.Y.Z`, the workflow merges it, release-please makes the tag and the GitHub release, and the workflow runs `check`, `type-check` and the unit tests, packs both packages with `pnpm pack` and publishes the core package and then the Vue package.
+- A push to `master` that changes `packages/` starts the workflow. In one run, release-please opens the pull request `chore(master): release X.Y.Z`, the workflow merges it, release-please makes the tag and the GitHub release, and the workflow runs `check`, `type-check` and the unit tests, builds the standalone Web Components module, packs the packages with `pnpm pack` and publishes the core package before the adapters.
 - Every release is a patch version (`always-bump-patch`). For a minor or major version, put a `Release-As: X.Y.Z` footer in the body of a commit.
 - The publish uses npm Trusted Publishing (OIDC), with no token: each package has the trusted publisher `FallDownTheSystem/ui-sdk-table`, workflow `release.yml`, on npmjs.com. It needs npm 11.5.1 or newer.
 - A package holds `src` without `*.test.ts`, `*.perf.ts` and `src/sheet/harness.ts` (`files` of its `package.json`). A new file that only tests use, with another name, gets a line there.

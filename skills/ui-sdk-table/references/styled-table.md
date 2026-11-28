@@ -1,50 +1,15 @@
 # Build the styled table of an app
 
-The styled table is the one table component of a design system. A page of the app passes rows, columns and a few options, and gets the looks and the controls. `docs/styled-table.md` lists, for each control, what the library gives and what the app writes. Read it first; this file holds the order of the work and the faults that are easy to make.
+Start with the **parts of the selected adapter**. Open that adapter’s `docs/examples.md` for native examples of a toolbar, sticky cells, or a row window. A caller should be able to pass rows and columns and get your app’s table, not a copy of a demonstration. For an existing design-system table, change that component rather than adding another wrapper.
 
-## The order of the work
+1. **Render one named grid.** Give the root stable rows, columns and `aria-label`. Compose header and body parts around the primitive’s visible model. Test a sort with two rows whose display order changes; the cell text, active cell and selected row must still refer to the same ids.
+2. **Fit the app’s rendering model.** Pass cell content through React children, Vue slots, Svelte snippets, Solid children or DOM nodes as appropriate. When enabling grouped rows, editors, windows or pinned columns, inspect the implementation behind *this adapter’s* `/reference` export for those pieces instead of replacing your component with the complete Table. Don’t assume a feature or helper exists without checking its source and types.
+3. **Style the parts.** Use fixed design-system classes for appearance, and attribute selectors such as `[data-pinned]`, `[aria-selected='true']` and `[data-active]` for state. An opaque pinned cell paints its own row tint; the row background behind it is not enough. An open editor should not widen its column.
+4. **Connect one control at a time.** Use the matching UI SDK search field, menu or pagination control. Read a reactive model (or refresh the DOM after accepted changes); an imperative read is only a snapshot. Keep one owner of each state, e.g. search or selection, not a second copy that needs syncing. Keep a visible filter for a hidden column discoverable and leave a non-hideable column out of the visibility choices. Label controls and restore focus after dismissal.
+5. **Exercise the wrapper.** Test each control against rows actually rendered. For an invalid column id, show the refusal with the valid choices; do not silently swallow it. See [testing.md](testing.md).
 
-1. **The wrapper.** One component that renders `Table` and passes its props, events, slots and a `controller` through. Take the controller from a prop, else make one with `createTableController()`, and expose it.
-2. **The looks** of the parts and the states, from `docs/styling.md`.
-3. **The controls beside the table**, one at a time: the search field, the filters, the column menu, the pages, the export menu. Each is a UI SDK component that reads `useTableView(controller)` and calls the controller.
-4. **The sheet controls**, when the app needs them (see [data-sheet.md](data-sheet.md)).
-5. **The words**: `messages` in the language of the app.
+## Vue-specific wiring
 
-Test each step before the next one (see [testing.md](testing.md)).
+Only when `ui-sdk-table-vue` is installed: its `docs/styled-table.md`, `docs/styling.md` and `docs/controller-and-view.md` describe the Vue convenience layer. `useTableView(controller)` follows a mounted table; `controller.getView()` is a one-time read. When forwarding a boolean prop to the complete Vue Table, preserve absence with `default: undefined` or the wrapper can replace the table’s default with `false`. Keep `rowAttrs` and `cellAttrs` stable.
 
-## The wrapper
-
-- **A boolean prop that is not set must reach the table as not set.** Vue reads such a prop as `false`, and the table then loses its own default. Give each boolean prop of the wrapper the default `undefined`.
-- **Keep `rowAttrs` and `cellAttrs` the same functions for the life of the table.** Read the props inside them. A new function is a new option, and every row renders again.
-- **Pass arrays and objects as constants.** A literal in the template of the wrapper or of a page is a new value at each render; with many rows that costs a second for each key.
-- **Name clash.** A design system with a `Table` of its own imports this one as `import { Table as HeadlessTable } from 'ui-sdk-table-vue'`.
-- **The view is not reactive.** A control reads `useTableView(controller)`. It holds `undefined` until the table is there.
-
-## Looks
-
-- Keep the classes of the design system in one place. A class reaches a row or a cell through `rowAttrs` and `cellAttrs`, which get the `kind` of the row or cell.
-- A state shows through a selector of an attribute (`[data-pinned]`, `[aria-selected='true']`, `[data-active]`), never through a class that a script switches. `rowAttrs` runs when rows render, not for a new selection.
-- A cell that sticks paints an opaque background, and the tint of its row with it: the fill of the row does not reach under a sticky cell.
-- An open editor takes the size of its cell. A field with its own width makes the column wider while it is open.
-
-## Controls
-
-- **Search.** Bind the field to `useTableSearch(controller).text`. Escape calls `clear()`, Enter `flush()`. Use one key listener for both keys. The table announces nothing for a search: announce the rows found in a polite live region when `filter` changes.
-- **Filters.** The counts of a list come from `getFacets(columnId)`. The ends of a slider and of a calendar come from `getFacets(columnId, { rows: 'all' })`, so they do not move while a person filters another column. List the filter of a hidden column, so a person can see why rows are gone.
-- **Column menu.** `setColumnVisibility` throws for a column with `hideable: false`: leave its box out.
-- **Pages.** `controller.setPage` starts at 1. With pages from a server, `lastPageKnown` can be false.
-- **Export.** Load `ui-sdk-table-vue/export` with `import()` when a person asks for a file, and show a message when it fails.
-- **Focus after a choice.** A control that changes cells gives focus back to the active cell (`[data-active]`).
-- **A refusal.** A method that refuses throws. Show the `cause` of the error when it is a text, else its `message`.
-
-## Find the page
-
-| Control | Page |
-| --- | --- |
-| Search, sort, filters, facets | `docs/sort-filter-and-search.md` |
-| Column menu, widths, pins, order | `docs/column-definitions.md` |
-| Pages, rows from a server | `docs/pages-and-server-mode.md` |
-| Groups and totals | `docs/groups-and-totals.md` |
-| Selection, keys | `docs/selection-and-keyboard.md` |
-| Export | `docs/export.md` |
-| Every method and view field | `docs/controller-and-view.md`, `docs/reference-controller.md`, `docs/reference-view.md` |
+For search, `useTableSearch(controller)` exposes `text`, `clear()` and `flush()`. For facets, `getFacets(columnId, { rows: 'all' })` keeps a range filter’s limits independent of other filters. `controller.setPage` is one-based; the last server page may be unknown. Load `ui-sdk-table-vue/export` with `import()` when the user asks for a file. These are Vue entry points, not imports for React, Svelte, Solid or Web Components.

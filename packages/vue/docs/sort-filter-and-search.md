@@ -58,7 +58,7 @@ Press Club, then hold Shift and press 10 km. The clubs stay together, and inside
 - `alwaysSorted`: a press on the only column of the sort turns the order and never clears it. It does not sort a table that starts without a sort; give `defaultSort` for that.
 - `compare(a, b, rowA, rowB)` on a column gives it its own order, such as Urgent before Low.
 - `sortChildren: false` keeps the child rows of a tree in their order.
-- `toggleSort(event)` of the `#header` slot passes the event, and the table reads the keys. `controller.toggleSort(id, { append: true })` and `sortBy(id, direction, { append: true })` throw in the mode `none`.
+- `toggleSort(event)` in custom `header` content passes the event, and the table reads the keys. `controller.toggleSort(id, { append: true })` and `sortBy(id, direction, { append: true })` throw in the mode `none`.
 - A `sort` of the owner with more columns than the mode allows is left as it is.
 
 ## Search with a pause
@@ -123,20 +123,17 @@ const view = useTableView(controller)
 
 Type desi. The field shows each letter at once, and the table filters when the typing pauses. Escape clears the field, and Enter filters without the wait.
 
-`useTableSearch(controller)` gives a search field what it needs:
+Send the field’s text to `inputSearch(text, event)` and display `getView().search`. The field updates immediately; `searchPending` stays true until the table filters after `searchDebounce` milliseconds (200 by default, or 0 for no pause). Call `flushSearch()` on Enter or `setSearch('')` on Escape.
 
-- `text`: the text of the field. A new text shows at once. The table filters when the typing pauses for `searchDebounce` milliseconds, 200 without the prop. With 0, each letter filters.
-- `pending`: whether a text waits for its pause.
-- `clear()`: empties the search at once, for a clear button and for Escape.
-- `flush()`: filters now, for Enter.
+The filter changes once after the pause, with the reason `input-change`. `setSearch`, `clearFilters` or new search text in a controlled `filter` cancels the pending search.
 
-The filter changes once, after the pause, with the reason `input-change`. `clear`, `setSearch`, `clearFilters` and a new search text from the owner of `v-model:filter` act at once and drop a text that waits.
+`useTableSearch(controller)` binds the field through `text`, exposes `pending`, and gives you `clear()` and `flush()` for its buttons or keys.
 
 - The search reads the text of each cell, as the screen shows it. `searchable: false` leaves a column out.
 - `searchMode: 'fuzzy'` also finds near matches, with letters in order but apart. `fuzzyThreshold` (0 to 1) is the score that a match needs.
 - The table says nothing to a screen reader about a search. Announce the rows found when `filter` changes, which is one time after the pause.
 
-Without Vue, the same is `controller.inputSearch(text, event)`, `controller.flushSearch()`, and `search` and `searchPending` of `getView()`. `createDebounce(run, { debounce })` is the timer under it, with `call`, `cancel`, `flush` and `pending`.
+`createDebounce(run, { debounce })` is the underlying timer. It provides `call`, `cancel`, `flush` and `pending`.
 
 ## Filter a column
 
@@ -232,9 +229,11 @@ Press Northway. The colors list counts only the shoes of Northway. Press Black t
 
 ## Names
 
-- **Exports:** `useTableSearch`, `createDebounce`, `sliderBounds`, `isEmptyFilter`, and the types `FilterKind`, `FilterMatcher`, `MultiSortMode`.
+- **Exports:** `createDebounce`, `sliderBounds`, `isEmptyFilter`, and the types `FilterKind`, `FilterMatcher`, `MultiSortMode`.
 - **Attributes:** `aria-sort`, `data-sorted` and `data-sort-index` on a header cell.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 
-See the [Sort tiles](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=sort) and the [Filter tiles](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=filter) of the sink.
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).
+
+See the [Sort tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=sort) and the [Filter tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=filter) of the sink.

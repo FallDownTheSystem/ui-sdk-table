@@ -1,0 +1,29 @@
+:is(.home-island, .example-preview) [data-slot='table'][data-filling] {
+	cursor: crosshair;
+	user-select: none;
+}
+:is(.home-island, .example-preview) table[data-filling] td[data-fill-target] {
+	background: color-mix(in oklab, var(--foreground) 17%, var(--background));
+	color: var(--foreground);
+	box-shadow:
+		var(--fill-top, 0 0 transparent), var(--fill-right, 0 0 transparent),
+		var(--fill-bottom, 0 0 transparent), var(--fill-left, 0 0 transparent);
+}
+[data-fill-edge~='top'] {
+	--fill-top: inset 0 2px var(--foreground);
+}
+[data-fill-edge~='right'] {
+	--fill-right: inset -2px 0 var(--foreground);
+}
+[data-fill-edge~='bottom'] {
+	--fill-bottom: inset 0 -2px var(--foreground);
+}
+[data-fill-edge~='left'] {
+	--fill-left: inset 2px 0 var(--foreground);
+}
+@media (forced-colors: active) {
+	:is(.home-island, .example-preview) table[data-filling] td[data-fill-target] {
+		outline: 1px dashed Highlight;
+		outline-offset: -2px;
+	}
+}

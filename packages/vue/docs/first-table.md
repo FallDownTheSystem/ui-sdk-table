@@ -2,7 +2,7 @@
 
 Put a table on a page and give it looks.
 
-If you haven't added the packages yet, start with [Installation](./installation.md).
+This example uses the complete [reference implementation](./reference-implementation.md). To compose your own table, start with the [native parts](./table-components.md). If you haven’t added the packages yet, start with [Installation](./installation.md).
 
 ## Put a table on a page
 
@@ -140,7 +140,7 @@ const columns: ColumnDef<Person>[] = [
 
 Press Score to turn the order, and Name to sort by name. The arrow comes from data-sorted. Hover a row, or reach a cell with Tab, to see the hover and the focus ring.
 
-`always-sorted` keeps one column in the sort: a press on it turns the order and never clears it.
+`alwaysSorted` keeps one column in the sort: a press on it turns the order and never clears it.
 
 The rules of a scoped style reach the elements of the table through `:deep()`, because the table renders them.
 

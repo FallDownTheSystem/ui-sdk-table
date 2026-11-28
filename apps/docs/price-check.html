@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Price editor checks</title>
+	</head>
+	<body>
+		<main style="padding: 1rem">
+			<h1>Price editor checks</h1>
+			<p>
+				Double-click a price or stock count. Enter saves the draft; Escape restores the original
+				value.
+			</p>
+			<section>
+				<h2>Typical width: decimal price</h2>
+				<p>Replace a price with 0.25. Try a second decimal point, paste letters, then save.</p>
+				<div class="home-island" style="width: min(40rem, 100%)"></div>
+			</section>
+			<section>
+				<h2>320px: whole-number stock</h2>
+				<p>
+					Replace stock with zero. Try a letter and a decimal point. Only digits belong in this
+					field.
+				</p>
+				<div class="home-island" style="width: min(320px, 100%)"></div>
+			</section>
+			<section>
+				<h2>280px: incomplete draft</h2>
+				<p>
+					Try an empty price or a lone decimal point. Escape must leave the saved price untouched.
+				</p>
+				<div class="home-island" style="width: min(280px, 100%)"></div>
+			</section>
+		</main>
+		<script type="module">
+			import './src/landing/landing.css'
+			import { createApp } from 'vue'
+			import EditPrice from './src/sink/tiles/edit/EditPrice.vue'
+			for (const host of document.querySelectorAll('.home-island')) createApp(EditPrice).mount(host)
+		</script>
+	</body>
+</html>

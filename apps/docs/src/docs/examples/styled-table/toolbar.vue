@@ -38,51 +38,115 @@ const pageCount = () => view.value?.pageCount ?? 1
 </script>
 
 <template>
-	<div role="toolbar" aria-label="Books">
-		<Input
-			type="search"
-			aria-label="Search the books"
-			:value="search.text.value"
-			@value-change="(text) => (search.text.value = text)"
-		/>
-		<label
-			v-for="column in view?.columns.filter((each) => each.hideable !== false)"
-			:key="column.id"
-		>
-			<Checkbox
-				:checked="view?.visibleColumns.includes(column) ?? true"
-				@checked-change="(next) => controller.setColumnVisibility(column.id, next === true)"
+	<div class="book-shelf">
+		<div role="toolbar" aria-label="Books">
+			<Input
+				type="search"
+				aria-label="Search the books"
+				:value="search.text.value"
+				@value-change="(text) => (search.text.value = text)"
+			/>
+			<label
+				v-for="column in view?.columns.filter((each) => each.hideable !== false)"
+				:key="column.id"
 			>
-				<CheckboxIndicator>✓</CheckboxIndicator>
-			</Checkbox>
-			{{ column.header }}
-		</label>
+				<Checkbox
+					:checked="view?.visibleColumns.includes(column) ?? true"
+					@checked-change="(next) => controller.setColumnVisibility(column.id, next === true)"
+				>
+					<CheckboxIndicator>
+						<svg
+							aria-hidden="true"
+							width="16"
+							height="16"
+							viewBox="0 0 16 16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+						</svg>
+					</CheckboxIndicator>
+				</Checkbox>
+				{{ column.header }}
+			</label>
+		</div>
+		<Table
+			:rows="books"
+			:columns="columns"
+			:controller="controller"
+			:default-page="firstPage"
+			aria-label="Books"
+		/>
+		<nav aria-label="Pages of the books">
+			<Button :disabled="page() === 1" @click="controller.setPage(page() - 1)">Previous</Button>
+			<span role="status">Page {{ page() }} of {{ pageCount() }}</span>
+			<Button :disabled="page() === pageCount()" @click="controller.setPage(page() + 1)"
+				>Next</Button
+			>
+		</nav>
 	</div>
-	<Table
-		:rows="books"
-		:columns="columns"
-		:controller="controller"
-		:default-page="firstPage"
-		aria-label="Books"
-	/>
-	<nav aria-label="Pages of the books">
-		<Button :disabled="page() === 1" @click="controller.setPage(page() - 1)">Previous</Button>
-		<span role="status">Page {{ page() }} of {{ pageCount() }}</span>
-		<Button :disabled="page() === pageCount()" @click="controller.setPage(page() + 1)">Next</Button>
-	</nav>
 </template>
 
-<style scoped>
-/* The looks of the controls are the app's. Here they only get room. */
-[role='toolbar'],
-nav {
-	display: flex;
-	gap: 12px;
-	align-items: center;
+<style>
+.book-shelf {
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	inline-size: 100%;
 }
-label {
+.book-shelf :where([role='toolbar'], nav, label) {
 	display: flex;
-	gap: 6px;
+	flex-wrap: wrap;
 	align-items: center;
+	gap: 8px 12px;
+}
+.book-shelf label {
+	gap: 6px;
+	cursor: pointer;
+}
+.book-shelf input[type='search'] {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	flex: 1 1 12rem;
+}
+@container (max-width: 26rem) {
+	.book-shelf [role='toolbar'] > :first-child {
+		flex: 1 0 100%;
+		inline-size: 100%;
+	}
+}
+.book-shelf [data-slot='table'] {
+	inline-size: 100%;
+}
+.book-shelf nav {
+	justify-content: flex-end;
+}
+.book-shelf [data-slot='checkbox'] {
+	box-sizing: border-box;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 18px;
+	block-size: 18px;
+	padding: 0;
+	border: 1px solid var(--control-line, GrayText);
+	border-radius: 4px;
+	background: var(--surface-1, Canvas);
+	cursor: pointer;
+}
+.book-shelf [data-slot='checkbox'][aria-checked='true'] {
+	border-color: var(--ink, CanvasText);
+	background: var(--ink, CanvasText);
+	color: var(--surface-1, Canvas);
+}
+.book-shelf [aria-checked='true'] [data-slot='checkbox-indicator'] {
+	display: grid;
+}
+.book-shelf [data-slot='checkbox']:focus-visible {
+	outline: 2px solid var(--accent-line, Highlight);
+	outline-offset: 2px;
 }
 </style>

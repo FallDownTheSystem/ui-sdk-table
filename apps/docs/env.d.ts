@@ -15,6 +15,10 @@ declare module 'virtual:sink-uses' {
 	export const uses: Readonly<Record<string, readonly string[]>>
 }
 
+declare module 'virtual:reference-sources' {
+	export function loadSource(path: string): Promise<{ text: string; html: string }>
+}
+
 // The docs pages, which `plugins/docs` renders from `src/docs` at build time.
 declare module 'virtual:docs' {
 	import type { Component } from 'vue'
@@ -31,13 +35,28 @@ declare module 'virtual:docs' {
 		/** The code of the file as highlighted HTML. */
 		code: string
 		component: Component
+		variants: Partial<
+			Record<
+				'react' | 'svelte' | 'solid' | 'web-components',
+				{
+					file: string
+					loadCode: () => Promise<string>
+					load: () => Promise<{ default: unknown }>
+				}
+			>
+		>
 	}
 
 	/** A page of the docs as `plugins/docs` renders it: HTML between its examples. */
 	export type DocView = DocLink & {
+		frameworkMarkdown: boolean
 		headings: readonly { level: number; id: string; text: string }[]
-		segments: readonly ({ html: string } | { example: DocExample })[]
+		segments: readonly ({ html: string; framework?: string } | { example: DocExample })[]
 	}
+
+	export function loadSearch(
+		framework: import('./src/docs/nav').FrameworkId,
+	): Promise<import('./src/docs/search').SearchSection[]>
 
 	export const groups: readonly {
 		title: string

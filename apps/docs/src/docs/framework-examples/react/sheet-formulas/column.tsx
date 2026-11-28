@@ -1,0 +1,46 @@
+'use client'
+
+import { Table } from 'ui-sdk-table-react/reference'
+import type { ColumnDef } from 'ui-sdk-table-core'
+import { formulaColumn } from 'ui-sdk-table-core/formulas'
+
+type Order = { id: string; product: string; price: number; qty: number }
+
+const orders: Order[] = [
+	{ id: 'o1', product: 'Desk lamp', price: 39, qty: 4 },
+	{ id: 'o2', product: 'Chair', price: 249, qty: 1 },
+	{ id: 'o3', product: 'Cable', price: 6, qty: 10 },
+]
+
+const base: ColumnDef<Order>[] = [
+	{ id: 'product', header: 'Product' },
+	{ id: 'price', header: 'Price', format: 'decimal', sortable: true },
+	{ id: 'qty', header: 'Quantity', format: 'integer' },
+]
+
+const columns: ColumnDef<Order>[] = [
+	...base,
+	formulaColumn(
+		{
+			id: 'total',
+			header: 'Total',
+			format: 'decimal',
+			aggregate: 'sum',
+			sortable: true,
+			formula: '=[price]*[qty]',
+		},
+		base,
+	),
+	formulaColumn(
+		{
+			id: 'band',
+			header: 'Band',
+			formula: '=IFS([price]<10, "small", [price]<100, "medium", TRUE, "large")',
+		},
+		base,
+	),
+]
+
+export default function Column() {
+	return <Table rows={orders} columns={columns} aria-label="Orders" locale="en-US" />
+}

@@ -11,7 +11,7 @@ The table is a grid: one cell holds the tab stop, and the arrow keys move betwee
 - `selection` is `'single'` or `'multiple'`. Without it, rows cannot be selected.
 - `selected` holds the ids of the selected rows. `canSelect(row)` keeps a row out.
 - `select`, `toggleSelected`, `selectRows`, `deselectRows`, `selectAll` and `clearSelection` change it. `selectAll` selects the rows that pass the filters and can be selected: `selectable` of the view.
-- The `#cell` slot gets `selected` and `toggleSelected(event?)`. Put a checkbox in a column with `lead: true`, so it stays first.
+- Custom [cell content](./cells-and-slots.md) receives `selected` and `toggleSelected(event?)`. Put a checkbox in a column with `lead: true`, so it stays first.
 - A selected row has `aria-selected="true"` and `data-selected`.
 
 ## Keys
@@ -38,6 +38,8 @@ With `cellSelection`, a person selects a range of cells: Shift with an arrow, or
 
 The cells of a range have `data-selected` and `data-range-edge`. The state is `cellRange`. [Range, copy and paste](./range-copy-and-paste.md) covers the rest.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 
-See the [Rows tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=rows).
+<AdapterReference />
+
+See the [Rows tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=rows).

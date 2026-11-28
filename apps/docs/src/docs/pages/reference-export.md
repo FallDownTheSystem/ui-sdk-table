@@ -1,6 +1,6 @@
 # Export
 
-The types of `exportData` and of the entry `ui-sdk-table-vue/export`.
+The shared types of `controller.exportData()` and the file writers from `ui-sdk-table-core/export`.
 
 See [Export](./export.md) for how they work together.
 

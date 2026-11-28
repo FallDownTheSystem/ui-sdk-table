@@ -2,7 +2,7 @@
 
 Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
 
-`controller.exportData()` collects the cells as plain data. The writers are in the entry `ui-sdk-table-vue/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
+`controller.exportData()` collects the cells as plain data. The writers are in the entry `ui-sdk-table-core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
 
 <Example name="export/files" caption="Press Show the CSV. The file holds the customer, the city and the total of each order and a row of totals, and no id. Download Excel saves the same rows as orders.xlsx." />
 
@@ -16,7 +16,7 @@ Write the rows of the table to a CSV or an Excel file, with the text that the sc
 - `groups`: whether each group gets a row of its own before its rows. Defaults to false.
 - `totals`: whether a last row holds the totals. Defaults to false.
 
-A column with `exportable: false` is in no file. `exportValue(row)` of a column gives the value of a file in place of the value and its format, for a column whose cell is a slot.
+A column with `exportable: false` is in no file. `exportValue(row)` of a column gives the value of a file in place of the value and its format, when a cell displays custom content.
 
 ## The text of a cell
 
@@ -34,6 +34,8 @@ With `manualPage`, the table has one page of a server, so each set of rows is of
 
 - **Export entry:** `toCsv`, `toXlsx`, `downloadCsv`, `downloadXlsx`, `downloadFile`, `zip`, `XLSX_TYPE`, and the type `XlsxFormulas`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 
-See the [More tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=more).
+<AdapterReference />
+
+See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=more).

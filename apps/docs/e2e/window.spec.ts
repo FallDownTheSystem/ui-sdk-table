@@ -26,9 +26,11 @@ async function place(page: Page, row: Locator) {
 	const foot = await page.locator('tfoot td').first().boundingBox()
 	const box = await row.locator('td').first().boundingBox()
 	if (!head || !foot || !box) throw new Error('The row is not in the page.')
+	// Pixel offsets have one zero. Math.round can return -0 for a subpixel overlap.
+	const pixels = (distance: number) => Math.round(distance) + 0
 	return {
-		top: Math.round(box.y - (head.y + head.height)),
-		bottom: Math.round(foot.y - (box.y + box.height)),
+		top: pixels(box.y - (head.y + head.height)),
+		bottom: pixels(foot.y - (box.y + box.height)),
 		height: box.height,
 	}
 }

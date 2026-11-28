@@ -1,6 +1,8 @@
-# Table
+# Vue reference Table
 
-Every prop, event and slot of `Table`, with the props that each slot gets.
+The props, events and slots of the complete `Table` from `ui-sdk-table-vue/reference`, including each slot’s arguments.
+
+These are Vue component types, not the shared primitive’s API. For the native parts and other Vue exports, see the [Vue API reference](./api-vue.md).
 
 Props are written in camel case here; a template takes them in kebab case (`default-sort`). Each state has three members: `<key>` controls it, `default<Key>` starts it when the table holds it, and the event `<key>Change` (`@sort-change`) reports a change that `details.cancel()` can stop. `v-model:<key>` binds the first and `update:<key>`. See [State and events](./state-and-events.md).
 

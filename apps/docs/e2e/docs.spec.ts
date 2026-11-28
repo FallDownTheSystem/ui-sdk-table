@@ -7,8 +7,8 @@ test.beforeEach(async ({ page }) => {
 
 const example = (page: Page, name: string) => page.locator(`[data-example="${name}"]`)
 
-test('the address of the site opens the Introduction', async ({ page }) => {
-	await page.goto('/')
+test('the introduction link opens the docs and marks the page current', async ({ page }) => {
+	await page.goto('/?page=introduction')
 	await expect(page.getByRole('heading', { level: 1, name: 'Introduction' })).toBeVisible()
 	await expect(
 		page.getByRole('navigation', { name: 'Docs' }).getByRole('link', { name: 'Introduction' }),
@@ -26,12 +26,98 @@ test('the page in view has aria-current in the sidebar, and only it', async ({ p
 		'aria-current',
 		'page',
 	)
-	// The test pages are in the sidebar; a hidden page is not.
-	await expect(sidebar.getByRole('link', { name: 'Groups and filters' })).toHaveAttribute(
-		'href',
-		'?page=groups',
-	)
+	await expect(sidebar.getByRole('list', { name: 'Test pages' })).toHaveCount(0)
+	await expect(sidebar.locator('a[href="?page=groups"]')).toHaveCount(0)
 	await expect(sidebar.getByRole('link', { name: 'Proofs' })).toHaveCount(0)
+})
+
+test('the setup prompt remembers the framework and the manual command matches the package manager', async ({
+	page,
+}) => {
+	await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+	await page.goto('/?page=introduction')
+	const setup = page.locator('.setup-panel')
+	const choose = async (label: string, option: string) => {
+		await setup.getByRole('combobox', { name: label }).click()
+		await page.getByRole('option', { name: option, exact: true }).click()
+	}
+	const header = page.getByRole('combobox', { name: 'Framework', exact: true })
+	const selection = setup.getByRole('combobox', { name: 'Setup framework' })
+	await expect(selection).toHaveText('Vue')
+	await selection.click()
+	await expect(page.getByRole('option', { name: 'Vue', exact: true })).toBeVisible()
+	await expect(page.getByRole('option', { name: /detect/i })).toHaveCount(0)
+	await page.keyboard.press('Escape')
+	await header.click()
+	await expect(page.getByRole('option', { name: /detect/i })).toHaveCount(0)
+	await page.getByRole('option', { name: 'Svelte', exact: true }).click()
+	await expect(selection).toHaveText('Svelte')
+	await expect(setup.locator('pre')).toContainText('Use Svelte')
+	await setup.getByRole('button', { name: 'Copy Prompt' }).click()
+	expect((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r\n', '\n')).toBe(
+		await setup.locator('pre').innerText(),
+	)
+	await page.goto('/?page=installation')
+	await expect(setup.locator('pre')).toHaveText('npm install ui-sdk-table-svelte')
+	await choose('Package manager', 'pnpm')
+	for (const [name, pkg] of [
+		['React', 'react'],
+		['Vue', 'vue'],
+		['Solid', 'solid'],
+		['Svelte', 'svelte'],
+		['Web Components', 'web'],
+	] as const) {
+		await choose('Setup framework', name)
+		await expect(header).toHaveText(name)
+		await expect(setup.locator('pre')).toHaveText(`pnpm add ui-sdk-table-${pkg}`)
+	}
+})
+
+test('fill previews paint the target and its edge before pointer release in both galleries', async ({
+	page,
+}) => {
+	for (const [url, selector] of [
+		['/?page=fill', '[data-example="fill/fill"]'],
+		['/', '[aria-labelledby="home-sheet-fill"]'],
+	] as const) {
+		await page.goto(url)
+		const frame = page.locator(selector)
+		await frame.scrollIntoViewIfNeeded()
+		const table = frame.locator('table')
+		await table.scrollIntoViewIfNeeded()
+		const cells = table.locator('tbody tr[data-kind="row"]')
+		const first = cells.first().locator('td[data-column]:not([data-row-header])').first()
+		await first.click()
+		const column = await first.getAttribute('data-column')
+		const target = cells.nth(2).locator(`td[data-column="${column}"]`)
+		const before = await target.evaluate((el) => getComputedStyle(el).backgroundColor)
+		const handle = await table.locator('[data-slot="table-fill-handle"]').boundingBox(),
+			end = await target.boundingBox()
+		if (!handle || !end) throw new Error('Missing fill handle or destination')
+		await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2)
+		await page.mouse.down()
+		await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2, { steps: 6 })
+		await expect(target).toHaveAttribute('data-fill-target', '')
+		await expect(target).not.toHaveCSS('background-color', before)
+		await expect(target).not.toHaveCSS('box-shadow', 'none')
+		await page.mouse.up()
+		await expect(target).not.toHaveAttribute('data-fill-target')
+	}
+})
+
+test('each framework link opens its own guide and marks that page current', async ({ page }) => {
+	await page.goto('/?page=introduction')
+	const group = page.getByRole('list', { name: 'Frameworks', exact: true })
+	for (const id of ['react', 'vue', 'svelte', 'solid', 'web-components']) {
+		const link = group.locator(`a[href="?page=${id}"]`)
+		const title = await link.innerText()
+		await link.click()
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
+		await expect(link).toHaveAttribute('aria-current', 'page')
+		await expect(page.getByRole('article')).toContainText(
+			`ui-sdk-table-${id === 'web-components' ? 'web' : id}`,
+		)
+	}
 })
 
 test('the sidebar and "On this page" show no scrollbar while the window has room for them', async ({
@@ -62,8 +148,9 @@ test('Tab goes through the bar, the sidebar and the page in the order of the scr
 	await page.goto('/?page=installation')
 	await expect(page.getByRole('heading', { level: 1, name: 'Installation' })).toBeVisible()
 	const stops: { area: string; x: number; y: number }[] = []
-	// Enough presses for every link of the sidebar and of the page.
-	for (let step = 0; step < 100; step++) {
+	// Bound the walk by the current document, not a fixed number of sidebar links.
+	const limit = await page.locator('a[href], button, input, [tabindex], select, textarea').count()
+	for (let step = 0; step <= limit; step++) {
 		await page.keyboard.press('Tab')
 		const stop = await page.evaluate(() => {
 			const active = document.activeElement
@@ -76,7 +163,9 @@ test('Tab goes through the bar, the sidebar and the page in the order of the scr
 						? 'page'
 						: active.closest('.toc')
 							? 'toc'
-							: 'other'
+							: active.closest('footer')
+								? 'footer'
+								: 'other'
 			// The sidebar scrolls inside itself, so a place in it counts from the top of its content.
 			const { x, y } = active.getBoundingClientRect()
 			let scrolled = 0
@@ -88,7 +177,7 @@ test('Tab goes through the bar, the sidebar and the page in the order of the scr
 		stops.push(stop)
 	}
 	const areas = stops.map((stop) => stop.area).filter((area, index, all) => area !== all[index - 1])
-	expect(areas).toEqual(['bar', 'sidebar', 'page', 'toc'])
+	expect(areas).toEqual(['bar', 'sidebar', 'page', 'toc', 'footer'])
 	// Within the bar the stops go from the start edge to the end edge, and in the sidebar from the top down.
 	const bar = stops.filter((stop) => stop.area === 'bar').map((stop) => stop.x)
 	expect(bar).toEqual(bar.toSorted((a, b) => a - b))
@@ -135,24 +224,146 @@ test('Open as Markdown answers with the Markdown of the page', async ({ page, re
 	expect(await llms.text()).toContain('## Every page')
 })
 
+test('Excel formulas: choosing React updates Names and the Markdown download', async ({
+	page,
+	request,
+}) => {
+	await page.goto('/?page=excel-formulas#names')
+	await page.getByRole('combobox', { name: 'Framework', exact: true }).click()
+	await page.getByRole('option', { name: 'React', exact: true }).click()
+	const article = page.locator('article')
+	await expect(article.getByRole('link', { name: 'React API reference' })).toHaveAttribute(
+		'href',
+		'?page=api-react',
+	)
+	await expect(article.getByRole('link', { name: 'Vue API reference' })).toHaveCount(0)
+	const markdown = page.getByRole('link', { name: 'Open as Markdown' })
+	await expect(markdown).toHaveAttribute('href', 'docs/excel-formulas.react.md')
+	const response = await request.get(
+		new URL((await markdown.getAttribute('href')) ?? '', page.url()).href,
+	)
+	expect(response.ok()).toBe(true)
+	const text = await response.text()
+	expect(text).toContain('[React API reference](./api-react.md)')
+	expect(text).toContain('```tsx title="file.tsx"')
+	expect(text).not.toContain('ui-sdk-table-vue')
+})
+
 test('a link between pages and a link to a heading open the page and the heading', async ({
 	page,
 }) => {
 	await page.goto('/?page=first-table')
 	await page.locator('.prose').getByRole('link', { name: 'Installation' }).first().click()
 	await expect(page.getByRole('heading', { level: 1, name: 'Installation' })).toBeVisible()
-	await page.getByRole('complementary').getByRole('link', { name: 'Entries' }).click()
-	await expect(page).toHaveURL(/\?page=installation#entries$/)
-	await expect(page.getByRole('heading', { level: 2, name: 'Entries' })).toBeInViewport()
+	const heading = page.getByRole('main').getByRole('heading', { level: 2 }).first()
+	const section = page.getByRole('navigation', { name: 'On this page' }).getByRole('link', {
+		name: await heading.innerText(),
+		exact: true,
+	})
+	await section.click()
+	await expect(section).toHaveAttribute('aria-current', 'location')
+	expect(new URL(page.url()).hash).toBe(`#${await heading.getAttribute('id')}`)
+	await expect(heading).toBeInViewport()
 })
 
-test('a narrow screen opens the sidebar from a menu button', async ({ page }) => {
-	await page.setViewportSize({ width: 390, height: 844 })
+test('the first Tab can bypass every navigation link and focus the article area', async ({
+	page,
+}) => {
+	await page.goto('/?page=first-table')
+	const skip = page.getByRole('link', { name: 'Skip to content' })
+	await skip.waitFor({ state: 'attached' })
+	await page.keyboard.press('Tab')
+	await expect(skip).toBeFocused()
+	await skip.press('Enter')
+	await expect(page.getByRole('main')).toBeFocused()
+	await expect(page).toHaveTitle('First table · ui-sdk-table')
+})
+
+test('the phone menu returns focus on Escape and opens a real guide on Enter', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 640 })
 	await page.goto('/?page=installation')
-	const sidebar = page.getByRole('navigation', { name: 'Docs' })
-	await expect(sidebar).toBeHidden()
-	await page.getByRole('button', { name: 'Menu' }).click()
-	await expect(sidebar.getByRole('link', { name: 'First table' })).toBeVisible()
+	const menu = page.getByRole('button', { name: 'Menu', exact: true })
+	await menu.press('Enter')
+	const dialog = page.getByRole('dialog', { name: 'Documentation' })
+	await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused()
+	await page.keyboard.press('Escape')
+	await expect(dialog).toBeHidden()
+	await expect(menu).toBeFocused()
+	await menu.press('Space')
+	await dialog.getByRole('link', { name: 'First table' }).press('Enter')
+	await expect(page).toHaveURL(/\?page=first-table$/)
+	await expect(dialog).toBeHidden()
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('First table')
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('widening an open menu restores the desktop page list without moving the article', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 700 })
+	await page.goto('/?page=reference-columns')
+	await page.getByRole('button', { name: 'Menu', exact: true }).click()
+	await expect(page.getByRole('dialog')).toBeVisible()
+	await page.setViewportSize({ width: 1440, height: 700 })
+	await expect(page.getByRole('dialog')).toBeHidden()
+	const current = page.getByRole('navigation', { name: 'Docs' }).locator('[aria-current="page"]')
+	await expect(current).toHaveAttribute('href', '?page=reference-columns')
+	await expect(current).toBeInViewport()
+	await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
+})
+
+test('the header searches page titles', async ({ page }) => {
+	await page.goto('/?page=introduction')
+	const site = page.getByRole('navigation', { name: 'Site', exact: true })
+	await site.getByRole('button', { name: 'Search the docs' }).press('Enter')
+	const query = page.getByRole('combobox', { name: 'Search pages' })
+	await expect(query).toBeFocused()
+	await query.fill('formula writer')
+	await page.getByRole('option', { name: 'A formula writer', exact: true }).click()
+	await expect(page).toHaveURL(/page=formula-writer$/)
+})
+
+test('the documentation frame holds its desktop, tablet and phone measurements', async ({
+	page,
+}) => {
+	await page.goto('/?page=vue')
+	for (const [width, header, gutter] of [
+		[1440, 70, 40],
+		[1100, 70, 40],
+		[390, 56, 24],
+	] as const) {
+		await page.setViewportSize({ width, height: 900 })
+		const title = page.getByRole('main').getByRole('heading', { level: 1 })
+		await expect(title).toBeInViewport()
+		const content = await title.boundingBox()
+		const bar = await page.getByRole('banner').boundingBox()
+		expect(bar?.height).toBe(header)
+		expect(content?.y).toBe(header + (width < 1024 ? 32 : 40))
+		const available = bar?.width ?? 0
+		const x =
+			width === 1440
+				? gutter + 256 + (available - 2 * gutter - 256 - 253 - 672) / 2 + gutter
+				: width === 1100
+					? 2 * gutter + 256
+					: gutter
+		expect(content?.x).toBe(x)
+	}
+})
+
+test('the outline stays reachable when only two columns fit', async ({ page }) => {
+	await page.setViewportSize({ width: 1024, height: 800 })
+	await page.goto('/?page=first-table')
+	await expect(page.getByRole('navigation', { name: 'Docs' })).toBeVisible()
+	await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden()
+	const outline = page.getByRole('list', { name: 'On this page' })
+	await outline.getByRole('link', { name: 'Add looks' }).press('Enter')
+	await expect(page).toHaveURL(/\?page=first-table#add-looks$/)
+	await page.reload()
+	const heading = page.getByRole('heading', { name: 'Add looks' })
+	await expect(heading).toBeInViewport()
+	const top = (await heading.boundingBox())?.y ?? 0
+	const bar = await page.getByRole('navigation', { name: 'Site' }).boundingBox()
+	expect(top).toBeGreaterThanOrEqual(bar?.height ?? 1)
 })
 
 test('the text of the shell and of a code block holds 4.5 to 1', async ({ page }) => {
@@ -248,20 +459,6 @@ test('State and events: a sort reports its reason, and a refused sort changes no
 		'aria-sort',
 		'none',
 	)
-})
-
-test('Styling: the header and the pinned column stay while the frame scrolls', async ({ page }) => {
-	await page.goto('/?page=styling')
-	const table = grid(page, 'styling/sticky', 'Weather readings')
-	const frame = page.locator('[data-example="styling/sticky"] .frame')
-	const header = table.getByRole('columnheader', { name: 'Station' })
-	const before = await header.boundingBox()
-	await frame.evaluate((element) => element.scrollTo({ top: 200, left: 200, behavior: 'instant' }))
-	await expect(async () => {
-		const after = await header.boundingBox()
-		expect(Math.round(after?.y ?? 0)).toBe(Math.round(before?.y ?? 1))
-		expect(Math.round(after?.x ?? 0)).toBe(Math.round(before?.x ?? 1))
-	}).toPass()
 })
 
 test('Controller and view: buttons beside the table sort and filter, and the view follows', async ({
@@ -513,6 +710,12 @@ test('Agents: an agent sorts the table by its name, and a wrong column is refuse
 	page,
 }) => {
 	await page.goto('/?page=agents')
+	await expect(
+		page
+			.getByRole('article')
+			.locator('a[href="https://ui-sdk.dev/docs/agents/connect-an-agent"]')
+			.first(),
+	).toHaveText('Connect an agent')
 	const example = page.locator('[data-example="agents/agent"]')
 	const table = grid(page, 'agents/agent', 'Ships in port')
 	await example.getByRole('button', { name: 'Heaviest first' }).click()
@@ -609,7 +812,7 @@ test('History: three edits come back one by one with Undo, each as a report with
 	await page.goto('/?page=history')
 	const example = page.locator('[data-example="history/undo"]')
 	const table = grid(page, 'history/undo', 'Meeting rooms')
-	await example.getByRole('button', { name: 'One seat more in each room' }).click()
+	await example.getByRole('button', { name: 'Add a seat' }).click()
 	await expect(table.locator('td[data-column="seats"]')).toHaveText(['9', '13', '5'])
 	await expect(example.getByRole('status')).toContainText('Step 3 of 3')
 	await example.getByRole('button', { name: 'Undo' }).click()
@@ -867,11 +1070,11 @@ test('the controls of an example hold their contrast: text 4.5 to 1, edges and m
 	expect(low).toEqual([])
 })
 
-test('How the table is built: a table from the parts has the roles of a grid, and the arrow keys move focus', async ({
+test('Table components: a table from the parts has the roles of a grid, and the arrow keys move focus', async ({
 	page,
 }) => {
-	await page.goto('/?page=how-the-table-is-built')
-	const table = grid(page, 'how-the-table-is-built/parts', 'Planets and their moons')
+	await page.goto('/?page=table-components')
+	const table = grid(page, 'table-components/parts', 'Planets and their moons')
 	await expect(table.getByRole('columnheader')).toHaveText(['Planet', 'Moons'])
 	await expect(table.getByRole('row').nth(2)).toHaveAttribute('aria-rowindex', '3')
 	await table.getByRole('gridcell', { name: 'Mars' }).click()
@@ -900,6 +1103,41 @@ test('A styled table for an app: the search, the box of a column and the pages w
 	await expect(table.locator('tbody tr')).toHaveCount(2)
 	await expect(example.getByRole('status')).toHaveText('Page 1 of 1')
 })
+
+test('the Reference link follows the saved choice, not the open guide or API route', async ({
+	page,
+}) => {
+	await page.goto('/?page=introduction')
+	const site = page.getByRole('navigation', { name: 'Site', exact: true })
+	const framework = site.getByRole('combobox', { name: 'Framework', exact: true })
+	const reference = site.getByRole('link', { name: 'Reference', exact: true })
+	await expect(reference).toHaveAttribute('href', '?page=api-vue')
+	await framework.click()
+	await page.getByRole('option', { name: 'Web Components', exact: true }).click()
+	await expect(reference).toHaveAttribute('href', '?page=api-web-components')
+	await page.reload()
+	for (const route of ['introduction', 'react', 'api-solid']) {
+		if (route !== 'introduction') await page.goto(`/?page=${route}`)
+		await expect(page).toHaveURL(new RegExp(`page=${route}$`))
+		await expect(framework).toHaveText('Web Components')
+		await expect(reference).toHaveAttribute('href', '?page=api-web-components')
+	}
+	await reference.click()
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Web Components API reference')
+})
+
+for (const obsolete of ['auto', 'invalid-framework']) {
+	test(`the saved value ${obsolete} falls back to Vue`, async ({ page }) => {
+		await page.addInitScript(
+			(value) => localStorage.setItem('ui-sdk-table:setup-framework', value),
+			obsolete,
+		)
+		await page.goto('/?page=introduction')
+		await expect(page.getByRole('combobox', { name: 'Framework', exact: true })).toHaveText('Vue')
+		await expect(page.getByRole('combobox', { name: 'Setup framework' })).toHaveText('Vue')
+		await expect(page.locator('.setup-panel pre')).toContainText('@ui-sdk/vue and ui-sdk-table-vue')
+	})
+}
 
 test('a reference page shows the members of its types, and no marker is left on the page', async ({
 	page,

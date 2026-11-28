@@ -2,7 +2,7 @@
 
 Compute values with formulas as in a spreadsheet: a computed column, or a formula in one cell.
 
-Use a column formula for a value that every row has, such as a total of price and quantity. Use a cell formula for a sheet where a person types `=` into a cell. A **column formula** makes a computed column: every row gets the value of the formula of its own row, also a row that comes later, and a group, a sort, a filter and a total read it as any column. A **cell formula** belongs to one cell: the table computes it, reports the result through `@cell-edit` as a plain value in the row, and reports again the cells that follow when a cell they read changes.
+Use a column formula for a value that every row has, such as a total of price and quantity. Use a cell formula for a sheet where a person types `=` into a cell. A **column formula** makes a computed column: every row gets the value of the formula of its own row, also a row that comes later, and a group, a sort, a filter and a total read it as any column. A **cell formula** belongs to one cell: the table computes it, reports the result in the cell edit report as a plain value in the row, and reports again the cells that follow when a cell they read changes.
 
 ```vue title="column.vue"
 <script setup lang="ts">
@@ -60,10 +60,10 @@ Total is the price times the quantity of its row, and Band an IFS of the price. 
 The engine is an entry of its own, so a table without formulas does not carry it:
 
 ```ts
-import { createFormulaEngine, formulaColumn, useFormulaBar } from 'ui-sdk-table-vue/formulas'
+import { createFormulaEngine, formulaColumn } from 'ui-sdk-table-core/formulas'
 ```
 
-`ui-sdk-table-vue/formulas` holds everything of `ui-sdk-table-core/formulas` and `useFormulaBar`. Create one engine for the life of the table: a new engine at each render computes every formula again.
+Create one engine for the life of the table: a new engine at each render computes every formula again.
 
 ## A column formula
 
@@ -74,7 +74,7 @@ import { createFormulaEngine, formulaColumn, useFormulaBar } from 'ui-sdk-table-
 - It keeps the value of each row object, so an owner that changes a row passes a new object for it.
 - Its cells cannot be edited.
 
-A column formula that a person sets at run time is state instead: `cell-formulas` with a `columns` layer, and `controller.setColumnFormula(columnId, text | null)`, which throws with the words of the issue.
+A column formula that a person sets at run time is state instead: `cellFormulas` with a `columns` layer, and `controller.setColumnFormula(columnId, text | null)`, which throws with the words of the issue.
 
 - The column is a plain column of the owner (`{ id: 'custom', header: 'Custom' }`); the formula gives it its values.
 - It is one change of `cellFormulas` and one step of the history, and it reports no value.
@@ -90,15 +90,7 @@ const week = formulaColumn(
 )
 ```
 
-```vue
-<Table
-	:rows="orders"
-	:columns="[...base, week]"
-	:group-by="['week']"
-	:sort="[{ id: 'week', desc: false }]"
-	aria-label="Orders"
-/>
-```
+Include `week` in `columns` after the base columns. Set `groupBy` to `['week']` and `sort` to `[{ id: 'week', desc: false }]` to group the orders by week, earliest first.
 
 - `WEEKOF`, `MONTHOF`, `QUARTEROF`, `YEAROF` and `DAYOF` give the first day of the period as a day (`2026-11-16`). Each period is one group, a sort puts the groups in time order, and the date filter, the facets, a fill and an export treat it as a day. `HOUROF` gives the moment at which the hour began.
 - A column formula whose outer function gives a period gets the format `period` when its definition has no `format`: "Nov 16 – 22, 2026", "November 2026", "Q4 2026", "2026".
@@ -202,24 +194,25 @@ function cancel() {
 Press the price of the Desk lamp (B1) and type 49, then Enter: its total and the order total change. Press D4 and type =SUMM(D1:D3) in the field above: the bar shows why it refuses.
 
 - **Typing.** A text that starts with `=` in the editor of a cell, the formula bar, a paste, a fill or `editCell` is a formula: `=B1*C1`, `=SUM(D1:D4)`, `=$C$1*D2`, `=SUM(D:D)`. A refusal keeps the editor open with the words of the issue. `'=text` is the text `=text`.
-- A column with `allowFormula: false` keeps such a text as its value. A cell that cannot be edited, a computed column and a table with `manual-page` hold no formula. A formula that would read its own cell is refused, with its path ("D2 reads B2, and B2 reads D2").
+- A column with `allowFormula: false` keeps such a text as its value. A cell that cannot be edited, a computed column and a table with `manualPage` hold no formula. A formula that would read its own cell is refused, with its path ("D2 reads B2, and B2 reads D2").
 - **Addresses** are places in the document, not on the screen. The number of a row is its place in `rows` (children after their parent), and the letter of a column its place among `columns`, without the columns that lead. A sort, a filter, a page, a pin and a move change neither: after a sort the row numbers read 7, 2, 9, and a hidden column leaves a gap in the row of letters (A, C). Without `formulas`, the numbers and the letters are places of the view.
 - **The stored form** holds ids, so it survives a sort and a new row before it: with the columns item, price, qty and total after the row numbers, `=B1*C1` in row 1 is `=[price]*[qty]` ("this row"), another row is `[price@l3]`, a whole column `[price@*]`, and `$` signs stay.
 - **The locale.** In the stored form `.` is the decimal sign and `,` separates arguments, in every locale. A person types and reads the signs of the `locale` of the table: with a decimal comma (`fi-FI`) a number is `1,5` and only `;` separates arguments. Function names are English in every locale. The locale never changes what a formula computes.
-- **One act, one report.** An edit reports its cell and every formula cell that follows, in order, through one `@cell-edit` (`CellEdit.formula` is the formula that was set, or `null` for one that went), then `cellFormulas` changes. A listener that refuses the values refuses all of it; one that refuses the formulas keeps the values. It is one step of the history, and its undo puts the values and the formulas back without computing.
+- **One act, one report.** An edit reports its cell and every formula cell that follows, in order, in one cell edit report (`CellEdit.formula` is the formula that was set, or `null` for one that went), then `cellFormulas` changes. A listener that refuses the values refuses all of it; one that refuses the formulas keeps the values. It is one step of the history, and its undo puts the values and the formulas back without computing.
 - **Fill, paste, cut, copy, clear.** A copy puts the values on the clipboard and remembers the formulas. A paste of that same text pastes the formulas, with each reference without `$` moved by the distance the cell moved (past the edge, `#REF!`). A cut moves its formulas once, unmoved. A fill gives the formula of its source to its targets, moved. Delete takes values and formulas. A paste of the formula that a cell holds is no change.
-- **New rows of the owner.** After new `rows` the table checks the formula cells that they change, in a microtask, and reports the differences with the reason `recalculate`, which is no step. A row that a formula names and that is gone turns it into `#REF!`. An owner that does not take a result gets it once, not in a loop. At the mount nothing is computed: `controller.recalculate()` checks every formula cell, for a check after a load. With `manual-page` there is no check.
+- **New rows of the owner.** After new `rows` the table checks the formula cells that they change, in a microtask, and reports the differences with the reason `recalculate`, which is no step. A row that a formula names and that is gone turns it into `#REF!`. An owner that does not take a result gets it once, not in a loop. At the mount nothing is computed: `controller.recalculate()` checks every formula cell, for a check after a load. With `manualPage` there is no check.
 - **Errors** are texts in the row: `#DIV/0!`, `#VALUE!`, `#REF!`, `#NAME?`, `#NUM!`, `#N/A`, `#CYCLE!` (`FORMULA_ERRORS`, `isFormulaError`). A formula that reads an error passes it on, a sum skips it, a range filter leaves it out, and the text of the cell is the code in every format. Type a column that can hold a formula so that it can hold such a text.
+
 - **Rendering.** A new formula renders its cell and the cells that read it, when the table holds the formulas (`default-cell-formulas`). `v-model:cell-formulas` renders the table at each change, as every prop of the owner does.
 
-`useFormulaBar(controller)` gives:
+`useFormulaBar(controller)` from `ui-sdk-table-vue/formulas` gives:
 
 - `address` (`D7`), `cell` (its `rowId` and `columnId`, or `null`) and `ready` (a cell is active);
 - `text`: the draft, else the formula as a person reads it, else the value as the field of the cell shows it;
 - `error`: why the last commit was refused, in the words for a person;
 - `dirty`, `input(text)`, `cancel()`, and `commit()`, which saves through `editCell` (a text with `=` is a formula and any other text a value) and returns whether it saved.
 
-A draft stays with the cell where it started, also when the active cell moves. After a commit or a cancel, give focus back to the active cell (`[data-active]`).
+To build a bar from the shared API, read `getView().formula` for the active cell. When typing starts, keep its row and column ids with the draft. Save through `editCell(rowId, columnId, text)` so moving the active cell cannot redirect the edit. After a commit or a cancel, give focus back to the active cell (`[data-active]`).
 
 ## Functions
 
@@ -242,7 +235,7 @@ A function whose name Excel has behaves as in Excel, with its arguments and edge
 - `DAYOF`, `WEEKOF`, `MONTHOF`, `QUARTEROF`, `YEAROF`, `HOUROF`, `QUARTER`, `ISOYEAR` and `DATEADD` are not in Excel. `DATEADD` takes the units `year`, `quarter`, `month`, `week`, `day`, `hour` and `minute`; a month at its end stays at the end of a shorter month.
 - A day is a text `YYYY-MM-DD` and a moment a `Date`, not a serial number: `DATE(2026, 11, 21)` gives `2026-11-21`, and `DAYS` and the parts read both kinds. A date before 1900 gives `#NUM!`, and a year under 1900 gets 1900 added, as in Excel.
 - The date functions read the clock of a zone (above); Excel has no zone.
-- `#CYCLE!` is not in Excel: a circle that comes with the `cell-formulas` of the owner. Excel stores such a formula and warns; here an entry that makes a circle is refused.
+- `#CYCLE!` is not in Excel: a circle that comes with the `cellFormulas` of the owner. Excel stores such a formula and warns; here an entry that makes a circle is refused.
 - **Criteria** of `COUNTIF` and its family are those of Excel: `5`, `">5"`, `"<>done"`, `""` for the empty cells, `"a*"` and `"?"` as wildcards and `~` before one of them; capital and small letters are the same, and a criterion of a number takes a text of that number. A date is no number here, so a day text in a criterion (`">2026-01-31"`) compares with the days of a range, and a number never takes a date. The ranges of one call have the same rows and columns: `SUMIF` and `AVERAGEIF` give `#VALUE!` where Excel would stretch a smaller range of values.
 - **Lookups** give one cell. A result that Excel spills into the cells beside it, such as `XLOOKUP` with results of two columns or `INDEX` with a row or a column 0 of a range of more than one, is `#VALUE!`. A value matches a cell of its own kind only. `MATCH` and `VLOOKUP` with an approximate match, and `XLOOKUP` with the search `2` or `-2`, give what Excel gives on sorted data; Excel searches such data in halves, and on data that is not sorted it can give another cell, where these look at every cell. A lookup of an empty value is `#N/A`.
 - **`VALUE`** reads a text as a formula reads a number: `12.5`, `-3`, `1e3`, with spaces around it. It reads no comma of thousands, no currency, no percent and no date, in any locale: those are `#VALUE!`.
@@ -253,11 +246,11 @@ A function whose name Excel has behaves as in Excel, with its arguments and edge
 
 ## What a styled table needs
 
-- A formula bar: the address, a text field bound to `useFormulaBar`, the words of an error in a plain element with `role="status"`.
+- A formula bar: the address, a text field for the draft, the words of an error in a plain element with `role="status"`.
 - A look for `[data-formula]` (a small mark in a corner), for `[data-formula-error]` (a colour of the alert kind; the `aria-description` as a tooltip if you want one) and for `[data-formula-column]` in a header.
 - A field or a menu item for the formula of a column (`setColumnFormula`, and the `error` of `getColumnFormula`), and a list of functions from `getFormulaFunctions()`.
 - A choice "group by day, week, month, quarter, year" for a date column: it sets a column formula (`=WEEKOF([created], 2)`) and `groupBy`.
-- The row numbers (`rowNumberColumn()`) and `column-letters`, so a person sees the addresses that a formula names.
+- The row numbers (`rowNumberColumn()`) and `columnLetters`, so a person sees the addresses that a formula names.
 
 ## Attributes
 
@@ -266,7 +259,7 @@ A function whose name Excel has behaves as in Excel, with its arguments and edge
 - `data-formula-error` (`div0`, `value`, `ref`, `name`, `num`, `na`, `cycle`) with the words of the error as `aria-description`.
 - `data-formula-column` on the header and the cells of a computed column.
 
-See the [Formula tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=formula).
+See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=formula).
 
 ## Names
 
@@ -274,13 +267,16 @@ See the [Formula tiles of the sink](https://falldownthesystem.github.io/ui-sdk-t
 - **Controller:** the formula methods throw "This table has no formulas: pass `formulas`." without an engine. `getFormulaSummary(limit?)` gives each text of a column once with its count, so an agent reads 50,000 cells as one line.
 - **`FormulaView`**, the `formula` of the view for the active cell: `rowId`, `columnId`, `address`, `formula`, `text`, `value`, `error`, `ofColumn`.
 - **Attributes:** `data-formulas` on the table; `data-formula` on a cell with a formula of its own; `data-formula-error` (`div0`, `value`, `ref`, `name`, `num`, `na`, `cycle`) with the words of the error as `aria-description`; `data-formula-column` on the header and the cells of a computed column.
-- **Words of a refusal.** `editCell`, `setCellFormula` and `setColumnFormula` throw an `Error` whose `message` is for a developer or an agent: it names the column, the row and the text (`Column "total" refuses "=SUMM(B2)" for row "l2": No function …`). Its `cause` is a text with the words for a person, the words that the editor of the cell shows. A control beside the table shows the `cause`; `useFormulaBar().error` does that already.
+- **Words of a refusal.** `editCell`, `setCellFormula` and `setColumnFormula` throw an `Error` whose `message` is for a developer or an agent: it names the column, the row and the text (`Column "total" refuses "=SUMM(B2)" for row "l2": No function …`). Its `cause` is a text with the words for a person, the words that the editor of the cell shows. A control beside the table shows the `cause`.
 
   ```ts
-  try {
-  	controller.setColumnFormula('band', text)
-  } catch (error) {
-  	shown.value = error instanceof Error && typeof error.cause === 'string' ? error.cause : String(error)
+  function saveBand(text: string) {
+    try {
+      controller.setColumnFormula('band', text)
+      return ''
+    } catch (error) {
+      return error instanceof Error && typeof error.cause === 'string' ? error.cause : String(error)
+    }
   }
   ```
 
@@ -288,10 +284,12 @@ See the [Formula tiles of the sink](https://falldownthesystem.github.io/ui-sdk-t
 
   ```ts
   const messages = {
-  	formulaIssue: (issue: FormulaIssue) =>
-  		issue.code === 'unknownFunction' ? `No function ${issue.name}.` : describeFormulaIssue(issue),
+    formulaIssue: (issue: FormulaIssue) =>
+      issue.code === 'unknownFunction' ? `No function ${issue.name}.` : describeFormulaIssue(issue),
   }
   ```
-- **Exports of the formulas entry:** `createFormulaEngine`, `formulaColumn`, `compileRowFormula`, `parseFormula`, `printFormula`, `formulaShows`, `formulaSigns`, `describeFormulaIssue`, `FORMULA_FUNCTIONS`, `setFormulas`, `revertFormulas`, `pruneFormulas`, `formulaAt`, `excelFormulas`, `EXCEL_FUNCTIONS`, `useFormulaBar`. Of the export entry: the `formula` option of `toXlsx` and the type `XlsxFormulas`.
+- **Exports of the formulas entry:** `createFormulaEngine`, `formulaColumn`, `compileRowFormula`, `parseFormula`, `printFormula`, `formulaShows`, `formulaSigns`, `describeFormulaIssue`, `FORMULA_FUNCTIONS`, `setFormulas`, `revertFormulas`, `pruneFormulas`, `formulaAt`, `excelFormulas`, `EXCEL_FUNCTIONS`. Of the export entry: the `formula` option of `toXlsx` and the type `XlsxFormulas`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).

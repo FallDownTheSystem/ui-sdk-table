@@ -4,8 +4,24 @@ packages:
 
 # One place for the versions that every package must share.
 catalog:
+  '@playwright/test': ^1.65.1
   '@ui-sdk/core': 0.1.0-beta.13
+  '@ui-sdk/react': 0.1.0-beta.13
+  '@ui-sdk/solid': 0.1.0-beta.13
+  '@ui-sdk/svelte': 0.1.0-beta.13
   '@ui-sdk/vue': 0.1.0-beta.13
+  '@ui-sdk/web': 0.1.0-beta.13
+  '@solidjs/compiler': 2.0.0
+  '@solidjs/vite-plugin': 3.0.1
+  '@solidjs/web': 2.0.0
+  '@sveltejs/vite-plugin-svelte': ^7.3.2
+  '@types/react': ^19.2.10
+  '@types/react-dom': ^19.2.0
+  react: ^19.2.0
+  react-dom: ^19.2.0
+  solid-js: 2.0.0
+  svelte: ^5.46.4
+  svelte-check: ^4.3.0
   '@vitejs/plugin-vue': ^6.0.11
   '@vue/test-utils': ^2.5.1
   jsdom: ^31.0.1
@@ -15,7 +31,7 @@ catalog:
   shiki: ^4.6.0
   ssf: 0.11.2
   '@types/jsdom': ^30.0.0
-  vite: npm:@voidzero-dev/vite-plus-core@latest
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
   vite-plus: ^1.7.0
   vue: ^3.5.46
 
@@ -23,7 +39,7 @@ catalog:
 # package with a Vite plugin must also list `vite` itself: pnpm resolves a
 # plugin's peer from the package that uses it, and falls back to plain vite.
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@latest
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
 
 # The docs app takes only the font files of `geist`. Its JavaScript is for
 # Next.js, so its peer `next` is optional here and not installed.

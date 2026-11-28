@@ -3,6 +3,7 @@ import * as writers from 'ui-sdk-table-vue/export'
 import * as formulas from 'ui-sdk-table-vue/formulas'
 import { uses } from 'virtual:sink-uses'
 import { describe, expect, it } from 'vite-plus/test'
+import referenceSource from '../../../../packages/core/src/reference.ts?raw'
 import columnSource from '../../../../packages/core/src/rows/types.ts?raw'
 import coreSource from '../../../../packages/core/src/table.ts?raw'
 import vueSource from '../../../../packages/vue/src/table.ts?raw'
@@ -10,7 +11,8 @@ import { pack, SPANS, type Placed } from './pack'
 import { demoFiles, fileOf, groups, tiles } from './registry'
 
 /** A type of the library as it is written: from its first line to the `}` that closes it. */
-function typeBlock(source: string, start: string): string {
+function typeBlock(raw: string, start: string): string {
+	const source = raw.replaceAll('\r\n', '\n')
 	const from = source.indexOf(start)
 	const to = source.indexOf('\n}\n', from)
 	if (from === -1 || to === -1) throw new Error(`The source has no "${start}".`)
@@ -25,7 +27,7 @@ const component = library.Table as unknown as { props: Record<string, unknown> }
 const options = Object.keys(component.props)
 const methods = members(typeBlock(coreSource, 'export type TableController = {'))
 const columnKeys = members(typeBlock(columnSource, 'export type ColumnDef<Row = unknown> = {'))
-const slotBlock = typeBlock(vueSource, 'export type TableSlots<Row> = {')
+const slotBlock = typeBlock(referenceSource, 'export type ReferenceSlots<Row, T> = {')
 const slots = [
 	// `foot-${string}` is the slot of one column; a tile names it by `foot`, as the slot for every column.
 	...[...slotBlock.matchAll(/\[name: `([\w-]+)-\$\{string\}`\]/g)].map(([, name = '']) => name),
@@ -124,6 +126,12 @@ describe('the tiles of the sink page', () => {
 		const wanted = copies.map((copy) => fileOf(copy.group, copy.id))
 		expect(wanted.toSorted()).toEqual(demoFiles.toSorted())
 		expect(Object.keys(uses).toSorted()).toEqual(copies.map((copy) => copy.id).toSorted())
+	})
+
+	it('reads member names from CRLF type declarations', () => {
+		const start = 'export type Example = {'
+		const raw = `${start}\r\n\tfirst: string\r\n}\r\n\toutside: number\r\n`
+		expect(members(typeBlock(raw, start))).toEqual(['first'])
 	})
 
 	it('reads names from the library, so the lists below are not empty by a mistake', () => {

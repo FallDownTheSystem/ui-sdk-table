@@ -11,7 +11,7 @@ Each row needs a stable id: its `id` property, or what `getRowId(row, index, par
 <Example name="rows/tree" caption="Press the arrow before docs to open the folder. Sort by Size: the child rows sort inside their folder." />
 
 - `expanded` holds the ids of the open rows. `expand`, `collapse`, `toggleExpanded`, `expandAll` and `collapseAll` change it.
-- The `#cell` slot gets `expandable`, `expanded`, `level` and `toggleExpanded`. Put the button that opens a row in a slot of your own.
+- Custom [cell content](./cells-and-slots.md) receives `expandable`, `expanded`, `level` and `toggleExpanded`. Use them to render the button that opens a row.
 - A row of a tree has `aria-level`, `aria-posinset` and `aria-setsize`, and `aria-expanded` when it has child rows.
 - `sortChildren: false` keeps the child rows in their order.
 
@@ -21,7 +21,7 @@ Each row needs a stable id: its `id` property, or what `getRowId(row, index, par
 
 <Example name="rows/detail" caption="Press the arrow before Sola to open its note. Northway is paid and has no note, so it has no arrow." />
 
-- The `#detail` slot fills the detail row. It gets `row`, `node` and `toggleExpanded`.
+- The reference table’s `detail` content fills the detail row. It receives `row`, `node` and `toggleExpanded`.
 - The detail row has `data-kind="detail"`.
 - Pass the same function while its answers are the same: a new function makes the table list its rows again.
 
@@ -33,7 +33,7 @@ Each row needs a stable id: its `id` property, or what `getRowId(row, index, par
 
 - A filter or a page does not hide a pinned row. The totals are of the rows that pass the filter, so a pinned row that the filter refuses is in view and not in a total.
 - A row with child rows cannot be pinned.
-- `controller.pinRow(rowId, 'top' | 'bottom' | null)` pins and frees a row. The `#cell` slot gets `pinned`.
+- `controller.pinRow(rowId, 'top' | 'bottom' | null)` pins and frees a row. Custom cell content receives `pinned`.
 - A pinned row has `data-pinned` and `data-sticky` with its edge. Style it as a sticky row: see [Styling](./styling.md).
 
 ## The row window
@@ -57,6 +57,8 @@ Each row needs a stable id: its `id` property, or what `getRowId(row, index, par
 
 - **Types:** `TableRow`, `RowPin`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 
-See the [Rows tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=rows).
+<AdapterReference />
+
+See the [Rows tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=rows).

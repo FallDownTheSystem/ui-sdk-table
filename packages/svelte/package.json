@@ -1,0 +1,53 @@
+{
+	"name": "ui-sdk-table-svelte",
+	"version": "0.2.6",
+	"description": "Svelte 5 parts for the ui-sdk-table primitive.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/FallDownTheSystem/ui-sdk-table.git",
+		"directory": "packages/svelte"
+	},
+	"files": [
+		"docs",
+		"src"
+	],
+	"type": "module",
+	"svelte": "./src/index.ts",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"svelte": "./src/index.ts",
+			"default": "./src/index.ts"
+		},
+		"./reference": {
+			"types": "./src/reference/index.ts",
+			"svelte": "./src/reference/index.ts",
+			"default": "./src/reference/index.ts"
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"type-check": "svelte-check --tsconfig ./tsconfig.json"
+	},
+	"dependencies": {
+		"ui-sdk-table-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "catalog:",
+		"@ui-sdk/core": "catalog:",
+		"@ui-sdk/svelte": "catalog:",
+		"jsdom": "catalog:",
+		"svelte": "catalog:",
+		"svelte-check": "catalog:",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
+	},
+	"peerDependencies": {
+		"@ui-sdk/core": "0.1.0-beta.13",
+		"@ui-sdk/svelte": "0.1.0-beta.13",
+		"svelte": "^5.33.0"
+	}
+}

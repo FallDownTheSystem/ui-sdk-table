@@ -6,74 +6,196 @@ The table has no looks of its own: no class, no colour and no inline style for s
 
 ```vue title="sticky.vue"
 <script setup lang="ts">
+import { Toggle } from '@ui-sdk/vue/toggle'
+import { ref } from 'vue'
 import { Table, type ColumnDef } from 'ui-sdk-table-vue'
 
-type Reading = {
-	id: string
-	station: string
-	day: string
-	low: number
-	high: number
-	rain: number
-	wind: number
-}
+const wide = ref(false)
 
-const STATIONS = ['Bergen', 'Cork', 'Porto', 'Gdansk', 'Tromso', 'Nantes']
-const readings: Reading[] = Array.from({ length: 18 }, (_, index) => ({
-	id: `r${index}`,
-	station: STATIONS[index % STATIONS.length] ?? '',
-	day: `2026-11-${String(10 + Math.floor(index / 6)).padStart(2, '0')}`,
-	low: 2 + ((index * 3) % 7),
-	high: 8 + ((index * 5) % 9),
-	rain: (index * 7) % 13,
-	wind: 10 + ((index * 11) % 25),
-}))
-
+const stations = [
+	{ station: 'Bergen', low: 3, high: 8, rain: 12, wind: 34 },
+	{ station: 'Cork', low: 6, high: 12, rain: 4, wind: 28 },
+	{ station: 'Porto', low: 11, high: 18, rain: 0, wind: 16 },
+	{ station: 'Gdańsk', low: 2, high: 7, rain: 1, wind: 22 },
+	{ station: 'Tromsø', low: -4, high: 1, rain: 2, wind: 31 },
+	{ station: 'Nantes', low: 7, high: 14, rain: 3, wind: 19 },
+]
+const readings = [0, 1, 2].flatMap((day) =>
+	stations.map(({ station, low, high, rain, wind }, i) => ({
+		id: `r${day * stations.length + i}`,
+		station,
+		day: `${10 + day} Nov`,
+		low: low - day,
+		high: high + day,
+		rain: Math.max(0, rain - day),
+		wind: wind + day * 2,
+	})),
+)
+type Reading = (typeof readings)[number]
 const columns: ColumnDef<Reading>[] = [
-	{ id: 'station', header: 'Station', width: 120 },
-	{ id: 'day', header: 'Day', width: 120 },
-	{ id: 'low', header: 'Low, °C', width: 110, format: 'integer', aggregate: 'min' },
-	{ id: 'high', header: 'High, °C', width: 110, format: 'integer', aggregate: 'max' },
-	{ id: 'rain', header: 'Rain, mm', width: 110, format: 'integer', aggregate: 'sum' },
-	{ id: 'wind', header: 'Wind, km/h', width: 120, format: 'integer', aggregate: 'max' },
+	{ id: 'station', header: 'Station', aggregate: () => 'Extremes' },
+	{ id: 'low', header: 'Low °C', format: 'integer', aggregate: 'min' },
+	{ id: 'high', header: 'High °C', format: 'integer', aggregate: 'max' },
+	{ id: 'rain', header: 'Rain mm', format: 'integer', aggregate: 'max' },
+	{ id: 'wind', header: 'Gust km/h', format: 'integer', aggregate: 'max' },
+	{ id: 'day', header: 'Date' },
 ]
 </script>
 
 <template>
-	<!-- The frame scrolls both ways. The header, the footer and the station stay in view. -->
-	<div class="frame">
-		<Table
-			:rows="readings"
-			:columns="columns"
-			:default-column-pinning="{ start: ['station'] }"
-			sticky-header
-			sticky-footer
-			aria-label="Weather readings"
-		/>
-	</div>
+	<section class="weather-log">
+		<header>
+			<h2>Coastal weather log</h2>
+			<p>Sample observations · 10–12 November 2026</p>
+		</header>
+		<div class="frame" :data-wide="wide || undefined">
+			<Table
+				:rows="readings"
+				:columns="columns"
+				:default-column-pinning="{ start: ['station'] }"
+				sticky-header
+				sticky-footer
+				aria-label="Weather readings"
+			/>
+		</div>
+		<div class="log-tools">
+			<span>{{ readings.length }} readings · {{ stations.length }} stations</span>
+			<Toggle v-model:pressed="wide">Wide columns</Toggle>
+		</div>
+	</section>
 </template>
 
-<style scoped>
-.frame {
-	max-inline-size: 420px;
-	max-block-size: 220px;
+<style>
+.weather-log {
+	--paper: light-dark(#fff, #191d1c);
+	--ink: light-dark(#18382f, #e2eee8);
+	--secondary: light-dark(#52665e, #b0bfb7);
+	--rule: light-dark(#dce4de, #36443c);
+	--band: light-dark(#edf3ef, #25332c);
+	inline-size: 100%;
+	min-inline-size: 0;
+	color: var(--ink);
+	font:
+		14px/1.4 system-ui,
+		sans-serif;
+}
+.weather-log header {
+	margin-block-end: 18px;
+}
+.weather-log h2 {
+	margin: 0;
+	font:
+		500 clamp(25px, 3vw, 32px)/1.15 Georgia,
+		serif;
+	letter-spacing: -0.03em;
+	color: var(--ink);
+}
+.weather-log p,
+.weather-log .log-tools {
+	margin: 6px 0 0;
+	font-size: 13px;
+	color: var(--secondary);
+}
+.weather-log .frame {
+	max-block-size: 23rem;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	scrollbar-width: thin;
+	background: var(--paper);
 }
-
-/* What sticks needs a background of its own, so the rows that scroll under it do not show through. */
-.frame :deep(tr[data-sticky] > *),
-.frame :deep([data-pinned]) {
-	background: #fff;
+.weather-log [data-slot='table'] {
+	display: table;
+	inline-size: 100%;
+	min-inline-size: 29rem;
+	border-collapse: separate;
+	border-spacing: 0;
+	font: inherit;
+	font-variant-numeric: tabular-nums;
 }
-
-.frame :deep([data-pinned-edge]) {
-	box-shadow: inset -1px 0 0 #a1a1aa;
+.weather-log [data-wide] [data-slot='table'] {
+	min-inline-size: max(48rem, 130%);
+	table-layout: fixed;
+}
+.weather-log [data-wide] col[data-column='station'] {
+	width: 7rem;
+}
+.weather-log :is(td, th) {
+	box-sizing: border-box;
+	block-size: 46px;
+	padding: 0 10px;
+	white-space: nowrap;
+	text-align: start;
+	border: 0;
+	border-block-end: 1px solid var(--rule);
+	background: var(--paper);
+	color: var(--ink);
+}
+.weather-log [data-format='integer'] {
+	text-align: end;
+}
+.weather-log tbody [data-column='station'] {
+	font-weight: 650;
+}
+.weather-log tbody [data-column='low'] {
+	color: light-dark(#30617a, #a3cada);
+}
+.weather-log tbody [data-column='high'] {
+	color: light-dark(#92522f, #e6b18e);
+}
+.weather-log tbody [data-column='day'] {
+	color: var(--secondary);
+}
+.weather-log [data-pinned='start'] {
+	position: sticky;
+	inset-inline-start: var(--table-pin-offset, 0px);
+	z-index: 1;
+}
+.weather-log tr[data-sticky] > * {
+	position: sticky;
+	z-index: 2;
+	background: var(--band);
+	font-weight: 600;
+}
+.weather-log tr[data-sticky='top'] > * {
+	inset-block-start: var(--table-sticky-offset, 0px);
+	block-size: 38px;
+	font-size: 12px;
+}
+.weather-log tr[data-sticky='bottom'] > * {
+	inset-block-end: var(--table-sticky-offset, 0px);
+	border-block: 1px solid var(--rule);
+}
+.weather-log tr[data-sticky] > [data-pinned] {
+	z-index: 3;
+}
+.weather-log :focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+.weather-log .log-tools {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-block-start: 12px;
+}
+.weather-log .log-tools button {
+	padding: 5px 10px;
+	border: 1px solid var(--secondary);
+	border-radius: 5px;
+	background: transparent;
+	color: var(--ink);
+	font: inherit;
+	cursor: pointer;
+}
+.weather-log .log-tools button[aria-pressed='true'] {
+	background: var(--ink);
+	color: var(--paper);
 }
 </style>
 ```
 
-Scroll the frame down and to the side. The header and the footer stay at their edges, and the Station column stays at the start. Each sticky cell has a background, so the rows under it do not show through.
+Scroll down to compare each station with the Extremes row: it shows the lowest low, highest high, most rain in a day and strongest gust across all readings. The headings and extremes stay in view. Scroll sideways on a phone, or turn on Wide columns on a larger screen: station names stay pinned while the measures move.
 
 ## Parts
 
@@ -92,7 +214,7 @@ Scroll the frame down and to the side. The header and the footer stay at their e
 | The handle of a resize | `table-resizer` | `span` |
 | The fill handle of a sheet | `table-fill-handle` | `span` |
 
-A header cell of a sortable column holds a `button` without a `data-slot`. A cell that your slot fills holds what the slot gives.
+In the reference table, the default header of a sortable column contains a `button` without a `data-slot`. When you replace the header content, you supply the button too.
 
 ## State as attributes
 
@@ -141,7 +263,7 @@ The table marks what sticks. The style makes it stick:
 [data-slot='table'] tr[data-sticky] > * {
 	position: sticky;
 	z-index: 2;
-	background: white;
+	background: var(--background, Canvas);
 }
 [data-slot='table'] tr[data-sticky='top'] > * {
 	inset-block-start: var(--table-sticky-offset, 0);
@@ -152,7 +274,7 @@ The table marks what sticks. The style makes it stick:
 [data-slot='table-cell'][data-pinned] {
 	position: sticky;
 	z-index: 1;
-	background: white;
+	background: var(--background, Canvas);
 }
 [data-slot='table-cell'][data-pinned='start'] {
 	inset-inline-start: var(--table-pin-offset);
@@ -160,17 +282,21 @@ The table marks what sticks. The style makes it stick:
 [data-slot='table-cell'][data-pinned='end'] {
 	inset-inline-end: var(--table-pin-offset);
 }
+[data-slot='table'] tr[data-sticky] > [data-pinned] {
+	z-index: 3;
+}
 ```
 
 - A sticky cell needs an opaque background, so the rows that scroll under it stay hidden.
-- A row sticks to the nearest parent that scrolls. A frame with `overflow-x: auto` alone leaves the page as the frame of the rows.
+- A row sticks inside its nearest scroll container. Give that container a height limit and `overflow: auto` to keep the headings in view as you scroll through the readings.
+- Where a pinned column meets a sticky row, draw their shared cell above both layers. Otherwise a heading can slide over the station name.
 - A cell that gets focus scrolls into view. Give the cells `scroll-margin-block: var(--table-sticky-top-size, 0) var(--table-sticky-bottom-size, 0)` and `scroll-margin-inline: var(--table-pin-start-size, 0) var(--table-pin-end-size, 0)`, so it stops beside what sticks and not under it.
 
 ## Right to left
 
 Set `dir="rtl"` on the page or a parent. The arrow keys follow the reading direction, and a pin to the start sticks at the right edge. Use logical properties, such as `inset-inline-start`, in your style.
 
-See the [Style tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=style): four looks of the same table, each in CSS of its own.
+See the [Style tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=style): four looks of the same table, each in CSS of its own.
 
 ## Keep going
 

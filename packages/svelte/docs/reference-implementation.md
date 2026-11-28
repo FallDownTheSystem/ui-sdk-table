@@ -1,0 +1,29 @@
+# Reference implementation
+
+Use the complete table to study how the parts work together, not as the default component for your app.
+
+## Start with parts
+
+The framework package gives you the root, head, row, cell and editor parts. Compose the parts you need and keep markup, cell content, controls and styling in your app. The framework guides show a first table built this way: [React](https://ui-sdk-table.fdts.dev/docs/react.md), [Vue](https://ui-sdk-table.fdts.dev/docs/vue.md), [Svelte](./svelte.md), [Solid](https://ui-sdk-table.fdts.dev/docs/solid.md) and [Web Components](https://ui-sdk-table.fdts.dev/docs/web-components.md).
+
+## Inspect a complete table
+
+Each adapter also has an explicit `/reference` entry. The reference renders the table structure for you, including grouped headers, body rows and footers. It shows how features such as sorting, editing and the row window fit together. It is a working example you can run, read and adapt. It is not a finished product, a design system, or the recommended default.
+
+| Framework | Opt-in entry | Export |
+| --- | --- | --- |
+| React | `ui-sdk-table-react/reference` | `Table` |
+| Vue | `ui-sdk-table-vue/reference` | `Table` |
+| Svelte | `ui-sdk-table-svelte/reference` | `Table` |
+| Solid | `ui-sdk-table-solid/reference` | `Table` |
+| Web Components | `ui-sdk-table-web/reference` | `defineReferenceTable()` registers `<ui-reference-table>` |
+
+Vue also retains its original `Table` export for existing applications. Its [first table example](./first-table.md) demonstrates the reference in action. Import from the explicit entry in new examples so readers can see which approach you chose.
+
+## Source code
+
+**Framework source** shows the implementation behind the selected adapter’s `/reference` entry. Use the framework selector in the header to compare adapters without leaving this page. Select a file to read or copy its complete contents.
+
+**Shared composition** shows how `ui-sdk-table-core` builds the header, body, editor and footer from the same parts. Start there to see which decisions all five adapters share.
+
+To read the source offline, follow the `./reference` export in the installed adapter’s `package.json`. For the shared composition, open `node_modules/ui-sdk-table-core/src/reference.ts`.

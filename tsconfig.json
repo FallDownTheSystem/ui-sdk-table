@@ -4,6 +4,12 @@
 		{ "path": "./tsconfig.node.json" },
 		{ "path": "./packages/core/tsconfig.json" },
 		{ "path": "./packages/vue/tsconfig.json" },
-		{ "path": "./apps/docs/tsconfig.json" }
+		{ "path": "./packages/react/tsconfig.json" },
+		{ "path": "./packages/solid/tsconfig.json" },
+		{ "path": "./packages/web/tsconfig.json" },
+		{ "path": "./apps/docs/tsconfig.json" },
+		{ "path": "./apps/adapter-tests/tsconfig.json" },
+		{ "path": "./apps/docs/src/docs/framework-examples/solid/tsconfig.json" },
+		{ "path": "./apps/docs/src/docs/framework-examples/react/tsconfig.json" }
 	]
 }

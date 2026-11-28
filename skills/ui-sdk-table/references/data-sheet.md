@@ -1,40 +1,23 @@
 # Build a data sheet
 
-A data sheet is the same `Table` with more options. There is no `Sheet` component. Read `docs/sheet-options.md` first; this file holds the order of the work and the faults that are easy to make.
+A sheet is a table with editing and cell interactions. Keep your app’s native parts and add one behavior at a time. Start in the installed adapter’s guide, then inspect its `/reference` source for how a cell in editing state mounts the editor and error parts. Do not assume a root generates an editor, that a Vue preset exists on another root, or that every adapter exports the same helpers.
 
-## The order of the work
+1. **Give writes an owner.** Use stable row and column ids. An edit proposes a change; the owner validates it and replaces the affected data. The grid does not mutate the input rows. Wire one editable cell first and verify Enter commits, Escape cancels and focus returns to it. Do not layer a second keyboard handler on the parts.
+2. **Add the behaviors the app needs.** A range, clipboard, fill or undo operation can involve several cells. Apply an accepted report once, in full; do not accept half a paste. Test a refusal as well as a success. Undo and redo are proposed edits too.
+3. **Keep addresses stable.** Persist formats and formulas by row id and column id, not on-screen position. Keep a formula engine for the lifetime of its table rather than constructing it during renders. Check the installed API before promising spreadsheet functions or server-page support. Give inputs room for the app’s actual values (including a decimal comma, a percent sign or an error), without widening the column as it enters edit mode.
+4. **Test navigation and writeback in a browser.** Sort first; then edit a visible cell and assert the correct source row changed, not the one at its old visible index. Test range movement, pasted values, history, and focus restoration for the features you enabled. See [testing.md](testing.md).
 
-1. **Editing with an owner.** `editable` and `@cell-edit` that puts the edits into your rows, for example with `applyEdits`. Without a listener that writes, nothing changes. See `docs/cell-editing.md`.
-2. **The preset.** `sheet` turns on `editable`, `cell-selection`, `history` and `fill-handle`. Set one to false to leave it out. Each also works alone.
-3. **Checks of a value.** `parse` and `schema` of a column. A refusal keeps the editor open with its words.
-4. **Formats**, when people format cells: `v-model:cell-formats` and a toolbar. See `docs/formats.md`.
-5. **Row numbers and letters**, when people read addresses: `rowNumberColumn()` and `column-letters`. See `docs/row-numbers-and-letters.md`.
-6. **Formulas** last: the entry `ui-sdk-table-vue/formulas`, the option `formulas` and a formula bar. See `docs/sheet-formulas.md` and, for a file, `docs/excel-formulas.md`.
+## Vue convenience APIs only
 
-## Rules that are easy to break
+When working on Vue’s complete composition or adapting its source, `ui-sdk-table-vue` ships these additional pages under its own `docs/` directory:
 
-- **A paste, a fill and a clear are all or nothing.** One refused cell refuses the whole act. Do not apply part of a report.
-- **An undo is a report too.** It reaches `@cell-edit` with the reason `undo` or `redo`. An owner that applies every report needs no code for undo.
-- **Save the formats and the formulas with the document.** `cellFormats` and `cellFormulas` are data, by row id and column id, as the values are. Pass them back when the document opens.
-- **One formula engine for the life of the table.** Create it once in `<script setup>` or a module. A new engine at each render computes every formula again.
-- **A column that can hold a formula can hold an error text**, such as `#DIV/0!`. Type its rows so.
-- **Never `type="number"` for an editor.** Use `numberKeyboard` of the column. A number field refuses a decimal comma, a percent sign and a paste.
-- **Pages from a server limit the sheet.** With `manual-page`, a formula is refused, another page empties the history, and a format of every row formats only the rows the table has.
-- **Focus back to the cell.** After a toolbar button, a formula bar commit or a cancel, give focus to the active cell (`[data-active]`).
-- **The summary of a selection is no live region.** A new sum at each step of a selection is noise. Read it with `useSelectionSummary`.
-- **An entry form.** For editing many cells and then Save or Cancel, use `entry` with `useEditDraft`, not a draft of your own. See `docs/cell-editing.md#an-entry-mode-with-save-and-cancel`.
-
-## Find the page
-
-| Need | Page |
+| Need | Where to look |
 | --- | --- |
-| Keys of a sheet, the function of a total, a number keyboard | `docs/sheet-options.md` |
-| A range, copy, cut, paste, the summary | `docs/range-copy-and-paste.md` |
-| The fill handle | `docs/fill.md` |
-| Undo and redo | `docs/history.md` |
-| Bold, colours, number formats | `docs/formats.md` |
-| Row numbers, the row of letters | `docs/row-numbers-and-letters.md` |
-| Formulas, functions, the formula bar | `docs/sheet-formulas.md`, `docs/reference-formulas.md` |
-| An Excel file with formulas | `docs/excel-formulas.md` |
+| `sheet` preset (`editable`, `cellSelection`, `history`, `fillHandle`) | `docs/sheet-options.md` |
+| `@cell-edit`, `applyEdits`, draft Save/Cancel | `docs/cell-editing.md` |
+| Range, copy, paste, fill and history | `docs/range-copy-and-paste.md`, `docs/fill.md`, `docs/history.md` |
+| `v-model:cell-formats`, addresses and number formats | `docs/formats.md`, `docs/row-numbers-and-letters.md` |
+| Optional `ui-sdk-table-vue/formulas` engine, functions and formula errors | `docs/sheet-formulas.md`, `docs/reference-formulas.md` |
+| Exporting formulas in Excel files | `docs/excel-formulas.md` |
 
-The list of functions is on `docs/sheet-formulas.md`, and `controller.getFormulaFunctions()` gives it at run time. Do not guess a function from Excel: check that the page lists it.
+For React, Svelte, Solid or Web Components, open the selected adapter’s `docs/examples.md`. Look under Editing for validation and drafts, Formulas for computed cells, or A formula writer for the formula input. Each link opens native source for that adapter. Use the imports in that file; do not install Vue to implement a sheet.

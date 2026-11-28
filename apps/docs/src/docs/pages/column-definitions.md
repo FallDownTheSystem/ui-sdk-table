@@ -1,8 +1,8 @@
-# Columns
+# Column definitions
 
 Say what each column shows, how its value becomes text, and how a person can change its place and width.
 
-A column is a plain object of the type `ColumnDef<Row>`. The table reads the list in its order. A person can hide, move, resize and pin columns when the columns allow it, and each of these changes is state with a `v-model`.
+A column is a plain object of the type `ColumnDef<Row>`. The table reads the list in its order. A person can hide, move, resize and pin columns when the columns allow it, and your app can [control each state](./state-and-events.md).
 
 <Example name="column-definitions/formats" caption="Press a header to sort by it. Copies, Price and Share sit under one header group, Sales. The dates and the numbers are text of the en-US locale." />
 
@@ -52,7 +52,7 @@ The state of the columns:
 
 `resetColumnVisibility()`, `resetColumnOrder()` and `resetColumnPinning()` bring a state back to what the table started with: its `default…` prop, else the empty state. They report the reason `reset`. `resetColumnWidths()` takes every width away.
 
-A `v-model:column-visibility` that hides every column gives a table without columns. The table does not correct the state of its owner.
+A `columnVisibility` value that hides every column gives a table without columns. The table does not correct the state of its owner.
 
 ## Keys
 
@@ -71,7 +71,7 @@ A `v-model:column-visibility` that hides every column gives a table without colu
 - `--table-width` on the table and `--table-column-width` on a cell, for a table with widths.
 - The handle of a resize is the part `[data-slot='table-resizer']`, with `data-dragging` during a drag. It needs `position: absolute` in a cell with `position: relative`, and `touch-action: none`.
 
-See the [Columns tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=columns).
+See the [Columns tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=columns).
 
 ## Keep going
 

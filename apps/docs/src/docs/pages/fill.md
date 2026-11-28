@@ -12,7 +12,7 @@ The fill handle is the part `[data-slot='table-fill-handle']`: an empty `span` i
 
 - Place it with `position: absolute` at `inset-block-end` and `inset-inline-end` of its cell, which needs `position: relative`. The logical sides put it at the left corner from right to left.
 - Give it `touch-action: none`.
-- `fill-handle="vertical"` or `"horizontal"` keeps the handle and the keys on one axis. `:fill-handle="false"` with `sheet` takes both away.
+- Setting `fillHandle` to `'vertical'` or `'horizontal'` keeps the handle and the keys on one axis. Set it to `false` to disable both even with `sheet`.
 
 ## A drag
 
@@ -31,15 +31,15 @@ The fill handle is the part `[data-slot='table-fill-handle']`: an empty `span` i
 
 ## All or nothing, one step
 
-Each value passes the schema of its column. One refusal stops the fill before any cell changes, and the table says which column refused which text. A fill is one report through `@cell-edit` with the reason `fill`, and one step of the history. Its undo puts back the values of before, also for rows that were sorted, filtered or removed since.
+Each value passes the schema of its column. One refusal stops the fill before any cell changes, and the table says which column refused which text. A fill is one report to the cell edit listener with the reason `fill`, and one step of the history. Its undo puts back the values of before, also for rows that were sorted, filtered or removed since.
 
 ## From code
 
-`controller.fillCells('down' | 'up' | 'forward' | 'back', source = 1)` fills the selected cells from their first `source` lines. It works without the `fill-handle` option, which is about the handle and the keys. It throws for one selected line, for a wrong direction (with the valid ones), and with the reason of a refusal.
+`controller.fillCells('down' | 'up' | 'forward' | 'back', source = 1)` fills the selected cells from their first `source` lines. It works without the `fillHandle` option, which is about the handle and the keys. It throws for one selected line, for a wrong direction (with the valid ones), and with the reason of a refusal.
 
 ## Keys
 
-| Key | With `fill-handle` |
+| Key | With `fillHandle` |
 | --- | --- |
 | Control or Command with D | Fills the selected cells down from their first row |
 | Control or Command with R | Fills the selected cells forward from their first column |
@@ -47,11 +47,13 @@ Each value passes the schema of its column. One refusal stops the fill before an
 
 With one line selected the keys stay the browser's: Control+R is its reload.
 
-See the [Sheet tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=sheet).
+See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=sheet).
 
 ## Names
 
 - **Attributes:** `data-filling` on the table; `data-fill-target` and `data-fill-edge` on a cell; the part `table-fill-handle`.
 - **Exports:** `fillValues`, `fillLine`, `TableFillHandle`, and the types `FillWay`, `FillDirection`, `FillDraft`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+<AdapterReference />

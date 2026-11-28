@@ -2,7 +2,7 @@
 
 Give a sheet a column of row numbers and a row of column letters, where a person selects whole rows and columns.
 
-Use them together with `cell-selection`, and always with formulas, so a person sees the addresses that a formula names.
+Use them together with `cellSelection`, and always with formulas, so a person sees the addresses that a formula names.
 
 ```vue title="letters.vue"
 <script setup lang="ts">
@@ -64,18 +64,18 @@ const columns = [rowNumberColumn<Row>(), { id: 'name' }, { id: 'price' }]
 - Its cells are `th` elements with the role `rowheader` and `data-row-header`, with the name "Row 3" (message `rowNumber`). A screen reader says the number with each cell of the row.
 - The number is the place of the row among the data rows, counted over the pages. Group rows have none. With formulas, it is the place of the row in `rows`: see [Formulas](./sheet-formulas.md).
 - A press on a number selects the cells of its row, with Shift the rows from the active cell on. A drag over numbers selects those rows.
-- The `#row-header` slot gets `{ row, node, column, number, selectRow }`.
+- Custom `row-header` content in the reference table receives `{ row, node, column, number, selectRow }`.
 - Give the cell `position: sticky; inset-inline-start: 0` and an opaque background to keep it in view without a pinned column.
 
 ## Column letters
 
-`column-letters` adds a row of letters above the header rows: A, B, C, then AA. It is not part of `sheet`; turn it on as you add `rowNumberColumn()`. A press on a header still sorts, moves and resizes.
+`columnLetters` adds a row of letters above the header rows: A, B, C, then AA. It is not part of `sheet`; turn it on as you add `rowNumberColumn()`. A press on a header still sorts, moves and resizes.
 
 - **Pointer:** a press on a letter selects the cells of its column, with Shift the columns from the active cell to it. A drag over letters selects those columns, and it stays whole columns when the pointer goes down into the rows.
 - **The corner** is the letter cell above a first column that leads. It selects every column with a letter, so a column of row numbers or of checkboxes stays out. The letter cell of another column that leads is empty and selects nothing.
 - **The letter** is the place of the column among the columns in view: a moved column, and the columns after a hidden one, take the letter of their new place. `lettersByColumn(layout)` gives the letters by column id. With formulas a letter stays with its column: see [Formulas](./sheet-formulas.md).
-- **The grid:** the row of letters is grid row 0, so the header rows start at row 1 and `aria-rowcount` is one more. It sticks with `sticky-header`, pinned columns pin their letter, and an export does not hold it.
-- **Slot:** `#letter` gets `{ column, letter, corner, selectColumn }`. `letter` is `undefined` for a column that leads. `selectColumn(event?)` selects what a press selects, and throws for a column that leads and is no corner. Without the slot, the cell shows the letter.
+- **The grid:** the row of letters is grid row 0, so the header rows start at row 1 and `aria-rowcount` is one more. It sticks with `stickyHeader`, pinned columns pin their letter, and an export does not hold it.
+- **Custom content:** `letter` receives `{ column, letter, corner, selectColumn }`. `letter` is `undefined` for a column that leads. `selectColumn(event?)` selects what a press selects, and throws for a column that leads and is no corner. Without custom content, the cell shows the letter.
 
 ## Keys
 
@@ -98,11 +98,13 @@ const columns = [rowNumberColumn<Row>(), { id: 'name' }, { id: 'price' }]
 
 The row of letters needs no style to work. A styled table gives the letters a small centred text, a look for `[data-selected]`, and an opaque background where the row sticks (`tr[data-sticky]`) or a cell is pinned (`[data-pinned]`). Add `position: sticky; inset-inline-start: 0` on `[data-corner]` when the row numbers stick that way.
 
-See the [Sheet tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=sheet).
+See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=sheet).
 
 ## Names
 
 - **Attributes:** `data-row-header`, `data-corner`, `data-kind="letters"` on a row and `data-kind="letter"` on a cell.
 - **Exports:** `rowNumberColumn`, `columnLetter`, `lettersByColumn`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).

@@ -11,6 +11,7 @@ import {
 	createTableController,
 	rowNumberColumn,
 	Table,
+	useTableView,
 	type CellAttrsContext,
 	type CellEdit,
 	type CellFormulas,
@@ -24,7 +25,7 @@ import {
 	insertReference,
 	useFormulaBar,
 } from 'ui-sdk-table-vue/formulas'
-import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
+import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }
 
@@ -68,8 +69,16 @@ const said = shallowRef('')
 const text = computed(() => bar.text.value)
 const help = computed(() => formulaHelp(text.value, caret.value.end, { locale: 'en-US' }))
 const formula = computed(() => text.value.startsWith('='))
-// The pick mode is on where a reference fits at the caret, and after a pick until the person types.
-const picking = computed(() => formula.value && (help.value.reference || picked.value !== null))
+const editing = shallowRef(false)
+const picking = computed(
+	() =>
+		editing.value &&
+		formula.value &&
+		caret.value.start > 0 &&
+		(help.value.reference || picked.value !== null),
+)
+const view = useTableView(controller)
+watch(() => view.value?.formula?.address, cancel)
 
 // The functions whose name starts with the word at the caret.
 const word = computed(() => {
@@ -83,13 +92,18 @@ const suggestions = computed(() => {
 
 function readCaret() {
 	const el = field.value
-	if (el) caret.value = { start: el.selectionStart ?? 0, end: el.selectionEnd ?? 0 }
+	if (!el) return
+	const start = el.selectionStart ?? 0
+	const end = el.selectionEnd ?? 0
+	if (start !== end || picked.value?.end !== end) picked.value = null
+	caret.value = { start, end }
 }
 function place(start: number, end = start) {
 	caret.value = { start, end }
 	void nextTick(() => field.value?.setSelectionRange(start, end))
 }
 function typed(event: Event) {
+	editing.value = field.value === document.activeElement
 	picked.value = null
 	said.value = ''
 	bar.input((event.target as HTMLInputElement).value)
@@ -99,6 +113,8 @@ function choose(name: string) {
 	const token = word.value
 	if (!token) return
 	const next = insertReference(text.value, token, `${name}(`)
+	field.value?.focus()
+	editing.value = true
 	bar.input(next.text)
 	picked.value = null
 	place(next.end)
@@ -124,9 +140,17 @@ function arrow(event: KeyboardEvent) {
 		start: picked.value === null,
 	})
 }
-function commit() {
+function endPicking() {
+	editing.value = false
 	picked.value = null
 	said.value = ''
+}
+function cancel() {
+	endPicking()
+	bar.cancel()
+}
+function commit() {
+	endPicking()
 	// After the field, focus goes back to the active cell.
 	if (bar.commit()) frame.value?.querySelector<HTMLElement>('[data-active]')?.focus()
 }
@@ -169,7 +193,8 @@ const cellAttrs = computed(() => {
 			@keyup="readCaret"
 			@click="readCaret"
 			@keydown="arrow"
-			@keydown.escape.prevent="bar.cancel()"
+			@blur="endPicking"
+			@keydown.escape.prevent="cancel"
 		/>
 		<p v-if="help.call?.info" data-testid="hint">
 			{{ help.call.name }}(<template v-for="(arg, index) in help.call.info.arguments" :key="index"
@@ -223,23 +248,23 @@ The locale decides the signs, as for the table: with a decimal comma (`fi-FI`), 
 
 ## Pick cells with the pointer
 
-Turn on `pick-cells` while a reference fits at the caret. While it is on, a press or a drag on cells of the body picks them, and a press on a letter of `column-letters` picks its column. A pick changes nothing else: the active cell, the selected cells, an open editor, focus and the caret of the field stay where they are.
+Keep `pickCells` off when the user selects a cell to inspect it. Displaying a saved formula is not an edit. Enable picking only while the formula field has focus, the user has started editing a formula, and a reference fits at the caret. Keep it active during a reference drag. Turn it off when the field loses focus or the user saves or cancels the edit. While it is on, a press or a drag on cells of the body picks them, and a press on a letter of `column-letters` picks its column. A pick changes nothing else: the active cell, the selected cells, an open editor, focus and the caret of the field stay where they are.
 
-- `@picked-cells-change` hears the press and each step of a drag; `@picked-cells-commit` the end of a drag. `v-model:picked-cells` holds the pick. A pick is places in the grid, as `cellRange` is, with `columns` for whole columns. It goes back to `null` when `pick-cells` goes off.
+- The table reports `pickedCells` on the press and on each step of a drag. It reports a commit at the end of the drag. A pick uses grid coordinates like `cellRange`, with `columns` for whole columns. It returns to `null` when picking ends.
 - `controller.getRangeAddress(pick)` gives its text: `B2`, `B2:C5`, or `B:B` for a column. Without an argument it reads the selected cells.
 - `insertReference(text, selection, address)` puts the address in place of the selection of the field and gives the new text with the place of the reference. During a drag, pass the place of the last step as the selection of the next one, so each step replaces the reference of the step before. After a pick, a press on another cell replaces it again until the person types.
 - A press on any other cell picks nothing and changes nothing: a header cell, a footer cell, a cell of a group row or a detail row, a row number and the corner. Nothing sorts, moves a column, selects or opens, and focus and the caret stay in the field. A press on a control inside a cell (a button, a field, the resize handle) stays the control's. A double press opens no editor.
 
-It works the same for the field of the table's own editor (`[data-slot='table-editor']`), for a control in the `editor` slot, and for a field outside the table such as `useFormulaBar`. The press is prevented, so focus never leaves the field.
+It works the same for the field of the table's own editor (`[data-slot='table-editor']`), for a custom editor, and for a formula bar outside the table. The press is prevented, so focus never leaves the field.
 
 ## Pick cells with the arrow keys
 
 As in the point mode of Excel, an arrow key picks where a reference fits. The first arrow picks the cell next to the cell of the field, in its direction, and writes its address at the caret. More arrows move the pick, and the address is replaced. Shift with an arrow keeps the first cell and grows a range. Control (or Command) with an arrow goes to the edge of the body. The keys follow the direction of the table, as they do for the active cell: in a right-to-left table the Left arrow picks the next column, so a field passes the key that it got and turns nothing. A first arrow with no cell in its direction, such as the Up arrow in the first row, picks nothing and changes no text. The next character that the person types keeps the reference and ends the pick; an arrow after it, where a reference fits again, starts a new pick from the cell of the field.
 
-- The cell of the field is the cell of the open editor, else the active cell (the cell of `useFormulaBar`).
+- The pick starts from the cell being edited, or the active cell for an external formula bar.
 - When a typed character opens the editor, the field starts with that character and fires no `input` event. An app that turns on `pick-cells` from the text of the field reads it when the field gets focus.
 - `controller.movePick(key, { extend, edge, start })` moves the pick. `key` is `ArrowUp`, `ArrowDown`, `ArrowLeft` or `ArrowRight`; `extend` grows a range, `edge` goes to the edge of the body, and `start` starts a new pick from the cell of the field even when a pick is there. It reports through `@picked-cells-change` as a press does, with the reason `list-navigation`, so the same listener writes the address with `insertReference`. A cell that the row window does not show is scrolled into view; focus and the caret stay. It needs `pick-cells` and throws without it.
-- A field of the app (a bar with `useFormulaBar`, a control in the `editor` slot) hears its own keys: on an arrow while the pick mode is on, it calls `preventDefault()` and `movePick`, with `start: true` after a typed character.
+- An app-owned formula bar or custom editor handles its own keys: on an arrow while the pick mode is on, it calls `preventDefault()` and `movePick`, with `start: true` after a typed character.
 - The text field of the table's own editor needs nothing: while `pick-cells` is on, the table hears its arrows and picks, and a typed character, Backspace or Delete sets `picked-cells` back to `null`, so the next arrow starts anew.
 - Keep `pick-cells` on while the reference of the last pick ends at the caret, also when `formulaHelp().reference` is false there: the next arrow must move that pick.
 
@@ -277,12 +302,11 @@ While `pick-cells` is on, in the text field of the table's own editor:
 
 A field of the app gets the same keys by calling `movePick`. With `pick-cells` off, every key does what it does without the pick mode.
 
-See the [Formula tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=formula).
+See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=formula).
 
 ## Names
 
 - **Options:** `pick-cells`, `picked-cells`, `default-picked-cells`; events `picked-cells-change` and `picked-cells-commit`. `CellPick` is `{ anchor, end, columns }`.
 - **Controller:** `movePick(key, options?)` (the types `PickKey` and `PickMoveOptions`), `getRangeAddress(cells?)` (`null` without cells, for a column without a letter, and with `manual-page`), `getFormulaReferences(text, at?)`, `getReferenceMarks(references)` (the type `FormulaReferenceMark`), `getFormulaFunctions()`.
 - **Formulas entry:** `formulaHelp`, `insertReference`, `FORMULA_FUNCTIONS`; the types `FormulaHelp`, `FormulaHelpOptions`, `FormulaToken`, `FormulaTokenKind`, `FormulaReference`, `FormulaArgument`, `FormulaFunctionGroup`.
-- **Vue:** `useFormulaBar(controller).cell`.
 - **Attributes:** `data-pick`, `data-picked`, `data-pick-edge`.

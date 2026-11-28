@@ -1,6 +1,8 @@
-# Table
+# Vue reference Table
 
-Every prop, event and slot of `Table`, with the props that each slot gets.
+The props, events and slots of the complete `Table` from `ui-sdk-table-vue/reference`, including each slot’s arguments.
+
+These are Vue component types, not the shared primitive’s API. For the native parts and other Vue exports, see the [Vue API reference](./api-vue.md).
 
 Props are written in camel case here; a template takes them in kebab case (`default-sort`). Each state has three members: `<key>` controls it, `default<Key>` starts it when the table holds it, and the event `<key>Change` (`@sort-change`) reports a change that `details.cancel()` can stop. `v-model:<key>` binds the first and `update:<key>`. See [State and events](./state-and-events.md).
 
@@ -132,22 +134,22 @@ Props are written in camel case here; a template takes them in kebab case (`defa
 
 A slot with a column id in its name wins over the slot without one.
 
-- `header-{id}?` (`(props: HeaderSlotProps<Row>) => VNodeChild`): One header cell. `header-{column id}` wins over `header`.
-- `col-{id}?` (`(props: CellSlotProps<Row>) => VNodeChild`): One body cell. `col-{column id}` wins over `cell`.
-- `foot-{id}?` (`(props: FootSlotProps<Row>) => VNodeChild`): One total in the footer. `foot-{column id}` wins over `foot`.
-- `group-total-{id}?` (`(props: GroupTotalSlotProps<Row>) => VNodeChild`): The cell of a group row under one column, which holds the total of the group for that column. `group-total-{column id}` wins over `group-total`.
-- `edit-{id}?` (`(props: EditorSlotProps<Row>) => VNodeChild`): The editor of one cell, in place of the text field of the table. `edit-{column id}` wins over `editor`. The control must take focus itself.
-- `editor?` (`(props: EditorSlotProps<Row>) => VNodeChild`): The editor of a cell, in place of the text field of the table. The control must take focus itself.
-- `header?` (`(props: HeaderSlotProps<Row>) => VNodeChild`): One header cell, for every column without a `header-{column id}` slot.
-- `cell?` (`(props: CellSlotProps<Row>) => VNodeChild`): One body cell, for every column without a `col-{column id}` slot.
-- `foot?` (`(props: FootSlotProps<Row>) => VNodeChild`): One total in the footer, for every column without a `foot-{column id}` slot.
-- `group?` (`(props: GroupSlotProps<Row>) => VNodeChild`): The label cell of a group row.
-- `group-total?` (`(props: GroupTotalSlotProps<Row>) => VNodeChild`): The cell of a group row under one column, for every column without a `group-total-{column id}` slot.
-- `row-header?` (`(props: RowHeaderSlotProps<Row>) => VNodeChild`): The cell with the number of a row, in a column with `rowHeader`.
-- `letter?` (`(props: LetterSlotProps<Row>) => VNodeChild`): A cell of the row of letters, with the `columnLetters` option. Without it, the cell shows the letter.
-- `detail?` (`(props: DetailSlotProps<Row>) => VNodeChild`): The detail row of a row, for the rows that `hasDetail` names.
-- `empty?` (`() => VNodeChild`): Shown in place of the rows when no row passes the filters.
-- `loading?` (`() => VNodeChild`): Shown in place of the rows while `loading` is set and the table has no rows.
+- `header-{id}?` (`(props: HeaderSlotProps<Row>) => T`): One header cell. `header-{column id}` wins over `header`.
+- `col-{id}?` (`(props: CellSlotProps<Row>) => T`): One body cell. `col-{column id}` wins over `cell`.
+- `foot-{id}?` (`(props: FootSlotProps<Row>) => T`): One total in the footer. `foot-{column id}` wins over `foot`.
+- `group-total-{id}?` (`(props: GroupTotalSlotProps<Row>) => T`): The cell of a group row under one column, which holds the total of the group for that column. `group-total-{column id}` wins over `group-total`.
+- `edit-{id}?` (`(props: EditorSlotProps<Row>) => T`): The editor of one cell, in place of the text field of the table. `edit-{column id}` wins over `editor`. The control must take focus itself.
+- `editor?` (`(props: EditorSlotProps<Row>) => T`): The editor of a cell, in place of the text field of the table. The control must take focus itself.
+- `header?` (`(props: HeaderSlotProps<Row>) => T`): One header cell, for every column without a `header-{column id}` slot.
+- `cell?` (`(props: CellSlotProps<Row>) => T`): One body cell, for every column without a `col-{column id}` slot.
+- `foot?` (`(props: FootSlotProps<Row>) => T`): One total in the footer, for every column without a `foot-{column id}` slot.
+- `group?` (`(props: GroupSlotProps<Row>) => T`): The label cell of a group row.
+- `group-total?` (`(props: GroupTotalSlotProps<Row>) => T`): The cell of a group row under one column, for every column without a `group-total-{column id}` slot.
+- `row-header?` (`(props: RowHeaderSlotProps<Row>) => T`): The cell with the number of a row, in a column with `rowHeader`.
+- `letter?` (`(props: LetterSlotProps<Row>) => T`): A cell of the row of letters, with the `columnLetters` option. Without it, the cell shows the letter.
+- `detail?` (`(props: DetailSlotProps<Row>) => T`): The detail row of a row, for the rows that `hasDetail` names.
+- `empty?` (`() => T`): Shown in place of the rows when no row passes the filters.
+- `loading?` (`() => T`): Shown in place of the rows while `loading` is set and the table has no rows.
 
 ## Slot props
 

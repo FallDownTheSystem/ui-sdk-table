@@ -1,84 +1,119 @@
 <script setup lang="ts">
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/vue/collapsible'
+import DocHeader from './DocHeader.vue'
+import DocFooter from './DocFooter.vue'
+import DocIcon from './DocIcon.vue'
 import { groups, type DocView } from 'virtual:docs'
-import { onBeforeUnmount, onMounted, shallowRef } from 'vue'
-import { menu } from '../page'
+import { defineAsyncComponent, onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
+import { setupFramework } from './setup-framework'
+
+const DocReferenceSource = defineAsyncComponent(() => import('./DocReferenceSource.vue'))
 import DocExample from './DocExample.vue'
+import DocProse from './DocProse.vue'
+import DocOutline from './DocOutline.vue'
+import DocPageList from './DocPageList.vue'
 
 const props = defineProps<{ doc: DocView }>()
-
+const sections = props.doc.headings.filter((heading) => heading.level === 2)
 const order = groups.flatMap((group) => group.pages)
 const at = order.findIndex((page) => page.id === props.doc.id)
-const previous = at > 0 ? order[at - 1] : undefined
+const previous = order[at - 1]
 const next = order[at + 1]
 
-// On a narrow screen the sidebar is a menu that opens over the page. On a
-// wide one it is always open, and the button is hidden.
-const wide = matchMedia('(min-width: 900px)')
-const open = shallowRef(wide.matches)
-const follow = () => {
-	open.value = wide.matches
+const desktop = matchMedia('(min-width: 64rem)')
+const wide = shallowRef(desktop.matches)
+const resize = () => {
+	wide.value = desktop.matches
+}
+const fragment = shallowRef(location.hash.slice(1))
+const followHash = () => {
+	fragment.value = location.hash.slice(1)
 }
 
+const layout = useTemplateRef('layout')
+let observer: ResizeObserver | undefined
+let frame = 0
+let targets: HTMLElement[] = []
+const trackSection = () => {
+	if (frame) return
+	frame = requestAnimationFrame(() => {
+		frame = 0
+		// A visible footer shortens the rails. Otherwise the sticky lists slide under the header.
+		if (wide.value && layout.value) {
+			const below = Math.max(0, window.innerHeight - layout.value.getBoundingClientRect().bottom)
+			layout.value.style.setProperty('--rail-bottom', `${below}px`)
+		}
+		const top = (document.querySelector('.doc-header')?.getBoundingClientRect().bottom ?? 0) + 17
+		fragment.value =
+			targets.findLast((heading) => heading.getBoundingClientRect().top <= top)?.id ?? ''
+	})
+}
 onMounted(() => {
-	wide.addEventListener('change', follow)
-	// The page is rendered after the browser read the address, so the jump to a heading is ours.
-	if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+	targets = props.doc.headings.flatMap(({ id }) => document.getElementById(id) ?? [])
+	observer = new ResizeObserver(trackSection)
+	if (layout.value) observer.observe(layout.value)
+	window.addEventListener('resize', trackSection)
+	window.addEventListener('scroll', trackSection, { passive: true })
+	desktop.addEventListener('change', resize)
+	window.addEventListener('hashchange', followHash)
+	document.title = `${props.doc.title} · ui-sdk-table`
+	// The browser looked for the fragment before the Markdown was mounted.
+	if (fragment.value) document.getElementById(fragment.value)?.scrollIntoView()
 })
-onBeforeUnmount(() => wide.removeEventListener('change', follow))
+onBeforeUnmount(() => {
+	observer?.disconnect()
+	cancelAnimationFrame(frame)
+	window.removeEventListener('resize', trackSection)
+	window.removeEventListener('scroll', trackSection)
+	desktop.removeEventListener('change', resize)
+	window.removeEventListener('hashchange', followHash)
+})
 </script>
 
 <template>
-	<div class="docs">
-		<Collapsible v-model:open="open" class="sidebar">
-			<CollapsibleTrigger class="menu-button">Menu</CollapsibleTrigger>
-			<CollapsiblePanel>
-				<nav aria-label="Docs">
-					<div v-for="(group, index) in menu" :key="group.title" class="group">
-						<p :id="`group-${index}`" class="group-title">{{ group.title }}</p>
-						<ul :aria-labelledby="`group-${index}`">
-							<li v-for="page in group.pages" :key="page.id">
-								<a
-									:href="`?page=${page.id}`"
-									:aria-current="page.id === doc.id ? 'page' : undefined"
-								>
-									{{ page.title }}
-								</a>
-							</li>
-						</ul>
-					</div>
+	<DocHeader :doc="doc" :desktop="wide" />
+	<div ref="layout" class="docs">
+		<div v-if="wide" class="sidebar-frame">
+			<DocPageList class="sidebar" :current="doc.id" :headings="sections" :active="fragment" />
+		</div>
+		<div class="doc">
+			<main id="doc-content" tabindex="-1">
+				<article :aria-label="doc.title">
+					<nav v-if="previous || next" class="title-pager" aria-label="Adjacent pages">
+						<a
+							v-if="previous"
+							:href="`?page=${previous.id}`"
+							:aria-label="`Previous: ${previous.title}`"
+							rel="prev"
+							><DocIcon name="back"
+						/></a>
+						<a v-if="next" :href="`?page=${next.id}`" :aria-label="`Next: ${next.title}`" rel="next"
+							><DocIcon name="next"
+						/></a>
+					</nav>
+					<template v-for="(segment, index) in doc.segments" :key="index">
+						<template v-if="'html' in segment">
+							<DocProse
+								v-if="!segment.framework || segment.framework === setupFramework"
+								:html="segment.html"
+							/>
+						</template>
+						<DocExample v-else :example="segment.example" />
+					</template>
+					<DocReferenceSource v-if="doc.id === 'reference-implementation'" />
+				</article>
+				<nav class="pager" aria-label="Previous and next">
+					<a v-if="previous" class="previous" :href="`?page=${previous.id}`" rel="prev">
+						<span class="pager-hint">Previous</span>{{ previous.title }}
+					</a>
+					<a v-if="next" class="next" :href="`?page=${next.id}`" rel="next">
+						<span class="pager-hint">Next</span>{{ next.title }}
+					</a>
 				</nav>
-			</CollapsiblePanel>
-		</Collapsible>
-
-		<main class="doc">
-			<template v-for="(segment, index) in doc.segments" :key="index">
-				<!-- The HTML comes from the Markdown of the docs at build time; it holds no input of a reader. -->
-				<!-- eslint-disable-next-line vue/no-v-html -->
-				<div v-if="'html' in segment" class="prose" v-html="segment.html" />
-				<DocExample v-else :example="segment.example" />
-			</template>
-
-			<nav class="pager" aria-label="Previous and next">
-				<a v-if="previous" class="previous" :href="`?page=${previous.id}`" rel="prev">
-					<span class="pager-hint">Previous</span>
-					{{ previous.title }}
-				</a>
-				<a v-if="next" class="next" :href="`?page=${next.id}`" rel="next">
-					<span class="pager-hint">Next</span>
-					{{ next.title }}
-				</a>
-			</nav>
-		</main>
-
-		<aside class="toc" aria-labelledby="toc-title">
-			<p id="toc-title" class="toc-title">On this page</p>
-			<ul>
-				<li v-for="heading in doc.headings" :key="heading.id" :data-level="heading.level">
-					<a :href="`#${heading.id}`">{{ heading.text }}</a>
-				</li>
-			</ul>
-			<a class="markdown" :href="`docs/${doc.id}.md`">Open as Markdown</a>
+			</main>
+		</div>
+		<aside class="toc-frame" aria-label="Page resources">
+			<DocOutline class="toc" :doc="doc" :fragment="fragment" />
 		</aside>
 	</div>
+	<DocFooter />
 </template>

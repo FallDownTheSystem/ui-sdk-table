@@ -1,26 +1,179 @@
 // @vitest-environment node
 // The docs are files on disk, so the test reads them in node.
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vite-plus/test'
-import { PACKAGE_DOCS, packageFiles } from './files.ts'
+import { commonReferences, frameworkChoices, markdownFilename } from '../../src/docs/nav.ts'
+import { docsFolder, installedDocs, packageFiles, pageMarkdown, siteFiles } from './files.ts'
 import { renderPage } from './html.ts'
 import { members, MEMBERS } from './reference.ts'
-import { readDocs, slug } from './source.ts'
+import { exampleNames, readDocs, readText, slug } from './source.ts'
+import { readExampleVariants } from './variants.ts'
 
 const docs = readDocs()
 const files = packageFiles(docs)
+const installed = installedDocs(docs)
+const site = siteFiles(docs)
 
 describe('the docs of the package', () => {
-	test('the files in packages/vue/docs are what the pages and examples give', () => {
-		const folder = fileURLToPath(PACKAGE_DOCS)
-		const written = Object.fromEntries(
-			readdirSync(folder).map((file) => [file, readFileSync(`${folder}${file}`, 'utf8')]),
-		)
-		// Run `pnpm docs:write` when this fails.
-		expect(written, 'packages/vue/docs is stale: run pnpm docs:write').toEqual(
-			Object.fromEntries(files),
-		)
+	test('reads CRLF pages, examples and document headers as LF text', () => {
+		const root = mkdtempSync(join(tmpdir(), 'docs-crlf-'))
+		try {
+			mkdirSync(join(root, 'pages'))
+			mkdirSync(join(root, 'examples'))
+			const page = '# Title\n\nDescription.\n\n<Example name="demo" caption="Try it." />\n'
+			for (const { id } of docs.pages) {
+				writeFileSync(join(root, 'pages', `${id}.md`), page.replaceAll('\n', '\r\n'))
+			}
+			writeFileSync(join(root, 'examples/demo.vue'), '<template>\r\n</template>\r\n')
+			for (const file of ['llms.md', 'readme.md']) writeFileSync(join(root, file), 'a\r\nb\r\n')
+			const result = readDocs(root)
+			expect(result.pages[0]).toMatchObject({
+				title: 'Title',
+				description: 'Description.',
+				source: page,
+				examples: [{ code: '<template>\n</template>' }],
+			})
+			expect([result.llms, result.readme]).toEqual(['a\nb', 'a\nb'])
+		} finally {
+			rmSync(root, { recursive: true, force: true })
+		}
+	})
+
+	for (const [adapter, expected] of installed) {
+		test(`${adapter} ships a current, self-contained agent guide`, () => {
+			const folder = docsFolder(adapter)
+			const manifest: { files: string[] } = JSON.parse(readText(new URL('../package.json', folder)))
+			expect(manifest.files).toContain('docs')
+			const written = new Map(
+				readdirSync(folder).map((file) => [file, readText(new URL(file, folder))]),
+			)
+			const names = new Set([...written.keys(), ...expected.keys()])
+			const stale = [...names].filter((name) => written.get(name) !== expected.get(name))
+			expect(stale, `packages/${adapter}/docs is stale: run pnpm docs:write`).toEqual([])
+			const guide = adapter === 'web' ? 'web-components' : adapter
+			expect(written.get('llms.txt')).toContain(`](./${guide}.md)`)
+			expect(written.get('llms.txt')).toContain('](./examples.md)')
+		})
+
+		test(`${adapter} links its native API and shared types offline`, () => {
+			const guide = adapter === 'web' ? 'web-components' : adapter
+			const api = `api-${guide}.md`
+			const index = expected.get('llms.txt') ?? ''
+			expect(index).toContain(`](./${api})`)
+			expect(expected.get(`${guide}.md`)).toContain(`](./${api})`)
+			expect(expected.get(api)).toContain(`ui-sdk-table-${adapter}`)
+			for (const reference of commonReferences) {
+				expect(expected.has(`${reference}.md`)).toBe(true)
+				expect(index).toContain(`](./${reference}.md)`)
+			}
+		})
+
+		test(`${adapter} indexes every example and ships its native source`, () => {
+			expect(brokenLinks(expected, markdownHeadings(expected))).toEqual([])
+			const framework = adapter === 'web' ? 'web-components' : adapter
+			const index = expected.get('examples.md') ?? ''
+			for (const name of exampleNames()) {
+				const [topic, label] = name.split('/')
+				const inGuide = expected.has(`${topic}.md`)
+				const filename = inGuide ? `${topic}.md` : `examples-${topic}.md`
+				const anchor = inGuide ? '' : `#${label}`
+				expect(index).toContain(`[${name}](./${filename}${anchor})`)
+				const source = expected.get(filename) ?? ''
+				const variant =
+					framework === 'vue'
+						? {
+								lang: 'vue',
+								file: `${label}.vue`,
+								code: readText(
+									new URL(`../../src/docs/examples/${name}.vue`, import.meta.url),
+								).trim(),
+							}
+						: readExampleVariants(name).find((v) => v.framework === framework)
+				if (!variant) throw new Error(`Missing ${framework} example: ${name}`)
+				expect(source).toContain(
+					`\`\`\`${variant.lang} title="${variant.file}"\n${variant.code}\n\`\`\``,
+				)
+			}
+		})
+	}
+
+	test('Open as Markdown and installed architecture guides include only the native example', () => {
+		const guide = 'table-components'
+		const page = docs.pages.find((page) => page.id === guide)
+		if (!page) throw new Error(`No ${guide} page`)
+		for (const { id, adapter } of frameworkChoices) {
+			const local = installed.get(adapter)
+			expect(local?.get('llms.txt')).toContain(`](./${guide}.md)`)
+			for (const markdown of [local?.get(`${guide}.md`), site.get(markdownFilename(page, id))]) {
+				expect(markdown).toContain(`ui-sdk-table-${adapter}`)
+				expect(markdown?.match(/^```\w+ title="parts\./gm)).toHaveLength(1)
+				expect(markdown).not.toContain('<!-- framework:')
+				expect(markdown?.includes('title="parts.vue"')).toBe(id === 'vue')
+			}
+		}
+	})
+
+	const referencePages = docs.pages.filter(({ source }) => source.includes('<AdapterReference />'))
+	test('shared guides use an adapter reference instead of a hard-coded Vue footer', () => {
+		expect(referencePages.length).toBeGreaterThanOrEqual(17)
+		expect(referencePages.map(({ id }) => id)).toContain('excel-formulas')
+		expect(
+			docs.pages.filter(({ source }) => source.includes('For Vue props, events and slots,')),
+		).toEqual([])
+		expect(brokenLinks(site, markdownHeadings(site))).toEqual([])
+	})
+	for (const page of referencePages) {
+		test(`${page.id}: Names and Open as Markdown follow each framework`, async () => {
+			const { segments } = await renderPage(page)
+			for (const { id, adapter, name } of frameworkChoices) {
+				const footer = segments
+					.filter((s) => 'html' in s && s.framework === id)
+					.map((s) => ('html' in s ? s.html : ''))
+					.join('')
+				expect(footer).toContain(`href="?page=api-${id}">${name} API reference</a>`)
+				for (const text of [
+					site.get(markdownFilename(page, id)),
+					installed.get(adapter)?.get(`${page.id}.md`),
+				]) {
+					expect(text).toContain(`[${name} API reference](./api-${id}.md)`)
+					expect(text).not.toContain('<AdapterReference')
+					for (const example of page.examples) {
+						const native =
+							id === 'vue'
+								? example
+								: readExampleVariants(example.name).find((v) => v.framework === id)
+						if (!native) throw new Error(`No ${name} example: ${example.name}`)
+						expect(text).toContain(`title="${native.file}"\n${native.code}\n\`\`\``)
+					}
+				}
+			}
+		})
+	}
+
+	test('Markdown omits prose for other frameworks without dropping shared paragraphs', () => {
+		const page = {
+			id: 'test',
+			frameworkMarkdown: true,
+			title: '',
+			description: '',
+			group: '',
+			examples: [],
+		}
+		const source =
+			'Shared.\n\n<!-- framework:react -->\nReact only.\n<!-- /framework -->\n\n<!-- framework:vue -->\nVue only.\n<!-- /framework -->\n\nEnd.'
+		expect(pageMarkdown({ ...page, source })).toBe('Shared.\n\nVue only.\n\nEnd.\n')
+		expect(pageMarkdown({ ...page, source }, 'react')).toBe('Shared.\n\nReact only.\n\nEnd.\n')
+	})
+
+	test('installation uses the default release of each framework package', () => {
+		const install = files.get('installation.md') ?? ''
+		for (const framework of ['react', 'vue', 'svelte', 'solid', 'web']) {
+			expect(install).toContain(`\`ui-sdk-table-${framework}\``)
+		}
+		expect(files.get('introduction.md')).not.toMatch(/pinned to|from GitHub/i)
 	})
 
 	test('a page shows the code of each example inline, with its file name and caption', () => {
@@ -51,17 +204,17 @@ function brokenLinks(texts: Map<string, string>, headings: Map<string, Set<strin
 	return broken
 }
 
-describe('the links of the docs', () => {
-	const headings = new Map(
-		docs.pages.map((page) => [
-			page.id,
-			new Set(
-				[...page.source.matchAll(/^#{2,6} (.+)$/gm)].map(([, text = '']) =>
-					slug(text.replaceAll('`', '')),
-				),
-			),
+function markdownHeadings(texts: Map<string, string>) {
+	return new Map(
+		[...texts].map(([filename, markdown]) => [
+			filename.replace(/\.md$/, ''),
+			new Set([...markdown.matchAll(/^#{2,6} (.+)$/gm)].map(([, text = '']) => slug(text))),
 		]),
 	)
+}
+
+describe('the links of the docs', () => {
+	const headings = markdownHeadings(files)
 
 	test('every link between pages goes to a page and a heading that exist', () => {
 		expect(brokenLinks(files, headings)).toEqual([])
@@ -101,14 +254,12 @@ describe('the examples', () => {
 })
 
 describe('the reference', () => {
-	const named = docs.pages.flatMap((page) =>
-		[
-			...readFileSync(
-				fileURLToPath(new URL(`../../src/docs/pages/${page.id}.md`, import.meta.url)),
-				'utf8',
-			).matchAll(MEMBERS),
-		].map(([, name = '']) => name),
-	)
+	const pages = new URL('../../src/docs/pages/', import.meta.url)
+	const named = readdirSync(pages)
+		.filter((file) => file.endsWith('.md'))
+		.flatMap((file) =>
+			[...readText(new URL(file, pages)).matchAll(MEMBERS)].map(([, name = '']) => name),
+		)
 
 	test('names every prop, event, slot, method, view field and column key', () => {
 		for (const type of [
@@ -144,22 +295,24 @@ describe('the skill', () => {
 	const folder = fileURLToPath(new URL('../../../../skills/ui-sdk-table/', import.meta.url))
 	const texts = new Map(
 		['SKILL.md', ...readdirSync(`${folder}references`).map((file) => `references/${file}`)].map(
-			(file) => [file, readFileSync(`${folder}${file}`, 'utf8')],
+			(file) => [file, readText(join(folder, file))],
 		),
 	)
-	const headings = new Map(
-		docs.pages.map((page) => [
-			page.id,
-			new Set(
-				[...page.source.matchAll(/^#{2,6} (.+)$/gm)].map(([, text = '']) =>
-					slug(text.replaceAll('`', '')),
-				),
-			),
-		]),
-	)
+	const headings = markdownHeadings(installed.get('vue') ?? new Map())
 
 	test('has the name of its folder', () => {
 		expect(texts.get('SKILL.md')).toMatch(/^---\nname: ui-sdk-table\ndescription: .+\n---\n/)
+	})
+
+	test('routes each framework to a shipped adapter with an opt-in reference entry', () => {
+		const skill = texts.get('SKILL.md') ?? ''
+		for (const adapter of ['react', 'vue', 'svelte', 'solid', 'web']) {
+			const manifest: { name: string; exports: Record<string, unknown> } = JSON.parse(
+				readText(new URL('../package.json', docsFolder(adapter))),
+			)
+			expect(skill).toContain(`\`${manifest.name}\``)
+			expect(manifest.exports).toHaveProperty(['./reference'])
+		}
 	})
 
 	test('every page of the docs that it names exists, with its heading', () => {

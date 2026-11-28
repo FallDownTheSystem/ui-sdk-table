@@ -54,7 +54,7 @@ function addSeat() {
 
 <template>
 	<div>
-		<Button @click="addSeat">One seat more in each room</Button>
+		<Button @click="addSeat">Add a seat</Button>
 		<Button :disabled="!view?.canUndo" @click="controller.undo()">Undo</Button>
 		<Button :disabled="!view?.canRedo" @click="controller.redo()">Redo</Button>
 	</div>
@@ -71,15 +71,15 @@ function addSeat() {
 </template>
 ```
 
-Press One seat more in each room, then Undo three times: each room goes back, and the line says that each report came with the reason undo. Redo puts a seat back.
+Press Add a seat to give each room one more seat. Press Undo three times to restore the original counts, then Redo to repeat the first change.
 
 ## Turn it on
 
-`history` on the table, or `sheet`. `:history="{ limit: 100, maxCells: 100000 }"` are the defaults.
+`history` on the table, or `sheet`. The default limits are `{ limit: 100, maxCells: 100000 }`; pass an object as `history` to change them.
 
 ## How an undo reaches the owner
 
-- An undo is a report through `@cell-edit` with the reason `undo` (a redo: `redo`), with the old values as `value`. An owner that puts edits into its rows with `applyEdits` needs no code for undo.
+- An undo is a report to the cell edit listener with the reason `undo` (a redo: `redo`), with the old values as `value`. An owner that puts edits into its rows with `applyEdits` needs no code for undo.
 - `details.cancel()` refuses an undo as it refuses an edit, and the step stays. The table says so.
 - An undo runs no `parse` and no schema. It puts back what the data held.
 - A cell whose row or column left the table is skipped and counted in the announcement. A step with no cell left is dropped. Rows need stable ids.
@@ -95,7 +95,7 @@ Press One seat more in each room, then Undo three times: each room goes back, an
 
 ## Another document
 
-Call `controller.clearHistory()` when the rows become another document. With `manual-page`, another page, sort or filter empties the history.
+Call `controller.clearHistory()` when the rows become another document. With `manualPage`, another page, sort or filter empties the history.
 
 ## Read the steps
 
@@ -110,11 +110,13 @@ Call `controller.clearHistory()` when the rows become another document. With `ma
 
 The keys act on a cell only. In the editor and in a control inside a cell, Control+Z is the field's.
 
-See the [Sheet tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=sheet).
+See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=sheet).
 
 ## Names
 
 - `undo` and `redo` throw with the reason: no history, nothing to undo, a refused report, a check that runs.
 - **Types:** `TableStepReason`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).

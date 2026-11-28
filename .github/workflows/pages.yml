@@ -26,9 +26,14 @@ jobs:
 
       - run: vp install
 
-      # The site is served from /ui-sdk-table/, so the assets need that base.
-      - run: vp build --base /ui-sdk-table/
+      # Relative asset URLs work under the repository path and at a custom domain root.
+      - run: vp build --base ./
         working-directory: apps/docs
+
+      - name: Include the standalone Web Components module
+        run: |
+          pnpm --filter ui-sdk-table-web build
+          cp packages/web/dist/table{,-reference}.js packages/web/dist/table{,-reference}-licenses.md apps/docs/dist/
 
       - uses: actions/upload-pages-artifact@v5
         with:

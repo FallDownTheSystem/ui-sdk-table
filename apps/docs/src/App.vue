@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
-import DocsShell from './docs/DocsShell.vue'
+import { defineAsyncComponent, type Component } from 'vue'
 import type { DocView } from 'virtual:docs'
+import DocBrand from './docs/DocBrand.vue'
 import { currentPage, pages } from './page'
 
 defineProps<{
@@ -11,15 +11,16 @@ defineProps<{
 	doc?: DocView
 }>()
 
+// Loading the docs shell on test pages would also apply its navigation stylesheet there.
+const DocsShell = defineAsyncComponent(() => import('./docs/DocsShell.vue'))
 const kind = pages[currentPage]?.kind
 const REPOSITORY = 'https://github.com/FallDownTheSystem/ui-sdk-table'
 </script>
 
 <template>
-	<!-- The bar is the same on every page. The stylesheet of the page gives it its looks. -->
-	<nav class="pages" aria-label="Site">
-		<a class="brand" href="./">ui-sdk-table</a>
-		<a href="./" :aria-current="kind === 'doc' ? 'page' : undefined">Docs</a>
+	<nav v-if="!doc && kind !== 'landing'" class="pages" aria-label="Site">
+		<DocBrand />
+		<a href="?page=introduction">Docs</a>
 		<a href="?page=sink" :aria-current="kind === 'sink' ? 'page' : undefined">Sink</a>
 		<a class="repository" :href="REPOSITORY">GitHub</a>
 	</nav>

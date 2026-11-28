@@ -2,9 +2,12 @@
 
 The headless table for Vue: `Table`, its parts, slots, a `v-model` for each state, and `createTableController`. It renders a real `<table>` without any looks. A styled table is the work of the consumer, and is built on it.
 
+`ui-sdk-table-vue/reference` exports the complete `Table` layout. It uses the same parts and controller as a custom layout. The main `ui-sdk-table-vue` entry still exports the same component.
+
 ```vue
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table } from 'ui-sdk-table-vue/reference'
+import type { ColumnDef } from 'ui-sdk-table-vue'
 
 type Person = { id: string; name: string; team: string }
 const columns: ColumnDef<Person>[] = [
@@ -20,4 +23,4 @@ const columns: ColumnDef<Person>[] = [
 
 ## Docs
 
-The docs are at https://falldownthesystem.github.io/ui-sdk-table/. The same pages ship in this package as Markdown in `docs`: start with `docs/llms.txt`, and `docs/README.md` lists every page.
+The docs are at https://ui-sdk-table.fdts.dev/. The same pages ship in this package as Markdown in `docs`: start with `docs/llms.txt`, and `docs/README.md` lists every page.

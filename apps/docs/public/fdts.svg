@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+	<title>FDTS</title>
+	<!-- Each unit is one pixel at 16 pixels, so each edge of the letter is on a pixel edge. -->
+	<rect width="16" height="16" rx="3" fill="#1a1613" shape-rendering="geometricPrecision" />
+	<path fill="#f6f3ee" d="M4 3h8v2H6v2h4v2H6v2H4z" />
+	<path fill="#f58a4b" d="M4 11h1v1H4zM5 12h1v1H5zM4 13h1v1H4z" />
+</svg>

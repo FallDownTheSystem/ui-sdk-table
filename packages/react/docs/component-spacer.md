@@ -1,0 +1,31 @@
+# TableSpacer
+
+Reserve the height of rows that a windowed body has not mounted.
+
+## Composition
+
+Insert a spacer in the body wherever the row window leaves a gap. Keep the leading spacer in place even when its size is zero: it marks where the row list begins for scroll measurements.
+
+Import `TableSpacer` and its surrounding parts from `ui-sdk-table-react`. See the [React guide](./react.md) for the complete setup.
+
+```tsx
+<TableSpacer value="gap-0" size={gapHeight} />
+```
+
+## Inputs
+
+`value: string` identifies the gap. Use `gap-0` for the first one: the row-window behavior binds its origin to that key. `size: number` is the gap height in pixels, not a count of rows or a grid index.
+
+## Behavior and changes
+
+Use `--table-spacer-size` in your CSS to give the gap its measured height. A zero-height gap gets `data-empty`; every spacer is `aria-hidden="true"`. It is not a data row, a focus target or a source of selection events. `rowWindow` is off by default on the root.
+
+## Try it
+
+[Jump to row 5,000 in the row window](./rows.md#the-row-window).
+
+## API
+
+See the [table components overview](./table-components.md) for how the parts fit together. For all imports, types and signatures in your renderer:
+
+For props, callbacks and render functions, see the [React API reference](./api-react.md).

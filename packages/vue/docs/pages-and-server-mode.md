@@ -189,7 +189,7 @@ A manual stage keeps the state: the sort, the filter and the page are requests t
 
 - Without `rowCount`, a full page has a next page and a page that is not full is the last. An empty page after the first then sends the table one page back, so keep the rows of the page before, or set `loading`, while a page loads. `lastPage` needs the count.
 - A step to the page that the table is on reports no change, so a listener that loads rows does not load them twice.
-- `loading` tells assistive technology that rows are on their way (`aria-busy`), and the table keeps its rows. Without rows, the `#loading` slot shows.
+- `loading` tells assistive technology that rows are on their way (`aria-busy`), and the table keeps its rows. Without rows, the reference table shows its `loading` content.
 - Every other feature works on the rows that the table has: an export, the totals and "select all" are of the page. Give `totals` for the totals of the server, and `facets` for the choices of every row of a filter control.
 - With `manualPage`, a change of the page, the sort or the filter empties the history of a sheet.
 
@@ -197,6 +197,8 @@ A manual stage keeps the state: the sort, the filter and the page are requests t
 
 - **Types:** `PageUnit`, `ColumnFacetsSource`, `TableTotalsSource`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 
-See the [Rows tiles](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=rows) and the [Server tiles](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=server) of the sink.
+For props, events and scoped slots, see the [Vue API reference](./api-vue.md).
+
+See the [Rows tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=rows) and the [Server tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=server) of the sink.

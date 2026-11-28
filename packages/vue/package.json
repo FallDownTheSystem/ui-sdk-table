@@ -9,7 +9,7 @@
 		"ui-sdk",
 		"vue"
 	],
-	"homepage": "https://falldownthesystem.github.io/ui-sdk-table/",
+	"homepage": "https://ui-sdk-table.fdts.dev/",
 	"bugs": {
 		"url": "https://github.com/FallDownTheSystem/ui-sdk-table/issues"
 	},
@@ -30,6 +30,7 @@
 	"sideEffects": false,
 	"exports": {
 		".": "./src/index.ts",
+		"./reference": "./src/reference.ts",
 		"./export": "./src/export.ts",
 		"./formulas": "./src/formulas.ts"
 	},
@@ -37,7 +38,7 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vp pack src/index.ts src/export.ts src/formulas.ts --platform neutral"
+		"build": "vp pack src/index.ts src/reference.ts src/export.ts src/formulas.ts --platform neutral"
 	},
 	"dependencies": {
 		"ui-sdk-table-core": "workspace:*"

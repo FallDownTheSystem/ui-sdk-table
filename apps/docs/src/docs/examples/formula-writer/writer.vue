@@ -4,6 +4,7 @@ import {
 	createTableController,
 	rowNumberColumn,
 	Table,
+	useTableView,
 	type CellAttrsContext,
 	type CellEdit,
 	type CellFormulas,
@@ -17,7 +18,7 @@ import {
 	insertReference,
 	useFormulaBar,
 } from 'ui-sdk-table-vue/formulas'
-import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
+import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }
 
@@ -61,8 +62,16 @@ const said = shallowRef('')
 const text = computed(() => bar.text.value)
 const help = computed(() => formulaHelp(text.value, caret.value.end, { locale: 'en-US' }))
 const formula = computed(() => text.value.startsWith('='))
-// The pick mode is on where a reference fits at the caret, and after a pick until the person types.
-const picking = computed(() => formula.value && (help.value.reference || picked.value !== null))
+const editing = shallowRef(false)
+const picking = computed(
+	() =>
+		editing.value &&
+		formula.value &&
+		caret.value.start > 0 &&
+		(help.value.reference || picked.value !== null),
+)
+const view = useTableView(controller)
+watch(() => view.value?.formula?.address, cancel)
 
 // The functions whose name starts with the word at the caret.
 const word = computed(() => {
@@ -76,13 +85,18 @@ const suggestions = computed(() => {
 
 function readCaret() {
 	const el = field.value
-	if (el) caret.value = { start: el.selectionStart ?? 0, end: el.selectionEnd ?? 0 }
+	if (!el) return
+	const start = el.selectionStart ?? 0
+	const end = el.selectionEnd ?? 0
+	if (start !== end || picked.value?.end !== end) picked.value = null
+	caret.value = { start, end }
 }
 function place(start: number, end = start) {
 	caret.value = { start, end }
 	void nextTick(() => field.value?.setSelectionRange(start, end))
 }
 function typed(event: Event) {
+	editing.value = field.value === document.activeElement
 	picked.value = null
 	said.value = ''
 	bar.input((event.target as HTMLInputElement).value)
@@ -92,6 +106,8 @@ function choose(name: string) {
 	const token = word.value
 	if (!token) return
 	const next = insertReference(text.value, token, `${name}(`)
+	field.value?.focus()
+	editing.value = true
 	bar.input(next.text)
 	picked.value = null
 	place(next.end)
@@ -117,9 +133,17 @@ function arrow(event: KeyboardEvent) {
 		start: picked.value === null,
 	})
 }
-function commit() {
+function endPicking() {
+	editing.value = false
 	picked.value = null
 	said.value = ''
+}
+function cancel() {
+	endPicking()
+	bar.cancel()
+}
+function commit() {
+	endPicking()
 	// After the field, focus goes back to the active cell.
 	if (bar.commit()) frame.value?.querySelector<HTMLElement>('[data-active]')?.focus()
 }
@@ -162,7 +186,8 @@ const cellAttrs = computed(() => {
 			@keyup="readCaret"
 			@click="readCaret"
 			@keydown="arrow"
-			@keydown.escape.prevent="bar.cancel()"
+			@blur="endPicking"
+			@keydown.escape.prevent="cancel"
 		/>
 		<p v-if="help.call?.info" data-testid="hint">
 			{{ help.call.name }}(<template v-for="(arg, index) in help.call.info.arguments" :key="index"

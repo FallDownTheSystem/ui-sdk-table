@@ -218,7 +218,7 @@ test('attributes of the caller cannot take the place of what the table sets itse
 					key: 'same',
 					role: 'presentation',
 					tabindex: '0',
-					'aria-selected': 'true',
+					'aria-Selected': 'true',
 					'aria-rowindex': '99',
 					'data-selected': '',
 					'data-slot': 'mine',

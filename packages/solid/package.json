@@ -1,0 +1,48 @@
+{
+	"name": "ui-sdk-table-solid",
+	"version": "0.2.6",
+	"description": "Headless Solid table parts for ui-sdk-table.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/FallDownTheSystem/ui-sdk-table.git",
+		"directory": "packages/solid"
+	},
+	"files": [
+		"docs",
+		"src",
+		"!src/**/*.test.*"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": "./src/index.ts",
+		"./reference": "./src/reference.ts"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "vp pack src/index.ts src/reference.ts --platform neutral"
+	},
+	"dependencies": {
+		"ui-sdk-table-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@solidjs/compiler": "catalog:",
+		"@solidjs/vite-plugin": "catalog:",
+		"@solidjs/web": "catalog:",
+		"@ui-sdk/core": "catalog:",
+		"@ui-sdk/solid": "catalog:",
+		"jsdom": "catalog:",
+		"solid-js": "catalog:",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
+	},
+	"peerDependencies": {
+		"@solidjs/web": "^2.0.0",
+		"@ui-sdk/core": "0.1.0-beta.13",
+		"@ui-sdk/solid": "0.1.0-beta.13",
+		"solid-js": "^2.0.0"
+	}
+}

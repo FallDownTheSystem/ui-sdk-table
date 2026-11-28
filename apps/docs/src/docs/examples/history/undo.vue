@@ -47,7 +47,7 @@ function addSeat() {
 
 <template>
 	<div>
-		<Button @click="addSeat">One seat more in each room</Button>
+		<Button @click="addSeat">Add a seat</Button>
 		<Button :disabled="!view?.canUndo" @click="controller.undo()">Undo</Button>
 		<Button :disabled="!view?.canRedo" @click="controller.redo()">Redo</Button>
 	</div>

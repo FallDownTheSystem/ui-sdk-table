@@ -21,7 +21,9 @@ const columns: ColumnDef<Product>[] = [
 		formatOptions: euro,
 		aggregate: 'mean',
 		schema: check((value) =>
-			typeof value === 'number' && value >= 0 ? undefined : 'A price is a number, zero or more.',
+			typeof value === 'number' && Number.isFinite(value) && value >= 0
+				? undefined
+				: 'A price is a number, zero or more.',
 		),
 	},
 	{
@@ -39,6 +41,48 @@ const columns: ColumnDef<Product>[] = [
 const rows = shallowRef(products.slice(0, 3))
 const last = shallowRef('Nothing edited yet')
 
+const drafts = new WeakMap<HTMLInputElement, string>()
+function pattern(target: EventTarget | null) {
+	if (!(target instanceof Element)) return
+	const id = target.closest('td')?.dataset.column
+	if (id === 'price') return /^\d*(?:\.\d*)?$/
+	if (id === 'stock') return /^\d*$/
+}
+function beforeInsert(event: InputEvent | ClipboardEvent) {
+	const input = event.target
+	const rule = pattern(input)
+	if (!(input instanceof HTMLInputElement) || !rule) return
+	const text =
+		event instanceof ClipboardEvent ? event.clipboardData?.getData('text/plain') : event.data
+	if (text == null) return
+	const next =
+		input.value.slice(0, input.selectionStart ?? 0) +
+		text +
+		input.value.slice(input.selectionEnd ?? input.value.length)
+	if (!rule.test(next)) event.preventDefault()
+}
+function remember(event: Event) {
+	const input = event.target
+	const rule = pattern(input)
+	if (!(input instanceof HTMLInputElement) || !rule) return
+	if (rule.test(input.value)) drafts.set(input, input.value)
+	else input.value = drafts.get(input) ?? ''
+}
+function startEdit(event: KeyboardEvent) {
+	if (
+		!(event.target instanceof HTMLTableCellElement) ||
+		event.altKey ||
+		event.ctrlKey ||
+		event.metaKey ||
+		event.key.length !== 1 ||
+		event.key === ' '
+	)
+		return
+	if (pattern(event.target)?.test(event.key) === false) {
+		event.preventDefault()
+		event.stopPropagation()
+	}
+}
 function onCellEdit(edits: readonly CellEdit<Product>[], details: TableEditDetails) {
 	rows.value = applyEdits(rows.value, edits)
 	const [edit] = edits
@@ -48,7 +92,14 @@ function onCellEdit(edits: readonly CellEdit<Product>[], details: TableEditDetai
 </script>
 
 <template>
-	<div class="demo">
+	<div
+		class="demo"
+		@beforeinput.capture="beforeInsert"
+		@paste.capture="beforeInsert"
+		@input.capture="remember"
+		@focusin="remember"
+		@keydown.capture="startEdit"
+	>
 		<div class="scene">
 			<p class="scene-title">Price list</p>
 			<p class="scene-sub">Coffee and tea, by the bag</p>

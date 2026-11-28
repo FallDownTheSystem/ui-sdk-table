@@ -4,6 +4,7 @@ import {
 	createTableController,
 	rowNumberColumn,
 	Table,
+	useTableView,
 	type CellAttrsContext,
 	type CellEdit,
 	type CellPick,
@@ -16,7 +17,7 @@ import {
 	insertReference,
 	useFormulaBar,
 } from 'ui-sdk-table-vue/formulas'
-import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
+import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 
 type Line = { id: string; item: string; price: number; qty: number; total?: unknown }
 
@@ -39,13 +40,20 @@ const engine = createFormulaEngine()
 const controller = createTableController()
 const bar = useFormulaBar(controller)
 const field = useTemplateRef<HTMLInputElement>('field')
-const caret = shallowRef(0)
+const caret = shallowRef({ start: 0, end: 0 })
+const editing = shallowRef(false)
 // The reference of the last pick: the next step of a drag replaces it.
 const picked = shallowRef<{ start: number; end: number } | null>(null)
 
-const help = computed(() => formulaHelp(bar.text.value, caret.value, { locale: 'en-US' }))
+const view = useTableView(controller)
+watch(() => view.value?.formula?.address, cancel)
+const help = computed(() => formulaHelp(bar.text.value, caret.value.end, { locale: 'en-US' }))
 const picking = computed(
-	() => bar.text.value.startsWith('=') && (help.value.reference || picked.value !== null),
+	() =>
+		editing.value &&
+		caret.value.start > 0 &&
+		bar.text.value.startsWith('=') &&
+		(help.value.reference || picked.value !== null),
 )
 const word = computed(() => {
 	const token = help.value.token
@@ -56,30 +64,50 @@ const suggestions = computed(() => {
 	return typed ? FORMULA_FUNCTIONS.filter((info) => info.name.startsWith(typed)).slice(0, 4) : []
 })
 
+function endPicking() {
+	editing.value = false
+	picked.value = null
+}
+function cancel() {
+	endPicking()
+	bar.cancel()
+}
+function commit() {
+	endPicking()
+	bar.commit()
+}
+function readCaret() {
+	const el = field.value
+	if (!el) return
+	const start = el.selectionStart ?? 0
+	const end = el.selectionEnd ?? 0
+	if (start !== end || picked.value?.end !== end) picked.value = null
+	caret.value = { start, end }
+}
 function moveCaret(place: number) {
-	caret.value = place
+	caret.value = { start: place, end: place }
 	void nextTick(() => field.value?.setSelectionRange(place, place))
 }
 function typed(event: Event) {
 	const el = event.target as HTMLInputElement
+	editing.value = el === document.activeElement
 	picked.value = null
 	bar.input(el.value)
-	caret.value = el.selectionEnd ?? 0
+	readCaret()
 }
 function choose(name: string) {
 	if (!word.value) return
 	const next = insertReference(bar.text.value, word.value, `${name}(`)
+	field.value?.focus()
+	editing.value = true
+	picked.value = null
 	bar.input(next.text)
 	moveCaret(next.end)
 }
 function pick(cells: CellPick | null) {
 	const address = cells && controller.getRangeAddress(cells)
 	if (!address) return
-	const next = insertReference(
-		bar.text.value,
-		picked.value ?? { start: caret.value, end: caret.value },
-		address,
-	)
+	const next = insertReference(bar.text.value, picked.value ?? caret.value, address)
 	bar.input(next.text)
 	picked.value = next
 	moveCaret(next.end)
@@ -120,13 +148,7 @@ const cellAttrs = computed(() => {
 
 <template>
 	<div class="demo">
-		<form
-			class="formula-bar"
-			@submit.prevent="
-				picked = null;
-				bar.commit()
-			"
-		>
+		<form class="formula-bar" @submit.prevent="commit">
 			<output class="formula-address">{{ bar.address.value || '—' }}</output>
 			<input
 				ref="field"
@@ -139,9 +161,12 @@ const cellAttrs = computed(() => {
 				:value="bar.text.value"
 				:disabled="!bar.ready.value"
 				@input="typed"
-				@keyup="caret = ($event.target as HTMLInputElement).selectionEnd ?? 0"
+				@select="readCaret"
+				@keyup="readCaret"
+				@click="readCaret"
 				@keydown="arrow"
-				@keydown.escape.prevent="bar.cancel()"
+				@blur="endPicking"
+				@keydown.escape.prevent="cancel"
 			/>
 		</form>
 		<p class="demo-note formula-issue" role="status">

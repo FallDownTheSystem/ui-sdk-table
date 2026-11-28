@@ -1,0 +1,8 @@
+{
+	"extends": "../../packages/solid/tsconfig.json",
+	"include": ["src", "e2e", "*.config.ts"],
+	"compilerOptions": {
+		"types": ["vite/client"],
+		"tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.adapter-tests.tsbuildinfo"
+	}
+}

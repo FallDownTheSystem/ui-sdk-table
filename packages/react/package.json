@@ -1,0 +1,48 @@
+{
+	"name": "ui-sdk-table-react",
+	"version": "0.2.6",
+	"description": "Headless React table parts for ui-sdk-table.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/FallDownTheSystem/ui-sdk-table.git",
+		"directory": "packages/react"
+	},
+	"files": [
+		"docs",
+		"src",
+		"!src/**/*.test.*"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": "./src/index.ts",
+		"./reference": "./src/reference.ts"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "vp pack src/index.ts src/reference.ts --platform neutral"
+	},
+	"dependencies": {
+		"ui-sdk-table-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@ui-sdk/core": "catalog:",
+		"@ui-sdk/react": "catalog:",
+		"jsdom": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
+	},
+	"peerDependencies": {
+		"@ui-sdk/core": "0.1.0-beta.13",
+		"@ui-sdk/react": "0.1.0-beta.13",
+		"react": ">=19",
+		"react-dom": ">=19"
+	}
+}

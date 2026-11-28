@@ -1,0 +1,219 @@
+# Pages and server mode
+
+Show the rows a page at a time, and take the rows, the pages, the sort and the filters from a server.
+
+## Pages
+
+A `page` state of `{ page, pageSize }` shows one page of the rows. Without it, the table shows every row. The page counts from 1.
+
+```ts title="pages.ts"
+import { type ColumnDef } from 'ui-sdk-table-core'
+
+import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+
+type Invoice = { id: string; number: string; client: string; amount: number }
+
+const CLIENTS = ['Northway', 'Sola', 'Arc', 'Brightline', 'Kestrel']
+const invoices: Invoice[] = Array.from({ length: 23 }, (_, index) => ({
+	id: `i${index + 1}`,
+	number: `INV-${String(1001 + index)}`,
+	client: CLIENTS[index % CLIENTS.length] ?? '',
+	amount: 400 + ((index * 137) % 900),
+}))
+
+const columns: ColumnDef<Invoice>[] = [
+	{ id: 'number', header: 'Invoice' },
+	{ id: 'client', header: 'Client', sortable: true },
+	{ id: 'amount', header: 'Amount', sortable: true, format: 'integer' },
+]
+
+function button(label: string, action: () => void) {
+	const el = document.createElement('button')
+	el.type = 'button'
+	el.textContent = label
+	el.addEventListener('click', action)
+	return el
+}
+
+export default function mount(host: HTMLElement) {
+	defineReferenceTable()
+	const table = document.createElement('ui-reference-table') as ReferenceTableElement<Invoice>
+	table.setAttribute('aria-label', 'Invoices')
+	table.rows = invoices
+	table.columns = columns
+	table.page = { page: 1, pageSize: 5 }
+	table.addEventListener('pagechange', ({ detail }) => {
+		table.page = detail.value
+	})
+
+	host.append(table)
+	const nav = document.createElement('nav')
+	nav.setAttribute('aria-label', 'Pages of the invoices')
+	const previous = button('Previous', () => table.api?.previousPage())
+	const next = button('Next', () => table.api?.nextPage())
+	const links = Array.from({ length: table.api?.getView().pageCount ?? 1 }, (_, i) =>
+		button(String(i + 1), () => table.api?.setPage(i + 1)),
+	)
+	nav.append(previous, ...links, next)
+	host.append(nav)
+	const status = document.createElement('p')
+	status.setAttribute('role', 'status')
+	host.append(status)
+	const api = table.api
+	if (!api) return
+	function update() {
+		const view = table.api?.getView()
+		if (!view) return
+		previous.disabled = view.page <= 1
+		next.disabled = view.page >= view.pageCount
+		links.forEach((link, i) => {
+			if (i + 1 === view.page) link.setAttribute('aria-current', 'page')
+			else link.removeAttribute('aria-current')
+		})
+		status.textContent = `Page ${view.page} of ${view.pageCount}, ${view.rowCount} invoices`
+	}
+	update()
+	return api.subscribe(update)
+}
+```
+
+Press 3 or Next to go to another page. The line under the pages says where you are: page 3 of 5, 23 invoices.
+
+- The controls of the pages read the view: `page`, `pageCount`, `rowCount` and `pageSize`. The `Pagination` component of UI SDK draws them.
+- `setPage`, `nextPage`, `previousPage`, `firstPage` and `lastPage` move. `setPageSize(size)` starts again from the first page, and `setPageSize(null)` shows every row.
+- A new search starts on the first page.
+- What the pages count is `pageUnit` of the view: `rows`, `groups` (each group, with its rows on the page of the group), `parents` (each top-level row, with its child rows on its page) or `mixed`.
+
+## Rows from a server
+
+```ts title="server.ts"
+import { type ColumnDef, type PageState, type SortRule } from 'ui-sdk-table-core'
+
+import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+
+type Person = { id: string; name: string; score: number }
+
+// A server in this file: 40 people, sorted and cut into pages after a short wait.
+const PEOPLE: Person[] = Array.from({ length: 40 }, (_, index) => ({
+	id: `p${index + 1}`,
+	name: `Person ${index + 1}`,
+	score: (index * 37) % 100,
+}))
+
+function requestPeople(
+	sort: readonly SortRule[],
+	page: PageState,
+	receive: (rows: Person[], total: number) => void,
+) {
+	const [rule] = sort
+	const sorted = rule
+		? PEOPLE.toSorted((a, b) => {
+				const order = rule.id === 'score' ? a.score - b.score : a.name.localeCompare(b.name)
+				return rule.desc ? -order : order
+			})
+		: PEOPLE
+	const start = (page.page - 1) * page.pageSize
+	const timer = setTimeout(
+		() => receive(sorted.slice(start, start + page.pageSize), PEOPLE.length),
+		200,
+	)
+	return () => clearTimeout(timer)
+}
+
+const columns: ColumnDef<Person>[] = [
+	{ id: 'name', header: 'Name', sortable: true },
+	{ id: 'score', header: 'Score', sortable: true, format: 'integer' },
+]
+
+function button(label: string, action: () => void) {
+	const el = document.createElement('button')
+	el.type = 'button'
+	el.textContent = label
+	el.addEventListener('click', action)
+	return el
+}
+
+export default function mount(host: HTMLElement) {
+	defineReferenceTable()
+	const table = document.createElement('ui-reference-table') as ReferenceTableElement<Person>
+	table.setAttribute('aria-label', 'People from a server')
+	table.rows = []
+	table.columns = columns
+	table.manualSort = true
+	table.manualPage = true
+	table.sort = []
+	table.page = { page: 1, pageSize: 5 }
+	let cancel: (() => void) | undefined
+	function load() {
+		cancel?.()
+		table.loading = true
+		cancel = requestPeople(
+			table.sort ?? [],
+			table.page ?? { page: 1, pageSize: 5 },
+			(rows, total) => {
+				table.rows = rows
+				table.rowCount = total
+				table.loading = false
+			},
+		)
+	}
+	table.addEventListener('sortchange', ({ detail }) => {
+		table.sort = detail.value
+		load()
+	})
+	table.addEventListener('pagechange', ({ detail }) => {
+		table.page = detail.value
+		load()
+	})
+
+	host.append(table)
+	const previous = button('Previous', () => table.api?.previousPage())
+	const next = button('Next', () => table.api?.nextPage())
+	host.append(previous, next)
+	const status = document.createElement('p')
+	status.setAttribute('role', 'status')
+	host.append(status)
+	const api = table.api
+	if (!api) return
+	function update() {
+		const view = table.api?.getView()
+		if (!view) return
+		previous.disabled = view.page <= 1
+		next.disabled = view.lastPageKnown && view.page >= view.pageCount
+		status.textContent = view.loading ? 'Loading' : `Page ${view.page} of ${view.pageCount}`
+	}
+	update()
+	const stop = api.subscribe(update)
+	load()
+	return () => {
+		cancel?.()
+		stop()
+	}
+}
+```
+
+Press Score to sort, or Next for the next page. The table asks for nothing itself: the app watches the sort and the page, asks its server, and passes the rows that come back.
+
+Three options tell the table that a server did the work:
+
+- `manualSort`: the rows come in sort order. The table does not sort them. The `sort` state still changes, so the app knows what to ask for.
+- `manualFilter`: the rows come with the search and the filters applied. The table does not filter them.
+- `manualPage`: the rows are one page. The table shows them all, and the pages come from `rowCount`, the number of rows the server has after its filter.
+
+A manual stage keeps the state: the sort, the filter and the page are requests to the owner.
+
+- Without `rowCount`, a full page has a next page and a page that is not full is the last. An empty page after the first then sends the table one page back, so keep the rows of the page before, or set `loading`, while a page loads. `lastPage` needs the count.
+- A step to the page that the table is on reports no change, so a listener that loads rows does not load them twice.
+- `loading` tells assistive technology that rows are on their way (`aria-busy`), and the table keeps its rows. Without rows, the reference table shows its `loading` content.
+- Every other feature works on the rows that the table has: an export, the totals and "select all" are of the page. Give `totals` for the totals of the server, and `facets` for the choices of every row of a filter control.
+- With `manualPage`, a change of the page, the sort or the filter empties the history of a sheet.
+
+## Names
+
+- **Types:** `PageUnit`, `ColumnFacetsSource`, `TableTotalsSource`.
+
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
+
+For custom elements, properties and DOM events, see the [Web Components API reference](./api-web-components.md).
+
+See the [Rows tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=rows) and the [Server tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=server) of the sink.

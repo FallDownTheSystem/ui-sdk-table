@@ -53,22 +53,51 @@ const columns: ColumnDef<Entry>[] = [
 				aria-label="Files of a project"
 			>
 				<template #col-name="{ text, expandable, expanded, toggleExpanded }">
-					<span class="cell-name">
-						<Button
-							v-if="expandable"
-							class="twist"
-							:aria-expanded="expanded"
-							:aria-label="`Folder ${text}`"
-							@click="toggleExpanded"
-						>
-							<SinkIcon name="chevron" />
-						</Button>
-						<span v-else class="twist-gap" />
-						<SinkIcon :name="expandable ? 'folder' : 'file'" />
-						{{ text }}
-					</span>
+					<Button
+						v-if="expandable"
+						class="folder-cell"
+						:aria-expanded="expanded"
+						:aria-label="`Folder ${text}`"
+						@click="toggleExpanded"
+					>
+						<SinkIcon name="chevron" /><SinkIcon name="folder" />{{ text }}
+					</Button>
+					<span v-else class="cell-name"
+						><span class="twist-gap" /><SinkIcon name="file" />{{ text }}</span
+					>
 				</template>
 			</Table>
 		</div>
 	</div>
 </template>
+<style scoped>
+:deep(td:has(.folder-cell)) {
+	position: relative;
+}
+.demo .folder-cell {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+.folder-cell::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+.folder-cell .sink-icon {
+	display: block;
+	flex: none;
+}
+.folder-cell[aria-expanded='true'] > .sink-icon:first-child {
+	transform: rotate(90deg);
+}
+</style>

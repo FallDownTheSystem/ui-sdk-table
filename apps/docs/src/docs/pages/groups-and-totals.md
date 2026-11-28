@@ -10,8 +10,8 @@ A column with `aggregate` has a total: `sum`, `mean`, `min`, `max`, `count`, `un
 
 - The footer, the group rows, `controller.getTotals()` and the totals of an export read one function. A total counts the rows that pass the filters, on every page, with their child rows.
 - A pinned row that the filter refuses is in view and not in a total.
-- `#foot` and `#foot-{column id}` fill a footer cell. They get `column`, `value`, `text`, `totals` and `aggregate`.
-- With rows from a server, the table has one page of rows and its totals are of that page. Pass `:totals="{ table: { amount: 1234 }, groups: { 'group/team=Design': { amount: 800 } } }"` for the totals of the server.
+- In the [reference implementation](./cells-and-slots.md), `foot` and `foot-{column id}` fill a footer cell. They get `column`, `value`, `text`, `totals` and `aggregate`.
+- With rows from a server, the table has one page of rows and its totals are of that page. Set `totals` to `{ table: { amount: 1234 }, groups: { 'group/team=Design': { amount: 800 } } }` to display the server totals.
 
 ## Group rows
 
@@ -23,9 +23,9 @@ The id of a group is `group/<column id>=<value>`, such as `group/region=North`. 
 
 A group row has a label cell and, from the first column with an `aggregate` on, one cell for each column: the total of the group stands under its header and over the total of the footer. The label covers the columns before that. It ends where pinned columns end, so it sticks or scrolls as one cell.
 
-- `#group` fills the label cell. It gets `group`, `text`, `expanded`, `level`, `totals`, `totalTexts`, `toggleExpanded`, the `path` of the group (the groups above it and itself, each with `column`, `value` and `text`, for a label such as "Europe / Finland") and `covered`, the columns under the label. A total of a covered column has no cell of its own.
-- `#group-total-{column id}` and `#group-total` fill a cell under a column. They get `group`, `column`, `value`, `text`, `totals`, `aggregate`, `expanded`, `level` and `path`. A column without an `aggregate` has an empty cell, with an empty `text`.
-- `:group-totals="false"` gives one cell as wide as the table, as a table without any `aggregate` has.
+- `group` fills the label cell. It gets `group`, `text`, `expanded`, `level`, `totals`, `totalTexts`, `toggleExpanded`, the `path` of the group (the groups above it and itself, each with `column`, `value` and `text`, for a label such as "Europe / Finland") and `covered`, the columns under the label. A total of a covered column has no cell of its own.
+- `group-total-{column id}` and `group-total` fill a cell under a column. They get `group`, `column`, `value`, `text`, `totals`, `aggregate`, `expanded`, `level` and `path`. A column without an `aggregate` has an empty cell, with an empty `text`.
+- Setting `groupTotals` to `false` gives one cell as wide as the table, as a table without any `aggregate` has.
 - Hide the column of the groups with `columnVisibility`: the group rows say its values.
 
 ## Keys
@@ -48,6 +48,8 @@ A group row holds no values. Its cells are never part of a cell range, and a cop
 
 - **Types:** `AggregateName`, `AggregateFn`, `TableTotalsSource`.
 
-Every option, event, slot, controller method and view field of this page is in the reference: [Table](./reference-table.md), [Controller](./reference-controller.md) and [View](./reference-view.md).
+For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 
-See the [Group tiles of the sink](https://falldownthesystem.github.io/ui-sdk-table/?page=sink&only=group).
+<AdapterReference />
+
+See the [Group tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=group).

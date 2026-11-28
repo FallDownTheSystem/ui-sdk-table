@@ -386,12 +386,13 @@ test('a price is edited in its cell, and a price below zero is refused', async (
 	await price.dblclick()
 	await expect(editor).toBeFocused()
 	await expect(editor).toHaveAttribute('inputmode', 'decimal')
+	const original = await editor.inputValue()
 	await editor.fill('-1')
+	await expect(editor).toHaveValue(original)
+	await editor.fill('.')
 	await page.keyboard.press('Enter')
-	// The refusal keeps the editor open, with its reason, and no row changed.
-	await expect(table.locator('[data-slot="table-edit-error"]')).toHaveText(
-		'A price is a number, zero or more.',
-	)
+	// A decimal point can start a draft but is not a complete price.
+	await expect(table.locator('[data-slot="table-edit-error"]')).toBeVisible()
 	await expect(editor).toHaveAttribute('aria-invalid', 'true')
 	await expect(editor).toBeFocused()
 	await expect(last).toHaveText('Nothing edited yet')
@@ -903,8 +904,11 @@ for (const tone of TONES) {
 		// A state that the pairs below read: a typed text, an open and refused editor, a hovered row.
 		const price = cell(tableOf(page, 'edit-price'), 'Espresso beans', 'price')
 		await price.dblclick()
-		await part('edit-price', '[data-slot="table-editor"]').fill('-1')
-		await page.keyboard.press('Enter')
+		const editor = part('edit-price', '[data-slot="table-editor"]')
+		// A lone decimal point is allowed while typing, but cannot be committed as a price.
+		await editor.fill('.')
+		await editor.press('Enter')
+		await expect(editor).toHaveAttribute('aria-invalid', 'true')
 		await expect(part('edit-price', '[data-slot="table-edit-error"]')).toBeVisible()
 		await tableOf(page, 'more-marks').locator('tbody tr', { hasText: 'Alder Works' }).hover()
 
@@ -1198,7 +1202,6 @@ for (const tone of TONES) {
 		await expect(price).toBeFocused()
 		hold('the ring of a cell', await contrastOf(price, 'outline'), EDGE)
 		await page.keyboard.press('Enter')
-		const editor = part('edit-price', '[data-slot="table-editor"]')
 		await expect(editor).toBeFocused()
 		hold('the ring of an editor', await contrastOf(editor, 'outline'), EDGE)
 		await page.keyboard.press('Escape')

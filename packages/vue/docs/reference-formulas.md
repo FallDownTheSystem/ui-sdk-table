@@ -1,6 +1,6 @@
 # Formulas
 
-The types of the entry `ui-sdk-table-vue/formulas`.
+The shared types of `ui-sdk-table-core/formulas` and the separate Vue formula bar helper.
 
 See [Formulas](./sheet-formulas.md) for how they work together.
 
@@ -21,7 +21,7 @@ The value of `cellFormulas`.
 
 ## FormulaBar
 
-What `useFormulaBar(controller)` gives.
+Vue only: the result of `useFormulaBar(controller)` from `ui-sdk-table-vue/formulas`. The shared engine has no Vue dependency.
 
 - `address` (`ComputedRef<string>`): The address of the cell, such as `D7`, or `''` without an active cell.
 - `cell` (`ComputedRef<CellRef | null>`): The cell of the field by ids: the cell of the draft, else the active cell, or `null`. A formula writer reads the references of the text at it.

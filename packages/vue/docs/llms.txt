@@ -1,8 +1,10 @@
 # ui-sdk-table for Vue
 
-> ui-sdk-table-vue is a headless table for Vue, built on UI SDK. It renders a real `<table>` with the roles, the keyboard and the state of a grid, and no looks. A styled table is the work of the app.
+> UI SDK Table composes table behaviors into a shared primitive. Vue parts connect those behaviors to your markup. A person uses the keyboard or pointer; an agent operates the same table through its actions.
 
 This file is the context an agent needs to build a table with ui-sdk-table-vue: what the library is and the conventions every page shares, then the pages of "Get started", then every page with one line. Read the pages of the features you use. It is generated from the docs of the repository, for this commit.
+
+Start with `TableRoot` and the native Vue parts in [Vue](./vue.md). The full `Table` in `ui-sdk-table-vue/reference` is a [reference implementation](./reference-implementation.md), not the final table for your app. The slot names below describe that reference.
 
 ## Conventions
 
@@ -15,76 +17,88 @@ This file is the context an agent needs to build a table with ui-sdk-table-vue: 
 - An action that gets a wrong argument throws a message that lists the valid values.
 - The controls around a table, such as a search field, a select or a pagination, come from the design system of the app. UI SDK ships them as headless components too.
 
-The pages of the group "Reference" list every prop, event, slot, controller method, view field and column key with its type, from the types of the package.
+Use the [Vue API reference](./api-vue.md) for exports and native parts. Only the [Vue reference Table](./reference-table.md) has the complete Vue prop, event and slot list. All adapters share the [column types](./reference-columns.md), [controller methods](./reference-controller.md), [view and row types](./reference-view.md), [messages](./reference-messages.md), [formulas](./reference-formulas.md) and [export types](./reference-export.md).
 
 The UI SDK docs for Vue are at `node_modules/@ui-sdk/vue/docs/llms.txt`.
 
 ## Introduction
 
-A headless table for Vue: the logic of a data table, and no looks.
+Choose your framework, give your coding agent a setup prompt, and build your first table.
 
-`ui-sdk-table` renders a real `<table>` with the roles, the keyboard and the state of a grid. It gives sort, search, filters, groups with totals, pages, row selection, a row window for many rows, pinned and resized columns, cell editing, copy and paste, an export, and the rules of a data sheet. It gives no colours, no fonts and no toolbar.
+UI SDK Table combines row and column logic with [UI SDK’s behaviors](https://ui-sdk.dev/docs). **New to UI SDK?** Start with its guide to primitives and framework parts. Prefer to install by hand? Go to [Installation](./installation.md).
 
-Every cell is a slot. Every state has a `v-model`. A controller gives each action to code outside the table, and to an agent.
-
-### The layers
-
-A styled table stands on three layers. Each one builds on the one under it.
-
-- [UI SDK](https://ui-sdk.dev) gives the logic primitives: focus in a grid, a range of cells, resize, inline edit, popups. It also ships the controls around a table, such as a select, a slider or a pagination.
-- This library builds the headless table on them. It holds the state, the data for the controls (`getView`, `getFacets`, `getTotals`, `subscribe`), and the attributes and CSS variables that a style reads.
-- Your app builds the styled table on this library: the looks, the toolbar, the search field, the filter controls and the column menu of its own design system.
-
-A feature that only gives looks belongs to your app. The library has the logic that the looks need.
+> **Independent project.** UI SDK Table is not affiliated with Vercel or the original UI SDK project.
 
 ### Quick start
 
-Copy this prompt into your agent:
+Vue is selected on your first visit. Choose another framework in the header or below. The site remembers your choice in this browser. Switching frameworks updates the examples without leaving the guide. The homepage’s **Copy Prompt** button uses the same framework.
 
-```text prompt
-Set up ui-sdk-table in this Vue project. It needs Vue 3.5 or newer.
+```text prompt setup
+Set up UI SDK and the independent UI SDK Table extension in this project.
 
-1. Add ui-sdk-table-vue and ui-sdk-table-core from GitHub, pinned to one commit, as Installation in node_modules/ui-sdk-table-vue/docs/installation.md says. Add @ui-sdk/vue and @ui-sdk/core at the exact version that it names. If a release-age policy blocks the install, stop and ask me instead of changing it.
-2. Add a note to AGENTS.md, creating it if needed: before building a table, follow the ui-sdk skill and the ui-sdk-table skill if they are installed, and read node_modules/ui-sdk-table-vue/docs/llms.txt and node_modules/@ui-sdk/vue/docs/llms.txt.
-3. If you support skills, run: npx skills@latest add vercel-labs/ui --skill ui-sdk
-4. If you support skills, run: npx skills@latest add FallDownTheSystem/ui-sdk-table --skill ui-sdk-table
+Inspect the project first. Use its existing framework, package manager and lockfile. Install only the matching adapter pair:
+React: @ui-sdk/react and ui-sdk-table-react
+Vue: @ui-sdk/vue and ui-sdk-table-vue
+Svelte: @ui-sdk/svelte and ui-sdk-table-svelte
+Solid: @ui-sdk/solid and ui-sdk-table-solid
+Web Components with a bundler: @ui-sdk/web and ui-sdk-table-web
+
+Use the npm latest release of the table adapter. Read its published peerDependencies and those of its table core. Install @ui-sdk/core and the matching UI SDK adapter at the versions those peers require. Honor exact peer versions. Reuse compatible framework packages. If a release is missing or incompatible, stop and explain; do not force peer resolution or change release-age settings.
+
+For plain HTML without a bundler, do not add a framework or package manager. Load https://ui-sdk.dev/web.js and https://cdn.jsdelivr.net/npm/ui-sdk-table-web@latest/dist/table.js as modules, or serve the local table build’s dist/table.js next to the HTML. Check that both modules are available. The UI SDK module alone does not register the table. Read the Web Components guide for the plain HTML setup.
+
+Follow the ui-sdk and ui-sdk-table skills if installed. If the project uses npm packages, read the installed adapters’ docs/llms.txt files. Report which packages or browser modules you used.
 ```
 
-It installs the table and points your `AGENTS.md` at the docs that ship with the package. The skill of this library lives in `skills/ui-sdk-table` of the repository.
+Then ask your agent to build something small enough to verify:
+
+```text prompt
+Build a table of orders using the native table parts for my framework. Give it an accessible name, stable order IDs, and Customer, Status and Total columns. Let me sort by Total and select an order with the keyboard. Use the app’s existing styles. Check that sorting keeps the same order selected.
+```
+
+### How the table works
+
+Sorting changes row order. Selection tracks row IDs, so it stays with the same records after a sort. Grid focus follows the visible cells. A person can sort with a key or a click; an agent can request the same change through a named action. Both use the table’s rules and state.
+
+### The layers
+
+- UI SDK supplies interaction behaviors such as focus, range selection and inline editing, plus controls such as pagination.
+- UI SDK Table connects those behaviors to rows and columns. Its controller exposes views, facets, totals and subscriptions.
+- Your app composes the framework parts and styles them. The [reference implementation](./reference-implementation.md) is one complete composition, not a required design. The guides show how to use it in the selected framework.
 
 ### Set it up yourself
 
-- [Installation](./installation.md): Add the packages to your Vue app.
-- [First table](./first-table.md): Put a table on a page and give it looks.
+Use [Installation](./installation.md) for manual commands and peer dependencies. Follow the guide for [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md) or [Web Components](./web-components.md) for a first table written in that framework.
 
 ## Installation
 
-Add the packages to your Vue app.
+Choose the table package for your framework.
 
-Start with an app that uses Vue 3.5 or newer and a bundler that compiles TypeScript, such as Vite.
+Using a coding agent? [Copy the setup prompt](./introduction.md#quick-start) instead. To install by hand, choose your framework and package manager below. If behaviors and primitives are new to you, the [UI SDK docs](https://ui-sdk.dev/docs) explain how they fit together.
 
 ### Add the packages
 
-```bash
-pnpm add ui-sdk-table-vue @ui-sdk/core@0.1.0-beta.13 @ui-sdk/vue@0.1.0-beta.13
+Run the command for the framework your app uses. An unversioned package name installs the latest release by default. The adapter brings `ui-sdk-table-core` with it.
+
+```bash setup-install
+npm install ui-sdk-table-vue
 ```
 
-With another package manager, add the same three names.
+The React package is `ui-sdk-table-react`. Use `ui-sdk-table-vue`, `ui-sdk-table-svelte`, `ui-sdk-table-solid` or `ui-sdk-table-web` for the other frameworks. Then build your first table in [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md) or [Web Components](./web-components.md).
 
-`ui-sdk-table-vue` brings `ui-sdk-table-core` with it. The two packages always have the same version, so an update of one is an update of both.
+These commands target released packages. If you use docs from an unreleased branch, use the workspace packages until the matching release reaches npm.
+
+With npm, use `npm install` instead of `pnpm add`. For a plain HTML page without a bundler, see [Web Components](./web-components.md).
 
 ### Peer dependencies
 
-- `@ui-sdk/core` and `@ui-sdk/vue` at `0.1.0-beta.13`, the exact beta that the library is built on. Another version can break the table.
-- `vue` 3.5 or newer.
-
-The table uses the same copy of UI SDK as the controls of your app. Install UI SDK once, at the top of your app.
+The adapter and your app must share one compatible copy of UI SDK. npm and pnpm normally install missing peers automatically. If your project disables automatic peer installation, check the adapter’s `peerDependencies` and install the listed peers. Resolve any conflict before you continue.
 
 ### TypeScript source
 
-The packages ship TypeScript source: `exports` points at `src`, and there is no build. Your bundler compiles the files with the rest of your app. Your type check reads them with your own compiler options.
+The package entries expose TypeScript source. Use a bundler that compiles TypeScript, such as Vite. Follow your framework guide for its compiler setup.
 
-The source uses built-ins of ES2023, such as `toSorted`. A new Vue project has `lib` at ES2022, and its type check then fails inside the packages. Set `lib` to ES2023 or newer:
+The source uses ES2023 built-ins, such as `toSorted`. Set `lib` to ES2023 or newer:
 
 ```jsonc title="tsconfig.app.json"
 {
@@ -94,31 +108,32 @@ The source uses built-ins of ES2023, such as `toSorted`. A new Vue project has `
 }
 ```
 
-### Entries
+### Package entries
 
-- `ui-sdk-table-vue` holds `Table`, its parts, `createTableController` and the helpers.
-- `ui-sdk-table-vue/export` holds the CSV and Excel writers. Load it with `import()` where a person asks for a file, so a page without an export does not carry it.
-- `ui-sdk-table-vue/formulas` holds the formula engine, for a table with the `formulas` option.
+Use the adapter’s main entry to compose native parts. Its `/reference` entry provides an optional [complete composition](./reference-implementation.md). The [formula engine](./sheet-formulas.md) and [file writers](./export.md) are separate from the parts; import them only when you use them:
 
 ```ts
-const { toCsv } = await import('ui-sdk-table-vue/export')
+import { createFormulaEngine } from 'ui-sdk-table-core/formulas'
+
+// In the download handler:
+const { toCsv } = await import('ui-sdk-table-core/export')
 ```
 
-### A component with the same name
+### Vue entries
 
-The export is named `Table`. An app that registers a component of its own with that name, for example by its file name, imports this one under another name:
+See the [Vue guide](./vue.md) for Vue-specific imports.
+
+`ui-sdk-table-vue` exports the parts, `createTableController` and the Vue helpers. `ui-sdk-table-vue/formulas` also exports `useFormulaBar`; `ui-sdk-table-vue/export` re-exports the file writers. If your app already uses the name `Table`, alias the reference component:
 
 ```ts
-import { Table as HeadlessTable } from 'ui-sdk-table-vue'
+import { Table as ReferenceTable } from 'ui-sdk-table-vue/reference'
 ```
-
-Continue with [First table](./first-table.md) to put a table on a page.
 
 ## First table
 
 Put a table on a page and give it looks.
 
-If you haven't added the packages yet, start with [Installation](./installation.md).
+This example uses the complete [reference implementation](./reference-implementation.md). To compose your own table, start with the [native parts](./table-components.md). If you haven’t added the packages yet, start with [Installation](./installation.md).
 
 ### Put a table on a page
 
@@ -256,7 +271,7 @@ const columns: ColumnDef<Person>[] = [
 
 Press Score to turn the order, and Name to sort by name. The arrow comes from data-sorted. Hover a row, or reach a cell with Tab, to see the hover and the focus ring.
 
-`always-sorted` keeps one column in the sort: a press on it turns the order and never clears it.
+`alwaysSorted` keeps one column in the sort: a press on it turns the order and never clears it.
 
 The rules of a scoped style reach the elements of the table through `:deep()`, because the table renders them.
 
@@ -268,49 +283,89 @@ The rules of a scoped style reach the elements of the table through `:deep()`, b
 
 ### Get started
 
-- [Introduction](./introduction.md): A headless table for Vue: the logic of a data table, and no looks.
-- [Installation](./installation.md): Add the packages to your Vue app.
+- [Introduction](./introduction.md): Choose your framework, give your coding agent a setup prompt, and build your first table.
+- [Installation](./installation.md): Choose the table package for your framework.
 - [First table](./first-table.md): Put a table on a page and give it looks.
 
-### Using the table
+### Frameworks
 
-- [Columns](./column-definitions.md): Say what each column shows, how its value becomes text, and how a person can change its place and width.
+- [React](./react.md): Compose a native table in JSX and let the table primitive handle grid focus, selection and ARIA.
+- [Vue](./vue.md): Compose your app’s table from native Vue parts, with slots for its content and bindings for its state.
+- [Svelte](./svelte.md): Use Svelte snippets to render the table's sorted rows and bind the selected ids to your app.
+- [Solid](./solid.md): Render the table’s sorted row model with a keyed `For` and control selection with a Solid signal.
+- [Web Components](./web-components.md): Use the table primitive from plain HTML with custom elements, JavaScript properties and DOM events.
+
+### Components
+
+- [Table components](./table-components.md): Compose a table from native parts. Start with the root, add the header and body, then choose the interactive parts you need.
+- [TableRoot](./component-root.md): Connect rows and columns to one grid and supply the parts that render it.
+- [TableHead](./component-head.md): Group the header rows so their cells can share the pinned-column offsets and sticky-row measurements.
+- [TableHeaderRow](./component-header-row.md): Give a level of column headings its grid position and its own sticky-row identity.
+- [TableHeaderCell](./component-header-cell.md): Render a heading that participates in grid focus, sorting and column operations.
+- [TableBody](./component-body.md): Render the rows of the current view so the text on screen stays aligned with grid focus after sorting or filtering.
+- [TableRow](./component-row.md): Keep a visible row attached to the same record when the model changes order.
+- [TableCell](./component-cell.md): Make one displayed value a focusable grid cell without writing navigation or selection handlers.
+- [TableFoot](./component-foot.md): Group the footer rows without turning a total into a selectable data record.
+- [TableCol](./component-col.md): Apply the model’s width to a column without rendering another header or data cell.
+- [TablePlainRow](./component-plain-row.md): Place an empty message or a footer in the grid without giving it a data-row id.
+- [TableSpacer](./component-spacer.md): Reserve the height of rows that a windowed body has not mounted.
+- [TableEditor](./component-editor.md): Give the active edit a text field that participates in validation, save, cancel and grid focus.
+- [TableEditError](./component-edit-error.md): Show the validation message where the open editor can name it as its error.
+- [TableFillHandle](./component-fill-handle.md): Let a person drag from the corner of a selected range to fill neighbouring cells.
+- [TableResizer](./component-resizer.md): Adjust one column’s width with a drag or the keyboard and report the final width separately from the drag steps.
+- [Reference implementation](./reference-implementation.md): Use the complete table to study how the parts work together, not as the default component for your app.
+
+### Behaviors
+
+- [Behaviors](./behaviors.md): Find the interaction or row calculation you want your table to perform.
+- [Selection and keyboard](./selection-and-keyboard.md): Let a person select rows, and move through the table with the keys of a grid.
+- [Editing](./cell-editing.md): Let a person change the value of a cell, check it first, and put it into your rows.
+- [Range, copy and paste](./range-copy-and-paste.md): Let a person select a block of cells, copy it, paste into it and read its sum.
+- [Fill](./fill.md): Let a person drag the corner of a range to fill more cells, with a series where the values have one step.
+- [History](./history.md): Let a person take a change back with Control+Z and put it on again with Control+Y.
+
+### Guides
+
+- [Guides](./guides.md): Choose a guide by what you want someone to do with the table.
+- [Column definitions](./column-definitions.md): Say what each column shows, how its value becomes text, and how a person can change its place and width.
 - [Cells and slots](./cells-and-slots.md): Put your own content in a header, a cell, a footer or the empty table, and give rows and cells your own attributes.
-- [State and events](./state-and-events.md): Start a state where you want it, hold it in your app, and hear each change with its reason.
+- [A styled table for an app](./styled-table.md): Build the table component of your design system on the headless table: the order of the work, and for each control what the library gives and what your app writes.
 - [Styling](./styling.md): Give the table the looks of your app with CSS that reads its parts and its state.
+- [State and events](./state-and-events.md): Start a state where you want it, hold it in your app, and hear each change with its reason.
 - [Controller and view](./controller-and-view.md): Change the table from a control beside it, and read what it shows now.
 - [Sort, filter and search](./sort-filter-and-search.md): Sort by one or more columns, filter each column, and search every column with a pause in the typing.
 - [Groups and totals](./groups-and-totals.md): Group the rows by the values of a column, and show a total of a column under it, for each group and for the table.
 - [Pages and server mode](./pages-and-server-mode.md): Show the rows a page at a time, and take the rows, the pages, the sort and the filters from a server.
 - [Rows](./rows.md): Show rows with child rows, a detail row under a row, rows pinned to an edge, and many thousand rows in a window.
-- [Selection and keyboard](./selection-and-keyboard.md): Let a person select rows, and move through the table with the keys of a grid.
-- [Editing](./cell-editing.md): Let a person change the value of a cell, check it first, and put it into your rows.
 - [Export](./export.md): Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
-- [Agents](./agents.md): Let an agent find a table on the page, read it and act on it, with the same actions that a person has.
 
 ### Data sheet
 
 - [The sheet options](./sheet-options.md): Turn a table into a data sheet: cells that a person types into, ranges, undo and a fill handle.
-- [Range, copy and paste](./range-copy-and-paste.md): Let a person select a block of cells, copy it, paste into it and read its sum.
-- [Fill](./fill.md): Let a person drag the corner of a range to fill more cells, with a series where the values have one step.
-- [History](./history.md): Let a person take a change back with Control+Z and put it on again with Control+Y.
 - [Formats](./formats.md): Let a person make cells bold, give them a colour, or show a number as a percentage, and save that with the document.
 - [Row numbers and letters](./row-numbers-and-letters.md): Give a sheet a column of row numbers and a row of column letters, where a person selects whole rows and columns.
 - [Formulas](./sheet-formulas.md): Compute values with formulas as in a spreadsheet: a computed column, or a formula in one cell.
 - [A formula writer](./formula-writer.md): Build a field that helps a person write a formula: suggestions of functions, a hint for the argument at the caret, references picked with the pointer or the arrow keys, and the cells of each reference in colour.
 - [An Excel file with formulas](./excel-formulas.md): Download a sheet as an Excel file whose cells keep their formulas, where Excel computes them the same way.
 
-### Build on it
+### Agents
 
-- [A styled table for an app](./styled-table.md): Build the table component of your design system on the headless table: the order of the work, and for each control what the library gives and what your app writes.
-- [How the table is built](./how-the-table-is-built.md): The four layers of the table, from the behaviors to the `Table` component, and which word means what.
+- [Agents](./agents.md): Let an agent find a table on the page, read it and act on it, with the same actions that a person has.
+- [Skills](./skills.md): Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid or Web Components.
 
 ### Reference
 
-- [Table](./reference-table.md): Every prop, event and slot of `Table`, with the props that each slot gets.
+- [React API reference](./api-react.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-react`.
+- [Vue API reference](./api-vue.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-vue`.
+- [Svelte API reference](./api-svelte.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-svelte`.
+- [Solid API reference](./api-solid.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-solid`.
+- [Web Components API reference](./api-web-components.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-web`.
+- [Vue reference Table](./reference-table.md): The props, events and slots of the complete `Table` from `ui-sdk-table-vue/reference`, including each slot’s arguments.
 - [ColumnDef](./reference-columns.md): Every key of a column definition, and the shapes of the state that names columns.
-- [Controller](./reference-controller.md): Every method of the controller that `createTableController()` makes.
-- [View](./reference-view.md): Every field of `getView()`, the plain data that the controls beside a table read.
+- [Controller](./reference-controller.md): The shared `TableController` methods and their argument and result types from `ui-sdk-table-core`.
+- [View](./reference-view.md): The shared `getView()` result and row types, plus the Vue helpers for search and edit drafts.
 - [Messages](./reference-messages.md): Every text that the table writes itself, for the `messages` prop.
-- [Formulas](./reference-formulas.md): The types of the entry `ui-sdk-table-vue/formulas`.
-- [Export](./reference-export.md): The types of `exportData` and of the entry `ui-sdk-table-vue/export`.
+- [Formulas](./reference-formulas.md): The shared types of `ui-sdk-table-core/formulas` and the separate Vue formula bar helper.
+- [Export](./reference-export.md): The shared types of `controller.exportData()` and the file writers from `ui-sdk-table-core/export`.
+
+[Vue examples by topic](./examples.md)

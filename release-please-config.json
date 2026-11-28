@@ -26,7 +26,11 @@
 			"exclude-paths": ["apps", "docs", ".github", ".agents"],
 			"extra-files": [
 				{ "type": "json", "path": "packages/core/package.json", "jsonpath": "$.version" },
-				{ "type": "json", "path": "packages/vue/package.json", "jsonpath": "$.version" }
+				{ "type": "json", "path": "packages/vue/package.json", "jsonpath": "$.version" },
+				{ "type": "json", "path": "packages/react/package.json", "jsonpath": "$.version" },
+				{ "type": "json", "path": "packages/svelte/package.json", "jsonpath": "$.version" },
+				{ "type": "json", "path": "packages/solid/package.json", "jsonpath": "$.version" },
+				{ "type": "json", "path": "packages/web/package.json", "jsonpath": "$.version" }
 			]
 		}
 	}

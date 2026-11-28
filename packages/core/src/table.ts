@@ -6128,6 +6128,8 @@ export const table = definePrimitive({
 		}),
 		body: slot({
 			role: 'rowgroup',
+			selects: selects(QUIET),
+			state: (_state, { api }) => ({ rows: api.rows(), headerRowCount: api.headerRowCount() }),
 			bind: (el, { api }) =>
 				together(api.pins.bindGroup(el), api.sticky.bindGroup(el), api.rowWindow.bindBody(el)),
 		}),
