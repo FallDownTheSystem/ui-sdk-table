@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.7](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.6...v0.2.7) (2026-11-28)
+
+
+### Features
+
+* add native table adapters and guides for all five frameworks ([7855b92](https://github.com/FallDownTheSystem/ui-sdk-table/commit/7855b92b28520128f69b2ea6632293f9af057e09))
+
+
+### Documentation
+
+* the sink grid has four columns, two or one ([56e6d8d](https://github.com/FallDownTheSystem/ui-sdk-table/commit/56e6d8df00579827a41c9fa99f485286c92305f3))
+
 ## [0.2.6](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.5...v0.2.6) (2026-11-22)
 
 
