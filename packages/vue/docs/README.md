@@ -74,6 +74,7 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 ## Agents
 
 - [Agents](./agents.md): Let an agent find a table on the page, read it and act on it, with the same actions that a person has.
+- [WebMCP](./webmcp.md): Let a coding agent in your terminal, such as Claude Code or Codex, read and use a table that is open in your browser.
 - [Skills](./skills.md): Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid or Web Components.
 
 ## Reference

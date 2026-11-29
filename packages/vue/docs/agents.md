@@ -6,7 +6,7 @@ Let an agent find a table on the page, read it and act on it, with the same acti
 
 Start with UI SDK’s [Connect an agent](https://ui-sdk.dev/docs/agents/connect-an-agent) guide to connect your agent to a running app. Tables built with `ui-sdk-table` use the same connection as other UI SDK components. Give the table an `aria-label` so the agent can find it by name.
 
-The example below runs an agent inside this page. It demonstrates table actions; it does not connect an external agent. To have a coding agent build the table instead, see [Skills](./skills.md).
+The example below runs an agent inside this page. It demonstrates table actions; it does not connect an external agent. To let a coding agent in your terminal use a table in your browser, see [WebMCP](./webmcp.md). To have a coding agent build the table instead, see [Skills](./skills.md).
 
 ```vue title="agent.vue"
 <script setup lang="ts">

@@ -91,7 +91,7 @@ export const groups: readonly { title: string; inline?: boolean; pages: readonly
 			'excel-formulas',
 		],
 	},
-	{ title: 'Agents', pages: ['agents', 'skills'] },
+	{ title: 'Agents', pages: ['agents', 'webmcp', 'skills'] },
 	{
 		title: 'Reference',
 		pages: [
