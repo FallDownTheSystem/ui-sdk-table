@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.8](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.7...v0.2.8) (2026-11-29)
+
+
+### Documentation
+
+* add a WebMCP page that connects a terminal agent to a table in the browser ([4fffbc8](https://github.com/FallDownTheSystem/ui-sdk-table/commit/4fffbc8e21876848b21c0e4d09ac15f0b38761dc))
+* configure the Cloudflare Worker for the docs domain ([578dc02](https://github.com/FallDownTheSystem/ui-sdk-table/commit/578dc0206432456c2ccbd46397336e439a2dccfa))
+* describe automatic deployment to the production Worker ([7f20ea8](https://github.com/FallDownTheSystem/ui-sdk-table/commit/7f20ea8837e4d721432e972382534366f78df375))
+
 ## [0.2.7](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.6...v0.2.7) (2026-11-28)
 
 
