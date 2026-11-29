@@ -108,7 +108,7 @@ Inside the iframe, skip `registerTools`. Turn `agentTools` into tool objects, an
 
 ```ts
 import { agentTools, createAgent } from '@ui-sdk/web/agent'
-import { exposeFrameTools } from 'https://cdn.jsdelivr.net/npm/@falldownthesystem/webmcp@0.3.1/example/frame-tools.js'
+import { exposeFrameTools } from 'https://cdn.jsdelivr.net/npm/@falldownthesystem/webmcp/example/frame-tools.js'
 
 const agent = createAgent({ allow: (step) => !step.confirm })
 const tools = agentTools.map((tool) => ({
