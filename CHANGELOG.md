@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.9](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.8...v0.2.9) (2026-11-29)
+
+
+### Documentation
+
+* load the WebMCP frame adapter without a version pin ([42a5029](https://github.com/FallDownTheSystem/ui-sdk-table/commit/42a502996c6ed61f15284c382772b3367b4d0a7a))
+
 ## [0.2.8](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.7...v0.2.8) (2026-11-29)
 
 
