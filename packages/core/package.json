@@ -48,6 +48,6 @@
 		"vite-plus": "catalog:"
 	},
 	"peerDependencies": {
-		"@ui-sdk/core": "0.1.0-beta.13"
+		"@ui-sdk/core": "0.1.0-beta.18"
 	}
 }

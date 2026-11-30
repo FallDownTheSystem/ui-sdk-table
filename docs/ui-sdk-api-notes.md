@@ -1,6 +1,6 @@
 # UI SDK API notes for the table primitive
 
-Applies to `@ui-sdk/core@0.1.0-beta.13` and `@ui-sdk/vue@0.1.0-beta.13` (`vue` peer `>=3.5`, `@ui-sdk/core` peer `^0.1.0-beta.13`).
+Applies to `@ui-sdk/core@0.1.0-beta.18` and `@ui-sdk/vue@0.1.0-beta.18` (`vue` peer `>=3.5`, `@ui-sdk/core` peer `^0.1.0-beta.18`).
 Sources: the shipped `.d.ts` files, `@ui-sdk/vue/docs/{llms.txt,core.md,rendering.md,custom-parts.md,agents.md}`, `docs/proof/RESULT.md` and `docs/proof/src/proofs/*`.
 Anything not confirmed by docs or types says "unconfirmed". Compiled `dist/*.js` was not read, so runtime behavior that only the JS shows is unconfirmed.
 

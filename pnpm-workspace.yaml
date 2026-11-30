@@ -5,12 +5,12 @@ packages:
 # One place for the versions that every package must share.
 catalog:
   '@playwright/test': ^1.65.1
-  '@ui-sdk/core': 0.1.0-beta.13
-  '@ui-sdk/react': 0.1.0-beta.13
-  '@ui-sdk/solid': 0.1.0-beta.13
-  '@ui-sdk/svelte': 0.1.0-beta.13
-  '@ui-sdk/vue': 0.1.0-beta.13
-  '@ui-sdk/web': 0.1.0-beta.13
+  '@ui-sdk/core': 0.1.0-beta.18
+  '@ui-sdk/react': 0.1.0-beta.18
+  '@ui-sdk/solid': 0.1.0-beta.18
+  '@ui-sdk/svelte': 0.1.0-beta.18
+  '@ui-sdk/vue': 0.1.0-beta.18
+  '@ui-sdk/web': 0.1.0-beta.18
   '@solidjs/compiler': 2.0.0
   '@solidjs/vite-plugin': 3.0.1
   '@solidjs/web': 2.0.0

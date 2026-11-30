@@ -31,23 +31,23 @@ catalogs:
       specifier: ^19.2.0
       version: 19.3.0
     '@ui-sdk/core':
-      specifier: 0.1.0-beta.13
-      version: 0.1.0-beta.13
+      specifier: 0.1.0-beta.18
+      version: 0.1.0-beta.18
     '@ui-sdk/react':
-      specifier: 0.1.0-beta.13
-      version: 0.1.0-beta.13
+      specifier: 0.1.0-beta.18
+      version: 0.1.0-beta.18
     '@ui-sdk/solid':
-      specifier: 0.1.0-beta.13
-      version: 0.1.0-beta.13
+      specifier: 0.1.0-beta.18
+      version: 0.1.0-beta.18
     '@ui-sdk/svelte':
-      specifier: 0.1.0-beta.13
-      version: 0.1.0-beta.13
+      specifier: 0.1.0-beta.18
+      version: 0.1.0-beta.18
     '@ui-sdk/vue':
-      specifier: 0.1.0-beta.13
-      version: 0.1.0-beta.13
+      specifier: 0.1.0-beta.18
+      version: 0.1.0-beta.18
     '@ui-sdk/web':
-      specifier: 0.1.0-beta.13
-      version: 0.1.0-beta.13
+      specifier: 0.1.0-beta.18
+      version: 0.1.0-beta.18
     '@vitejs/plugin-vue':
       specifier: ^6.0.11
       version: 6.0.11
@@ -150,16 +150,16 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13
+        version: 0.1.0-beta.18
       '@ui-sdk/react':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.1.0-beta.18(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@ui-sdk/solid':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@solidjs/web@2.0.0(solid-js@2.0.0))(@ui-sdk/core@0.1.0-beta.13)(solid-js@2.0.0)
+        version: 0.1.0-beta.18(@solidjs/web@2.0.0(solid-js@2.0.0))(@ui-sdk/core@0.1.0-beta.18)(solid-js@2.0.0)
       '@ui-sdk/svelte':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)(svelte@5.59.2)
+        version: 0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)(svelte@5.59.2)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -195,22 +195,22 @@ importers:
         version: 2.0.0(solid-js@2.0.0)
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13
+        version: 0.1.0-beta.18
       '@ui-sdk/react':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.1.0-beta.18(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@ui-sdk/solid':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@solidjs/web@2.0.0(solid-js@2.0.0))(@ui-sdk/core@0.1.0-beta.13)(solid-js@2.0.0)
+        version: 0.1.0-beta.18(@solidjs/web@2.0.0(solid-js@2.0.0))(@ui-sdk/core@0.1.0-beta.18)(solid-js@2.0.0)
       '@ui-sdk/svelte':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)(svelte@5.59.2)
+        version: 0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)(svelte@5.59.2)
       '@ui-sdk/vue':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)(vue@3.5.46(typescript@6.0.3))
+        version: 0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)(vue@3.5.46(typescript@6.0.3))
       '@ui-sdk/web':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)
+        version: 0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)
       motion:
         specifier: 'catalog:'
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -304,7 +304,7 @@ importers:
         version: 30.0.0
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13
+        version: 0.1.0-beta.18
       jsdom:
         specifier: 'catalog:'
         version: 31.0.1
@@ -329,10 +329,10 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13
+        version: 0.1.0-beta.18
       '@ui-sdk/react':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.1.0-beta.18(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       jsdom:
         specifier: 'catalog:'
         version: 31.0.1
@@ -366,10 +366,10 @@ importers:
         version: 2.0.0(solid-js@2.0.0)
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13
+        version: 0.1.0-beta.18
       '@ui-sdk/solid':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@solidjs/web@2.0.0(solid-js@2.0.0))(@ui-sdk/core@0.1.0-beta.13)(solid-js@2.0.0)
+        version: 0.1.0-beta.18(@solidjs/web@2.0.0(solid-js@2.0.0))(@ui-sdk/core@0.1.0-beta.18)(solid-js@2.0.0)
       jsdom:
         specifier: 'catalog:'
         version: 31.0.1
@@ -394,10 +394,10 @@ importers:
         version: 7.3.2(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.6)(@volar/typescript@2.4.28)(@vue/language-core@3.3.11)(jiti@2.7.0)(typescript@6.0.3)(vue-tsc@3.3.11(typescript@6.0.3)))(svelte@5.59.2)
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13
+        version: 0.1.0-beta.18
       '@ui-sdk/svelte':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)(svelte@5.59.2)
+        version: 0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)(svelte@5.59.2)
       jsdom:
         specifier: 'catalog:'
         version: 31.0.1
@@ -425,10 +425,10 @@ importers:
         version: 30.0.0
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13
+        version: 0.1.0-beta.18
       '@ui-sdk/vue':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)(vue@3.5.46(typescript@6.0.3))
+        version: 0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)(vue@3.5.46(typescript@6.0.3))
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
         version: 6.0.11(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.6)(@volar/typescript@2.4.28)(@vue/language-core@3.3.11)(jiti@2.7.0)(typescript@6.0.3)(vue-tsc@3.3.11(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
@@ -459,10 +459,10 @@ importers:
         version: 1.65.1
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13
+        version: 0.1.0-beta.18
       '@ui-sdk/web':
         specifier: 'catalog:'
-        version: 0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)
+        version: 0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)
       jsdom:
         specifier: 'catalog:'
         version: 31.0.1
@@ -1032,39 +1032,39 @@ packages:
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
 
-  '@ui-sdk/core@0.1.0-beta.13':
-    resolution: {integrity: sha512-URjk9hqdc/cZKDtw6Gb9NqjY48U8l0EgoP4d5ghlooa3av+GrR0iSmsav133UU4oelcuKIO1ZPJ4j7gIPMr1Vg==}
+  '@ui-sdk/core@0.1.0-beta.18':
+    resolution: {integrity: sha512-y5S6komEjZ2dtD/rrW0ulkP67zNZpfbTBmtynuw4oLvhazXoEQI7Yk1/jMuOVOJvj0RUk8tLY/iyckbzaI+CrA==}
 
-  '@ui-sdk/react@0.1.0-beta.13':
-    resolution: {integrity: sha512-Gz85tAcPJHwnv90WMIAtED3fDamqVD3F3FF3uKsA/TsL+KbaeHSgX1gGdIpNcnzkmDO8YZk9aZBKgCFgpaCcHA==}
+  '@ui-sdk/react@0.1.0-beta.18':
+    resolution: {integrity: sha512-iTL1slJ0PFJXPGLrNMQCuQq4cQjUlzsOAlLRsuz/aMCFtDJhvhH7E6euBwdak8mHYxGwSwVHprTfnFhkyQi44Q==}
     peerDependencies:
       '@types/react': '>=19.2.10'
-      '@ui-sdk/core': ^0.1.0-beta.13
+      '@ui-sdk/core': ^0.1.0-beta.18
       react: '>=19'
       react-dom: '>=19'
     peerDependenciesMeta:
       '@types/react':
         optional: true
 
-  '@ui-sdk/solid@0.1.0-beta.13':
-    resolution: {integrity: sha512-/YLOk1OGHzRvgVxmMpTXc4OSOCAucTbQ7XElaVAYlvcGqn6F8ALyc39nkcNAroREqyAKzbdxkVtYTLXPOVV13g==}
+  '@ui-sdk/solid@0.1.0-beta.18':
+    resolution: {integrity: sha512-n9N0zVjoZf2y/wC/a9BgwJb88L3ScLX39VLyiPbzEtQYD4P1NX6V5Yeq5Rh0W7755HLpZ1VyLUnvV7kmU4DwSA==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
-      '@ui-sdk/core': ^0.1.0-beta.13
+      '@ui-sdk/core': ^0.1.0-beta.18
       solid-js: ^2.0.0
 
-  '@ui-sdk/svelte@0.1.0-beta.13':
-    resolution: {integrity: sha512-2yGep6KtTUNBSKnoXzyD1pwI3pywJjT5aZ23gyOthNFXHOVLaGyv1qJVWKjTQ14x/iMDA/d9iztmxyBxH36Nuw==}
+  '@ui-sdk/svelte@0.1.0-beta.18':
+    resolution: {integrity: sha512-sD0wRq/krocdbWr+lM1Eu25IfhNNGrHoEVuVL+IeW49SgsIx0GAkiTOCgKhcz+LKTBp2tpxkpRTyJzbgXDOR+Q==}
     peerDependencies:
-      '@ui-sdk/core': ^0.1.0-beta.13
+      '@ui-sdk/core': ^0.1.0-beta.18
       svelte: '>=5.33'
 
-  '@ui-sdk/vue@0.1.0-beta.13':
-    resolution: {integrity: sha512-5L96lv1BQgOaXmtUKxoXkl3rnskXWUcA2r6Wa4c6/g8VzvBDniCDttHdpRZEK2E6QsSluqQXSfSmLubJAiF+sQ==}
+  '@ui-sdk/vue@0.1.0-beta.18':
+    resolution: {integrity: sha512-3SBe3tbrr59fCmogQorw1D4zYWt1ecQeRn+FxxkONR3jfV64j6qhSaKbgi9JphAdP0sF3LMae4TuzK9sB+bkBA==}
     peerDependencies:
       '@nuxt/kit': ^4.0.0 || ^5.0.0-0
       '@nuxt/schema': ^4.0.0 || ^5.0.0-0
-      '@ui-sdk/core': ^0.1.0-beta.13
+      '@ui-sdk/core': ^0.1.0-beta.18
       nuxt: ^4.0.0 || ^5.0.0-0
       vue: '>=3.5'
     peerDependenciesMeta:
@@ -1075,10 +1075,10 @@ packages:
       nuxt:
         optional: true
 
-  '@ui-sdk/web@0.1.0-beta.13':
-    resolution: {integrity: sha512-f3lnxrjlTCHagChy/6ZW+4Axv9XcDfPnawkxCL++mZ1NbLMf302WPvbwwP1w+/bxOgxucu4euLYOQ6aPoYzXZw==}
+  '@ui-sdk/web@0.1.0-beta.18':
+    resolution: {integrity: sha512-0od0yekFVVdE+3aMmHotcOHPt+iEOsJ+8KscQlDicmBC1vZTi9NBy6a2ZqJ/e0DXkZcGl1KUn/b68+/Mi3t6FQ==}
     peerDependencies:
-      '@ui-sdk/core': ^0.1.0-beta.13
+      '@ui-sdk/core': ^0.1.0-beta.18
 
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
@@ -2633,35 +2633,35 @@ snapshots:
 
   '@types/unist@3.0.3': {}
 
-  '@ui-sdk/core@0.1.0-beta.13': {}
+  '@ui-sdk/core@0.1.0-beta.18': {}
 
-  '@ui-sdk/react@0.1.0-beta.13(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.13)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@ui-sdk/react@0.1.0-beta.18(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.13
+      '@ui-sdk/core': 0.1.0-beta.18
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@ui-sdk/solid@0.1.0-beta.13(@solidjs/web@2.0.0(solid-js@2.0.0))(@ui-sdk/core@0.1.0-beta.13)(solid-js@2.0.0)':
+  '@ui-sdk/solid@0.1.0-beta.18(@solidjs/web@2.0.0(solid-js@2.0.0))(@ui-sdk/core@0.1.0-beta.18)(solid-js@2.0.0)':
     dependencies:
       '@solidjs/web': 2.0.0(solid-js@2.0.0)
-      '@ui-sdk/core': 0.1.0-beta.13
+      '@ui-sdk/core': 0.1.0-beta.18
       solid-js: 2.0.0
 
-  '@ui-sdk/svelte@0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)(svelte@5.59.2)':
+  '@ui-sdk/svelte@0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)(svelte@5.59.2)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.13
+      '@ui-sdk/core': 0.1.0-beta.18
       svelte: 5.59.2
 
-  '@ui-sdk/vue@0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)(vue@3.5.46(typescript@6.0.3))':
+  '@ui-sdk/vue@0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.13
+      '@ui-sdk/core': 0.1.0-beta.18
       vue: 3.5.46(typescript@6.0.3)
 
-  '@ui-sdk/web@0.1.0-beta.13(@ui-sdk/core@0.1.0-beta.13)':
+  '@ui-sdk/web@0.1.0-beta.18(@ui-sdk/core@0.1.0-beta.18)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.13
+      '@ui-sdk/core': 0.1.0-beta.18
 
   '@ungap/structured-clone@1.4.0': {}
 
