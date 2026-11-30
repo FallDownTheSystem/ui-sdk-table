@@ -11,15 +11,15 @@ catalog:
   '@ui-sdk/svelte': 0.1.0-beta.13
   '@ui-sdk/vue': 0.1.0-beta.13
   '@ui-sdk/web': 0.1.0-beta.13
-  '@solidjs/compiler': 2.0.0
+  '@solidjs/compiler': 2.0.3
   '@solidjs/vite-plugin': 3.0.1
-  '@solidjs/web': 2.0.0
+  '@solidjs/web': 2.0.4
   '@sveltejs/vite-plugin-svelte': ^7.3.2
   '@types/react': ^19.2.10
   '@types/react-dom': ^19.2.0
   react: ^19.2.0
   react-dom: ^19.2.0
-  solid-js: 2.0.0
+  solid-js: 2.0.4
   svelte: ^5.46.4
   svelte-check: ^4.3.0
   '@vitejs/plugin-vue': ^6.0.11
@@ -32,7 +32,7 @@ catalog:
   ssf: 0.11.2
   '@types/jsdom': ^30.0.0
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vite-plus: ^1.7.0
+  vite-plus: ^1.8.0
   vue: ^3.5.46
 
 # Every package that asks for vite gets the Vite+ core, so one Vite runs. A
