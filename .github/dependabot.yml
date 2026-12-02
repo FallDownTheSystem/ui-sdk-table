@@ -20,8 +20,12 @@ updates:
         update-types:
           - version-update:semver-major
           - version-update:semver-minor
-      # An alias for the Vite+ core, which follows `vite-plus`.
+      # `vite-plus` needs one exact version of the Vite+ core, and `vite` is an
+      # alias for that core in the catalog and the overrides of
+      # `pnpm-workspace.yaml`. An update of `vite-plus` alone fails its checks
+      # (#15), so the weekly maintenance moves the two together.
       - dependency-name: vite
+      - dependency-name: vite-plus
     commit-message:
       prefix: deps
       include: scope

@@ -4,42 +4,46 @@ packages:
 
 # One place for the versions that every package must share.
 catalog:
-  '@playwright/test': ^1.65.1
-  '@ui-sdk/core': 0.1.0-beta.13
-  '@ui-sdk/react': 0.1.0-beta.13
-  '@ui-sdk/solid': 0.1.0-beta.13
-  '@ui-sdk/svelte': 0.1.0-beta.13
-  '@ui-sdk/vue': 0.1.0-beta.13
-  '@ui-sdk/web': 0.1.0-beta.13
-  '@solidjs/compiler': 2.0.0
+  '@playwright/test': ^1.65.2
+  '@solidjs/compiler': 2.0.3
   '@solidjs/vite-plugin': 3.0.1
-  '@solidjs/web': 2.0.0
+  '@solidjs/web': 2.0.4
   '@sveltejs/vite-plugin-svelte': ^7.3.2
-  '@types/react': ^19.2.10
-  '@types/react-dom': ^19.2.0
-  react: ^19.2.0
-  react-dom: ^19.2.0
-  solid-js: 2.0.0
-  svelte: ^5.46.4
-  svelte-check: ^4.3.0
-  '@vitejs/plugin-vue': ^6.0.11
-  '@vue/test-utils': ^2.5.1
+  '@types/jsdom': ^30.0.0
+  '@types/react': ^19.3.3
+  '@types/react-dom': ^19.3.0
+  '@ui-sdk/core': 0.1.0-beta.23
+  '@ui-sdk/react': 0.1.0-beta.23
+  '@ui-sdk/solid': 0.1.0-beta.23
+  '@ui-sdk/svelte': 0.1.0-beta.23
+  '@ui-sdk/vue': 0.1.0-beta.23
+  '@ui-sdk/web': 0.1.0-beta.23
+  '@vitejs/plugin-vue': ^6.1.1
+  '@vue/test-utils': ^2.6.0
+  geist: 1.9.2
   jsdom: ^31.0.1
   markdown-it: ^15.0.3
-  geist: 1.9.2
   motion: ^14.14.0
+  react: ^19.3.1
+  react-dom: ^19.3.1
   shiki: ^4.6.0
+  solid-js: 2.0.4
   ssf: 0.11.2
-  '@types/jsdom': ^30.0.0
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vite-plus: ^1.7.0
+  svelte: ^5.60.0
+  svelte-check: ^4.7.9
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: ^1.8.0
   vue: ^3.5.46
 
 # Every package that asks for vite gets the Vite+ core, so one Vite runs. A
 # package with a Vite plugin must also list `vite` itself: pnpm resolves a
 # plugin's peer from the package that uses it, and falls back to plain vite.
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  # `vite-plus` takes `vue-tsc` as a peer. A package that gets another version
+  # than the root gets a second `vite-plus`, whose types do not match the
+  # first, and `vue-tsc --build` crashes with a Debug Failure.
+  vue-tsc: $vue-tsc
 
 # The docs app takes only the font files of `geist`. Its JavaScript is for
 # Next.js, so its peer `next` is optional here and not installed.
