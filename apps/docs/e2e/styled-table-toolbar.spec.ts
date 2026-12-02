@@ -23,11 +23,19 @@ for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
 					await expect(box).toBeChecked()
 					const icon = box.locator('svg[aria-hidden="true"]')
 					await expect(icon).toBeVisible()
-					const outer = await box.boundingBox()
-					const inner = await icon.boundingBox()
-					if (!outer || !inner) throw new Error('Missing checkbox or indicator')
-					expect(inner.x + inner.width / 2).toBeCloseTo(outer.x + outer.width / 2, 0)
-					expect(inner.y + inner.height / 2).toBeCloseTo(outer.y + outer.height / 2, 0)
+					// The page lays itself out again a frame after a new viewport size, so
+					// the first read can still hold the place of the old size.
+					await expect
+						.poll(async () => {
+							const outer = await box.boundingBox()
+							const inner = await icon.boundingBox()
+							if (!outer || !inner) throw new Error('Missing checkbox or indicator')
+							return Math.max(
+								Math.abs(inner.x + inner.width / 2 - (outer.x + outer.width / 2)),
+								Math.abs(inner.y + inner.height / 2 - (outer.y + outer.height / 2)),
+							)
+						})
+						.toBeLessThan(0.5)
 					await box.click()
 					await expect(table.getByRole('columnheader', { name, exact: true })).toHaveCount(0)
 					await expect(icon).toBeHidden()
