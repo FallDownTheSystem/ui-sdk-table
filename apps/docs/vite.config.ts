@@ -29,6 +29,19 @@ export default defineConfig({
 			'@ui-sdk/core',
 		],
 	},
+	optimizeDeps: {
+		// The Solid plugin keeps `@ui-sdk/solid` out of the pre-bundle, so it
+		// imports the files of `@ui-sdk/core`. A pre-bundled core would be a second
+		// copy, and a store made by one copy is unknown to the other.
+		exclude: ['@ui-sdk/core'],
+		// The docs plugin loads the framework examples through virtual modules,
+		// which the scan from `index.html` does not follow. A dependency found
+		// later makes Vite reload every open page, also a page in the middle of a
+		// browser test.
+		entries: ['index.html', 'src/docs/framework-examples/**/*.{ts,tsx,svelte}'],
+		// `docs-react-examples` adds this import as it compiles, after the scan.
+		include: ['react/jsx-runtime'],
+	},
 	plugins: [
 		reactExamples,
 		solid({ exclude: '**/framework-examples/react/**/*.tsx' }),
