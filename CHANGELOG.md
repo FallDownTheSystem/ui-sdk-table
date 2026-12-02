@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.10](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.9...v0.2.10) (2026-12-02)
+
+
+### Dependencies
+
+* take UI SDK 0.1.0-beta.23 and the weekly updates ([c9933ba](https://github.com/FallDownTheSystem/ui-sdk-table/commit/c9933ba761287c5264eabe9636e93ad724b196c2))
+* take vue-tsc 3.3.14 ([f079d04](https://github.com/FallDownTheSystem/ui-sdk-table/commit/f079d041712e60353acc699adfcdeffeeb78fcf6))
+
 ## [0.2.9](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.8...v0.2.9) (2026-11-29)
 
 

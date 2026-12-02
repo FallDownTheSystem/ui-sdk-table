@@ -1,6 +1,6 @@
 {
 	"name": "ui-sdk-table-react",
-	"version": "0.2.9",
+	"version": "0.2.10",
 	"description": "Headless React table parts for ui-sdk-table.",
 	"license": "MIT",
 	"repository": {
