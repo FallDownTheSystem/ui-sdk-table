@@ -12,9 +12,8 @@ import {
 	type MouseEvent,
 	type ReactNode,
 } from 'react'
-import { table, type TableOptions } from 'ui-sdk-table-core'
+import { structureSnapshot, table, type TableOptions } from 'ui-sdk-table-core'
 import {
-	referenceStructureKeys,
 	referencePresentationKeys,
 	renderReference,
 	type ReferenceFactory,
@@ -92,15 +91,7 @@ export function Table<Row>({ rowAttrs, cellAttrs, sectionAttrs, slots, ...root }
 		if (referencePresentationKeys.some((key) => options[key] !== previous.current[key])) refresh()
 		previous.current = options
 	})
-	const structure = useMemo(() => {
-		let last: readonly unknown[] = []
-		return () => {
-			const state = handle.instance.get()
-			const next = referenceStructureKeys.map((key) => state[key])
-			if (next.some((value, i) => value !== last[i]) || next.length !== last.length) last = next
-			return last
-		}
-	}, [handle.instance])
+	const structure = useMemo(() => structureSnapshot(handle.instance), [handle.instance])
 	useSyncExternalStore(handle.instance.subscribe, structure, structure)
 	const view = { rowAttrs, cellAttrs, sectionAttrs, slots } as ReferenceOptions<ReactNode>
 	return usePart(

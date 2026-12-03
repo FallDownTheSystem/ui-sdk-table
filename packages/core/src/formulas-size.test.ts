@@ -21,8 +21,10 @@ type Node = {
  * (`entry`), 2,501 bytes of the pick mode (`pickCells`, with a press that picks nothing) and
  * 1,673 bytes of a pick with the arrow keys (`movePick`), which are no glue of the formulas.
  * With the body slot's row and header reads alone, 165,337 bytes at de4857a become 165,422 (+85).
+ * 6,438 bytes of the render helpers (`tableLayout`, the `*Props` builders, `structureSnapshot`,
+ * `tableOwnedAttrs`) and of the check of a header group in `selectColumnCells`, which are no glue.
  */
-const BEFORE = 153_152
+const BEFORE = 159_590
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

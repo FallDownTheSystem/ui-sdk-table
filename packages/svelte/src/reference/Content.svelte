@@ -1,25 +1,17 @@
 <script lang="ts" generics="Row">
 	import { getContext, onDestroy, type Snippet } from 'svelte'
 	import type { PrimitiveHandle } from '@ui-sdk/svelte/primitive'
-	import { table } from 'ui-sdk-table-core'
-	import {
-		referenceStructureKeys, renderReference, type ReferenceOptions,
-	} from 'ui-sdk-table-core/reference'
+	import { structureSnapshot, table } from 'ui-sdk-table-core'
+	import { renderReference, type ReferenceOptions } from 'ui-sdk-table-core/reference'
 	import Tree from './Tree.svelte'
 	import type { ReferenceProps, ViewNode } from './types'
 
 	let { source }: { source: ReferenceProps<Row> } = $props()
 	const handle = getContext<PrimitiveHandle<typeof table>>(table)
-	function structure() {
-		const state = handle.instance.get()
-		return referenceStructureKeys.map((key) => state[key])
-	}
-	let seen = structure()
-	let version = $state(0)
+	const snapshot = structureSnapshot(handle.instance)
+	let version = $state.raw(snapshot())
 	onDestroy(handle.instance.subscribe(() => {
-		const next = structure()
-		if (next.some((item, i) => item !== seen[i])) version++
-		seen = next
+		version = snapshot()
 	}))
 
 	const content = $derived.by(() => {

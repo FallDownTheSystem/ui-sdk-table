@@ -20,6 +20,7 @@ import {
 	type TableController,
 	type TableEditDetails,
 	type TableOptions,
+	structureSnapshot,
 } from 'ui-sdk-table-core'
 import {
 	Comment,
@@ -39,7 +40,6 @@ import {
 } from 'vue'
 import {
 	referencePresentationKeys,
-	referenceStructureKeys,
 	renderReference,
 	type ReferenceFactory,
 	type ReferenceKind,
@@ -357,23 +357,13 @@ const TableImpl = defineComponent(
 		onMounted(() => tableArrived(props.controller))
 
 		// The rows and the columns come from the api, and the api is not reactive.
-		// So this number goes up when a key of the state changes that decides
-		// which rows and columns there are, and the render reads the number. A
+		// So this ref holds the snapshot of the keys that decide which rows and
+		// columns there are, a new array only when one changed, and the render reads it. A
 		// read of `handle.state` would render every row again for each row that
 		// is selected and for each step of a resize: it follows the state as a whole.
-		const structure = shallowRef(0)
-		const read = () => {
-			const state = handle.instance.get()
-			return referenceStructureKeys.map((key) => state[key])
-		}
-		let seen = read()
-		onBeforeUnmount(
-			handle.instance.subscribe(() => {
-				const next = read()
-				if (next.some((value, index) => value !== seen[index])) structure.value++
-				seen = next
-			}),
-		)
+		const snapshot = structureSnapshot(handle.instance)
+		const structure = shallowRef(snapshot())
+		onBeforeUnmount(handle.instance.subscribe(() => (structure.value = snapshot())))
 		return () => {
 			// Messages and other options can change what a part shows without a state change.
 			for (const name of referencePresentationKeys) void props[name]

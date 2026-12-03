@@ -11,9 +11,8 @@ import {
 	type Accessor,
 	type Component,
 } from 'solid-js'
-import { table, type TableOptions } from 'ui-sdk-table-core'
+import { structureSnapshot, table, type TableOptions } from 'ui-sdk-table-core'
 import {
-	referenceStructureKeys,
 	referencePresentationKeys,
 	renderReference,
 	type ReferenceContent,
@@ -142,12 +141,12 @@ export function Table<Row>(props: TableProps<Row>) {
 			setRevision((n) => n + 1)
 		},
 	)
-	const snapshot = () => referenceStructureKeys.map((key) => handle.instance.get()[key])
+	const snapshot = structureSnapshot(handle.instance)
 	let previous = snapshot()
 	onCleanup(
 		handle.instance.subscribe(() => {
 			const next = snapshot()
-			if (next.some((value, i) => value !== previous[i])) setRevision((n) => n + 1)
+			if (next !== previous) setRevision((n) => n + 1)
 			previous = next
 		}),
 	)

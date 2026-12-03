@@ -1,9 +1,8 @@
 import { applyAttrs, attrs, bind, commit, partState, subscribe } from '@ui-sdk/core/renderer'
 import { tableElements } from 'ui-sdk-table-core/elements'
-import type { table } from 'ui-sdk-table-core'
+import { structureSnapshot, type table } from 'ui-sdk-table-core'
 import {
 	renderReference,
-	referenceStructureKeys,
 	type PartAttrs,
 	type ReferenceContent,
 	type ReferenceFactory,
@@ -174,7 +173,7 @@ export function mountReference(
 	options: () => Omit<ReferenceOptions<WebContent>, 'shown'>,
 ) {
 	const tree = childrenOf(el, instance)
-	const read = () => referenceStructureKeys.map((key) => instance.get()[key])
+	const read = structureSnapshot(instance)
 	let seen = read()
 	let live = true
 	let pending = false
@@ -191,7 +190,7 @@ export function mountReference(
 	}
 	const stop = instance.subscribe(() => {
 		const next = read()
-		if (next.some((value, i) => value !== seen[i])) update()
+		if (next !== seen) update()
 		seen = next
 	})
 	update()

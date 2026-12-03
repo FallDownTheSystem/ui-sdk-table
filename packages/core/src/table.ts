@@ -5558,6 +5558,11 @@ export const table = definePrimitive({
 		 * Shift, the columns from the active cell to this one.
 		 */
 		function selectColumnCells(columnId: string, event?: Event): void {
+			if (layout().groups.has(columnId)) {
+				throw new Error(
+					`"${columnId}" is a header group and holds no cells. Select the cells of one of its columns.`,
+				)
+			}
 			requireCellSelection()
 			requireRanged(columnId)
 			const to = layout().index.get(columnId) ?? 0
