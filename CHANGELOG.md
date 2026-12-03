@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.11](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.10...v0.2.11) (2026-12-03)
+
+
+### Features
+
+* **core:** render helpers for table layout, slot props and structure snapshots ([90ed3d0](https://github.com/FallDownTheSystem/ui-sdk-table/commit/90ed3d07061d98e42243e5413036c4078a33a93a))
+
+
+### Documentation
+
+* a page for every behavior, with interactive examples throughout ([5bbdbe3](https://github.com/FallDownTheSystem/ui-sdk-table/commit/5bbdbe3c1420b74436ca8a6035c5d9bf2468b769))
+
 ## [0.2.10](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.9...v0.2.10) (2026-12-02)
 
 
