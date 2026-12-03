@@ -809,7 +809,7 @@ a {
 		max-inline-size: 18em;
 		padding: 4px 8px;
 		background: var(--alert);
-		color: #fff;
+		color: var(--surface-1);
 		font-size: 13px;
 		text-align: start;
 		white-space: normal;
@@ -1078,7 +1078,8 @@ a {
 		) {
 		border-color: var(--accent-line);
 		background: var(--accent-line);
-		color: #fff;
+		/* White on the light blue that the accent turns in dark mode reads at 2.7 to 1. */
+		color: var(--surface-1);
 	}
 
 	.example-preview

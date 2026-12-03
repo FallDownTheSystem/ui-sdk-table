@@ -336,7 +336,7 @@ const number = (event: Event) => Number((event.target as HTMLInputElement).value
 <style scoped>
 .error {
 	display: block;
-	color: darkred;
+	color: light-dark(darkred, #f08a8a);
 }
 </style>
 ```

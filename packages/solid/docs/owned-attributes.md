@@ -43,7 +43,7 @@ export default function OwnedAttributesStock() {
 	return (
 		<div class="solid-owned-attributes-stock">
 			<style>{`@scope (.solid-owned-attributes-stock) {
-		td.low {color: darkred; font-weight: 600;}
+		td.low {color: light-dark(darkred, #f08a8a); font-weight: 600;}
 		[data-selected] {outline: 2px solid royalblue;}
 		}`}</style>
 			<Table rows={items} columns={columns} cellAttrs={cellAttrs} aria-label="Stock of the store" />

@@ -47,7 +47,7 @@ const kept = Object.keys(callerAttrs(lowStock) ?? {})
 
 <style scoped>
 :deep(td.low) {
-	color: darkred;
+	color: light-dark(darkred, #f08a8a);
 	font-weight: 600;
 }
 :deep([data-selected]) {
@@ -183,6 +183,9 @@ const sectionAttrs = {
 <style scoped>
 :deep(thead.head) {
 	background: #1e293b;
+}
+/* The header cells, not only the section: a cell's own color would win over one it inherits. */
+:deep(thead.head th) {
 	color: white;
 }
 :deep(tbody.body tr:nth-child(even)) {

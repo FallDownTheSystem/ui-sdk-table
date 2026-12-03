@@ -29,7 +29,7 @@ export default function mount(host: HTMLElement) {
 	defineReferenceTable()
 	const style = document.createElement('style')
 	style.textContent = `@scope (.web-owned-stock) {
-		td.low {color: darkred; font-weight: 600;}
+		td.low {color: light-dark(darkred, #f08a8a); font-weight: 600;}
 		[data-selected] {outline: 2px solid royalblue;}
 	}`
 	const wrap = document.createElement('div')

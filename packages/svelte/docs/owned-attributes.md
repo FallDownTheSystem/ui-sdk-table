@@ -48,7 +48,7 @@ The table shows its roles and its state as attributes: `role`, `tabindex`, `aria
 
 <style>
 	.stock :global(td.low) {
-		color: darkred;
+		color: light-dark(darkred, #f08a8a);
 		font-weight: 600;
 	}
 	.stock :global([data-selected]) {

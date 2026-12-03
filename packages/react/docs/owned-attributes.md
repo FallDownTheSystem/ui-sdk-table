@@ -42,7 +42,7 @@ const cellAttrs = (context: CellAttrsContext<Item>) =>
 const kept = Object.keys(callerAttrs(lowStock) ?? {})
 
 const styles = `
-.owned-stock td.low { color: darkred; font-weight: 600; }
+.owned-stock td.low { color: light-dark(darkred, #f08a8a); font-weight: 600; }
 .owned-stock [data-selected] { outline: 2px solid royalblue; }
 `
 

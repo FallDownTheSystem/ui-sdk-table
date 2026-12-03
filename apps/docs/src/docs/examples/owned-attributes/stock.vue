@@ -40,7 +40,7 @@ const kept = Object.keys(callerAttrs(lowStock) ?? {})
 
 <style scoped>
 :deep(td.low) {
-	color: darkred;
+	color: light-dark(darkred, #f08a8a);
 	font-weight: 600;
 }
 :deep([data-selected]) {

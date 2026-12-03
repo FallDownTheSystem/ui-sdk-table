@@ -490,7 +490,7 @@ const cellAttrs = (context: CellAttrsContext<Slot>) =>
 	gap: 8px;
 }
 .week :deep([data-slot='table-cell'][data-free]) {
-	color: seagreen;
+	color: light-dark(seagreen, #6ee7a0);
 	font-weight: 600;
 }
 </style>
