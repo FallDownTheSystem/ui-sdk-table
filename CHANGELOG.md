@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.12](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.11...v0.2.12) (2026-12-03)
+
+
+### Documentation
+
+* center the status checkbox and its word in the slot props example ([4f9ed8b](https://github.com/FallDownTheSystem/ui-sdk-table/commit/4f9ed8b1622b75c017216e8b34537aad4e7f767e))
+* give the examples' colors a dark pair ([4b98410](https://github.com/FallDownTheSystem/ui-sdk-table/commit/4b98410cd1466cdd03032fbef1fe11d0952f3404))
+* readable demo colors in dark mode ([f973a5d](https://github.com/FallDownTheSystem/ui-sdk-table/commit/f973a5d13d10452bc9fee8cd1138f609403cf7b5))
+
 ## [0.2.11](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.10...v0.2.11) (2026-12-03)
 
 
