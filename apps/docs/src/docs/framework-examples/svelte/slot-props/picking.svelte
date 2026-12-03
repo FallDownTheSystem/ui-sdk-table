@@ -103,6 +103,11 @@
 </div>
 
 <style>
+	.picking label {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
 	.picking :global(tr[data-selected]) {
 		background: light-dark(#e8f5e9, #1a3a2a);
 	}

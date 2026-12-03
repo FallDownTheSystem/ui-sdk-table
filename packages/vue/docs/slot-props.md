@@ -122,6 +122,12 @@ const slot = (
 </template>
 
 <style scoped>
+/* The checkbox and its word sit on one line, centered on each other. */
+label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
 :deep(tr[data-selected]) {
 	background: light-dark(#e8f5e9, #1a3a2a);
 }
