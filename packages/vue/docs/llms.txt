@@ -29,6 +29,163 @@ UI SDK Table combines row and column logic with [UI SDK’s behaviors](https://u
 
 > **Independent project.** UI SDK Table is not affiliated with Vercel or the original UI SDK project.
 
+```vue title="toolbar.vue"
+<script setup lang="ts">
+import { Button } from '@ui-sdk/vue/button'
+import { Checkbox, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
+import { Input } from '@ui-sdk/vue/input'
+import {
+	createTableController,
+	Table,
+	useTableSearch,
+	useTableView,
+	type ColumnDef,
+} from 'ui-sdk-table-vue'
+
+type Book = { id: string; title: string; author: string; year: number }
+
+const books: Book[] = [
+	{ id: 'b1', title: 'The Long Field', author: 'Ines Moreau', year: 2019 },
+	{ id: 'b2', title: 'Salt and Iron', author: 'Tom Ashby', year: 2021 },
+	{ id: 'b3', title: 'Small Hours', author: 'Ines Moreau', year: 2016 },
+	{ id: 'b4', title: 'North Light', author: 'Kai Lund', year: 2023 },
+	{ id: 'b5', title: 'The River Road', author: 'Tom Ashby', year: 2012 },
+]
+
+const columns: ColumnDef<Book>[] = [
+	// The title stays: a person cannot hide it.
+	{ id: 'title', header: 'Title', sortable: true, hideable: false },
+	{ id: 'author', header: 'Author', sortable: true },
+	{ id: 'year', header: 'Year', sortable: true },
+]
+
+// The controls read the view and call the controller; the table holds the state.
+const controller = createTableController()
+const view = useTableView(controller)
+const search = useTableSearch(controller)
+// A constant, not a literal in the template: a new object at each render is a new state.
+const firstPage = { page: 1, pageSize: 2 }
+const page = () => view.value?.page ?? 1
+const pageCount = () => view.value?.pageCount ?? 1
+</script>
+
+<template>
+	<div class="book-shelf">
+		<div role="toolbar" aria-label="Books">
+			<Input
+				type="search"
+				aria-label="Search the books"
+				:value="search.text.value"
+				@value-change="(text) => (search.text.value = text)"
+			/>
+			<label
+				v-for="column in view?.columns.filter((each) => each.hideable !== false)"
+				:key="column.id"
+			>
+				<Checkbox
+					:checked="view?.visibleColumns.includes(column) ?? true"
+					@checked-change="(next) => controller.setColumnVisibility(column.id, next === true)"
+				>
+					<CheckboxIndicator>
+						<svg
+							aria-hidden="true"
+							width="16"
+							height="16"
+							viewBox="0 0 16 16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+						</svg>
+					</CheckboxIndicator>
+				</Checkbox>
+				{{ column.header }}
+			</label>
+		</div>
+		<Table
+			:rows="books"
+			:columns="columns"
+			:controller="controller"
+			:default-page="firstPage"
+			aria-label="Books"
+		/>
+		<nav aria-label="Pages of the books">
+			<Button :disabled="page() === 1" @click="controller.setPage(page() - 1)">Previous</Button>
+			<span role="status">Page {{ page() }} of {{ pageCount() }}</span>
+			<Button :disabled="page() === pageCount()" @click="controller.setPage(page() + 1)"
+				>Next</Button
+			>
+		</nav>
+	</div>
+</template>
+
+<style>
+.book-shelf {
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	inline-size: 100%;
+}
+.book-shelf :where([role='toolbar'], nav, label) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+.book-shelf label {
+	gap: 6px;
+	cursor: pointer;
+}
+.book-shelf input[type='search'] {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	flex: 1 1 12rem;
+}
+@container (max-width: 26rem) {
+	.book-shelf [role='toolbar'] > :first-child {
+		flex: 1 0 100%;
+		inline-size: 100%;
+	}
+}
+.book-shelf [data-slot='table'] {
+	inline-size: 100%;
+}
+.book-shelf nav {
+	justify-content: flex-end;
+}
+.book-shelf [data-slot='checkbox'] {
+	box-sizing: border-box;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 18px;
+	block-size: 18px;
+	padding: 0;
+	border: 1px solid var(--control-line, GrayText);
+	border-radius: 4px;
+	background: var(--surface-1, Canvas);
+	cursor: pointer;
+}
+.book-shelf [data-slot='checkbox'][aria-checked='true'] {
+	border-color: var(--ink, CanvasText);
+	background: var(--ink, CanvasText);
+	color: var(--surface-1, Canvas);
+}
+.book-shelf [aria-checked='true'] [data-slot='checkbox-indicator'] {
+	display: grid;
+}
+.book-shelf [data-slot='checkbox']:focus-visible {
+	outline: 2px solid var(--accent-line, Highlight);
+	outline-offset: 2px;
+}
+</style>
+```
+
+This is a table built on UI SDK Table. Type an author into the search field, take Year out of the table with its box, and step through the pages. Every control reads the view and calls the controller; the table holds the state.
+
 ### Quick start
 
 Vue is selected on your first visit. Choose another framework in the header or below. The site remembers your choice in this browser. Switching frameworks updates the examples without leaving the guide. The homepage’s **Copy Prompt** button uses the same framework.
@@ -317,12 +474,25 @@ The rules of a scoped style reach the elements of the table through `:deep()`, b
 
 ### Behaviors
 
-- [Behaviors](./behaviors.md): Find the interaction or row calculation you want your table to perform.
-- [Selection and keyboard](./selection-and-keyboard.md): Let a person select rows, and move through the table with the keys of a grid.
+- [All behaviors](./behaviors.md): Every interaction the table performs, by topic, with a page for each.
+- [Grid focus](./grid-focus.md): Let a person move through the table with the keys of a grid, and pass it with one press of Tab.
+- [Row selection](./row-selection.md): Let a person select one row or many, with a checkbox, Space or code.
+- [Cell range](./cell-range.md): Let a person select a block of cells by dragging, or with Shift and the arrow keys.
 - [Editing](./cell-editing.md): Let a person change the value of a cell, check it first, and put it into your rows.
-- [Range, copy and paste](./range-copy-and-paste.md): Let a person select a block of cells, copy it, paste into it and read its sum.
-- [Fill](./fill.md): Let a person drag the corner of a range to fill more cells, with a series where the values have one step.
-- [History](./history.md): Let a person take a change back with Control+Z and put it on again with Control+Y.
+- [Entry mode](./entry-mode.md): Turn the table into a form for many cells at once, with Save and Cancel: a person moves with Tab and types.
+- [Copy and paste](./copy-and-paste.md): Let a person copy cells as text, paste a block from a spreadsheet, and cut cells to move them.
+- [Fill handle](./fill-handle.md): Let a person drag the corner of a range to fill more cells, with a series where the values have one step.
+- [Undo and redo](./undo-and-redo.md): Let a person take a change back with Control+Z and put it on again with Control+Y.
+- [Column resize](./column-resize.md): Let a person change the width of a column by dragging the edge of its header, or with the keyboard.
+- [Column reorder](./column-reorder.md): Let a person move a column to another place by dragging its header, or with the keyboard.
+- [Column pinning](./column-pinning.md): Keep columns at the start or the end edge of the table while the other columns scroll sideways.
+- [Row window](./row-window.md): Render only the rows near the scroll frame, so a table of many thousand rows stays fast.
+- [Tree rows](./tree-rows.md): Nest child rows under a row that opens and closes.
+- [Detail rows](./detail-rows.md): Open one wide row of detail under a row.
+- [Pinned and sticky rows](./pinned-rows.md): Keep rows, the header and the footer at an edge of the frame while the other rows scroll.
+- [Table layout](./table-layout.md): Walk the rows and cells of a table as data, to render them with parts of your own.
+- [Slot props](./slot-props.md): Build what each slot of a cell gets, for a renderer of your own that walks the table layout.
+- [Owned attributes](./owned-attributes.md): Know which attributes of a row or cell are the table's, and drop them from what your own code passes.
 
 ### Guides
 
@@ -336,7 +506,6 @@ The rules of a scoped style reach the elements of the table through `:deep()`, b
 - [Sort, filter and search](./sort-filter-and-search.md): Sort by one or more columns, filter each column, and search every column with a pause in the typing.
 - [Groups and totals](./groups-and-totals.md): Group the rows by the values of a column, and show a total of a column under it, for each group and for the table.
 - [Pages and server mode](./pages-and-server-mode.md): Show the rows a page at a time, and take the rows, the pages, the sort and the filters from a server.
-- [Rows](./rows.md): Show rows with child rows, a detail row under a row, rows pinned to an edge, and many thousand rows in a window.
 - [Export](./export.md): Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
 
 ### Data sheet

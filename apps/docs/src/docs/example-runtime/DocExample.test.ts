@@ -5,7 +5,7 @@ import { defineComponent, h, nextTick } from 'vue'
 import DocExample from '../DocExample.vue'
 import { chooseFramework } from '../setup-framework'
 
-test('switching the framework updates the source and disposes the previous preview', async () => {
+test('switching the framework updates the source, disposes the previous preview and falls back to Vue', async () => {
 	const pending = Promise.withResolvers<string>()
 	const loadCode = vi
 		.fn<() => Promise<string>>()
@@ -18,6 +18,14 @@ test('switching the framework updates the source and disposes the previous previ
 		host.textContent = 'Web preview'
 		return dispose
 	}
+	// The test DOM has no ResizeObserver. The preview only uses it to recenter after a resize.
+	vi.stubGlobal(
+		'ResizeObserver',
+		class {
+			observe() {}
+			disconnect() {}
+		},
+	)
 	chooseFramework('vue')
 	const wrapper = mount(DocExample, {
 		global: { stubs: { DocExamplePanel: { template: '<div><slot /></div>' } } },
@@ -53,9 +61,10 @@ test('switching the framework updates the source and disposes the previous previ
 		await pending.promise
 		await nextTick()
 		expect(dispose).toHaveBeenCalledOnce()
-		expect(wrapper.get('.example-preview').text()).toContain('No React preview')
-		expect(wrapper.find('[data-code-frame]').exists()).toBe(false)
-		expect(wrapper.find('figcaption').exists()).toBe(false)
+		// Without a React variant, the Vue example runs and says so.
+		expect(wrapper.get('.example-preview').text()).toBe('Vue preview')
+		expect(wrapper.get('[data-code-frame]').text()).toBe('Vue source')
+		expect(wrapper.get('figcaption').text()).toBe('Vue example. Try it.')
 		chooseFramework('vue')
 		await nextTick()
 		expect(wrapper.get('.example-preview').text()).toBe('Vue preview')
@@ -71,5 +80,6 @@ test('switching the framework updates the source and disposes the previous previ
 	} finally {
 		wrapper.unmount()
 		chooseFramework('vue')
+		vi.unstubAllGlobals()
 	}
 })

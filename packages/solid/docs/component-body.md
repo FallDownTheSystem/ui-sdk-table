@@ -26,7 +26,7 @@ The body binds pinning, sticky positioning and the row window. It has no selecti
 
 ## Try it
 
-[Jump to row 5,000 in the row window](./rows.md#the-row-window).
+[Jump to row 5,000 in the row window](./row-window.md).
 
 ## API
 

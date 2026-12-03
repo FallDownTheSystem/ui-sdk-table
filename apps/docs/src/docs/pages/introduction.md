@@ -6,6 +6,8 @@ UI SDK Table combines row and column logic with [UI SDK’s behaviors](https://u
 
 > **Independent project.** UI SDK Table is not affiliated with Vercel or the original UI SDK project.
 
+<Example name="styled-table/toolbar" caption="This is a table built on UI SDK Table. Type an author into the search field, take Year out of the table with its box, and step through the pages. Every control reads the view and calls the controller; the table holds the state." />
+
 ## Quick start
 
 Vue is selected on your first visit. Choose another framework in the header or below. The site remembers your choice in this browser. Switching frameworks updates the examples without leaving the guide. The homepage’s **Copy Prompt** button uses the same framework.

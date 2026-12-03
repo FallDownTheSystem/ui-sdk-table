@@ -1,4 +1,5 @@
 import { groups, type DocView } from 'virtual:docs'
+import { movedPages } from './docs/nav'
 import type { Component } from 'vue'
 
 const query = new URLSearchParams(location.search)
@@ -131,6 +132,18 @@ for (const id of groups.flatMap((group) => group.pages.map((page) => page.id))) 
 	}
 }
 
+const asked = query.get('page') ?? 'home'
+const moved = Object.hasOwn(movedPages, asked) ? movedPages[asked] : undefined
+if (moved) {
+	// The old address of a page opens its new page. A heading of the old link wins.
+	const [page = '', heading] = moved.split('#')
+	query.set('page', page)
+	history.replaceState(
+		history.state,
+		'',
+		`?${query}${location.hash || (heading ? `#${heading}` : '')}`,
+	)
+}
 const requested = query.get('page') ?? 'home'
 
 /** Unknown page links still open the introduction. */

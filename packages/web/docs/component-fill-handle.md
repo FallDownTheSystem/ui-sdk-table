@@ -22,7 +22,7 @@ A pointer press starts the fill, and the root tracks the drag even if the row wi
 
 ## Try it
 
-[Drag the square to extend a series](./fill.md).
+[Drag the square to extend a series](./fill-handle.md).
 
 ## API
 

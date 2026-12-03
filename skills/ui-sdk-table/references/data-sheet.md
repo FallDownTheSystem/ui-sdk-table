@@ -15,7 +15,7 @@ When working on Vue’s complete composition or adapting its source, `ui-sdk-tab
 | --- | --- |
 | `sheet` preset (`editable`, `cellSelection`, `history`, `fillHandle`) | `docs/sheet-options.md` |
 | `@cell-edit`, `applyEdits`, draft Save/Cancel | `docs/cell-editing.md` |
-| Range, copy, paste, fill and history | `docs/range-copy-and-paste.md`, `docs/fill.md`, `docs/history.md` |
+| Range, copy, paste, fill and history | `docs/cell-range.md`, `docs/copy-and-paste.md`, `docs/fill-handle.md`, `docs/undo-and-redo.md` |
 | `v-model:cell-formats`, addresses and number formats | `docs/formats.md`, `docs/row-numbers-and-letters.md` |
 | Optional `ui-sdk-table-vue/formulas` engine, functions and formula errors | `docs/sheet-formulas.md`, `docs/reference-formulas.md` |
 | Exporting formulas in Excel files | `docs/excel-formulas.md` |

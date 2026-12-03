@@ -23,10 +23,13 @@ export function pageMarkdown(page: DocPage, framework: FrameworkId = 'vue'): str
 		.map((section) => section.text.trim())
 		.join('\n\n')
 	const text = source.replace(MARKER, (_, name: string, caption: string) => {
+		const variants = readExampleVariants(name)
+		// An example written only in Vue is left out of the other frameworks' Markdown: its prose holds the code that matters.
+		if (framework !== 'vue' && variants.length === 0) return ''
 		const example =
 			framework === 'vue'
 				? page.examples.find((item) => item.name === name)
-				: readExampleVariants(name).find((variant) => variant.framework === framework)
+				: variants.find((variant) => variant.framework === framework)
 		if (!example) throw new Error(`pages/${page.id}.md has no ${framework} example "${name}".`)
 		const lang = 'lang' in example ? example.lang : 'vue'
 		return `\`\`\`${lang} title="${example.file}"\n${example.code}\n\`\`\`\n\n${caption}`
@@ -130,7 +133,14 @@ function addExamples(
 			'If an example returns a cleanup function, call it before you remove the host. For a standalone HTML page without npm imports, follow the [Web Components guide](./web-components.md).',
 		)
 	}
-	for (const { page, examples } of topics) {
+	for (const topic of topics) {
+		const { page } = topic
+		// Another framework lists the examples that it has a variant of.
+		const examples =
+			framework === 'vue'
+				? topic.examples
+				: topic.examples.filter(({ variants }) => variants.length > 0)
+		if (examples.length === 0) continue
 		const inGuide = framework === 'vue' || page.frameworkMarkdown
 		const filename = inGuide ? `${page.id}.md` : `examples-${page.id}.md`
 		const links: string[] = []

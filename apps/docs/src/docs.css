@@ -993,7 +993,7 @@ a {
 		font-size: 14px;
 	}
 
-	[data-example='history/undo'] {
+	[data-example='undo-and-redo/undo'] {
 		--example-button-padding: 8px;
 	}
 

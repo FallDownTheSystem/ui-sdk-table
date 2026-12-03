@@ -424,6 +424,14 @@
 	color: var(--muted-foreground);
 	text-transform: uppercase;
 }
+/* A topic inside a group, such as Selection under Behaviors. */
+.page-list .topic-title {
+	margin: 0.875rem 0 0.25rem;
+	color: var(--muted-foreground);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+}
 .page-list li a {
 	display: block;
 	padding-block: 4px;

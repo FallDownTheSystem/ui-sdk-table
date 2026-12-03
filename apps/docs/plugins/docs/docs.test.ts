@@ -5,7 +5,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vite-plus/test'
-import { commonReferences, frameworkChoices, markdownFilename } from '../../src/docs/nav.ts'
+import {
+	behaviorTopics,
+	commonReferences,
+	frameworkChoices,
+	markdownFilename,
+	movedPages,
+} from '../../src/docs/nav.ts'
 import { docsFolder, installedDocs, packageFiles, pageMarkdown, siteFiles } from './files.ts'
 import { renderPage } from './html.ts'
 import { members, MEMBERS } from './reference.ts'
@@ -76,6 +82,8 @@ describe('the docs of the package', () => {
 			const framework = adapter === 'web' ? 'web-components' : adapter
 			const index = expected.get('examples.md') ?? ''
 			for (const name of exampleNames()) {
+				// An example written only in Vue ships in the Vue docs alone.
+				if (framework !== 'vue' && readExampleVariants(name).length === 0) continue
 				const [topic, label] = name.split('/')
 				const inGuide = expected.has(`${topic}.md`)
 				const filename = inGuide ? `${topic}.md` : `examples-${topic}.md`
@@ -140,14 +148,22 @@ describe('the docs of the package', () => {
 				]) {
 					expect(text).toContain(`[${name} API reference](./api-${id}.md)`)
 					expect(text).not.toContain('<AdapterReference')
-					for (const example of page.examples) {
-						const native =
-							id === 'vue'
-								? example
-								: readExampleVariants(example.name).find((v) => v.framework === id)
+					// An example written only in Vue stays out of the other frameworks' Markdown.
+					const shown = page.examples.flatMap((example) => {
+						if (id === 'vue') return [{ file: example.file, code: example.code }]
+						const variants = readExampleVariants(example.name)
+						if (variants.length === 0) return []
+						const native = variants.find((v) => v.framework === id)
 						if (!native) throw new Error(`No ${name} example: ${example.name}`)
-						expect(text).toContain(`title="${native.file}"\n${native.code}\n\`\`\``)
+						return [native]
+					})
+					const left = page.examples.filter(
+						(example) => id !== 'vue' && readExampleVariants(example.name).length === 0,
+					)
+					for (const { file, code } of shown) {
+						expect(text).toContain(`title="${file}"\n${code}\n\`\`\``)
 					}
+					for (const { file } of left) expect(text).not.toContain(`title="${file}"`)
 				}
 			}
 		})
@@ -220,6 +236,15 @@ describe('the links of the docs', () => {
 		expect(brokenLinks(files, headings)).toEqual([])
 	})
 
+	test('a moved page opens a page and a heading that exist', () => {
+		const links = Object.entries(movedPages).map(([from, to]) => {
+			const [page, heading] = to.split('#')
+			return `[${from}](./${page}.md${heading ? `#${heading}` : ''})`
+		})
+		expect(brokenLinks(new Map([...files, ['moved.md', links.join(' ')]]), headings)).toEqual([])
+		for (const from of Object.keys(movedPages)) expect(files.has(`${from}.md`)).toBe(false)
+	})
+
 	test('a link to a missing page or heading is found', () => {
 		const texts = new Map([
 			['a.md', '[B](./b.md) [Gone](./gone.md) [Head](./b.md#there) [Nowhere](./b.md#nowhere)'],
@@ -233,7 +258,32 @@ describe('the links of the docs', () => {
 })
 
 describe('the examples', () => {
-	const allowed = /^(?:ui-sdk-table-vue(?:\/(?:export|formulas))?|@ui-sdk\/vue(?:\/[\w-]+)?|vue)$/
+	test('a behavior page opens with an example in every framework', () => {
+		const behaviors = behaviorTopics.flatMap((topic) => topic.pages as readonly string[])
+		const missing = docs.pages
+			.filter((page) => behaviors.includes(page.id))
+			.flatMap((page) => {
+				const hero = page.examples[0]
+				if (!hero) return [`${page.id}: no example`]
+				const have = readExampleVariants(hero.name).map((variant) => variant.framework)
+				return have.length === 4
+					? []
+					: [`${page.id}: ${hero.name} has ${have.join(', ') || 'Vue only'}`]
+			})
+		expect(missing).toEqual([])
+	})
+
+	test('an example has a variant in every framework or in Vue alone', () => {
+		const partial = exampleNames().filter((name) => {
+			const count = readExampleVariants(name).length
+			return count > 0 && count < 4
+		})
+		expect(partial).toEqual([])
+	})
+
+	// A renderer of its own also reads the plan of the core from `ui-sdk-table-core`.
+	const allowed =
+		/^(?:ui-sdk-table-vue(?:\/(?:export|formulas))?|ui-sdk-table-core|@ui-sdk\/vue(?:\/[\w-]+)?|vue)$/
 
 	for (const example of docs.pages.flatMap((page) => page.examples)) {
 		test(`${example.name} imports only what an app has`, () => {

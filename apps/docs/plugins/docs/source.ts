@@ -29,6 +29,8 @@ export type DocPage = {
 	/** The first paragraph of the page: one sentence that says what the page is for. */
 	description: string
 	group: string
+	/** The heading that the menu shows the page under, inside its group. */
+	topic?: string
 	/** The Markdown of the page, with its example markers and its reference lists written out. */
 	source: string
 	examples: Example[]
@@ -58,7 +60,7 @@ export function readText(path: string | URL): string {
 	return readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
 }
 
-function readPage(root: string, id: string, group: string): DocPage {
+function readPage(root: string, id: string, group: string, topic?: string): DocPage {
 	const path = join(root, 'pages', `${id}.md`)
 	const native = frameworkChoices.find((choice) => `api-${choice.id}` === id)
 	const generated = native ? adapterReference(native.adapter) : componentPage(id)
@@ -92,6 +94,7 @@ function readPage(root: string, id: string, group: string): DocPage {
 		title: head[1],
 		description: head[2],
 		group,
+		topic,
 		source,
 		examples,
 	}
@@ -118,7 +121,14 @@ export function readDocs(root = DOCS_ROOT): Docs {
 	const read = groups.map((group) => ({
 		title: group.title,
 		inline: group.inline ?? false,
-		pages: group.pages.map((id) => readPage(root, id, group.title)),
+		pages: group.pages.map((id) =>
+			readPage(
+				root,
+				id,
+				group.title,
+				group.topics?.find((topic) => (topic.pages as readonly string[]).includes(id))?.title,
+			),
+		),
 	}))
 	return {
 		pages: read.flatMap((group) => group.pages),

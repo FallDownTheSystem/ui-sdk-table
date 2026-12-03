@@ -11,26 +11,77 @@ Start with the [Solid parts](./solid.md). Each link opens a complete example sou
 
 - [table-components/parts](./table-components.md)
 
-## Selection and keyboard
+## Grid focus
 
-- [selection-and-keyboard/select](./selection-and-keyboard.md)
+- [grid-focus/roster](./grid-focus.md)
+
+## Row selection
+
+- [row-selection/select](./row-selection.md)
+
+## Cell range
+
+- [cell-range/range](./cell-range.md)
 
 ## Editing
 
 - [cell-editing/prices](./cell-editing.md)
-- [cell-editing/entry](./cell-editing.md)
 
-## Range, copy and paste
+## Entry mode
 
-- [range-copy-and-paste/range](./range-copy-and-paste.md)
+- [entry-mode/entry](./entry-mode.md)
 
-## Fill
+## Copy and paste
 
-- [fill/fill](./fill.md)
+- [copy-and-paste/shipments](./copy-and-paste.md)
 
-## History
+## Fill handle
 
-- [history/undo](./history.md)
+- [fill-handle/fill](./fill-handle.md)
+
+## Undo and redo
+
+- [undo-and-redo/undo](./undo-and-redo.md)
+
+## Column resize
+
+- [column-resize/widths](./column-resize.md)
+
+## Column reorder
+
+- [column-reorder/order](./column-reorder.md)
+
+## Column pinning
+
+- [column-pinning/pin](./column-pinning.md)
+
+## Row window
+
+- [row-window/window](./row-window.md)
+
+## Tree rows
+
+- [tree-rows/tree](./tree-rows.md)
+
+## Detail rows
+
+- [detail-rows/detail](./detail-rows.md)
+
+## Pinned and sticky rows
+
+- [pinned-rows/pinned](./pinned-rows.md)
+
+## Table layout
+
+- [table-layout/plan](./table-layout.md)
+
+## Slot props
+
+- [slot-props/picking](./slot-props.md)
+
+## Owned attributes
+
+- [owned-attributes/stock](./owned-attributes.md)
 
 ## Column definitions
 
@@ -71,13 +122,6 @@ Start with the [Solid parts](./solid.md). Each link opens a complete example sou
 
 - [pages-and-server-mode/pages](./pages-and-server-mode.md)
 - [pages-and-server-mode/server](./pages-and-server-mode.md)
-
-## Rows
-
-- [rows/tree](./rows.md)
-- [rows/detail](./rows.md)
-- [rows/pinned](./rows.md)
-- [rows/window](./rows.md)
 
 ## Export
 

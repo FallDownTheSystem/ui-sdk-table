@@ -205,7 +205,7 @@ Type an author into the search field, take Year out of the table with its box, a
 ## The sheet toolbar, the formula bar and the summary
 
 - **What the library gives:** `formatCells`, `toggleCellFormat`, `clearCellFormats`, `getCellFormat`, `undo`, `redo`; the view fields `activeCell`, `cellSelection`, `canUndo`, `canRedo`; `getSelectionSummary`; `getColumnFormula`, `setColumnFormula`, `getFormulaFunctions`.
-- **What the app writes:** the buttons and lists, their pressed state from `getCellFormat` of the active cell, and focus back to the active cell (`[data-active]`) after a choice. A method that refuses throws: show the `cause` of the error when it is a text, else its `message`. See [Formats](./formats.md), [History](./history.md) and [Formulas](./sheet-formulas.md).
+- **What the app writes:** the buttons and lists, their pressed state from `getCellFormat` of the active cell, and focus back to the active cell (`[data-active]`) after a choice. A method that refuses throws: show the `cause` of the error when it is a text, else its `message`. See [Formats](./formats.md), [Undo and redo](./undo-and-redo.md) and [Formulas](./sheet-formulas.md).
 - Show the summary in a plain element, not in a live region: a new sum at each step of a selection is noise.
 
 ## The words

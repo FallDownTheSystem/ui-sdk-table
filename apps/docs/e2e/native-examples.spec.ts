@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 const examples = new URL('../src/docs/examples/', import.meta.url)
@@ -9,7 +9,11 @@ const pages = readdirSync(examples, { withFileTypes: true })
 		name,
 		ids: readdirSync(new URL(`${name}/`, examples))
 			.filter((file) => file.endsWith('.vue'))
-			.map((file) => `${name}/${file.slice(0, -4)}`),
+			.map((file) => `${name}/${file.slice(0, -4)}`)
+			// An example written only in Vue has no native variants, and runs in Vue for every framework.
+			.filter((id) =>
+				existsSync(new URL(`../src/docs/framework-examples/react/${id}.tsx`, import.meta.url)),
+			),
 	}))
 
 for (const framework of ['react', 'svelte', 'solid', 'web-components']) {
@@ -22,6 +26,7 @@ for (const framework of ['react', 'svelte', 'solid', 'web-components']) {
 			framework,
 		)
 		for (const { name, ids } of pages) {
+			if (ids.length === 0) continue
 			await page.goto(`/?page=${name}`)
 			for (const id of ids) {
 				const frame = page.locator(`[data-example="${id}"]`)

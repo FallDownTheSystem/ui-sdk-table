@@ -44,8 +44,38 @@ export const commonReferences = [
 	'reference-export',
 ] as const
 
+/** One page per behavior, under a heading of its topic in the menu. `behaviors.md` lists them all with one line each. */
+export const behaviorTopics = [
+	{ title: 'Focus and keys', pages: ['grid-focus'] },
+	{ title: 'Selection', pages: ['row-selection', 'cell-range'] },
+	{
+		title: 'Editing',
+		pages: ['cell-editing', 'entry-mode', 'copy-and-paste', 'fill-handle', 'undo-and-redo'],
+	},
+	{ title: 'Columns', pages: ['column-resize', 'column-reorder', 'column-pinning'] },
+	{ title: 'Rows', pages: ['row-window', 'tree-rows', 'detail-rows', 'pinned-rows'] },
+	{ title: 'Rendering', pages: ['table-layout', 'slot-props', 'owned-attributes'] },
+] as const
+
+/**
+ * Pages that became other pages. An old address opens the new page, so a
+ * link from outside, a bookmark or an older `llms.txt` keeps working.
+ */
+export const movedPages: Readonly<Record<string, string>> = {
+	'selection-and-keyboard': 'row-selection',
+	'range-copy-and-paste': 'cell-range',
+	fill: 'fill-handle',
+	history: 'undo-and-redo',
+	rows: 'behaviors#rows',
+}
+
 // This order drives navigation, adjacent pages, and the machine-readable docs.
-export const groups: readonly { title: string; inline?: boolean; pages: readonly string[] }[] = [
+export const groups: readonly {
+	title: string
+	inline?: boolean
+	pages: readonly string[]
+	topics?: typeof behaviorTopics
+}[] = [
 	{ title: 'Get started', inline: true, pages: ['introduction', 'installation', 'first-table'] },
 	{ title: 'Frameworks', pages: frameworkChoices.map(({ id }) => id) },
 	{
@@ -54,14 +84,8 @@ export const groups: readonly { title: string; inline?: boolean; pages: readonly
 	},
 	{
 		title: 'Behaviors',
-		pages: [
-			'behaviors',
-			'selection-and-keyboard',
-			'cell-editing',
-			'range-copy-and-paste',
-			'fill',
-			'history',
-		],
+		pages: ['behaviors', ...behaviorTopics.flatMap((topic) => topic.pages)],
+		topics: behaviorTopics,
 	},
 	{
 		title: 'Guides',
@@ -76,7 +100,6 @@ export const groups: readonly { title: string; inline?: boolean; pages: readonly
 			'sort-filter-and-search',
 			'groups-and-totals',
 			'pages-and-server-mode',
-			'rows',
 			'export',
 		],
 	},

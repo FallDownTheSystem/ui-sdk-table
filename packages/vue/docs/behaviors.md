@@ -1,32 +1,48 @@
-# Behaviors
+# All behaviors
 
-Find the interaction or row calculation you want your table to perform.
+Every interaction the table performs, by topic, with a page for each.
 
-## Cell interactions
+Each page opens with a working table built on the behavior, explains one need at a time with a demo to try, and ends with its keys and API. Sorting, filtering, grouping and paging are calculations on your rows rather than interactions: see [Sort, filter and search](./sort-filter-and-search.md), [Groups and totals](./groups-and-totals.md) and [Pages and server mode](./pages-and-server-mode.md).
 
-| Behavior | What it does | Try it |
-| --- | --- | --- |
-| Grid focus | Arrow keys move between cells; Tab leaves the grid. | [Selection and keyboard](./selection-and-keyboard.md) |
-| Cell range | Extend a rectangular selection with Shift or a pointer. | [Range, copy and paste](./range-copy-and-paste.md) |
-| Cell editing | Start, save or cancel an editor without losing your position. | [Editing](./cell-editing.md) |
-| Cell writes | Apply changes to cells under the same parsing and validation rules. | [Sheet options](./sheet-options.md) |
-| Fill handle | Extend a selection to copy values or continue a series. | [Fill](./fill.md) |
-| Formula reference picking | Select a cell or range while composing a formula. | [Formula writer](./formula-writer.md) |
-| History | Undo or redo an accepted edit. | [History](./history.md) |
+## Focus and keys
 
-## Row and column layout
+| Behavior | What it does |
+| --- | --- |
+| [Grid focus](./grid-focus.md) | Gives the table one tab stop and moves between cells with the arrow keys. |
 
-| Behavior | What it does | Try it |
-| --- | --- | --- |
-| Column resize | Drag an edge or use the keyboard to change a width. | [Columns](./column-definitions.md) |
-| Column reorder | Move a column without changing its identity. | [Columns](./column-definitions.md) |
-| Column pinning | Keep a column at the start or end of the table. | [Styling](./styling.md) |
-| Sticky rows | Keep headers, footers or pinned rows in view. | [Rows](./rows.md) |
-| Row window | Render the visible portion of a long dataset. | [Rows](./rows.md) |
+## Selection
 
-## Built-in row logic
+| Behavior | What it does |
+| --- | --- |
+| [Row selection](./row-selection.md) | Selects one row or many, with a checkbox, Space or code. |
+| [Cell range](./cell-range.md) | Selects a block of cells with a drag or Shift and the arrows, and sums it. |
 
-Sorting, filtering, grouping and paging work on your data before the cells render. A search keeps the order produced by sorting. Groups can calculate totals, and server mode can leave a stage to your server. Start with [sort, filter and search](./sort-filter-and-search.md), [groups and totals](./groups-and-totals.md) or [pages and server mode](./pages-and-server-mode.md).
+## Editing
+
+| Behavior | What it does |
+| --- | --- |
+| [Editing](./cell-editing.md) | Opens an editor on a cell, checks the value and reports the edit. |
+| [Entry mode](./entry-mode.md) | Turns the table into a form: one press edits, Tab goes to the next cell, Save or Cancel. |
+| [Copy and paste](./copy-and-paste.md) | Copies, cuts and pastes a range as text that spreadsheets understand. |
+| [Fill handle](./fill-handle.md) | Drags the corner of a range to repeat values or continue a series. |
+| [Undo and redo](./undo-and-redo.md) | Takes accepted edits back and brings them again. |
+
+## Columns
+
+| Behavior | What it does |
+| --- | --- |
+| [Column resize](./column-resize.md) | Changes the width of a column with a drag or the keyboard. |
+| [Column reorder](./column-reorder.md) | Moves a column with a drag or the keyboard, keeping its identity. |
+| [Column pinning](./column-pinning.md) | Keeps a column at the start or the end while the table scrolls sideways. |
+
+## Rows
+
+| Behavior | What it does |
+| --- | --- |
+| [Row window](./row-window.md) | Renders only the rows in view, for many thousand rows. |
+| [Tree rows](./tree-rows.md) | Nests child rows under a row that opens and closes. |
+| [Detail rows](./detail-rows.md) | Opens one wide row of detail under a row. |
+| [Pinned and sticky rows](./pinned-rows.md) | Keeps rows, the header and the footer at an edge while the rows scroll. |
 
 ## Behaviors and agent actions
 

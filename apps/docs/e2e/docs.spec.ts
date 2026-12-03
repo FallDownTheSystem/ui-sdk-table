@@ -77,7 +77,7 @@ test('fill previews paint the target and its edge before pointer release in both
 	page,
 }) => {
 	for (const [url, selector] of [
-		['/?page=fill', '[data-example="fill/fill"]'],
+		['/?page=fill-handle', '[data-example="fill-handle/fill"]'],
 		['/', '[aria-labelledby="home-sheet-fill"]'],
 	] as const) {
 		await page.goto(url)
@@ -546,24 +546,29 @@ test('Pages and server mode: the pages move, and the server answers with its pag
 test('Rows: a folder opens, a detail row opens, a row pins, and the window jumps', async ({
 	page,
 }) => {
-	await page.goto('/?page=rows')
-	const files = grid(page, 'rows/tree', 'Files of a project')
+	await page.goto('/?page=tree-rows')
+	const files = grid(page, 'tree-rows/tree', 'Files of a project')
 	await files.getByRole('button', { name: 'Folder docs' }).click()
 	await expect(files.locator('tbody tr')).toHaveCount(6)
 
-	const orders = grid(page, 'rows/detail', 'Orders with notes')
+	await page.goto('/?page=detail-rows')
+	const orders = grid(page, 'detail-rows/detail', 'Orders with notes')
 	await orders.getByRole('button', { name: 'Note of Sola' }).click()
 	await expect(orders.locator('tr[data-kind="detail"]')).toHaveText(
 		'Ten days late. Send a reminder today.',
 	)
 	await expect(orders.getByRole('button', { name: 'Note of Northway' })).toHaveCount(0)
 
-	const products = grid(page, 'rows/pinned', 'Products, the pinned ones on top')
+	await page.goto('/?page=pinned-rows')
+	const products = grid(page, 'pinned-rows/pinned', 'Products, the pinned ones on top')
 	await products.getByRole('button', { name: 'Pin Honey to the top' }).click()
 	expect((await firstCells(products)).slice(0, 2)).toEqual(['★ Dark coffee', '★ Honey'])
 
-	const example = page.locator('[data-example="rows/window"]')
-	const readings = grid(page, 'rows/window', 'Ten thousand readings')
+	await page.goto('/?page=row-window')
+	const example = page.locator('[data-example="row-window/window"]')
+	const readings = grid(page, 'row-window/window', 'Ten thousand readings')
+	// The jump scrolls the frame of the table, not the page: bring the whole frame into view first.
+	await readings.evaluate((el) => el.parentElement?.scrollIntoView({ block: 'center' }))
 	await example.getByRole('button', { name: 'Row 5,000' }).click()
 	await expect(
 		readings.locator('td[data-column="number"]', { hasText: /^5,000$/ }),
@@ -574,9 +579,9 @@ test('Rows: a folder opens, a detail row opens, a row pins, and the window jumps
 test('Selection and keyboard: a box picks a row, the header picks all, a locked row stays out', async ({
 	page,
 }) => {
-	await page.goto('/?page=selection-and-keyboard')
-	const example = page.locator('[data-example="selection-and-keyboard/select"]')
-	const table = grid(page, 'selection-and-keyboard/select', 'Inbox')
+	await page.goto('/?page=row-selection')
+	const example = page.locator('[data-example="row-selection/select"]')
+	const table = grid(page, 'row-selection/select', 'Inbox')
 	await table.getByRole('checkbox', { name: 'Pick the mail from Ada' }).click()
 	await expect(example.getByRole('status')).toHaveText('1 picked')
 	await expect(table.getByRole('checkbox', { name: 'Pick every mail' })).toHaveAttribute(
@@ -622,9 +627,9 @@ test('Editing: a price saves with Enter, and a price below zero keeps the editor
 test('Editing: in the entry mode Tab walks the cells, and Save and Cancel act on the draft', async ({
 	page,
 }) => {
-	await page.goto('/?page=cell-editing')
-	const example = page.locator('[data-example="cell-editing/entry"]')
-	const table = grid(page, 'cell-editing/entry', 'Shifts')
+	await page.goto('/?page=entry-mode')
+	const example = page.locator('[data-example="entry-mode/entry"]')
+	const table = grid(page, 'entry-mode/entry', 'Shifts')
 	const day = table.locator('td[data-column="day"]').first()
 	const hours = table.locator('td[data-column="hours"]').first()
 	// Out of the mode, a press opens no editor.
@@ -664,9 +669,9 @@ test('Editing: in the entry mode Tab walks the cells, and Save and Cancel act on
 test('Editing: in the entry mode a press on another cell after a change saves it and opens the pressed cell', async ({
 	page,
 }) => {
-	await page.goto('/?page=cell-editing')
-	const example = page.locator('[data-example="cell-editing/entry"]')
-	const table = grid(page, 'cell-editing/entry', 'Shifts')
+	await page.goto('/?page=entry-mode')
+	const example = page.locator('[data-example="entry-mode/entry"]')
+	const table = grid(page, 'entry-mode/entry', 'Shifts')
 	const input = table.locator('[data-slot="table-editor"]')
 	const at = (row: number, column: string) => table.locator(`td[data-column="${column}"]`).nth(row)
 	await example.getByRole('button', { name: 'Edit' }).click()
@@ -772,9 +777,9 @@ test('Range, copy and paste: Shift with an arrow selects a range, the summary ad
 	page,
 }) => {
 	await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-	await page.goto('/?page=range-copy-and-paste')
-	const example = page.locator('[data-example="range-copy-and-paste/range"]')
-	const table = grid(page, 'range-copy-and-paste/range', 'Hours of the week')
+	await page.goto('/?page=cell-range')
+	const example = page.locator('[data-example="cell-range/range"]')
+	const table = grid(page, 'cell-range/range', 'Hours of the week')
 	await table.locator('td[data-column="mon"]').first().click()
 	await page.keyboard.press('Shift+ArrowRight')
 	await page.keyboard.press('Shift+ArrowRight')
@@ -790,9 +795,9 @@ test('Range, copy and paste: Shift with an arrow selects a range, the summary ad
 test('Fill: two rows go on as a series of weeks and days, and the rooms repeat', async ({
 	page,
 }) => {
-	await page.goto('/?page=fill')
-	const example = page.locator('[data-example="fill/fill"]')
-	const table = grid(page, 'fill/fill', 'Lessons of a course')
+	await page.goto('/?page=fill-handle')
+	const example = page.locator('[data-example="fill-handle/fill"]')
+	const table = grid(page, 'fill-handle/fill', 'Lessons of a course')
 	await example.getByRole('button', { name: 'Fill down from two rows' }).click()
 	await expect(table.locator('td[data-column="week"]')).toHaveText(['1', '2', '3', '4', '5'])
 	await expect(table.locator('td[data-column="day"]')).toHaveText([
@@ -809,9 +814,9 @@ test('Fill: two rows go on as a series of weeks and days, and the rooms repeat',
 test('History: three edits come back one by one with Undo, each as a report with the reason undo', async ({
 	page,
 }) => {
-	await page.goto('/?page=history')
-	const example = page.locator('[data-example="history/undo"]')
-	const table = grid(page, 'history/undo', 'Meeting rooms')
+	await page.goto('/?page=undo-and-redo')
+	const example = page.locator('[data-example="undo-and-redo/undo"]')
+	const table = grid(page, 'undo-and-redo/undo', 'Meeting rooms')
 	await example.getByRole('button', { name: 'Add a seat' }).click()
 	await expect(table.locator('td[data-column="seats"]')).toHaveText(['9', '13', '5'])
 	await expect(example.getByRole('status')).toContainText('Step 3 of 3')
@@ -959,9 +964,9 @@ test('no part of an example lies over the bar of the site while the page scrolls
 	page,
 }) => {
 	for (const [id, name] of [
-		['rows', 'rows/pinned'],
+		['pinned-rows', 'pinned-rows/pinned'],
 		['styling', 'styling/sticky'],
-		['rows', 'rows/window'],
+		['row-window', 'row-window/window'],
 	] as const) {
 		await page.goto(`/?page=${id}`)
 		const table = page.locator(`[data-example="${name}"] [data-slot="table"]`)
@@ -992,7 +997,7 @@ test('an open editor keeps the width of its column and the height of its row, al
 }) => {
 	const cases = [
 		{ page: 'cell-editing', example: 'cell-editing/prices', column: 'price' },
-		{ page: 'range-copy-and-paste', example: 'range-copy-and-paste/range', column: 'mon' },
+		{ page: 'cell-range', example: 'cell-range/range', column: 'mon' },
 	]
 	for (const item of cases) {
 		await page.goto(`/?page=${item.page}`)
@@ -1040,8 +1045,8 @@ test('the controls of an example hold their contrast: text 4.5 to 1, edges and m
 	const server = page.locator('[data-example="pages-and-server-mode/server"]')
 	await check('a disabled button', 'text', server.getByRole('button', { name: 'Previous' }), 4.5)
 
-	await page.goto('/?page=selection-and-keyboard')
-	const inbox = page.locator('[data-example="selection-and-keyboard/select"]')
+	await page.goto('/?page=row-selection')
+	const inbox = page.locator('[data-example="row-selection/select"]')
 	await inbox.getByRole('checkbox', { name: 'Pick the mail from Ada' }).click()
 	await check(
 		'a box',

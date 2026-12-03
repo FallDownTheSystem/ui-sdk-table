@@ -40,12 +40,25 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 
 ## Behaviors
 
-- [Behaviors](./behaviors.md): Find the interaction or row calculation you want your table to perform.
-- [Selection and keyboard](./selection-and-keyboard.md): Let a person select rows, and move through the table with the keys of a grid.
+- [All behaviors](./behaviors.md): Every interaction the table performs, by topic, with a page for each.
+- [Grid focus](./grid-focus.md): Let a person move through the table with the keys of a grid, and pass it with one press of Tab.
+- [Row selection](./row-selection.md): Let a person select one row or many, with a checkbox, Space or code.
+- [Cell range](./cell-range.md): Let a person select a block of cells by dragging, or with Shift and the arrow keys.
 - [Editing](./cell-editing.md): Let a person change the value of a cell, check it first, and put it into your rows.
-- [Range, copy and paste](./range-copy-and-paste.md): Let a person select a block of cells, copy it, paste into it and read its sum.
-- [Fill](./fill.md): Let a person drag the corner of a range to fill more cells, with a series where the values have one step.
-- [History](./history.md): Let a person take a change back with Control+Z and put it on again with Control+Y.
+- [Entry mode](./entry-mode.md): Turn the table into a form for many cells at once, with Save and Cancel: a person moves with Tab and types.
+- [Copy and paste](./copy-and-paste.md): Let a person copy cells as text, paste a block from a spreadsheet, and cut cells to move them.
+- [Fill handle](./fill-handle.md): Let a person drag the corner of a range to fill more cells, with a series where the values have one step.
+- [Undo and redo](./undo-and-redo.md): Let a person take a change back with Control+Z and put it on again with Control+Y.
+- [Column resize](./column-resize.md): Let a person change the width of a column by dragging the edge of its header, or with the keyboard.
+- [Column reorder](./column-reorder.md): Let a person move a column to another place by dragging its header, or with the keyboard.
+- [Column pinning](./column-pinning.md): Keep columns at the start or the end edge of the table while the other columns scroll sideways.
+- [Row window](./row-window.md): Render only the rows near the scroll frame, so a table of many thousand rows stays fast.
+- [Tree rows](./tree-rows.md): Nest child rows under a row that opens and closes.
+- [Detail rows](./detail-rows.md): Open one wide row of detail under a row.
+- [Pinned and sticky rows](./pinned-rows.md): Keep rows, the header and the footer at an edge of the frame while the other rows scroll.
+- [Table layout](./table-layout.md): Walk the rows and cells of a table as data, to render them with parts of your own.
+- [Slot props](./slot-props.md): Build what each slot of a cell gets, for a renderer of your own that walks the table layout.
+- [Owned attributes](./owned-attributes.md): Know which attributes of a row or cell are the table's, and drop them from what your own code passes.
 
 ## Guides
 
@@ -59,7 +72,6 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 - [Sort, filter and search](./sort-filter-and-search.md): Sort by one or more columns, filter each column, and search every column with a pause in the typing.
 - [Groups and totals](./groups-and-totals.md): Group the rows by the values of a column, and show a total of a column under it, for each group and for the table.
 - [Pages and server mode](./pages-and-server-mode.md): Show the rows a page at a time, and take the rows, the pages, the sort and the filters from a server.
-- [Rows](./rows.md): Show rows with child rows, a detail row under a row, rows pinned to an edge, and many thousand rows in a window.
 - [Export](./export.md): Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
 
 ## Data sheet

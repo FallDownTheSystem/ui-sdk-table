@@ -26,7 +26,10 @@ onMounted(() => {
 		<div v-for="group in menu" :key="group.title" class="group">
 			<p class="group-title">{{ group.title }}</p>
 			<ul :aria-label="group.title">
-				<li v-for="page in group.pages" :key="page.id">
+				<li v-for="(page, index) in group.pages" :key="page.id">
+					<p v-if="page.topic && page.topic !== group.pages[index - 1]?.topic" class="topic-title">
+						{{ page.topic }}
+					</p>
 					<a :href="`?page=${page.id}`" :aria-current="page.id === current ? 'page' : undefined">
 						{{ page.title }}
 					</a>

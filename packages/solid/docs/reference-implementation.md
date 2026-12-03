@@ -6,6 +6,8 @@ Use the complete table to study how the parts work together, not as the default 
 
 The framework package gives you the root, head, row, cell and editor parts. Compose the parts you need and keep markup, cell content, controls and styling in your app. The framework guides show a first table built this way: [React](https://ui-sdk-table.fdts.dev/docs/react.md), [Vue](https://ui-sdk-table.fdts.dev/docs/vue.md), [Svelte](https://ui-sdk-table.fdts.dev/docs/svelte.md), [Solid](./solid.md) and [Web Components](https://ui-sdk-table.fdts.dev/docs/web-components.md).
 
+To render every kind of row and cell the way the reference does, read the plan of the table with [Table layout](./table-layout.md), build what each cell gets with [Slot props](./slot-props.md), and drop the table's own names from outside attributes with [Owned attributes](./owned-attributes.md).
+
 ## Inspect a complete table
 
 Each adapter also has an explicit `/reference` entry. The reference renders the table structure for you, including grouped headers, body rows and footers. It shows how features such as sorting, editing and the row window fit together. It is a working example you can run, read and adapt. It is not a finished product, a design system, or the recommended default.

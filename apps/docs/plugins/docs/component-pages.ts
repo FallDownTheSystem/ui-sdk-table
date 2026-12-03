@@ -22,7 +22,7 @@ const partsExample = '[Move between planets with the arrow keys](./table-compone
 const widthsExample =
 	'[Drag a header edge, then move or pin its column](./column-definitions.md#width-order-and-pins).'
 const stickyExample = '[Scroll a table with sticky headings and totals](./styling.md).'
-const windowExample = '[Jump to row 5,000 in the row window](./rows.md#the-row-window).'
+const windowExample = '[Jump to row 5,000 in the row window](./row-window.md).'
 const editExample = '[Edit a price and try a value the column refuses](./cell-editing.md).'
 const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 	Object.entries({
@@ -139,7 +139,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableRow value={flat.id} {index}>\n  <TableCell value={cellId} row={index} col={0}>{text}</TableCell>\n</TableRow>',
 				'<TableRow value={flat().id} index={index()}>\n  <TableCell value={cellId()} row={index()} col={0}>{text()}</TableCell>\n</TableRow>',
 			),
-			example: '[Select rows and inspect the selected ids](./selection-and-keyboard.md).',
+			example: '[Select rows and inspect the selected ids](./row-selection.md).',
 		},
 		cell: {
 			name: 'TableCell',
@@ -269,7 +269,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableFillHandle />',
 				'<ui-table-fill-handle></ui-table-fill-handle>',
 			),
-			example: '[Drag the square to extend a series](./fill.md).',
+			example: '[Drag the square to extend a series](./fill-handle.md).',
 		},
 		resizer: {
 			name: 'TableResizer',

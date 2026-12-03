@@ -211,7 +211,7 @@ Scroll down to compare each station with the Extremes row: it shows the lowest l
 | A cell | `table-cell` | `th` in the head and for a row number, else `td` |
 | The editor of a cell | `table-editor` | `input` |
 | Why an edit was refused | `table-edit-error` | `span` |
-| The handle of a resize | `table-resizer` | `span` |
+| The handle of a [resize](./column-resize.md) | `table-resizer` | `span` |
 | The fill handle of a sheet | `table-fill-handle` | `span` |
 
 In the reference table, the default header of a sortable column contains a `button` without a `data-slot`. When you replace the header content, you supply the button too.
@@ -228,8 +228,8 @@ In the reference table, the default header of a sortable column contains a `butt
 | A selected row | `tr` | `aria-selected="true"`, `data-selected`. A row that can be selected and is not has `aria-selected="false"` |
 | An open tree row, group or detail | `tr` | `aria-expanded`, `data-expanded` |
 | The level of a row of a tree or a group | `tr` | `aria-level`, from 1 |
-| A pinned cell | cell | `data-pinned` (`start`, `end`), `data-pinned-edge` on the last one |
-| A pinned or sticky row | `tr` | `data-pinned` (`top`, `bottom`), `data-sticky` (`top`, `bottom`) |
+| A pinned cell ([Column pinning](./column-pinning.md)) | cell | `data-pinned` (`start`, `end`), `data-pinned-edge` on the last one |
+| A pinned or sticky row ([Pinned and sticky rows](./pinned-rows.md)) | `tr` | `data-pinned` (`top`, `bottom`), `data-sticky` (`top`, `bottom`) |
 | A lead column | cell | `data-lead` |
 | The cell with the tab stop | cell | `data-active` |
 | A cell in a selected range | cell | `data-selected`, `data-range-edge` (`top`, `right`, `bottom`, `left`) |
@@ -257,7 +257,7 @@ A page with a fixed header or footer of its own sets `--table-sticky-top` and `-
 
 ## Sticky rows and pinned columns
 
-The table marks what sticks. The style makes it stick:
+The table marks what sticks. The style makes it stick. Which rows stick is on [Pinned and sticky rows](./pinned-rows.md), and which columns on [Column pinning](./column-pinning.md):
 
 ```css
 [data-slot='table'] tr[data-sticky] > * {

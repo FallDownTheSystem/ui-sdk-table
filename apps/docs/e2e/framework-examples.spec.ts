@@ -7,8 +7,8 @@ for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
 			(id) => localStorage.setItem('ui-sdk-table:setup-framework', id),
 			framework,
 		)
-		await page.goto('/?page=history')
-		const preview = page.locator('[data-example="history/undo"] .example-preview')
+		await page.goto('/?page=undo-and-redo')
+		const preview = page.locator('[data-example="undo-and-redo/undo"] .example-preview')
 		const actions = preview.getByRole('button', { name: /^(Add a seat|Undo|Redo)$/ })
 		await expect(actions).toHaveCount(3)
 		const tops = await actions.evaluateAll((buttons) =>

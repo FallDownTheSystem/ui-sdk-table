@@ -2,7 +2,7 @@
 
 Say what each column shows, how its value becomes text, and how a person can change its place and width.
 
-A column is a plain object of the type `ColumnDef<Row>`. The table reads the list in its order. A person can hide, move, resize and pin columns when the columns allow it, and your app can [control each state](./state-and-events.md).
+A column is a plain object of the type `ColumnDef<Row>`. The table reads the list in its order. A person can hide, [move](./column-reorder.md), [resize](./column-resize.md) and [pin](./column-pinning.md) columns when the columns allow it, and your app can [control each state](./state-and-events.md).
 
 ```vue title="formats.vue"
 <script setup lang="ts">
@@ -177,45 +177,39 @@ const pinning = shallowRef<ColumnPinning>({})
 
 Drag the edge of a header to resize a column, or drag a header to move it. Press the buttons to hide the country and to pin the city. The page can scroll the table sideways, and a pinned city stays.
 
-- `resizable` and `reorderable` on the table let a person resize and move every column. The same keys on a column say otherwise for that column.
-- `width`, `minWidth` and `maxWidth` are pixels. A resize by a person wins over `width`. `columnMinWidth` is the smallest width of a column without `minWidth`, 48 by default.
-- `hideable: false` keeps a column in view.
-- `lead: true` puts a column before every other column, whatever the order says. It sticks to the start with the first pinned column. Use it for the checkbox of a row.
-- A table whose columns can be resized is as wide as its columns (`inline-size: var(--table-width)`). Do not stretch it to its frame: a drag starts from the width that the column has on the screen.
+A person can change the place and the width of a column when the table or the column allows it. Each has a page of its own:
+
+- [Column resize](./column-resize.md): `resizable`, and `width`, `minWidth` and `maxWidth` of a column, in pixels.
+- [Column reorder](./column-reorder.md): `reorderable`, and `lead: true` for a column that stays before every other column, such as the checkbox of a row.
+- [Column pinning](./column-pinning.md): columns that stay at the start or the end edge while the rest scrolls.
+
+`resizable` and `reorderable` on the table hold for every column, and the same keys on a column say otherwise for that column. `hideable: false` keeps a column in view.
 
 The state of the columns:
 
 | State | Value | Change |
 | --- | --- | --- |
 | `columnVisibility` | `{ [columnId]: false }` hides a column | `setColumnVisibility`, `toggleColumnVisibility`, `showAllColumns`, `hideAllColumns` |
-| `columnOrder` | Column ids in display order. Columns that are not listed come after them, in definition order | `moveColumn`, `setColumnOrder`, a drag |
-| `columnWidths` | `{ [columnId]: pixels }` | `setColumnWidth`, a drag. `columnWidthsCommit` runs once when a drag ends |
-| `columnPinning` | `{ start?: ids, end?: ids }` | `pinColumn(id, 'start' \| 'end' \| null)` |
+| `columnOrder` | Column ids in display order. Columns that are not listed come after them, in definition order | `moveColumn`, `setColumnOrder`, a drag ([Column reorder](./column-reorder.md)) |
+| `columnWidths` | `{ [columnId]: pixels }` | `setColumnWidth`, a drag. `columnWidthsCommit` runs once when a drag ends ([Column resize](./column-resize.md)) |
+| `columnPinning` | `{ start?: ids, end?: ids }` | `pinColumn(id, 'start' \| 'end' \| null)` ([Column pinning](./column-pinning.md)) |
 
 ## Back to the start
 
 `controller.hideAllColumns()` hides every column that can be hidden, in one change. A column with `hideable: false` and a `lead` column stay. The first column in view stays when no other would.
 
-`resetColumnVisibility()`, `resetColumnOrder()` and `resetColumnPinning()` bring a state back to what the table started with: its `default…` prop, else the empty state. They report the reason `reset`. `resetColumnWidths()` takes every width away.
+`resetColumnVisibility()` brings the hidden columns back to what the table started with: its `defaultColumnVisibility` prop, else every column in view. It reports the reason `reset`. [`resetColumnOrder()`](./column-reorder.md#move-from-code) and [`resetColumnPinning()`](./column-pinning.md#pin-from-code) do the same for the order and the pins, and [`resetColumnWidths()`](./column-resize.md#resize-from-code) takes every width away.
 
 A `columnVisibility` value that hides every column gives a table without columns. The table does not correct the state of its owner.
 
 ## Keys
 
-| Key | On a header cell |
-| --- | --- |
-| Space | Picks a column up, with `reorderable`. The arrows move it, Space drops it, and Escape puts it back |
-| Alt with Left or Right | Makes the column narrower or wider by 10 pixels, with Shift by 50 |
-| Enter | Sorts a column that is `sortable` |
+Enter sorts a column that is `sortable`, from its header cell. The keys that move a column are on [Column reorder](./column-reorder.md#keyboard), and the keys that resize one on [Column resize](./column-resize.md#keyboard).
 
 ## Attributes and CSS variables
 
 - `data-column` on every cell, with the column id. `data-format` on every cell of a column with a format.
-- `data-pinned` (`start` or `end`) on a pinned cell, and `data-pinned-edge` on the last pinned cell before the free ones. `--table-pin-offset` is how far the cell sticks from its edge.
-- `data-lead` on the cells of a lead column.
-- `data-moving` on a header that is picked up, and `data-grabbed` while a pointer drags it.
-- `--table-width` on the table and `--table-column-width` on a cell, for a table with widths.
-- The handle of a resize is the part `[data-slot='table-resizer']`, with `data-dragging` during a drag. It needs `position: absolute` in a cell with `position: relative`, and `touch-action: none`.
+- The attributes of a pinned column, a moved column and a resized column are on their pages: [pinning](./column-pinning.md#attributes), [reorder](./column-reorder.md#attributes) and [resize](./column-resize.md#attributes).
 
 See the [Columns tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=columns).
 

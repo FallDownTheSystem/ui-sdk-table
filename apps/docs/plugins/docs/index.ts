@@ -72,8 +72,8 @@ export function docs(): Plugin {
 			if (id === `\0${INDEX}`) {
 				// Each page loads when it is asked for, with its examples.
 				const groups = readDocs().groups.map((group) => {
-					const pages = group.pages.map(({ id, title, description }) => {
-						const fields = JSON.stringify({ id, title, description }).slice(1, -1)
+					const pages = group.pages.map(({ id, title, description, topic }) => {
+						const fields = JSON.stringify({ id, title, description, topic }).slice(1, -1)
 						return `{ ${fields}, load: () => import(${JSON.stringify(PAGE + id)}) }`
 					})
 					return `{ title: ${JSON.stringify(group.title)}, pages: [${pages.join(', ')}] }`

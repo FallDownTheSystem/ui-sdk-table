@@ -24,7 +24,13 @@ declare module 'virtual:docs' {
 	import type { Component } from 'vue'
 
 	/** A page of the docs as the sidebar and Previous and Next name it. */
-	export type DocLink = { id: string; title: string; description: string }
+	export type DocLink = {
+		id: string
+		title: string
+		description: string
+		/** The heading inside its group that the menu shows the page under. */
+		topic?: string
+	}
 
 	export type DocExample = {
 		name: string

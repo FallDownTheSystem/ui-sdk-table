@@ -24,7 +24,7 @@ The row exposes `aria-rowindex`, selection and expansion where applicable, and t
 
 ## Try it
 
-[Select rows and inspect the selected ids](./selection-and-keyboard.md).
+[Select rows and inspect the selected ids](./row-selection.md).
 
 ## API
 

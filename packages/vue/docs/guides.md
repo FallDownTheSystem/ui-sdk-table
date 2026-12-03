@@ -10,11 +10,11 @@ Choose a guide by what you want someone to do with the table.
 
 - [Sort, filter and search](./sort-filter-and-search.md) to find matching records.
 - [Group rows and show totals](./groups-and-totals.md) to compare sections.
-- [Page through server data](./pages-and-server-mode.md) or [window a long list](./rows.md) to handle larger datasets.
+- [Page through server data](./pages-and-server-mode.md) or [window a long list](./row-window.md) to handle larger datasets.
 
 ## Edit a sheet
 
-Start with [editing a cell](./cell-editing.md) and [sheet options](./sheet-options.md). Add [range selection and paste](./range-copy-and-paste.md), [fill](./fill.md) and [undo](./history.md). Use [formulas](./sheet-formulas.md) for calculated values and [export](./export.md) to write a file.
+Start with [editing a cell](./cell-editing.md) and [sheet options](./sheet-options.md). Add [range selection](./cell-range.md), [copy and paste](./copy-and-paste.md), [fill](./fill-handle.md) and [undo](./undo-and-redo.md). Use [formulas](./sheet-formulas.md) for calculated values and [export](./export.md) to write a file.
 
 ## Drive the table from outside
 
