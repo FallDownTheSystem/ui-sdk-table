@@ -82,6 +82,6 @@ const approve = (id: string, close: () => void) => {
 	margin: 0 0 8px;
 }
 :deep(tr[data-kind='detail'] > *) {
-	background: #f4f4f5;
+	background: light-dark(#f4f4f5, #262625);
 }
 </style>

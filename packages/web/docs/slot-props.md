@@ -114,7 +114,7 @@ export default function mount(host: HTMLElement) {
 	grid.rows = picks
 	grid.columns = columns
 	const style = document.createElement('style')
-	style.textContent = `picking-table-row[data-selected] { background: #e8f5e9; }`
+	style.textContent = `picking-table-row[data-selected] { background: light-dark(#e8f5e9, #1a3a2a); }`
 	host.append(style, grid)
 }
 ```

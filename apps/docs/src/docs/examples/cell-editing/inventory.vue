@@ -67,7 +67,7 @@ const value = computed(() =>
 	cursor: text;
 }
 :deep(td:not([data-editable])) {
-	color: #64748b;
+	color: light-dark(#64748b, #a1a1aa);
 }
 .total {
 	text-align: end;

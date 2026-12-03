@@ -126,7 +126,7 @@ export default function SlotPropsPicking() {
 	)
 	return (
 		<div class="solid-slot-props-picking">
-			<style>{`@scope (.solid-slot-props-picking) { tr[data-selected] {background: #e8f5e9;} }`}</style>
+			<style>{`@scope (.solid-slot-props-picking) { tr[data-selected] {background: light-dark(#e8f5e9, #1a3a2a);} }`}</style>
 			{grid}
 		</div>
 	)

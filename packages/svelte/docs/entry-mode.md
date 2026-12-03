@@ -74,12 +74,12 @@ The entry mode is for a table that a person fills in as a whole: the hours of a 
 <style>
 	/* In the entry mode, the cells that take input show it. */
 	.entry :global([data-entry] td[data-editable]) {
-		box-shadow: inset 0 -1px 0 #94a3b8;
+		box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 		cursor: text;
 	}
 
 	.entry :global(td[data-changed]) {
-		background: #fef9c3;
+		background: light-dark(#fef9c3, #453817);
 	}
 </style>
 ```

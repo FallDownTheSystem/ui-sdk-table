@@ -48,7 +48,7 @@ const cellAttrs = (context: CellAttrsContext<Invoice>) =>
 
 <style scoped>
 :deep(tr[data-overdue]) {
-	background: #fee2e2;
+	background: light-dark(#fee2e2, #4c2527);
 }
 :deep(tr[data-overdue] td:first-child::before) {
 	content: '⚠ ';

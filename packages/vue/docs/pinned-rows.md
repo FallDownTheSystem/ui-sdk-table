@@ -63,12 +63,12 @@ const pinning = shallowRef<RowPinning>({ top: ['p4'] })
 .frame {
 	max-block-size: 230px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 
 /* What sticks needs a background of its own, so the rows that scroll under it do not show through. */
 .frame :deep(tr[data-sticky] > *) {
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 </style>
 ```
@@ -157,7 +157,7 @@ const columns: ColumnDef<Source>[] = [
 
 <style scoped>
 :deep(tr[data-pinned='bottom'] > *) {
-	border-block-start: 2px solid #a1a1aa;
+	border-block-start: 2px solid light-dark(#a1a1aa, #52525b);
 	font-style: italic;
 }
 </style>
@@ -234,7 +234,7 @@ const chosen = shallowRef('rome')
 	gap: 8px;
 }
 :deep(tr[data-pinned] > *) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 }
 </style>
 ```
@@ -289,13 +289,13 @@ const columns: ColumnDef<Expense>[] = [
 .frame {
 	max-block-size: 220px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 /* The table marks the rows with data-sticky; this style makes them stick. */
 .frame :deep(tr[data-sticky] > *) {
 	position: sticky;
 	z-index: 2;
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 .frame :deep(tr[data-sticky='top'] > *) {
 	inset-block-start: var(--table-sticky-offset, 0);
@@ -360,7 +360,7 @@ const view = useTableView(controller)
 	gap: 8px;
 }
 :deep(tr[data-pinned] > *) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 }
 :deep(tr[data-kind='footer'] > *) {
 	font-weight: 600;
@@ -415,19 +415,19 @@ const columns: ColumnDef<Player>[] = [
 .frame {
 	max-block-size: 260px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 .frame :deep(tr[data-sticky] > *) {
 	position: sticky;
 	z-index: 2;
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 .frame :deep(tr[data-sticky='top'] > *) {
 	inset-block-start: var(--table-sticky-offset, 0);
 }
 .frame :deep(tr[data-sticky='bottom'] > *) {
 	inset-block-end: var(--table-sticky-offset, 0);
-	background: #e0f2fe;
+	background: light-dark(#e0f2fe, #223758);
 	font-weight: 600;
 }
 </style>
@@ -513,7 +513,7 @@ const view = useTableView(controller)
 	margin-block-start: 8px;
 }
 :deep(tr[data-pinned] > *) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 }
 </style>
 ```

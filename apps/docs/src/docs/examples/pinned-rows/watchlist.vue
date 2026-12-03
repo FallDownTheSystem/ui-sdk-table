@@ -71,6 +71,6 @@ const view = useTableView(controller)
 	margin-block-start: 8px;
 }
 :deep(tr[data-pinned] > *) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 }
 </style>

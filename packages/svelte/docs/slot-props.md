@@ -111,7 +111,7 @@ A cell of your own still needs its text, its format, a way to select its row or 
 
 <style>
 	.picking :global(tr[data-selected]) {
-		background: #e8f5e9;
+		background: light-dark(#e8f5e9, #1a3a2a);
 	}
 </style>
 ```

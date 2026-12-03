@@ -50,7 +50,7 @@ A row window is for lists far longer than a screen: a server log, a year of sens
 	.frame {
 		block-size: 280px;
 		overflow: auto;
-		border: 1px solid #e4e4e7;
+		border: 1px solid light-dark(#e4e4e7, #3a3937);
 	}
 
 	.frame :global(table) {

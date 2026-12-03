@@ -116,6 +116,6 @@ const slot = (
 
 <style scoped>
 :deep(tr[data-selected]) {
-	background: #e8f5e9;
+	background: light-dark(#e8f5e9, #1a3a2a);
 }
 </style>

@@ -44,11 +44,11 @@ const controller = createTableController()
 .frame {
 	block-size: 280px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 
 .frame :deep(tr[data-sticky] > *) {
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 
 .frame :deep([data-slot='table-row']) {

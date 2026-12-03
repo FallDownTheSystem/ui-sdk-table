@@ -36,12 +36,12 @@
 
 	.people :global([data-slot='table-cell']) {
 		padding: 8px 14px;
-		border-block-end: 1px solid #e3e3e8;
+		border-block-end: 1px solid light-dark(#e3e3e8, #3a3937);
 		text-align: start;
 	}
 
 	.people :global([data-slot='table-head'] [data-slot='table-cell']) {
-		color: #55555f;
+		color: light-dark(#55555f, #a1a1aa);
 		font-weight: 500;
 	}
 
@@ -70,12 +70,12 @@
 	}
 
 	.people :global([data-slot='table-row']:hover) {
-		background: #f4f4f7;
+		background: light-dark(#f4f4f7, #262625);
 	}
 
 	/* One cell of the grid holds focus. The ring stays inside the cell. */
 	.people :global([data-slot='table-cell']:focus-visible) {
-		outline: 2px solid #3b5bdb;
+		outline: 2px solid light-dark(#3b5bdb, #7b93f0);
 		outline-offset: -2px;
 	}
 </style>

@@ -49,19 +49,19 @@ const columns: ColumnDef<Task>[] = [
 mark {
 	padding: 2px 8px;
 	border-radius: 999px;
-	background: #e4e4e7;
-	color: #18181b;
+	background: light-dark(#e4e4e7, #3a3937);
+	color: light-dark(#18181b, #e4e4e7);
 	font-size: 13px;
 }
 
 mark[data-state='done'] {
-	background: #dcfce7;
-	color: #14532d;
+	background: light-dark(#dcfce7, #1a3a2a);
+	color: light-dark(#14532d, #86efac);
 }
 
 mark[data-state='doing'] {
-	background: #e0e7ff;
-	color: #1e3a8a;
+	background: light-dark(#e0e7ff, #293759);
+	color: light-dark(#1e3a8a, #a5b4fc);
 }
 </style>
 

@@ -56,7 +56,7 @@ const rows = shallowRef<Parcel[]>([
 
 <style scoped>
 :deep([data-slot='table-edit-error']) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-size: 12px;
 }
 </style>

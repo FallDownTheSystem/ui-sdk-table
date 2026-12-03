@@ -32,6 +32,6 @@ const rows: Expense[] = [
 
 <style scoped>
 :deep(td[data-selected]) {
-	background: #dbeafe;
+	background: light-dark(#dbeafe, #223758);
 }
 </style>

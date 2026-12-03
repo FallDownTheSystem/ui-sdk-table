@@ -52,6 +52,6 @@ const select = (selectColumn: (event?: Event) => void, event: Event) => {
 
 <style scoped>
 :deep(td[data-selected]) {
-	background: #dbeafe;
+	background: light-dark(#dbeafe, #223758);
 }
 </style>

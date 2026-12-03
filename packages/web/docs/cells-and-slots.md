@@ -36,7 +36,7 @@ const columns: ColumnDef<Task>[] = [
 
 export default function mount(host: HTMLElement) {
 	const style = document.createElement('style')
-	style.textContent = `.task-state { text-align: center } .task-state mark { padding: 2px 8px; border-radius: 1em } .task-state [data-state='done'] { background: #dcfce7; color: #14532d } .task-state [data-state='doing'] { background: #e0e7ff; color: #1e3a8a }`
+	style.textContent = `.task-state { text-align: center } .task-state mark { padding: 2px 8px; border-radius: 1em } .task-state [data-state='done'] { background: light-dark(#dcfce7, #1a3a2a); color: light-dark(#14532d, #86efac) } .task-state [data-state='doing'] { background: light-dark(#e0e7ff, #293759); color: light-dark(#1e3a8a, #a5b4fc) }`
 	host.append(style)
 	defineReferenceTable()
 	const table = document.createElement('ui-reference-table') as ReferenceTableElement<Task>

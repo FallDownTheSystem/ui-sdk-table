@@ -48,7 +48,7 @@
 	.frame {
 		max-block-size: 230px;
 		overflow: auto;
-		border: 1px solid #e4e4e7;
+		border: 1px solid light-dark(#e4e4e7, #3a3937);
 	}
 
 	/* What sticks needs a background of its own, so the rows that scroll under it do not show through. */

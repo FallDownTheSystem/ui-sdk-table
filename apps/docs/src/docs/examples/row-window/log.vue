@@ -66,14 +66,14 @@ const view = useTableView(controller)
 .frame {
 	block-size: 260px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 	font-family: ui-monospace, monospace;
 	font-size: 13px;
 }
 .frame :deep(tr[data-sticky] > *) {
 	position: sticky;
 	inset-block-start: 0;
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 .frame :deep([data-slot='table-row']) {
 	block-size: var(--table-row-height);

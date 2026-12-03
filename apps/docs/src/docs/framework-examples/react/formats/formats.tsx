@@ -38,12 +38,12 @@ const styles = `
 }
 
 .demo-formats-formats [data-fill='accent'] {
-	background: #e0e7ff;
-	color: #1e3a8a;
+	background: light-dark(#e0e7ff, #293759);
+	color: light-dark(#1e3a8a, #a5b4fc);
 }
 
 .demo-formats-formats [data-color='alert'] {
-	color: #a71919;
+	color: light-dark(#a71919, #f08a8a);
 }
 `
 

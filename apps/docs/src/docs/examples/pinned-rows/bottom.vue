@@ -31,7 +31,7 @@ const columns: ColumnDef<Source>[] = [
 
 <style scoped>
 :deep(tr[data-pinned='bottom'] > *) {
-	border-block-start: 2px solid #a1a1aa;
+	border-block-start: 2px solid light-dark(#a1a1aa, #52525b);
 	font-style: italic;
 }
 </style>

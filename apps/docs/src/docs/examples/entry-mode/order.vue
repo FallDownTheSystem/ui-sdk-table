@@ -88,11 +88,11 @@ function cancel() {
 	margin-block-end: 8px;
 }
 :deep([data-entry] td[data-editable]) {
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 :deep([data-slot='table-edit-error']) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-size: 12px;
 }
 .total {

@@ -35,7 +35,7 @@ function button(label: string, action: () => void) {
 
 export default function mount(host: HTMLElement) {
 	const style = document.createElement('style')
-	style.textContent = `ui-reference-table[data-entry] td[data-editable] { cursor: text; box-shadow: inset 0 -1px GrayText } ui-reference-table td[data-changed] { background: #fef9c3; color: #422006 }`
+	style.textContent = `ui-reference-table[data-entry] td[data-editable] { cursor: text; box-shadow: inset 0 -1px GrayText } ui-reference-table td[data-changed] { background: light-dark(#fef9c3, #453817); color: light-dark(#422006, #fde68a) }`
 	host.append(style)
 	defineReferenceTable()
 	const table = document.createElement('ui-reference-table') as ReferenceTableElement<Shift>

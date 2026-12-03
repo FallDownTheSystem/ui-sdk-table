@@ -92,7 +92,7 @@ const jump = (letter: string) => {
 	flex: 1;
 	block-size: 300px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 .frame :deep([data-slot='table-row']) {
 	block-size: var(--table-row-height);

@@ -22,13 +22,13 @@ const initialRows: Shift[] = [
 
 const styles = `
 .demo-cell-editing-entry [data-entry] td[data-editable] {
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 
 .demo-cell-editing-entry td[data-changed] {
-	background: #fef9c3;
-	color: #18181b;
+	background: light-dark(#fef9c3, #453817);
+	color: light-dark(#18181b, #e4e4e7);
 }
 `
 

@@ -36,19 +36,19 @@ const columns: ColumnDef<Player>[] = [
 .frame {
 	max-block-size: 260px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 .frame :deep(tr[data-sticky] > *) {
 	position: sticky;
 	z-index: 2;
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 .frame :deep(tr[data-sticky='top'] > *) {
 	inset-block-start: var(--table-sticky-offset, 0);
 }
 .frame :deep(tr[data-sticky='bottom'] > *) {
 	inset-block-end: var(--table-sticky-offset, 0);
-	background: #e0f2fe;
+	background: light-dark(#e0f2fe, #223758);
 	font-weight: 600;
 }
 </style>

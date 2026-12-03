@@ -94,6 +94,6 @@ const layout = computed(() => {
 
 <style scoped>
 :deep(td.cell[data-theme='calm']) {
-	color: #1e3a8a;
+	color: light-dark(#1e3a8a, #a5b4fc);
 }
 </style>

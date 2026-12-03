@@ -58,11 +58,11 @@ const openAndGo = () => {
 .frame {
 	block-size: 260px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 	margin-block-start: 8px;
 }
 :deep(tr[data-kind='detail'] > *) {
-	background: #f4f4f5;
+	background: light-dark(#f4f4f5, #262625);
 	padding-block: 12px;
 }
 </style>

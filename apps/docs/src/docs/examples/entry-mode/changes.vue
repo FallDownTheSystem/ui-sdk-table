@@ -40,7 +40,7 @@ const cellAttrs = (context: CellAttrsContext<Grade>) =>
 
 <style scoped>
 :deep(td.changed) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 	box-shadow: inset 3px 0 0 #ca8a04;
 }
 .count {

@@ -36,7 +36,7 @@ function button(label: string, action: () => void) {
 
 export default function mount(host: HTMLElement) {
 	const style = document.createElement('style')
-	style.textContent = `[aria-label='Funds'] [data-bold] { font-weight: bold } [aria-label='Funds'] [data-fill='accent'] { background: #dbeafe; color: #172554 } [aria-label='Funds'] [data-color='alert'] { color: #b91c1c }`
+	style.textContent = `[aria-label='Funds'] [data-bold] { font-weight: bold } [aria-label='Funds'] [data-fill='accent'] { background: light-dark(#dbeafe, #223758); color: light-dark(#172554, #bfdbfe) } [aria-label='Funds'] [data-color='alert'] { color: light-dark(#b91c1c, #ec7a72) }`
 	host.append(style)
 	defineReferenceTable()
 	const table = document.createElement('ui-reference-table') as ReferenceTableElement<Fund>

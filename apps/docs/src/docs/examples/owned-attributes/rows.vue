@@ -33,11 +33,11 @@ const rowAttrs = (context: RowAttrsContext<Task>) =>
 
 <style scoped>
 :deep(tr[data-state='done']) {
-	color: #71717a;
+	color: light-dark(#71717a, #a1a1aa);
 	text-decoration: line-through;
 }
 :deep(tr[data-state='doing']) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 }
 :deep(tr[data-selected]) {
 	outline: 2px solid royalblue;

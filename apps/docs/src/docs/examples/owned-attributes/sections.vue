@@ -39,10 +39,10 @@ const sectionAttrs = {
 	color: white;
 }
 :deep(tbody.body tr:nth-child(even)) {
-	background: #f1f5f9;
+	background: light-dark(#f1f5f9, #262625);
 }
 :deep(tfoot.foot) {
 	font-weight: 700;
-	border-block-start: 2px solid #1e293b;
+	border-block-start: 2px solid light-dark(#1e293b, #cbd5e1);
 }
 </style>

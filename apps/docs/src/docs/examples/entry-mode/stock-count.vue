@@ -66,12 +66,12 @@ const cellAttrs = (context: CellAttrsContext<Shelf>) =>
 
 <style scoped>
 :deep([data-entry] td[data-editable]) {
-	background: #f8fafc;
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	background: light-dark(#f8fafc, #262625);
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 :deep(td.short) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-weight: 600;
 }
 .actions {

@@ -33,12 +33,12 @@ export default function RowsPinned() {
 		.frame {
 			max-block-size: 230px;
 			overflow: auto;
-			border: 1px solid #e4e4e7;
+			border: 1px solid light-dark(#e4e4e7, #3a3937);
 		}
 
 
 		.frame tr[data-sticky] > * {
-			background: #fff;
+			background: light-dark(#fff, #1a1a19);
 		}
 
 

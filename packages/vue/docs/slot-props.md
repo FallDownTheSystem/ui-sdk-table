@@ -123,7 +123,7 @@ const slot = (
 
 <style scoped>
 :deep(tr[data-selected]) {
-	background: #e8f5e9;
+	background: light-dark(#e8f5e9, #1a3a2a);
 }
 </style>
 ```
@@ -223,7 +223,7 @@ const select = (selectColumn: (event?: Event) => void, event: Event) => {
 
 <style scoped>
 :deep(td[data-selected]) {
-	background: #dbeafe;
+	background: light-dark(#dbeafe, #223758);
 }
 </style>
 ```
@@ -442,7 +442,7 @@ const rows: Expense[] = [
 
 <style scoped>
 :deep(td[data-selected]) {
-	background: #dbeafe;
+	background: light-dark(#dbeafe, #223758);
 }
 </style>
 ```

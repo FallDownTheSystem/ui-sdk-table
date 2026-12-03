@@ -84,7 +84,7 @@ const styles = `
 
 .demo-first-table-styled [data-slot='table-cell'] {
 	padding: 8px 14px;
-	border-block-end: 1px solid #e3e3e8;
+	border-block-end: 1px solid light-dark(#e3e3e8, #3a3937);
 	text-align: start;
 }
 

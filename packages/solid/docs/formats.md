@@ -64,7 +64,7 @@ export default function FormatsFormats() {
 		<div class="solid-formats-formats">
 			<style>{`@scope (.solid-formats-formats) {
 		[data-bold] {font-weight: bold;}
-		[data-fill='accent'] {background: #dbeafe; color: #172554;}
+		[data-fill='accent'] {background: light-dark(#dbeafe, #223758); color: light-dark(#172554, #bfdbfe);}
 		[data-color='alert'] {color: light-dark(#9f1239, #fda4af);}
 		td[data-selected] {background-color: Highlight; color: HighlightText;}
 		[data-slot='table-fill-handle'] {display: block; position: absolute; inset-block-end: 0; inset-inline-end: 0; width: 8px; height: 8px; background: Highlight; cursor: crosshair; touch-action: none;}

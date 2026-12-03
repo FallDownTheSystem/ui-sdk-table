@@ -97,6 +97,6 @@ const hasDetail = (invoice: Invoice) => invoice.lines.length > 1
 	font-variant-numeric: tabular-nums;
 }
 :deep(tr[data-kind='detail'] > *) {
-	background: #fafafa;
+	background: light-dark(#fafafa, #262625);
 }
 </style>

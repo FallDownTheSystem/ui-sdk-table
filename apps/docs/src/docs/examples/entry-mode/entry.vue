@@ -70,11 +70,11 @@ const cellAttrs = (context: CellAttrsContext<Shift>) =>
 <style scoped>
 /* In the entry mode, the cells that take input show it. */
 :deep([data-entry] td[data-editable]) {
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 
 :deep(td.changed) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 }
 </style>

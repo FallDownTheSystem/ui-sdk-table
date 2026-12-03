@@ -132,7 +132,7 @@ const layout = computed(() => {
 
 <style scoped>
 :deep(tr[data-kind='group']) {
-	background: #f4f4f5;
+	background: light-dark(#f4f4f5, #262625);
 	font-weight: 600;
 }
 </style>

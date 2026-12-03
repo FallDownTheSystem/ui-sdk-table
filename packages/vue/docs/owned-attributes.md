@@ -126,11 +126,11 @@ const rowAttrs = (context: RowAttrsContext<Task>) =>
 
 <style scoped>
 :deep(tr[data-state='done']) {
-	color: #71717a;
+	color: light-dark(#71717a, #a1a1aa);
 	text-decoration: line-through;
 }
 :deep(tr[data-state='doing']) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 }
 :deep(tr[data-selected]) {
 	outline: 2px solid royalblue;
@@ -186,11 +186,11 @@ const sectionAttrs = {
 	color: white;
 }
 :deep(tbody.body tr:nth-child(even)) {
-	background: #f1f5f9;
+	background: light-dark(#f1f5f9, #262625);
 }
 :deep(tfoot.foot) {
 	font-weight: 700;
-	border-block-start: 2px solid #1e293b;
+	border-block-start: 2px solid light-dark(#1e293b, #cbd5e1);
 }
 </style>
 ```
@@ -298,7 +298,7 @@ const layout = computed(() => {
 
 <style scoped>
 :deep(td.cell[data-theme='calm']) {
-	color: #1e3a8a;
+	color: light-dark(#1e3a8a, #a5b4fc);
 }
 </style>
 ```
@@ -373,7 +373,7 @@ const cellAttrs = (context: CellAttrsContext<Invoice>) =>
 
 <style scoped>
 :deep(tr[data-overdue]) {
-	background: #fee2e2;
+	background: light-dark(#fee2e2, #4c2527);
 }
 :deep(tr[data-overdue] td:first-child::before) {
 	content: '⚠ ';

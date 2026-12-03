@@ -36,6 +36,6 @@
 	}
 
 	.results :global(th[data-sort-index]) {
-		color: #1e3a8a;
+		color: light-dark(#1e3a8a, #a5b4fc);
 	}
 </style>

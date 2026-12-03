@@ -77,12 +77,12 @@ const cellAttrs = (context: CellAttrsContext<Shift>) =>
 <style scoped>
 /* In the entry mode, the cells that take input show it. */
 :deep([data-entry] td[data-editable]) {
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 
 :deep(td.changed) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 }
 </style>
 ```
@@ -187,11 +187,11 @@ const rows = shallowRef<Room[]>([
 
 <style scoped>
 :deep([data-entry] td[data-editable]) {
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 :deep(td:focus-visible) {
-	outline: 2px solid #2563eb;
+	outline: 2px solid light-dark(#2563eb, #7b93f0);
 	outline-offset: -2px;
 }
 </style>
@@ -248,7 +248,7 @@ const cellAttrs = (context: CellAttrsContext<Grade>) =>
 
 <style scoped>
 :deep(td.changed) {
-	background: #fef9c3;
+	background: light-dark(#fef9c3, #453817);
 	box-shadow: inset 3px 0 0 #ca8a04;
 }
 .count {
@@ -445,11 +445,11 @@ function cancel() {
 	margin-block-end: 8px;
 }
 :deep([data-entry] td[data-editable]) {
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 :deep([data-slot='table-edit-error']) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-size: 12px;
 }
 .total {
@@ -534,12 +534,12 @@ const cellAttrs = (context: CellAttrsContext<Shelf>) =>
 
 <style scoped>
 :deep([data-entry] td[data-editable]) {
-	background: #f8fafc;
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	background: light-dark(#f8fafc, #262625);
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 :deep(td.short) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-weight: 600;
 }
 .actions {

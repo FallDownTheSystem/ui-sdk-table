@@ -62,6 +62,6 @@ const hasDetail = () => true
 	opacity: 0.6;
 }
 :deep(tr[data-kind='detail'] > *) {
-	background: #f4f4f5;
+	background: light-dark(#f4f4f5, #262625);
 }
 </style>

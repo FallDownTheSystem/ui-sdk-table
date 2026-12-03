@@ -108,7 +108,7 @@ const layout = computed(() => {
 .cards :deep(tbody tr) {
 	display: grid;
 	padding: 8px 12px;
-	border: 1px solid #d4d4d8;
+	border: 1px solid light-dark(#d4d4d8, #52525b);
 	border-radius: 8px;
 }
 .cards :deep(tbody td) {
@@ -116,6 +116,6 @@ const layout = computed(() => {
 }
 .cards :deep(small) {
 	display: block;
-	color: #71717a;
+	color: light-dark(#71717a, #a1a1aa);
 }
 </style>

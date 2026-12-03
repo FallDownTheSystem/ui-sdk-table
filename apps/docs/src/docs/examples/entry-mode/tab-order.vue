@@ -47,11 +47,11 @@ const rows = shallowRef<Room[]>([
 
 <style scoped>
 :deep([data-entry] td[data-editable]) {
-	box-shadow: inset 0 -1px 0 #94a3b8;
+	box-shadow: inset 0 -1px 0 light-dark(#94a3b8, #64748b);
 	cursor: text;
 }
 :deep(td:focus-visible) {
-	outline: 2px solid #2563eb;
+	outline: 2px solid light-dark(#2563eb, #7b93f0);
 	outline-offset: -2px;
 }
 </style>

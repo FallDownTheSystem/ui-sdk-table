@@ -43,7 +43,7 @@ export default function SortFilterAndSearchSort() {
 		}
 
 		th[data-sort-index] {
-			color: #1e3a8a;
+			color: light-dark(#1e3a8a, #a5b4fc);
 		}
 		}`}</style>
 			<Table rows={runners} columns={columns} aria-label="Results of the 10 km run" />

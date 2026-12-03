@@ -43,7 +43,7 @@ const columns: ColumnDef[] = [
 	{ id: 'status', header: 'Status', value: () => '' },
 ]
 
-const styles = `.picking tr[data-selected] { background: #e8f5e9; }`
+const styles = `.picking tr[data-selected] { background: light-dark(#e8f5e9, #1a3a2a); }`
 
 export default function Picking() {
 	const handle = usePrimitive(table, { rows: picks, columns, selection: 'multiple' })

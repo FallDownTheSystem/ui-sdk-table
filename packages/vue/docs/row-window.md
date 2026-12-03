@@ -51,11 +51,11 @@ const controller = createTableController()
 .frame {
 	block-size: 280px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 
 .frame :deep(tr[data-sticky] > *) {
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 
 .frame :deep([data-slot='table-row']) {
@@ -179,12 +179,12 @@ const aligns = ['start', 'center', 'end', 'nearest'] as const
 .frame {
 	block-size: 250px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 .frame :deep(tr[data-sticky] > *) {
 	position: sticky;
 	inset-block-start: 0;
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 .frame :deep([data-slot='table-row']) {
 	block-size: var(--table-row-height);
@@ -257,7 +257,7 @@ const controller = createTableController()
 .frame {
 	block-size: 280px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 .frame :deep([data-slot='table-cell']) {
 	vertical-align: top;
@@ -348,12 +348,12 @@ onBeforeUnmount(() => observer?.disconnect())
 .frame {
 	block-size: 250px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 .frame :deep(tr[data-sticky] > *) {
 	position: sticky;
 	inset-block-start: 0;
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 .frame :deep([data-slot='table-row']) {
 	block-size: var(--table-row-height);
@@ -438,14 +438,14 @@ const view = useTableView(controller)
 .frame {
 	block-size: 260px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 	font-family: ui-monospace, monospace;
 	font-size: 13px;
 }
 .frame :deep(tr[data-sticky] > *) {
 	position: sticky;
 	inset-block-start: 0;
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 .frame :deep([data-slot='table-row']) {
 	block-size: var(--table-row-height);
@@ -554,7 +554,7 @@ const jump = (letter: string) => {
 	flex: 1;
 	block-size: 300px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 .frame :deep([data-slot='table-row']) {
 	block-size: var(--table-row-height);

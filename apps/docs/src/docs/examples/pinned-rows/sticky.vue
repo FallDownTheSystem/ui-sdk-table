@@ -41,13 +41,13 @@ const columns: ColumnDef<Expense>[] = [
 .frame {
 	max-block-size: 220px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 }
 /* The table marks the rows with data-sticky; this style makes them stick. */
 .frame :deep(tr[data-sticky] > *) {
 	position: sticky;
 	z-index: 2;
-	background: #fff;
+	background: light-dark(#fff, #1a1a19);
 }
 .frame :deep(tr[data-sticky='top'] > *) {
 	inset-block-start: var(--table-sticky-offset, 0);

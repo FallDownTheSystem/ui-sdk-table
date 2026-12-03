@@ -198,7 +198,7 @@ const rows = shallowRef<Parcel[]>([
 
 <style scoped>
 :deep([data-slot='table-edit-error']) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-size: 12px;
 }
 </style>
@@ -277,16 +277,16 @@ const rows = shallowRef<Member[]>([
 <style scoped>
 /* While the check runs, the cell says so. */
 :deep(td[data-checking]) {
-	background: #fef3c7;
+	background: light-dark(#fef3c7, #453817);
 }
 :deep(td[data-checking])::after {
 	content: 'Checking…';
 	margin-inline-start: 8px;
 	font-size: 12px;
-	color: #92400e;
+	color: light-dark(#92400e, #fcd34d);
 }
 :deep([data-slot='table-edit-error']) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-size: 12px;
 }
 </style>
@@ -536,7 +536,7 @@ const value = computed(() =>
 	cursor: text;
 }
 :deep(td:not([data-editable])) {
-	color: #64748b;
+	color: light-dark(#64748b, #a1a1aa);
 }
 .total {
 	text-align: end;
@@ -632,14 +632,14 @@ function onCellEdit(edits: readonly CellEdit<Person>[], details: TableEditDetail
 
 <style scoped>
 :deep(tr.mine) {
-	background: #eff6ff;
-	box-shadow: inset 3px 0 0 #2563eb;
+	background: light-dark(#eff6ff, #223758);
+	box-shadow: inset 3px 0 0 light-dark(#2563eb, #7b93f0);
 }
 :deep(td[data-editable]) {
 	cursor: text;
 }
 :deep([data-slot='table-edit-error']) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-size: 12px;
 }
 </style>

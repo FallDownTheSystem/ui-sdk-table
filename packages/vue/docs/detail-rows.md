@@ -224,7 +224,7 @@ const hasDetail = () => true
 	opacity: 0.6;
 }
 :deep(tr[data-kind='detail'] > *) {
-	background: #f4f4f5;
+	background: light-dark(#f4f4f5, #262625);
 }
 </style>
 ```
@@ -296,11 +296,11 @@ const openAndGo = () => {
 .frame {
 	block-size: 260px;
 	overflow: auto;
-	border: 1px solid #e4e4e7;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
 	margin-block-start: 8px;
 }
 :deep(tr[data-kind='detail'] > *) {
-	background: #f4f4f5;
+	background: light-dark(#f4f4f5, #262625);
 	padding-block: 12px;
 }
 </style>
@@ -414,7 +414,7 @@ const hasDetail = (invoice: Invoice) => invoice.lines.length > 1
 	font-variant-numeric: tabular-nums;
 }
 :deep(tr[data-kind='detail'] > *) {
-	background: #fafafa;
+	background: light-dark(#fafafa, #262625);
 }
 </style>
 ```
@@ -510,7 +510,7 @@ const approve = (id: string, close: () => void) => {
 	margin: 0 0 8px;
 }
 :deep(tr[data-kind='detail'] > *) {
-	background: #f4f4f5;
+	background: light-dark(#f4f4f5, #262625);
 }
 </style>
 ```

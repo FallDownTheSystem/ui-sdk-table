@@ -56,16 +56,16 @@ const rows = shallowRef<Member[]>([
 <style scoped>
 /* While the check runs, the cell says so. */
 :deep(td[data-checking]) {
-	background: #fef3c7;
+	background: light-dark(#fef3c7, #453817);
 }
 :deep(td[data-checking])::after {
 	content: 'Checking…';
 	margin-inline-start: 8px;
 	font-size: 12px;
-	color: #92400e;
+	color: light-dark(#92400e, #fcd34d);
 }
 :deep([data-slot='table-edit-error']) {
-	color: #b91c1c;
+	color: light-dark(#b91c1c, #ec7a72);
 	font-size: 12px;
 }
 </style>
