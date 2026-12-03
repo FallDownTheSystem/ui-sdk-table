@@ -1,6 +1,6 @@
 {
 	"name": "ui-sdk-table-solid",
-	"version": "0.2.11",
+	"version": "0.2.12",
 	"description": "Headless Solid table parts for ui-sdk-table.",
 	"license": "MIT",
 	"repository": {
