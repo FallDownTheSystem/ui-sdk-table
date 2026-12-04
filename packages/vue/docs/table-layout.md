@@ -2,12 +2,12 @@
 
 Walk the rows and cells of a table as data, to render them with parts of your own.
 
-The reference `Table` is one renderer of the table. To write your own, for markup it does not give or a framework it does not have, read the plan that it reads: `tableLayout(api)` from `ui-sdk-table-core` says which rows and cells there are, where each sits in the grid and which props its part takes. Each adapter's `/reference` code is built on it.
+The reference `Table` is one renderer of the table. To write your own, for markup it does not give or a framework it does not have, read the plan that it reads: `tableLayout(api)` from `@ui-sdk-table/core` says which rows and cells there are, where each sits in the grid and which props its part takes. Each adapter's `/reference` code is built on it.
 
 ```vue title="plan.vue"
 <script setup lang="ts">
 import { usePart, usePrimitive } from '@ui-sdk/vue/primitive'
-import { structureSnapshot, table, tableLayout, type ColumnDef } from 'ui-sdk-table-core'
+import { structureSnapshot, table, tableLayout, type ColumnDef } from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -15,7 +15,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Fruit = { id: string; name: string; price: number }
@@ -116,7 +116,7 @@ The Vue `Table` also exposes `api` through a template ref (`tableRef.value.api`)
 ### Read the plan
 
 ```ts
-import { tableLayout } from 'ui-sdk-table-core'
+import { tableLayout } from '@ui-sdk-table/core'
 
 const layout = tableLayout(handle.api)
 // layout.columns: the columns in view, in order
@@ -160,8 +160,8 @@ The key of a header cell is its column, so the element stays with its column whe
 
 ```vue title="kinds.vue"
 <script setup lang="ts">
-import { tableLayout, type TableApi, type TableLayout } from 'ui-sdk-table-core'
-import { Table, type ColumnDef, type TableController } from 'ui-sdk-table-vue'
+import { tableLayout, type TableApi, type TableLayout } from '@ui-sdk-table/core'
+import { Table, type ColumnDef, type TableController } from '@ui-sdk-table/vue'
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 
 type Sale = { id: string; region: string; rep: string; amount: number }
@@ -232,8 +232,8 @@ The frame of the window needs a height of its own and `overflow: auto`, as on [R
 
 ```vue title="window.vue"
 <script setup lang="ts">
-import { tableLayout, type TableApi } from 'ui-sdk-table-core'
-import { Table, type ColumnDef, type TableController } from 'ui-sdk-table-vue'
+import { tableLayout, type TableApi } from '@ui-sdk-table/core'
+import { Table, type ColumnDef, type TableController } from '@ui-sdk-table/vue'
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 
 type Order = { id: string; customer: string; total: number }
@@ -310,7 +310,7 @@ The first spacer of the last header row has the `value` `gap-0`: it marks where 
 
 `structureSnapshot(instance)` returns a function. Call it from the `subscribe` of the instance: it gives the same array while each key of `tableStructureKeys` holds the same value, and a new array after one changed. A new selection, an active cell or a step of a resize give the same array, so they render no row; the parts render their own state.
 
-`tableStructureKeys` are `revision`, `presentation`, `sort`, `filter`, `groupBy`, `page`, `expanded`, `columnVisibility`, `columnOrder`, `columnPinning`, `columnDrag`, `rowPinning`, `rowWindow`, `columnWindow` and `columnAggregates`. `referenceStructureKeys` of `ui-sdk-table-core/reference` is the same array under its old name.
+`tableStructureKeys` are `revision`, `presentation`, `sort`, `filter`, `groupBy`, `page`, `expanded`, `columnVisibility`, `columnOrder`, `columnPinning`, `columnDrag`, `rowPinning`, `rowWindow`, `columnWindow` and `columnAggregates`. `referenceStructureKeys` of `@ui-sdk-table/core/reference` is the same array under its old name.
 
 An option changes the snapshot too. So the snapshot is the one signal to plan again.
 
@@ -335,7 +335,7 @@ const layout = computed(() => {
 ```vue title="renders.vue"
 <script setup lang="ts">
 import { usePart, usePrimitive } from '@ui-sdk/vue/primitive'
-import { structureSnapshot, table, tableLayout, type ColumnDef } from 'ui-sdk-table-core'
+import { structureSnapshot, table, tableLayout, type ColumnDef } from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -343,7 +343,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Book = { id: string; title: string; year: number }
@@ -446,7 +446,7 @@ import {
 	table,
 	tableLayout,
 	type ColumnDef,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -456,7 +456,7 @@ import {
 	TableHeaderRow,
 	TablePlainRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Sale = { id: string; region: string; rep: string; amount: number }
@@ -585,7 +585,7 @@ The same plan, rendered as a list of cards for each data row, with the table par
 ```vue title="cards.vue"
 <script setup lang="ts">
 import { usePart, usePrimitive } from '@ui-sdk/vue/primitive'
-import { structureSnapshot, table, tableLayout, type ColumnDef } from 'ui-sdk-table-core'
+import { structureSnapshot, table, tableLayout, type ColumnDef } from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -593,7 +593,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Person = { id: string; name: string; role: string; city: string }
@@ -724,7 +724,7 @@ Press Name to sort the people. Each card is a row part, so the arrow keys move f
 - **Rows:** `LettersLayoutRow`, `HeaderLayoutRow`, `DataLayoutRow`, `GroupLayoutRow`, `DetailLayoutRow`, `SpacerLayoutRow`, `EmptyLayoutRow`, `FootLayoutRow`, and `BodyLayoutRow` for any row of the body.
 - **Cells:** `LetterLayoutCell`, `HeaderLayoutCell`, `BodyLayoutCell`, `GroupLabelLayoutCell`, `GroupTotalLayoutCell`, `DetailLayoutCell`, `EmptyLayoutCell`, `FootLayoutCell`, and `SpacerLayoutCell` for a spacer of the column window.
 
-Every name is an export of `ui-sdk-table-core`. `referenceStructureKeys` stays an export of `ui-sdk-table-core/reference`, as an alias of `tableStructureKeys`.
+Every name is an export of `@ui-sdk-table/core`. `referenceStructureKeys` stays an export of `@ui-sdk-table/core/reference`, as an alias of `tableStructureKeys`.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

@@ -1,6 +1,6 @@
 import { createParts, type Parts } from '@ui-sdk/web'
-import { table, type TableController } from 'ui-sdk-table-core'
-import type { ReferenceSlots, TableAttrsProps } from 'ui-sdk-table-core/reference'
+import { table, type TableController } from '@ui-sdk-table/core'
+import type { ReferenceSlots, TableAttrsProps } from '@ui-sdk-table/core/reference'
 import type { TableElement, TableElementApi } from './index'
 import { mountReference, type WebContent } from './reference-dom'
 

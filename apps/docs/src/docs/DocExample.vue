@@ -134,7 +134,7 @@ const source = () => code.value?.querySelector('pre code')?.textContent ?? ''
 						<PopoverContent class="example-note" side="top" align="end" :side-offset="6">
 							<PopoverTitle>Just the essentials</PopoverTitle>
 							<PopoverDescription
-								><code>ui-sdk-table-{{ framework?.adapter ?? 'vue' }}</code> handles behavior, not
+								><code>@ui-sdk-table/{{ framework?.adapter ?? 'vue' }}</code> handles behavior, not
 								looks. These examples add just enough CSS to show how each table
 								works.</PopoverDescription
 							>

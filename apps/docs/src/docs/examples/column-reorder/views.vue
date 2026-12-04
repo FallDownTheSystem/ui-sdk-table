@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Patient = {

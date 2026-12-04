@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Input } from '@ui-sdk/vue/input'
-import { createTableController, Table, type ColumnDef, type FilterState } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type FilterState } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { orders, type Order } from '../../data'
 

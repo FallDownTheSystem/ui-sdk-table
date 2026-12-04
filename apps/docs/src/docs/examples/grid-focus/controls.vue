@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { reactive } from 'vue'
 
 type Task = { id: string; task: string; owner: string }

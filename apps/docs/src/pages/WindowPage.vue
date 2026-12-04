@@ -5,7 +5,7 @@ import {
 	type ColumnDef,
 	type FilterState,
 	type RowPinning,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { createPeople, type Person } from '../benchmark/data'
 

@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { createTableController, Table, useSelectionSummary, type ColumnDef } from 'ui-sdk-table-vue'
+import {
+	createTableController,
+	Table,
+	useSelectionSummary,
+	type ColumnDef,
+} from '@ui-sdk-table/vue'
 
 type Line = { id: string; item: string; jan: number; feb: number; mar: number }
 

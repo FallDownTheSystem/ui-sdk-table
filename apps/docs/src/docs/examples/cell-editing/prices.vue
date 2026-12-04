@@ -6,7 +6,7 @@ import {
 	type ColumnDef,
 	type StandardSchemaV1,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Product = { id: string; name: string; price: number; stock: number }

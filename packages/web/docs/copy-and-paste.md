@@ -5,9 +5,9 @@ Let a person copy cells as text, paste a block from a spreadsheet, and cut cells
 A copy and a paste are how numbers travel between a table and a spreadsheet: a week of shipments into Excel for a chart, a column of new prices from a supplier, a guest list into empty rows. Control or Command with C works on any table with an active cell; give the table `editable` too for a paste, and `cellSelection` so a person copies a block.
 
 ```ts title="shipments.ts"
-import { type ColumnDef, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Region = { id: string; region: string; w1: number; w2: number; w3: number }
 

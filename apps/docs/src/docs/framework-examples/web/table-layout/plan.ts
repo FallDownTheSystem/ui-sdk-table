@@ -1,5 +1,5 @@
 import { createParts } from '@ui-sdk/web'
-import { structureSnapshot, table, tableLayout, type ColumnDef } from 'ui-sdk-table-core'
+import { structureSnapshot, table, tableLayout, type ColumnDef } from '@ui-sdk-table/core'
 
 type Fruit = { id: string; name: string; price: number }
 

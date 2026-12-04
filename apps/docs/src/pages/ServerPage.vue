@@ -6,8 +6,8 @@ import {
 	type FilterState,
 	type PageState,
 	type SortRule,
-} from 'ui-sdk-table-vue'
-import { downloadCsv, downloadXlsx } from 'ui-sdk-table-vue/export'
+} from '@ui-sdk-table/vue'
+import { downloadCsv, downloadXlsx } from '@ui-sdk-table/vue/export'
 import { computed, shallowRef, watch } from 'vue'
 import type { Person } from '../benchmark/data'
 import { requestPeople } from '../server/fake-server'

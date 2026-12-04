@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef, type SortRule } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type SortRule } from '@ui-sdk-table/vue'
 import { shallowRef, watch } from 'vue'
 
 type Order = { id: string; number: number; customer: string; total: number }

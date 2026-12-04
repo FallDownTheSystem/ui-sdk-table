@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { count, createOrders, euro, type Order } from '../../data'
 import SinkIcon from '../../parts/SinkIcon.vue'
 

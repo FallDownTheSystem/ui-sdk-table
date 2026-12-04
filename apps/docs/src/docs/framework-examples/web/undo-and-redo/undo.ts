@@ -1,6 +1,6 @@
-import { type ColumnDef, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Room = { id: string; room: string; seats: number }
 

@@ -5,9 +5,9 @@ Let a person take a change back with Control+Z and put it on again with Control+
 Use it in any table that a person edits: a price list, a shift plan, a grade book. It needs no code in the owner beyond `applyEdits`. Turn it on with `history`, or with `sheet`.
 
 ```ts title="undo.ts"
-import { type ColumnDef, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Room = { id: string; room: string; seats: number }
 

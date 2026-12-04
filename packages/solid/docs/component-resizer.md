@@ -6,7 +6,7 @@ Adjust one column’s width with a drag or the keyboard and report the final wid
 
 Put the resizer at the edge of a resizable leaf header cell. Render it only where resizing is allowed by the root and column options. Style the handle’s hit area yourself; the headless part has no visible grip by default.
 
-Import `TableResizer` and its surrounding parts from `ui-sdk-table-solid`. See the [Solid guide](./solid.md) for the complete setup.
+Import `TableResizer` and its surrounding parts from `@ui-sdk-table/solid`. See the [Solid guide](./solid.md) for the complete setup.
 
 ```tsx
 <TableHeaderCell header value="head:price" row={0} col={0}>

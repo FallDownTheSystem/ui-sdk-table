@@ -6,7 +6,7 @@ Resizing is how a person makes room for what they read: a long title in a readin
 
 ```vue title="widths.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef, type ColumnWidths } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type ColumnWidths } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Book = { id: string; title: string; author: string; year: number; pages: number }
@@ -140,7 +140,7 @@ The widths are the state `columnWidths`: `{ [columnId]: pixels }`. A column with
 
 ```vue title="limits.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Payment = { id: string; payee: string; date: string; amount: number; status: string }
 
@@ -223,7 +223,7 @@ import {
 	type ColumnWidths,
 	type TableChangeDetails,
 	type TableCommitDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { ref } from 'vue'
 
 type Item = { id: string; item: string; shelf: string; count: number }
@@ -328,7 +328,7 @@ controller.resetColumnWidths()
 ```vue title="from-code.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Flight = { id: string; flight: string; to: string; gate: string; time: string }
 
@@ -414,7 +414,7 @@ A list of tickets that remembers the widths of the last visit. It saves in `onCo
 ```vue title="saved.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { Table, type ColumnDef, type ColumnWidths } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type ColumnWidths } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Ticket = { id: string; key: string; title: string; owner: string; points: number }
@@ -503,7 +503,7 @@ A log viewer with two layouts, one for reading messages and one for comparing se
 ```vue title="presets.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { Table, type ColumnDef, type ColumnWidths } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type ColumnWidths } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Entry = { id: string; time: string; level: string; service: string; message: string }

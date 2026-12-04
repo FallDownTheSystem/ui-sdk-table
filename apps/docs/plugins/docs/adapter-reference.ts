@@ -293,7 +293,7 @@ function generate() {
 				? 'On a connected `<ui-table>`, `element.api` exposes the following `TableElementApi` methods. A connected `<ui-reference-table>` additionally exposes `TableController`. Its `api` is undefined after disconnect.'
 				: vue
 					? 'Pass `createTableController()` as `controller`, or use `api` on the mounted reference component (`TableInstance<Row>`). The Vue controller can queue a subscription before mount.'
-					: 'Pass one stable `createTableController()` result as `controller`. Call it after mount. Use `TableController` from `ui-sdk-table-core` for the method signatures; a DOM ref is not a table controller.',
+					: 'Pass one stable `createTableController()` result as `controller`. Call it after mount. Use `TableController` from `@ui-sdk-table/core` for the method signatures; a DOM ref is not a table controller.',
 			...(web
 				? [
 						fields(root.file, 'TableElementApi')
@@ -304,8 +304,8 @@ function generate() {
 			'See the [controller methods](./reference-controller.md), [view fields](./reference-view.md), [column definitions](./reference-columns.md) and [messages](./reference-messages.md).',
 			'## Optional modules',
 			vue
-				? 'Import formula helpers from `ui-sdk-table-vue/formulas` and export writers from `ui-sdk-table-vue/export`. The root also exports Vue composables, including `useEditDraft`, `useSelectionSummary`, `useTableView` and `useTableSearch`.'
-				: `Import the formula engine from \`ui-sdk-table-core/formulas\` and the export writers from \`ui-sdk-table-core/export\`. ${inline(root.name)} has neither adapter subpath. Import shared row, format and formula types from \`ui-sdk-table-core\` unless listed below.`,
+				? 'Import formula helpers from `@ui-sdk-table/vue/formulas` and export writers from `@ui-sdk-table/vue/export`. The root also exports Vue composables, including `useEditDraft`, `useSelectionSummary`, `useTableView` and `useTableSearch`.'
+				: `Import the formula engine from \`@ui-sdk-table/core/formulas\` and the export writers from \`@ui-sdk-table/core/export\`. ${inline(root.name)} has neither adapter subpath. Import shared row, format and formula types from \`@ui-sdk-table/core\` unless listed below.`,
 			'## Public entries and exports',
 			'Each heading is an import path. Use `import type` for a type-only export.',
 			...catalogue,

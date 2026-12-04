@@ -5,8 +5,8 @@ Group the rows by the values of a column, and show a total of a column under it,
 ```tsx title="groups.tsx"
 'use client'
 
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
 type Sale = { id: string; region: string; rep: string; deals: number; amount: number }
 

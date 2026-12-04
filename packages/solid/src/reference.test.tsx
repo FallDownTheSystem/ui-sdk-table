@@ -3,7 +3,7 @@ import { createAgent } from '@ui-sdk/solid/agent'
 import { createSignal, flush } from 'solid-js'
 import { expect, test } from 'vite-plus/test'
 import { createTableController, type ColumnDef } from './index'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 const people = [
 	{ id: 'lin', name: 'Lin', score: 3 },

@@ -8,9 +8,9 @@ Use it in a sheet with a toolbar. A format of a cell is data, as the values are:
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { CellFormats, ColumnDef, TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { CellFormats, ColumnDef, TableView } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Fund = { id: string; fund: string; fee: number; year: number }

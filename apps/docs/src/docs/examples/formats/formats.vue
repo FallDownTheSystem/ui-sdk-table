@@ -7,7 +7,7 @@ import {
 	type CellFormat,
 	type CellFormats,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Fund = { id: string; fund: string; fee: number; year: number }

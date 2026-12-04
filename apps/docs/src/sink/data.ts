@@ -1,4 +1,4 @@
-import type { StandardSchemaV1 } from 'ui-sdk-table-vue'
+import type { StandardSchemaV1 } from '@ui-sdk-table/vue'
 
 export { createPeople, type Person } from '../benchmark/data'
 

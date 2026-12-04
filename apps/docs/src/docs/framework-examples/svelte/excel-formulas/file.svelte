@@ -5,12 +5,12 @@
 		type CellEdit,
 		type CellFormulas,
 		type ColumnDef,
-	} from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	} from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
-	import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-core/formulas'
+	import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/core/formulas'
 
 	type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
 
@@ -40,7 +40,7 @@
 	const controller = createTableController()
 
 	async function download() {
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		// `excelFormulas()` writes a formula into the file where it means the same in Excel.
 		await downloadXlsx(controller.exportData(), 'profit', { formula: excelFormulas() })
 	}

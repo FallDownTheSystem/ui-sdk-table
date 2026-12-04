@@ -6,7 +6,7 @@ Give the active edit a text field that participates in validation, save, cancel 
 
 Render the editor inside its data cell only while that cell is editing. Use its sibling [error part](./component-edit-error.md) to display a refusal. The component part renders an input; for custom elements put a native `input` inside the editor tag.
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
 
 ```html
 <ui-table-editor value='["order-7","price"]'><input></ui-table-editor>
@@ -14,7 +14,7 @@ Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load
 
 ## Inputs
 
-`value: string` is the editing cell’s identity from `cellKey(rowId, columnId)` in `ui-sdk-table-core`. It is not the draft text. Let the behavior bind the input and initialize its contents. An eligible numeric field gets `inputmode="decimal"`, not `type="number"`.
+`value: string` is the editing cell’s identity from `cellKey(rowId, columnId)` in `@ui-sdk-table/core`. It is not the draft text. Let the behavior bind the input and initialize its contents. An eligible numeric field gets `inputmode="decimal"`, not `type="number"`.
 
 ## Behavior and changes
 

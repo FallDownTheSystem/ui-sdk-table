@@ -5,7 +5,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Part = { id: string; name: string; qty: number }

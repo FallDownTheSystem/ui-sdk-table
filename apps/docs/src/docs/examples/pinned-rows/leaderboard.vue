@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Player = { id: string; rank: number; name: string; points: number }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type AggregateName, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type AggregateName, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Sale = { id: string; region: string; rep: string; amount: number }
 

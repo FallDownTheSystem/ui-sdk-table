@@ -2,12 +2,12 @@
 
 Know which attributes of a row or cell are the table's, and drop them from what your own code passes.
 
-The table shows its roles and its state as attributes: `role`, `tabindex`, `aria-selected`, `data-selected`, `data-active` and many more. A caller that could set them could show a row as selected that is not, or give two rows one place. `tableOwnedAttrs` from `ui-sdk-table-core` names them, and `callerAttrs(attrs)` drops them from an object of attributes. The reference `Table` passes the answers of `rowAttrs`, `cellAttrs` and `sectionAttrs` through it; a renderer of your own can do the same.
+The table shows its roles and its state as attributes: `role`, `tabindex`, `aria-selected`, `data-selected`, `data-active` and many more. A caller that could set them could show a row as selected that is not, or give two rows one place. `tableOwnedAttrs` from `@ui-sdk-table/core` names them, and `callerAttrs(attrs)` drops them from an object of attributes. The reference `Table` passes the answers of `rowAttrs`, `cellAttrs` and `sectionAttrs` through it; a renderer of your own can do the same.
 
 ```vue title="stock.vue"
 <script setup lang="ts">
-import { callerAttrs } from 'ui-sdk-table-core'
-import { Table, type CellAttrsContext, type ColumnDef } from 'ui-sdk-table-vue'
+import { callerAttrs } from '@ui-sdk-table/core'
+import { Table, type CellAttrsContext, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Item = { id: string; name: string; stock: number }
 
@@ -78,7 +78,7 @@ Return a class, a `data-*` name of your own or an `aria-label` from `rowAttrs` o
 Pass the attributes that come from outside your renderer through `callerAttrs` before you spread them on a part:
 
 ```ts
-import { callerAttrs } from 'ui-sdk-table-core'
+import { callerAttrs } from '@ui-sdk-table/core'
 
 const attrs = callerAttrs(themeAttrs) // undefined stays undefined
 ```
@@ -93,7 +93,7 @@ To style a selected row, an active cell or an edited cell, read the attributes t
 
 ```vue title="rows.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef, type RowAttrsContext } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type RowAttrsContext } from '@ui-sdk-table/vue'
 
 type Task = { id: string; title: string; state: 'todo' | 'doing' | 'done' }
 
@@ -147,7 +147,7 @@ Done tasks are struck through and Book the venue is yellow, from data-state of r
 
 ```vue title="sections.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Line = { id: string; item: string; amount: number }
 
@@ -214,7 +214,7 @@ import {
 	table,
 	tableLayout,
 	type ColumnDef,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -222,7 +222,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Room = { id: string; name: string; seats: number }
@@ -333,7 +333,7 @@ import {
 	type CellAttrsContext,
 	type ColumnDef,
 	type RowAttrsContext,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 
 type Invoice = { id: string; client: string; due: string; amount: number; paid: boolean }
 
@@ -393,8 +393,8 @@ A list of the names that a theme sets on cells, with what `tableOwnedAttrs` says
 
 ```vue title="audit.vue"
 <script setup lang="ts">
-import { callerAttrs, tableOwnedAttrs } from 'ui-sdk-table-core'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { callerAttrs, tableOwnedAttrs } from '@ui-sdk-table/core'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, ref } from 'vue'
 
 type Check = { id: string; name: string }
@@ -453,7 +453,7 @@ Read the Verdict column: aria-label, class and data-hint are kept, aria-descript
 
 - **Types:** `PartAttrs`, the attributes of a part. `RowAttrsContext` and `CellAttrsContext` are the contexts of `rowAttrs` and `cellAttrs`.
 
-`tableOwnedAttrs` and `callerAttrs` are exports of `ui-sdk-table-core`.
+`tableOwnedAttrs` and `callerAttrs` are exports of `@ui-sdk-table/core`.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

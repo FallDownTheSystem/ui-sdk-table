@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { bindDrag, createAutoScroll } from '@ui-sdk/core'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { onBeforeUnmount, onMounted, shallowRef } from 'vue'
 import { createPeople, type Person } from '../benchmark/data'
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePart, usePrimitive } from '@ui-sdk/vue/primitive'
-import { structureSnapshot, table, tableLayout, type ColumnDef } from 'ui-sdk-table-core'
+import { structureSnapshot, table, tableLayout, type ColumnDef } from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -8,7 +8,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Book = { id: string; title: string; year: number }

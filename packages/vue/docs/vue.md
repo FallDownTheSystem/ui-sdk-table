@@ -7,7 +7,7 @@ For exact imports and part signatures, see the [Vue API reference](./api-vue.md)
 ## Install
 
 ```sh
-pnpm add ui-sdk-table-vue
+pnpm add @ui-sdk-table/vue
 ```
 
 Use Vue 3.5 or newer. See [Installation](./installation.md) for peer dependencies and TypeScript setup.
@@ -27,7 +27,7 @@ import {
 	TableRoot,
 	TableRow,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 
 type Planet = { id: string; name: string; moons: number }
 
@@ -84,7 +84,7 @@ Tab to the table, then use the arrow keys to move between planets and their moon
 
 ## Study the complete table
 
-For a working example of the full composition, import `Table` from `ui-sdk-table-vue/reference`. The reference generates the header, rows and cells, exposes scoped slots and supports `v-model`. Use it to learn or prototype. It is not a finished table design and is not the recommended starting point for an app.
+For a working example of the full composition, import `Table` from `@ui-sdk-table/vue/reference`. The reference generates the header, rows and cells, exposes scoped slots and supports `v-model`. Use it to learn or prototype. It is not a finished table design and is not the recommended starting point for an app.
 
 - [Reference implementation](./reference-implementation.md) explains how this example differs from the parts.
 - [First table](./first-table.md) shows the reference with data, sorting and styles.

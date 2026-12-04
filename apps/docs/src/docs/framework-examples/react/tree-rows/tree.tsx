@@ -1,7 +1,7 @@
 'use client'
 
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
 type Entry = { id: string; name: string; size?: number; children?: Entry[] }
 

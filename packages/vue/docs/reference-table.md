@@ -1,6 +1,6 @@
 # Vue reference Table
 
-The props, events and slots of the complete `Table` from `ui-sdk-table-vue/reference`, including each slot’s arguments.
+The props, events and slots of the complete `Table` from `@ui-sdk-table/vue/reference`, including each slot’s arguments.
 
 These are Vue component types, not the shared primitive’s API. For the native parts and other Vue exports, see the [Vue API reference](./api-vue.md).
 
@@ -64,7 +64,7 @@ Props are written in camel case here; a template takes them in kebab case (`defa
 - `defaultColumnAggregates?` (`ColumnAggregates | undefined`): The `columnAggregates` at first, when the table holds this state itself.
 - `cellFormats?` (`CellFormats | undefined`): The formats of cells and of whole columns: how a value becomes text and how the cell looks, by row id and column id. A property of a cell wins over the same property of its column, and both win over the `format` of the column definition. The looks reach a cell as `data-align`, `data-bold`, `data-italic`, `data-color` and `data-fill`, and the style of the app gives them a meaning. The value is reported whole and shares what did not change, so an owner saves it as it is. Colour alone must not carry a meaning: a screen reader says the text of a cell, not its looks.
 - `defaultCellFormats?` (`CellFormats | undefined`): The `cellFormats` at first, when the table holds this state itself.
-- `formulas?` (`FormulaEngine`): Turns formulas on: the value of `createFormulaEngine()` of the entry `ui-sdk-table-core/formulas`. Pass one engine for the life of the table; a new engine at each render computes every formula again.
+- `formulas?` (`FormulaEngine`): Turns formulas on: the value of `createFormulaEngine()` of the entry `@ui-sdk-table/core/formulas`. Pass one engine for the life of the table; a new engine at each render computes every formula again.
 - `cellFormulas?` (`CellFormulas | undefined`): The formulas of the table, as data of the owner, in the stored form. `columns` makes a column computed: each row gets the value of the formula, also a row that comes later, and its cells cannot be edited. A formula that cannot be read, or column formulas that read each other in a circle, show an error in every row. Read only with `formulas`.
 - `defaultCellFormulas?` (`CellFormulas | undefined`): The `cellFormulas` at first, when the table holds this state itself.
 - `formatColors?` (`readonly string[]`): The names that `color` and `fill` of a cell format can have, such as `['red', 'amber', 'green']`. The table writes a name into `data-color` or `data-fill`, and the style of the app maps it to its own colours for light and dark. Without the option, a format can carry no colour.

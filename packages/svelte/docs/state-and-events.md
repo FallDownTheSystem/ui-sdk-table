@@ -6,8 +6,8 @@ Every state of the table works the same way, as the state of a UI SDK component 
 
 ```svelte title="controlled.svelte"
 <script lang="ts">
-	import type { ColumnDef, SortRule, TableChangeDetails } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, SortRule, TableChangeDetails } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Player = { id: string; name: string; club: string; goals: number }
 

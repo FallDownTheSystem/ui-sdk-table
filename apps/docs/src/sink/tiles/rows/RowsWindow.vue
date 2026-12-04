@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { createPeople, type Person } from '../../data'
 
 const people = createPeople(50_000)

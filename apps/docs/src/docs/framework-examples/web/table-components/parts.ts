@@ -1,5 +1,5 @@
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { defineTableElements } from 'ui-sdk-table-web'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { defineTableElements } from '@ui-sdk-table/web'
 
 type Planet = { id: string; name: string; moons: number }
 

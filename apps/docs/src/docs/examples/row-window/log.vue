@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Line = { id: string; time: string; level: string; text: string }
 

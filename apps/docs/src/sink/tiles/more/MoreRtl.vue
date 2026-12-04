@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Book = { id: string; title: string; author: string; year: number; price: number }
 

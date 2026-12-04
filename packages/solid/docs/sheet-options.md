@@ -7,9 +7,9 @@ Use it for data that people change cell by cell, as in a spreadsheet: prices, st
 ```tsx title="sheet.tsx"
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal, onSettled } from 'solid-js'
-import { applyEdits, type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { applyEdits, type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Item = { id: string; name: string; price: number; stock: number }
 
@@ -102,8 +102,8 @@ A person can change the function of a total, for example from a sum to an averag
 ```tsx title="totals.tsx"
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import { type AggregateName, type ColumnAggregates, type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type AggregateName, type ColumnAggregates, type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Trip = { id: string; city: string; nights: number; cost: number }
 

@@ -5,7 +5,7 @@ import {
 	Table,
 	useTableView,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed } from 'vue'
 
 type City = { id: string; city: string; country: string; people: number }

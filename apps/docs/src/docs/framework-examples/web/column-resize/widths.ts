@@ -1,6 +1,6 @@
-import type { ColumnDef, ColumnWidths } from 'ui-sdk-table-core'
+import type { ColumnDef, ColumnWidths } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Book = { id: string; title: string; author: string; year: number; pages: number }
 

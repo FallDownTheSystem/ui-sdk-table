@@ -5,9 +5,9 @@ Let a person drag the corner of a range to fill more cells, with a series where 
 Use it in a sheet where rows repeat a value or go on with a series: weeks, days, numbers, a forecast by month. Turn it on with `fillHandle`, or with `sheet`, which also gives the fill keys.
 
 ```ts title="fill.ts"
-import { type ColumnDef, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Lesson = { id: string; week: number | null; day: string; room: string }
 

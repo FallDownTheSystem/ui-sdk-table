@@ -6,7 +6,7 @@ Show the validation message where the open editor can name it as its error.
 
 When the cell reports an `error`, put this part beside its editor inside the cell and render the message as its content. The part provides the association, not the error text or a second validation step.
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
 
 ```html
 <ui-table-edit-error value='["order-7","price"]'>Price must be positive.</ui-table-edit-error>

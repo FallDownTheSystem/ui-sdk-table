@@ -8,9 +8,9 @@ Pinning is how a wide table stays readable: the name of a person beside their ho
 'use client'
 
 import { useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, ColumnPinning } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, ColumnPinning } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Week = {

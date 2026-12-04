@@ -6,7 +6,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Score = { id: string; player: string; points: number }

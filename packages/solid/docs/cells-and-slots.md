@@ -7,8 +7,8 @@ When composing the parts yourself, put your content inside the cell part. The [r
 Pass JSX functions in the reference `Table`’s `slots` prop, for example `slots={{ 'col-state': ({ text }) => <mark>{text}</mark> }}`.
 
 ```tsx title="slots.tsx"
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Task = {
 	id: string

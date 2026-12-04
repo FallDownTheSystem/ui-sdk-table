@@ -6,7 +6,7 @@ Reordering is how a person puts the columns they compare side by side: the price
 
 ```vue title="order.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Planet = { id: string; name: string; moons: number; day: number; year: number }
@@ -104,7 +104,7 @@ th[data-grabbed] {
 
 ```vue title="fixed.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Order = {
 	id: string
@@ -170,7 +170,7 @@ controller.setColumnOrder(['runner', 'age', 'time'])
 ```vue title="from-code.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Run = { id: string; runner: string; club: string; time: string; age: number }
 
@@ -235,7 +235,7 @@ An agent moves columns with the same methods. See [Agents](./agents.md).
 
 ```vue title="changes.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef, type TableChangeDetails } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type TableChangeDetails } from '@ui-sdk-table/vue'
 import { ref } from 'vue'
 
 type Crop = { id: string; crop: string; field: string; sown: string; tonnes: number }
@@ -316,7 +316,7 @@ A panel beside the table lists the columns in the order the table shows them, fr
 ```vue title="chooser.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed } from 'vue'
 
 type Home = {
@@ -417,7 +417,7 @@ A ward list that each team reads in its own order. A view lists only the columns
 ```vue title="views.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Patient = {

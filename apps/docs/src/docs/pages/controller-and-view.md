@@ -9,19 +9,19 @@ A toolbar, a search field, a filter control and the pages of a table live outsid
 ## The controller
 
 <!-- framework:react -->
-Import `createTableController` from `ui-sdk-table-react`. Keep the controller across renders (`const [controller] = useState(createTableController)`) and pass it as `controller`.
+Import `createTableController` from `@ui-sdk-table/react`. Keep the controller across renders (`const [controller] = useState(createTableController)`) and pass it as `controller`.
 <!-- /framework -->
 
 <!-- framework:svelte -->
-Import `createTableController` from `ui-sdk-table-svelte`. Create the controller in the component’s script and pass it to the table as `{controller}`.
+Import `createTableController` from `@ui-sdk-table/svelte`. Create the controller in the component’s script and pass it to the table as `{controller}`.
 <!-- /framework -->
 
 <!-- framework:solid -->
-Import `createTableController` from `ui-sdk-table-solid`. Create the controller in the component and pass it as `controller={controller}`.
+Import `createTableController` from `@ui-sdk-table/solid`. Create the controller in the component and pass it as `controller={controller}`.
 <!-- /framework -->
 
 <!-- framework:vue -->
-Import `createTableController` from `ui-sdk-table-vue`. Create the controller in setup and pass it as `:controller="controller"`.
+Import `createTableController` from `@ui-sdk-table/vue`. Create the controller in setup and pass it as `:controller="controller"`.
 <!-- /framework -->
 
 <!-- framework:web-components -->

@@ -8,7 +8,7 @@ The table has no looks of its own: no class, no colour and no inline style for s
 <script setup lang="ts">
 import { Toggle } from '@ui-sdk/vue/toggle'
 import { ref } from 'vue'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 const wide = ref(false)
 

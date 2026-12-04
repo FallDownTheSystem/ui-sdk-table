@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnAggregates, ColumnDef, AggregateName } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnAggregates, ColumnDef, AggregateName } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Trip = { id: string; city: string; nights: number; cost: number }

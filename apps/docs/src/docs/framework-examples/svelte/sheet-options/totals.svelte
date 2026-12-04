@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { FootSlotProps } from 'ui-sdk-table-core/reference'
-	import type { AggregateName, ColumnAggregates, ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { FootSlotProps } from '@ui-sdk-table/core/reference'
+	import type { AggregateName, ColumnAggregates, ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
 	type Trip = { id: string; city: string; nights: number; cost: number }

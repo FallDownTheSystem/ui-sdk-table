@@ -23,7 +23,7 @@ import {
 	useTableView,
 	type ColumnDef,
 	type PageState,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Invoice = { id: string; number: string; client: string; amount: number }
@@ -96,7 +96,7 @@ import {
 	type ColumnDef,
 	type PageState,
 	type SortRule,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef, watch } from 'vue'
 
 type Person = { id: string; name: string; score: number }
@@ -199,7 +199,7 @@ A feed, a log or search results often have no pages: the server sends a first pa
 
 ```vue title="more.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef, type SortRule } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type SortRule } from '@ui-sdk-table/vue'
 import { shallowRef, watch } from 'vue'
 
 type Order = { id: string; number: number; customer: string; total: number }

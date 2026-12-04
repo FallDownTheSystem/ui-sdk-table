@@ -2,7 +2,7 @@
 	import {
 		createTableController, TableRoot, TableHead, TableBody, TableCol, TableHeaderRow,
 		TableHeaderCell, TableRow, TableCell, TableResizer, type ColumnDef, type TableChangeDetails,
-	} from 'ui-sdk-table-svelte'
+	} from '@ui-sdk-table/svelte'
 
 	type Person = { code: string; name: string }
 	const PeopleBody = TableBody<Person>

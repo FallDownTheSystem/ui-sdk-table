@@ -17,9 +17,9 @@ import {
 	PaginationPrevious,
 } from '@ui-sdk/solid/pagination'
 import { createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type PageState, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type PageState, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Invoice = { id: string; number: string; client: string; amount: number }
 
@@ -105,9 +105,9 @@ Press 3 or Next to go to another page. The line under the pages says where you a
 ```tsx title="server.tsx"
 import { Button } from '@ui-sdk/solid/button'
 import { createEffect, createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type PageState, type SortRule, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type PageState, type SortRule, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Person = { id: string; name: string; score: number }
 

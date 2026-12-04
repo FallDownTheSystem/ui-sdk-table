@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { createAgent } from '@ui-sdk/vue/agent'
 import { Button } from '@ui-sdk/vue/button'
-import { Table } from 'ui-sdk-table-vue/reference'
-import type { ColumnDef } from 'ui-sdk-table-vue'
+import { Table } from '@ui-sdk-table/vue/reference'
+import type { ColumnDef } from '@ui-sdk-table/vue'
 import { nextTick, onBeforeUnmount, ref, useTemplateRef } from 'vue'
 
 const rows = [

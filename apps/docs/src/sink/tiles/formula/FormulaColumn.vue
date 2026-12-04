@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
-import { formulaColumn } from 'ui-sdk-table-vue/formulas'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
+import { formulaColumn } from '@ui-sdk-table/vue/formulas'
 import { computed, shallowRef } from 'vue'
 import SinkSwitch from '../../parts/SinkSwitch.vue'
 

@@ -4,7 +4,7 @@ Group the rows by the values of a column, and show a total of a column under it,
 
 ```vue title="groups.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Sale = { id: string; region: string; rep: string; deals: number; amount: number }
 

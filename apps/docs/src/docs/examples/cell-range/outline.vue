@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Stock = { id: string; item: string; north: number; south: number; east: number }
 

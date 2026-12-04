@@ -1,7 +1,7 @@
 import { createAgent } from '@ui-sdk/react/agent'
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Table } from 'ui-sdk-table-react/reference'
+import { Table } from '@ui-sdk-table/react/reference'
 import type { Options, Person } from './people'
 
 export { createAgent }

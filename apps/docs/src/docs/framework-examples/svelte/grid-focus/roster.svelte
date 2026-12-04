@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { CellRef, ColumnDef } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellRef, ColumnDef } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 
 	type Week = { id: string; name: string; mon: string; tue: string; wed: string; thu: string; fri: string }

@@ -5,7 +5,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Parcel = { id: string; to: string; grams: number }

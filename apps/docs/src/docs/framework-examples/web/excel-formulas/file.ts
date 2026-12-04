@@ -1,6 +1,6 @@
-import { type ColumnDef, applyEdits, rowNumberColumn, type CellFormulas } from 'ui-sdk-table-core'
-import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-core/formulas'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { type ColumnDef, applyEdits, rowNumberColumn, type CellFormulas } from '@ui-sdk-table/core'
+import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/core/formulas'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
 
@@ -56,7 +56,7 @@ export default function mount(host: HTMLElement) {
 	async function download() {
 		const api = table.api
 		if (!api) return
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(api.exportData(), 'profit', { formula: excelFormulas() })
 	}
 	host.prepend(

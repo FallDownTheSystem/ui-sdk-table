@@ -1,5 +1,5 @@
 {
-	"name": "ui-sdk-table-solid",
+	"name": "@ui-sdk-table/solid",
 	"version": "0.2.13",
 	"description": "Headless Solid table parts for ui-sdk-table.",
 	"license": "MIT",
@@ -36,7 +36,7 @@
 		"prepack": "pnpm run build"
 	},
 	"dependencies": {
-		"ui-sdk-table-core": "workspace:*"
+		"@ui-sdk-table/core": "workspace:*"
 	},
 	"devDependencies": {
 		"@solidjs/compiler": "catalog:",

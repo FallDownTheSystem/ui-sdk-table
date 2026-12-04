@@ -7,7 +7,7 @@ A selection is how a person points at rows to act on together: mails to archive,
 ```vue title="select.vue"
 <script setup lang="ts">
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Mail = { id: string; from: string; subject: string; locked: boolean }
@@ -144,7 +144,7 @@ With `selection: 'single'`, a choice takes the place of the one before, and `sel
 
 ```vue title="single.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Plan = { id: string; name: string; seats: number; price: number }
@@ -194,7 +194,7 @@ Press the Solo plan and press Space: Solo takes the place of Team, and the line 
 
 ```vue title="keys.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Photo = { id: string; name: string; size: string; shared: boolean }
@@ -255,7 +255,7 @@ controller.select('i3')
 
 ```vue title="from-code.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Invoice = { id: string; customer: string; amount: number; state: string }
 
@@ -319,7 +319,7 @@ With `selection: 'multiple'` and [groups](./groups-and-totals.md), Space on a gr
 
 ```vue title="groups.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Item = { id: string; aisle: string; name: string; qty: number }
@@ -384,7 +384,7 @@ A list of tickets where the bar above the table turns into actions while rows ar
 
 ```vue title="bulk.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Ticket = { id: string; title: string; reporter: string; state: 'Open' | 'Closed' }
@@ -467,7 +467,7 @@ A picker with `selection: 'single'` and `canSelect`: a person who is away cannot
 
 ```vue title="picker.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Person = { id: string; name: string; team: string; away: boolean }

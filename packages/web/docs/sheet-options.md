@@ -5,9 +5,9 @@ Turn a table into a data sheet: cells that a person types into, ranges, undo and
 Use it for data that people change cell by cell, as in a spreadsheet: prices, stock, a budget. A data sheet is the same `Table` with more options. There is no second component.
 
 ```ts title="sheet.ts"
-import { type ColumnDef, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Item = { id: string; name: string; price: number; stock: number }
 
@@ -96,9 +96,9 @@ Delete and Backspace inside an open editor remove a character. A key in a contro
 A person can change the function of a total, for example from a sum to an average.
 
 ```ts title="totals.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Trip = { id: string; city: string; nights: number; cost: number }
 

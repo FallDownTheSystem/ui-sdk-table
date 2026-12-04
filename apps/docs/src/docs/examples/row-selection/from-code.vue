@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Invoice = { id: string; customer: string; amount: number; state: string }
 

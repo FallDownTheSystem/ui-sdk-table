@@ -231,7 +231,7 @@ export type FormulaJoin = {
 
 /**
  * The formula engine, as the table knows it. The value of
- * `createFormulaEngine()` of the entry `ui-sdk-table-core/formulas`, so a
+ * `createFormulaEngine()` of the entry `@ui-sdk-table/core/formulas`, so a
  * table without formulas carries no engine.
  */
 export type FormulaEngine = {

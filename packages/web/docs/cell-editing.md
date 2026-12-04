@@ -5,9 +5,9 @@ Let a person change the value of a cell, check it first, and put it into your ro
 Editing is how a person fixes a price, counts stock, renames a task or corrects a typo where the value stands, without a form beside the table. Turn it on with `editable`. The table never writes a row. It reports the edits, and the app decides whether to apply them to its rows. `applyEdits` does that for plain rows.
 
 ```ts title="prices.ts"
-import { type ColumnDef, type StandardSchemaV1, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, type StandardSchemaV1, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Product = { id: string; name: string; price: number; stock: number }
 

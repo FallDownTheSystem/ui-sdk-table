@@ -1,6 +1,6 @@
 # Vue reference Table
 
-The props, events and slots of the complete `Table` from `ui-sdk-table-vue/reference`, including each slot’s arguments.
+The props, events and slots of the complete `Table` from `@ui-sdk-table/vue/reference`, including each slot’s arguments.
 
 These are Vue component types, not the shared primitive’s API. For the native parts and other Vue exports, see the [Vue API reference](./api-vue.md).
 

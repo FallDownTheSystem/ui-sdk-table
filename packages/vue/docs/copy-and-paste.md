@@ -12,7 +12,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Region = { id: string; region: string; w1: number; w2: number; w3: number }
@@ -127,7 +127,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Slot = { id: string; time: string; hall: string; garden: string }
@@ -190,7 +190,7 @@ Without a range, or when the block does not fit a whole number of times, the pas
 
 ```vue title="repeat.vue"
 <script setup lang="ts">
-import { applyEdits, Table, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Rota = { id: string; name: string; mon: string; tue: string; wed: string; thu: string }
@@ -238,7 +238,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Order = { id: string; item: string; qty: number }
@@ -329,7 +329,7 @@ import {
 	Table,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Grade = { id: string; name: string; essay: number; exam: number }
@@ -423,7 +423,7 @@ import {
 	Table,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Contact = { id: string; name: string; city: string; seats: number | null }
@@ -502,7 +502,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Price = { id: string; product: string; price: number }

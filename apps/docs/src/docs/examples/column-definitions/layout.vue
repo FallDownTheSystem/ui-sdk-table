@@ -6,7 +6,7 @@ import {
 	type ColumnDef,
 	type ColumnPinning,
 	type ColumnVisibility,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type City = { id: string; name: string; country: string; people: number; area: number }

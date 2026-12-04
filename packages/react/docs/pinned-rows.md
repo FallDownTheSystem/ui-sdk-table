@@ -8,9 +8,9 @@ Pinned rows are for what a person wants to see at all times: a starred product, 
 'use client'
 
 import { useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, RowPinning } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, RowPinning } from '@ui-sdk-table/core'
 
 type Product = { id: string; name: string; stock: number }
 

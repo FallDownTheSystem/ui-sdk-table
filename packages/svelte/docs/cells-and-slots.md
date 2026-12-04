@@ -8,9 +8,9 @@ Define a snippet for the badge and pass it in the reference `Table`’s `snippet
 
 ```svelte title="slots.svelte"
 <script lang="ts">
-	import type { CellSlotProps, HeaderSlotProps } from 'ui-sdk-table-core/reference'
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellSlotProps, HeaderSlotProps } from '@ui-sdk-table/core/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Task = {
 		id: string

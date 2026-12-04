@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type CellRange, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type CellRange, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Show = {

@@ -1,6 +1,6 @@
 # React examples
 
-Start with the [React parts](./react.md). Each link opens a complete example source file. Examples that import the adapter's `/reference` entry demonstrate the opt-in complete table. Install any packages the file imports directly, including `ui-sdk-table-core` if present.
+Start with the [React parts](./react.md). Each link opens a complete example source file. Examples that import the adapter's `/reference` entry demonstrate the opt-in complete table. Install any packages the file imports directly, including `@ui-sdk-table/core` if present.
 
 ## First table
 

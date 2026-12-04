@@ -1,6 +1,6 @@
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { formulaColumn } from 'ui-sdk-table-core/formulas'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { formulaColumn } from '@ui-sdk-table/core/formulas'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Order = { id: string; product: string; price: number; qty: number }
 

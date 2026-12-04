@@ -8,9 +8,9 @@ A toolbar, a search field, a filter control and the pages of a table live outsid
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, TableView } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Flight = { id: string; flight: string; to: string; gate: string; delay: number }
@@ -62,7 +62,7 @@ Press Most delayed first, then Only delayed. The line above the table reads the 
 
 ## The controller
 
-Import `createTableController` from `ui-sdk-table-react`. Keep the controller across renders (`const [controller] = useState(createTableController)`) and pass it as `controller`.
+Import `createTableController` from `@ui-sdk-table/react`. Keep the controller across renders (`const [controller] = useState(createTableController)`) and pass it as `controller`.
 
 Use these methods to build controls:
 

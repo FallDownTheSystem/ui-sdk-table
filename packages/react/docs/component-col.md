@@ -6,7 +6,7 @@ Apply the model’s width to a column without rendering another header or data c
 
 In a native table put one column part per visible leaf in a `colgroup` before the head, in display order. Its key follows the column when it moves. The part is not a `ColumnDef`: define the column and its width on the root first.
 
-Import `TableCol` and its surrounding parts from `ui-sdk-table-react`. See the [React guide](./react.md) for the complete setup.
+Import `TableCol` and its surrounding parts from `@ui-sdk-table/react`. See the [React guide](./react.md) for the complete setup.
 
 ```tsx
 <colgroup><TableCol value="price" /></colgroup>

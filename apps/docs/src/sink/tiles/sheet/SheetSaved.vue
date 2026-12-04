@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type CellFormats, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type CellFormats, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Party = { id: string; party: string; seats: number; share: number }
 

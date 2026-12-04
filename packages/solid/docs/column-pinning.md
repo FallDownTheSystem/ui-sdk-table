@@ -7,9 +7,9 @@ Pinning is how a wide table stays readable: the name of a person beside their ho
 ```tsx title="pin.tsx"
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import type { ColumnDef, ColumnPinning } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import type { ColumnDef, ColumnPinning } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Week = {
 	id: string

@@ -6,7 +6,7 @@ Place an empty message or a footer in the grid without giving it a data-row id.
 
 Use a plain row in the body when there are no records to show, or inside the foot to hold totals. Add the cells yourself. Use a [data row](./component-row.md) instead when a row should reflect record selection, expansion or pinning.
 
-Import `TablePlainRow` and its surrounding parts from `ui-sdk-table-react`. See the [React guide](./react.md) for the complete setup.
+Import `TablePlainRow` and its surrounding parts from `@ui-sdk-table/react`. See the [React guide](./react.md) for the complete setup.
 
 ```tsx
 <TablePlainRow index={1}><TableCell value="empty" row={1} col={0}>No orders</TableCell></TablePlainRow>

@@ -6,8 +6,8 @@ Reordering is how a person puts the columns they compare side by side: the price
 
 ```tsx title="order.tsx"
 import { createSignal } from 'solid-js'
-import type { ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Planet = { id: string; name: string; moons: number; day: number; year: number }
 

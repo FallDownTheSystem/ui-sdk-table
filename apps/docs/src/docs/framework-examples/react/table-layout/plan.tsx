@@ -2,7 +2,7 @@
 
 import { usePart, usePrimitive } from '@ui-sdk/react/primitive'
 import { useMemo, useSyncExternalStore } from 'react'
-import { structureSnapshot, table, tableLayout, type ColumnDef } from 'ui-sdk-table-core'
+import { structureSnapshot, table, tableLayout, type ColumnDef } from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -10,7 +10,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-react'
+} from '@ui-sdk-table/react'
 
 type Fruit = { id: string; name: string; price: number }
 

@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import { applyEdits, rowNumberColumn, type CellFormulas, type ColumnDef } from 'ui-sdk-table-core'
-import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-core/formulas'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import { applyEdits, rowNumberColumn, type CellFormulas, type ColumnDef } from '@ui-sdk-table/core'
+import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/core/formulas'
 import { Button } from '@ui-sdk/react/button'
 
 type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
@@ -37,7 +37,7 @@ export default function File() {
 	const [controller] = useState(createTableController)
 	const [engine] = useState(createFormulaEngine)
 	async function download() {
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(controller.exportData(), 'profit', { formula: excelFormulas() })
 	}
 	return (

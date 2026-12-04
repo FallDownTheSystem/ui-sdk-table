@@ -15,7 +15,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Room = { id: string; room: string; seats: number }
@@ -119,7 +119,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Item = { id: string; item: string; qty: number; note: string }
@@ -179,7 +179,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Invoice = { id: string; client: string; amount: number }
@@ -265,7 +265,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Shift = { id: string; name: string; mon: string; tue: string; wed: string }
@@ -345,7 +345,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Score = { id: string; player: string; points: number }
@@ -422,7 +422,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Cost = { id: string; item: string; amount: number }
@@ -504,7 +504,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Mark = {

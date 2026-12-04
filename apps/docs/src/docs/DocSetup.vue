@@ -12,7 +12,7 @@ const managers = ['npm', 'pnpm', 'yarn', 'bun']
 const text = computed(() =>
 	props.prompt
 		? installPrompt.value
-		: `${manager.value} ${manager.value === 'npm' ? 'install' : 'add'} ui-sdk-table-${selectedFramework.value.adapter}`,
+		: `${manager.value} ${manager.value === 'npm' ? 'install' : 'add'} @ui-sdk-table/${selectedFramework.value.adapter}`,
 )
 </script>
 <template>

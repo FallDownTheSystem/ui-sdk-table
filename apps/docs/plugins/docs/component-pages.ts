@@ -120,7 +120,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableBody<Order>>{body => body.rows.map((flat, i) => (\n  <TableRow key={flat.id} value={flat.id} index={body.headerRowCount + i} />\n))}</TableBody>',
 				'<TableBody v-slot="{ state }">\n  <TableRow v-for="(flat, i) in state.rows" :key="flat.id" :value="flat.id" :index="state.headerRowCount + i" />\n</TableBody>',
 				"<ui-table-body></ui-table-body>\n<script type=\"module\">\n  const grid = document.querySelector('ui-table')\n  const body = grid.querySelector('ui-table-body')\n  const start = grid.api.headerRowCount()\n  body.replaceChildren(...grid.api.rows().map((flat, i) => {\n    const row = document.createElement('ui-table-row')\n    row.value = flat.id\n    row.index = start + i\n    return row\n  }))\n</script>",
-				'<script lang="ts">\n  import { TableBody, TableRow } from \'ui-sdk-table-svelte\'\n  const OrderBody = TableBody<Order>\n</script>\n<OrderBody>\n  {#snippet children({ rows, headerRowCount })}\n    {#each rows as flat, i (flat.id)}\n      <TableRow value={flat.id} index={headerRowCount + i} />\n    {/each}\n  {/snippet}\n</OrderBody>',
+				'<script lang="ts">\n  import { TableBody, TableRow } from \'@ui-sdk-table/svelte\'\n  const OrderBody = TableBody<Order>\n</script>\n<OrderBody>\n  {#snippet children({ rows, headerRowCount })}\n    {#each rows as flat, i (flat.id)}\n      <TableRow value={flat.id} index={headerRowCount + i} />\n    {/each}\n  {/snippet}\n</OrderBody>',
 				'<TableBody<Order>>{body => (\n  <For each={body.rows} keyed={flat => flat.id}>{(flat, i) => (\n    <TableRow value={flat().id} index={body.headerRowCount + i()} />\n  )}</For>\n)}</TableBody>',
 			),
 			example: windowExample,
@@ -263,7 +263,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 			composition:
 				'Render the editor inside its data cell only while that cell is editing. Use its sibling [error part](./component-edit-error.md) to display a refusal. The component part renders an input; for custom elements put a native `input` inside the editor tag.',
 			inputs:
-				'`value: string` is the editing cell’s identity from `cellKey(rowId, columnId)` in `ui-sdk-table-core`. It is not the draft text. Let the behavior bind the input and initialize its contents. An eligible numeric field gets `inputmode="decimal"`, not `type="number"`.',
+				'`value: string` is the editing cell’s identity from `cellKey(rowId, columnId)` in `@ui-sdk-table/core`. It is not the draft text. Let the behavior bind the input and initialize its contents. An eligible numeric field gets `inputmode="decimal"`, not `type="number"`.',
 			behavior:
 				'The editor handles `keydown` and `focusout`. Enter requests a save; Escape cancels. A pending check makes the field read-only and `aria-busy`; a refusal keeps it open with `aria-invalid` and a link to the error. Handle the root’s cell-edit report to apply accepted changes to your rows.',
 			markup: markup(
@@ -340,8 +340,8 @@ export function componentPage(id: string): string | undefined {
 	const usage = frameworkChoices.map(({ id, name, adapter }) => {
 		const intro =
 			id === 'web-components'
-				? 'Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load the standalone parts module.'
-				: `Import \`${part.name}\` and its surrounding parts from \`ui-sdk-table-${adapter}\`.`
+				? 'Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or load the standalone parts module.'
+				: `Import \`${part.name}\` and its surrounding parts from \`@ui-sdk-table/${adapter}\`.`
 		const note = part.notes?.[id]
 		return [
 			`<!-- framework:${id} -->`,

@@ -6,7 +6,7 @@ Reserve the height of rows that a windowed body has not mounted.
 
 Insert a spacer in the body wherever the row window leaves a gap. Keep the leading spacer in place even when its size is zero: it marks where the row list begins for scroll measurements.
 
-Import `TableSpacer` and its surrounding parts from `ui-sdk-table-vue`. See the [Vue guide](./vue.md) for the complete setup.
+Import `TableSpacer` and its surrounding parts from `@ui-sdk-table/vue`. See the [Vue guide](./vue.md) for the complete setup.
 
 ```vue
 <TableSpacer value="gap-0" :size="gapHeight" />

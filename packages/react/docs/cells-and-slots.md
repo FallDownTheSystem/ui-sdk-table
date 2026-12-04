@@ -9,8 +9,8 @@ Pass render functions in the reference `Table`’s `slots` prop, for example `sl
 ```tsx title="slots.tsx"
 'use client'
 
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
 type Task = {
 	id: string

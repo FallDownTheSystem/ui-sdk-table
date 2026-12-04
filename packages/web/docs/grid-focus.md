@@ -5,9 +5,9 @@ Let a person move through the table with the keys of a grid, and pass it with on
 The table is a grid: one cell holds the tab stop, and the arrow keys move between the cells. Tab goes into the table and out of it again, as one stop of the page. A roster, a calendar, an inbox or a price list reads cell by cell this way. Every table has it; there is no prop to turn on.
 
 ```ts title="roster.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Week = {
 	id: string

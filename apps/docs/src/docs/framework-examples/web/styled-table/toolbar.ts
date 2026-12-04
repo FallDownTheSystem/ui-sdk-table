@@ -1,8 +1,8 @@
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 import '@ui-sdk/web/toolbar'
 import '@ui-sdk/web/button'
 import '@ui-sdk/web/checkbox'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Book = { id: string; title: string; author: string; year: number }
 

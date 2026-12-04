@@ -22,7 +22,7 @@ import {
 	type TableLoadMoreDetails,
 	type TableOptions,
 	structureSnapshot,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	Comment,
 	defineComponent,
@@ -46,7 +46,7 @@ import {
 	type ReferenceSlots,
 	type ReferenceState,
 	type TableAttrsProps,
-} from 'ui-sdk-table-core/reference'
+} from '@ui-sdk-table/core/reference'
 export type {
 	CellAttrsContext,
 	CellSlotProps,
@@ -61,7 +61,7 @@ export type {
 	RowAttrsContext,
 	RowHeaderSlotProps,
 	TableAttrsProps,
-} from 'ui-sdk-table-core/reference'
+} from '@ui-sdk-table/core/reference'
 
 /**
  * What a slot rendered, or `undefined` when that is nothing a person can

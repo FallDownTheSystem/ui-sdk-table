@@ -5,9 +5,9 @@ Open one wide row of detail under a row.
 A detail row is for what does not fit in a cell: the note of a late order, the lines of an invoice, the summary of a change to review. Turn it on with `hasDetail(row)`, which names the rows that have one.
 
 ```ts title="detail.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Order = { id: string; customer: string; state: string; note: string }
 

@@ -7,7 +7,7 @@ For exact imports and part signatures, see the [React API reference](./api-react
 ## Install
 
 ```sh
-pnpm add ui-sdk-table-react
+pnpm add @ui-sdk-table/react
 ```
 
 Use React 19 and React DOM 19. The adapter uses `@ui-sdk/react/primitive`; see [installation](./installation.md) for UI SDK peer dependencies and TypeScript setup.
@@ -23,7 +23,7 @@ import { useState } from 'react'
 import {
 	TableRoot, TableHead, TableHeaderRow, TableHeaderCell,
 	TableBody, TableRow, TableCell,
-} from 'ui-sdk-table-react'
+} from '@ui-sdk-table/react'
 
 type Person = { id: string; name: string }
 const people: Person[] = [{ id: 'lin', name: 'Lin' }, { id: 'ada', name: 'Ada' }]
@@ -73,10 +73,10 @@ For uncontrolled selection, omit `selected` and use `defaultSelected`. For contr
 
 ## Optional reference composition
 
-For an example of how the parts fit together, import `Table` from `ui-sdk-table-react/reference`. This separate entry generates the columns, headers, body rows, editors and totals. It does not add styles. Start with `TableRoot` and parts when your app owns the markup.
+For an example of how the parts fit together, import `Table` from `@ui-sdk-table/react/reference`. This separate entry generates the columns, headers, body rows, editors and totals. It does not add styles. Start with `TableRoot` and parts when your app owns the markup.
 
 ```tsx
-import { Table } from 'ui-sdk-table-react/reference'
+import { Table } from '@ui-sdk-table/react/reference'
 
 <Table aria-label="People" rows={people} columns={columns}
   slots={{ 'col-name': ({ row, text }) => <strong title={row.id}>{text}</strong> }} />

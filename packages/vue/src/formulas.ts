@@ -1,6 +1,6 @@
-// The formula engine, an entry of its own, as in `ui-sdk-table-core/formulas`.
-export * from 'ui-sdk-table-core/formulas'
-import type { CellRef, FormulaView, TableController } from 'ui-sdk-table-core'
+// The formula engine, an entry of its own, as in `@ui-sdk-table/core/formulas`.
+export * from '@ui-sdk-table/core/formulas'
+import type { CellRef, FormulaView, TableController } from '@ui-sdk-table/core'
 import { computed, getCurrentScope, onScopeDispose, shallowRef, type ComputedRef } from 'vue'
 
 export type FormulaBar = {

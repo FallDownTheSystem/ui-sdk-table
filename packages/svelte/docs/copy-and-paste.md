@@ -11,8 +11,8 @@ A copy and a paste are how numbers travel between a table and a spreadsheet: a w
 		type CellEdit,
 		type ColumnDef,
 		type TableEditDetails,
-	} from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	} from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Region = { id: string; region: string; w1: number; w2: number; w3: number }
 

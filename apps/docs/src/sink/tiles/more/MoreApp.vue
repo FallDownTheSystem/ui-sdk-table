@@ -10,7 +10,7 @@ import {
 	type ColumnPinning,
 	type FilterState,
 	type PageState,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { count, euro } from '../../data'
 import SinkCheck from '../../parts/SinkCheck.vue'

@@ -6,7 +6,7 @@ A tree is for data that holds data of its own kind: folders and files, regions a
 
 ```vue title="tree.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Entry = { id: string; name: string; size?: number; children?: Entry[] }
 
@@ -102,7 +102,7 @@ Custom [cell content](./cells-and-slots.md) receives `expandable`, `expanded`, `
 
 ```vue title="sort-children.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Part = { id: string; title: string; minutes: number; children?: Part[] }
@@ -192,7 +192,7 @@ controller.expand('eu/de')
 
 ```vue title="from-code.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Place = { id: string; name: string; people: number; children?: Place[] }
@@ -288,7 +288,7 @@ Press Show Germany: Europe and Germany open, and Berlin and Munich show. Press C
 
 ```vue title="expand-all.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Task = { id: string; title: string; owner: string; children?: Task[] }
 
@@ -380,7 +380,7 @@ A bill of materials where the same screw sits in two assemblies. `getRowId` adds
 
 ```vue title="parts.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef, type DataRow } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type DataRow } from '@ui-sdk-table/vue'
 
 type Part = { code: string; name: string; count: number; price: number; parts?: Part[] }
 
@@ -462,7 +462,7 @@ Who reports to whom, three levels deep. A computed column counts the direct repo
 
 ```vue title="org-chart.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Person = { id: string; name: string; role: string; reports?: Person[] }
 

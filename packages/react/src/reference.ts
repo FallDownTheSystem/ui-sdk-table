@@ -9,14 +9,14 @@ import {
 	type MouseEvent,
 	type ReactNode,
 } from 'react'
-import { structureSnapshot, table, type TableOptions } from 'ui-sdk-table-core'
+import { structureSnapshot, table, type TableOptions } from '@ui-sdk-table/core'
 import {
 	renderReference,
 	type ReferenceFactory,
 	type ReferenceOptions,
 	type ReferenceSlots,
 	type TableAttrsProps,
-} from 'ui-sdk-table-core/reference'
+} from '@ui-sdk-table/core/reference'
 import * as parts from './index'
 
 const elements = {

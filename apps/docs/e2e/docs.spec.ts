@@ -194,7 +194,7 @@ test('the setup prompt remembers the framework and the manual command matches th
 		await setup.locator('pre').innerText(),
 	)
 	await page.goto('/docs/installation')
-	await expect(setup.locator('pre')).toHaveText('npm install ui-sdk-table-svelte')
+	await expect(setup.locator('pre')).toHaveText('npm install @ui-sdk-table/svelte')
 	await choose('Package manager', 'pnpm')
 	for (const [name, pkg] of [
 		['React', 'react'],
@@ -205,7 +205,7 @@ test('the setup prompt remembers the framework and the manual command matches th
 	] as const) {
 		await choose('Setup framework', name)
 		await expect(header).toHaveText(name)
-		await expect(setup.locator('pre')).toHaveText(`pnpm add ui-sdk-table-${pkg}`)
+		await expect(setup.locator('pre')).toHaveText(`pnpm add @ui-sdk-table/${pkg}`)
 	}
 })
 
@@ -264,7 +264,7 @@ test('each framework link opens its own guide and marks that page current', asyn
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
 		await expect(link).toHaveAttribute('aria-current', 'page')
 		await expect(page.getByRole('article')).toContainText(
-			`ui-sdk-table-${id === 'web-components' ? 'web' : id}`,
+			`@ui-sdk-table/${id === 'web-components' ? 'web' : id}`,
 		)
 	}
 })
@@ -350,7 +350,7 @@ test('an example runs in Preview and shows its code in Code', async ({ page }) =
 
 	await styled.getByRole('tab', { name: 'Code' }).click()
 	const code = styled.getByRole('tabpanel')
-	await expect(code).toContainText("import { Table, type ColumnDef } from 'ui-sdk-table-vue'")
+	await expect(code).toContainText("import { Table, type ColumnDef } from '@ui-sdk-table/vue'")
 	await expect(code).toContainText('aria-label="People by score"')
 
 	// The preview kept its state while the code was in view.
@@ -402,7 +402,7 @@ test('Excel formulas: choosing React updates Names and the Markdown download', a
 	const text = await response.text()
 	expect(text).toContain('[React API reference](../reference/react.md)')
 	expect(text).toContain('```tsx title="file.tsx"')
-	expect(text).not.toContain('ui-sdk-table-vue')
+	expect(text).not.toContain('@ui-sdk-table/vue')
 })
 
 test('a link between pages and a link to a heading open the page and the heading', async ({
@@ -1377,7 +1377,9 @@ for (const obsolete of ['auto', 'invalid-framework']) {
 		await page.goto('/docs')
 		await expect(page.getByRole('combobox', { name: 'Framework', exact: true })).toHaveText('Vue')
 		await expect(page.getByRole('combobox', { name: 'Setup framework' })).toHaveText('Vue')
-		await expect(page.locator('.setup-panel pre')).toContainText('@ui-sdk/vue and ui-sdk-table-vue')
+		await expect(page.locator('.setup-panel pre')).toContainText(
+			'@ui-sdk/vue and @ui-sdk-table/vue',
+		)
 	})
 }
 

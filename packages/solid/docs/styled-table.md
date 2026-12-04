@@ -10,9 +10,9 @@ import { Checkbox } from '@ui-sdk/solid/checkbox'
 import { Input } from '@ui-sdk/solid/input'
 import { Toolbar } from '@ui-sdk/solid/toolbar'
 import { For, createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Book = { id: string; title: string; author: string; year: number }
 
@@ -223,7 +223,7 @@ Type an author into the search field, take Year out of the table with its box, a
 
 ## The export menu
 
-- **What the library gives:** `controller.exportData(options)`; `toCsv`, `toXlsx`, `downloadCsv` and `downloadXlsx` in `ui-sdk-table-core/export`; `excelFormulas()` in `ui-sdk-table-core/formulas`.
+- **What the library gives:** `controller.exportData(options)`; `toCsv`, `toXlsx`, `downloadCsv` and `downloadXlsx` in `@ui-sdk-table/core/export`; `excelFormulas()` in `@ui-sdk-table/core/formulas`.
 - **What the app writes:** the menu, and a message when the file fails. Load the entry with `import()` when a person asks for a file, never with a static import. See [Export](./export.md).
 
 ## The sheet toolbar, the formula bar and the summary

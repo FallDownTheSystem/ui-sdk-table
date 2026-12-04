@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Component, Snippet } from 'svelte'
-	import type { ReferenceKind, ReferenceState } from 'ui-sdk-table-core/reference'
+	import type { ReferenceKind, ReferenceState } from '@ui-sdk-table/core/reference'
 	import {
 		TableHead, TableBody, TableFoot, TableCol, TableHeaderRow, TablePlainRow, TableSpacer,
 		TableColSpacer, TableCellSpacer,

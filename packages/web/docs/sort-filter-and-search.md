@@ -9,9 +9,9 @@ The rows pass a sort, then the filters. Sort is first on purpose: a filter keeps
 A column with `sortable: true` gets a button in its header. A press sorts up, the next press down, and the third press takes the sort away.
 
 ```ts title="sort.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Runner = { id: string; name: string; club: string; time: number }
 
@@ -63,9 +63,9 @@ Press Club, then hold Shift and press 10 km. The clubs stay together, and inside
 ## Search with a pause
 
 ```ts title="search.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Member = { id: string; name: string; team: string; city: string }
 
@@ -149,9 +149,9 @@ A function `filter(value, filterValue, row)` on a column decides for itself. An 
 ## Facets for filter controls
 
 ```ts title="facets.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Shoe = { id: string; model: string; brand: string; color: string }
 

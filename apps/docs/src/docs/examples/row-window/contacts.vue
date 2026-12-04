@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Contact = { id: string; name: string; city: string }
 

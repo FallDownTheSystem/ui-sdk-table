@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Toggle } from '@ui-sdk/svelte/toggle'
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	let wide = $state(false)
 	const stations = [

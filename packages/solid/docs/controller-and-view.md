@@ -7,9 +7,9 @@ A toolbar, a search field, a filter control and the pages of a table live outsid
 ```tsx title="outside.tsx"
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Flight = { id: string; flight: string; to: string; gate: string; delay: number }
 
@@ -61,7 +61,7 @@ Press Most delayed first, then Only delayed. The line above the table reads the 
 
 ## The controller
 
-Import `createTableController` from `ui-sdk-table-solid`. Create the controller in the component and pass it as `controller={controller}`.
+Import `createTableController` from `@ui-sdk-table/solid`. Create the controller in the component and pass it as `controller={controller}`.
 
 Use these methods to build controls:
 

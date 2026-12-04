@@ -1,4 +1,4 @@
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -7,7 +7,7 @@ import {
 	TableHeaderRow,
 	TableRoot,
 	TableRow,
-} from 'ui-sdk-table-solid'
+} from '@ui-sdk-table/solid'
 
 type Planet = { id: string; name: string; moons: number }
 

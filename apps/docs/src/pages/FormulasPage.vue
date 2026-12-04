@@ -6,7 +6,7 @@ import {
 	type CellEdit,
 	type CellFormulas,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import {
 	createFormulaEngine,
 	describeFormulaIssue,
@@ -15,7 +15,7 @@ import {
 	parseFormula,
 	printFormula,
 	useFormulaBar,
-} from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue/formulas'
 import { computed, shallowRef } from 'vue'
 
 // Orders, and columns whose values are formulas of their own row. The page
@@ -210,7 +210,7 @@ function commitBar() {
 }
 // The file holds the formulas of the sheet, with their results beside them.
 async function downloadLines() {
-	const { downloadXlsx } = await import('ui-sdk-table-vue/export')
+	const { downloadXlsx } = await import('@ui-sdk-table/vue/export')
 	await downloadXlsx(lineController.exportData(), 'lines', { formula: excelFormulas() })
 }
 function cancelBar() {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { tableLayout, type TableApi, type TableLayout } from 'ui-sdk-table-core'
-import { Table, type ColumnDef, type TableController } from 'ui-sdk-table-vue'
+import { tableLayout, type TableApi, type TableLayout } from '@ui-sdk-table/core'
+import { Table, type ColumnDef, type TableController } from '@ui-sdk-table/vue'
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 
 type Sale = { id: string; region: string; rep: string; amount: number }

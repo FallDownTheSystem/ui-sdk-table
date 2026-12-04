@@ -20,7 +20,7 @@ If your app uses UI SDK controls around the table, also install the `ui-sdk` ski
 npx skills@latest add vercel-labs/ui --skill ui-sdk
 ```
 
-If your agent doesn’t support skills, point it at [the table skill](https://github.com/FallDownTheSystem/ui-sdk-table/blob/master/skills/ui-sdk-table/SKILL.md) and the `references/` directory beside it. The table skill lives in the repository, not in the npm adapter. Each adapter ships its own guide at `node_modules/ui-sdk-table-<adapter>/docs/llms.txt`; replace `<adapter>` with `react`, `vue`, `svelte`, `solid` or `web`. UI SDK also ships its version-matched skill at `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`.
+If your agent doesn’t support skills, point it at [the table skill](https://github.com/FallDownTheSystem/ui-sdk-table/blob/master/skills/ui-sdk-table/SKILL.md) and the `references/` directory beside it. The table skill lives in the repository, not in the npm adapter. Each adapter ships its own guide at `node_modules/@ui-sdk-table/<adapter>/docs/llms.txt`; replace `<adapter>` with `react`, `vue`, `svelte`, `solid` or `web`. UI SDK also ships its version-matched skill at `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`.
 
 ## Use the skill
 

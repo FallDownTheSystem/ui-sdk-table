@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Input, InputGroup, InputClear } from '@ui-sdk/vue/input'
-import { createRowModel } from 'ui-sdk-table-core'
+import { createRowModel } from '@ui-sdk-table/core'
 import { computed, ref } from 'vue'
 import { createOrders, createPeople } from '../sink/data'
 import SinkIcon from '../sink/parts/SinkIcon.vue'

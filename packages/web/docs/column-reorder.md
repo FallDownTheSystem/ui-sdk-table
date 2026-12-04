@@ -5,9 +5,9 @@ Let a person move a column to another place by dragging its header, or with the 
 Reordering is how a person puts the columns they compare side by side: the price beside the size of a home, the room beside the diet on a ward list. Turn it on with `reorderable`.
 
 ```ts title="order.ts"
-import type { ColumnDef } from 'ui-sdk-table-core'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Planet = { id: string; name: string; moons: number; day: number; year: number }
 

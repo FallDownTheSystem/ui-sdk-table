@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef, type ColumnWidths } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type ColumnWidths } from '@ui-sdk-table/vue'
 import { computed, onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { euro, orders, type Order } from '../../data'
 

@@ -18,7 +18,7 @@ for (const { adapter, id: framework } of frameworkChoices) {
 		for (const id of componentIds) {
 			const md = files?.get(`${id}.md`)
 			expect(md).toMatch(/^# Table\w+/)
-			expect(md).toContain(`ui-sdk-table-${adapter}`)
+			expect(md).toContain(`@ui-sdk-table/${adapter}`)
 			expect(md).toContain(`](./api-${framework}.md)`)
 			expect(md).not.toContain('<AdapterReference')
 			expect(md).not.toContain('<!-- framework:')

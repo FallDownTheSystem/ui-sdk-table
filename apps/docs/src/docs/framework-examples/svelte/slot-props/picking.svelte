@@ -8,7 +8,7 @@
 		tableLayout,
 		type ColumnDef,
 		type DataLayoutRow,
-	} from 'ui-sdk-table-core'
+	} from '@ui-sdk-table/core'
 	import {
 		TableBody,
 		TableCell,
@@ -16,7 +16,7 @@
 		TableHeaderCell,
 		TableHeaderRow,
 		TableRow,
-	} from 'ui-sdk-table-svelte'
+	} from '@ui-sdk-table/svelte'
 
 	type Pick = { id: string; item: string; qty: number }
 

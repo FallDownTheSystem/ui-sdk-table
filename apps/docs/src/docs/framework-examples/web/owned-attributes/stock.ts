@@ -1,6 +1,6 @@
-import { callerAttrs, type ColumnDef } from 'ui-sdk-table-core'
-import type { CellAttrsContext } from 'ui-sdk-table-core/reference'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { callerAttrs, type ColumnDef } from '@ui-sdk-table/core'
+import type { CellAttrsContext } from '@ui-sdk-table/core/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Item = { id: string; name: string; stock: number }
 

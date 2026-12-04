@@ -5,7 +5,7 @@ import {
 	type ColumnDef,
 	type FilterState,
 	type SortRule,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef, watch } from 'vue'
 import type { Person } from '../benchmark/data'
 import { requestPeople } from '../server/fake-server'

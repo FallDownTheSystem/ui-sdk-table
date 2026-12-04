@@ -6,9 +6,9 @@ A row window is for lists far longer than a screen: a server log, a year of sens
 
 ```tsx title="window.tsx"
 import { Button } from '@ui-sdk/solid/button'
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Reading = { id: string; number: number; sensor: string; value: number }
 

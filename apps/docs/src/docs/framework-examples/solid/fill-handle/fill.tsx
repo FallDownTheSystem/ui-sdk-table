@@ -1,8 +1,8 @@
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import { applyEdits, type ColumnDef } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { applyEdits, type ColumnDef } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Lesson = { id: string; week: number | null; day: string; room: string }
 

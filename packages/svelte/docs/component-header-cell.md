@@ -6,7 +6,7 @@ Render a heading that participates in grid focus, sorting and column operations.
 
 Place a header cell inside a header row. It uses the same primitive slot as a [data cell](./component-cell.md). The component adapters render a `th`; the custom element uses the `header` property on the ordinary cell tag. Put the column label here, and a [resizer](./component-resizer.md) if this leaf column can resize.
 
-Import `TableHeaderCell` and its surrounding parts from `ui-sdk-table-svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
+Import `TableHeaderCell` and its surrounding parts from `@ui-sdk-table/svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
 
 ```svelte
 <TableHeaderCell value="head:price" header row={0} col={0}>Price</TableHeaderCell>

@@ -9,8 +9,8 @@ import {
 	type CellEdit,
 	type CellFormulas,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
-import { createFormulaEngine } from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue'
+import { createFormulaEngine } from '@ui-sdk-table/vue/formulas'
 import { computed, shallowRef } from 'vue'
 
 type Row = { id: string; team: string; spent: number; heads: number; each?: unknown }

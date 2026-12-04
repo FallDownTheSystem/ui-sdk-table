@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ColumnDef, ColumnWidths } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, ColumnWidths } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Book = { id: string; title: string; author: string; year: number; pages: number }
 

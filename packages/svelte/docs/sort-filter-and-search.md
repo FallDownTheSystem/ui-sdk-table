@@ -10,8 +10,8 @@ A column with `sortable: true` gets a button in its header. A press sorts up, th
 
 ```svelte title="sort.svelte"
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Runner = { id: string; name: string; club: string; time: number }
 
@@ -66,9 +66,9 @@ Press Club, then hold Shift and press 10 km. The clubs stay together, and inside
 
 ```svelte title="search.svelte"
 <script lang="ts">
-	import type { ColumnDef, TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Input } from '@ui-sdk/svelte/input'
 
@@ -141,9 +141,9 @@ A function `filter(value, filterValue, row)` on a column decides for itself. An 
 
 ```svelte title="facets.svelte"
 <script lang="ts">
-	import type { ColumnDef, TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Toggle, ToggleGroup } from '@ui-sdk/svelte/toggle'
 

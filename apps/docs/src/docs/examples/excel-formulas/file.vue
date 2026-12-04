@@ -8,8 +8,8 @@ import {
 	type CellEdit,
 	type CellFormulas,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
-import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue'
+import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/vue/formulas'
 import { shallowRef } from 'vue'
 
 type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
@@ -40,7 +40,7 @@ const engine = createFormulaEngine()
 const controller = createTableController()
 
 async function download() {
-	const { downloadXlsx } = await import('ui-sdk-table-vue/export')
+	const { downloadXlsx } = await import('@ui-sdk-table/vue/export')
 	// `excelFormulas()` writes a formula into the file where it means the same in Excel.
 	await downloadXlsx(controller.exportData(), 'profit', { formula: excelFormulas() })
 }

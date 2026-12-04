@@ -6,8 +6,8 @@ Every state of the table works the same way, as the state of a UI SDK component 
 
 ```tsx title="controlled.tsx"
 import { createSignal } from 'solid-js'
-import { type ColumnDef, type SortRule, type TableChangeDetails } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type SortRule, type TableChangeDetails } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Player = { id: string; name: string; club: string; goals: number }
 

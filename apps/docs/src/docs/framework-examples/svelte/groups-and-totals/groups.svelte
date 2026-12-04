@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { GroupSlotProps } from 'ui-sdk-table-core/reference'
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { GroupSlotProps } from '@ui-sdk-table/core/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Sale = { id: string; region: string; rep: string; deals: number; amount: number }
 

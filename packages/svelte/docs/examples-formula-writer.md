@@ -6,7 +6,7 @@
 
 ```svelte title="writer.svelte"
 <script lang="ts">
-	import type { CellAttrsContext } from 'ui-sdk-table-core/reference'
+	import type { CellAttrsContext } from '@ui-sdk-table/core/reference'
 	import {
 		applyEdits,
 		rowNumberColumn,
@@ -16,16 +16,16 @@
 		type ColumnDef,
 		type TableView,
 		type FormulaView,
-	} from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	} from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount, tick } from 'svelte'
 	import {
 		createFormulaEngine,
 		FORMULA_FUNCTIONS,
 		formulaHelp,
 		insertReference,
-	} from 'ui-sdk-table-core/formulas'
+	} from '@ui-sdk-table/core/formulas'
 
 	type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }
 

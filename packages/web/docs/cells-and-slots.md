@@ -7,9 +7,9 @@ When composing the parts yourself, put your content inside the cell part. The [r
 Set `table.renderers` on the reference element. A `'col-state'` renderer can return a `mark` element whose `textContent` is the cell’s `text`.
 
 ```ts title="slots.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Task = {
 	id: string

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
 	type Order = { id: string; customer: string; city: string; total: number }
@@ -25,12 +25,12 @@
 
 	async function preview() {
 		// The writers are an entry of their own: they load at the first export.
-		const { toCsv } = await import('ui-sdk-table-core/export')
+		const { toCsv } = await import('@ui-sdk-table/core/export')
 		csv = toCsv(controller.exportData({ totals: true }))
 	}
 
 	async function download() {
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(controller.exportData(), 'orders')
 	}
 </script>

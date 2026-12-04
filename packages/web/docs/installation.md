@@ -6,13 +6,13 @@ Using a coding agent? [Copy the setup prompt](https://ui-sdk-table.fdts.dev/docs
 
 ## Add the packages
 
-Run the command for the framework your app uses. An unversioned package name installs the latest release by default. The adapter brings `ui-sdk-table-core` with it.
+Run the command for the framework your app uses. An unversioned package name installs the latest release by default. The adapter brings `@ui-sdk-table/core` with it.
 
 ```bash
-npm install ui-sdk-table-web
+npm install @ui-sdk-table/web
 ```
 
-The React package is `ui-sdk-table-react`. Use `ui-sdk-table-vue`, `ui-sdk-table-svelte`, `ui-sdk-table-solid` or `ui-sdk-table-web` for the other frameworks. Then build your first table in [React](https://ui-sdk-table.fdts.dev/docs/react.md), [Vue](https://ui-sdk-table.fdts.dev/docs/vue.md), [Svelte](https://ui-sdk-table.fdts.dev/docs/svelte.md), [Solid](https://ui-sdk-table.fdts.dev/docs/solid.md) or [Web Components](./web-components.md).
+The React package is `@ui-sdk-table/react`. Use `@ui-sdk-table/vue`, `@ui-sdk-table/svelte`, `@ui-sdk-table/solid` or `@ui-sdk-table/web` for the other frameworks. Then build your first table in [React](https://ui-sdk-table.fdts.dev/docs/react.md), [Vue](https://ui-sdk-table.fdts.dev/docs/vue.md), [Svelte](https://ui-sdk-table.fdts.dev/docs/svelte.md), [Solid](https://ui-sdk-table.fdts.dev/docs/solid.md) or [Web Components](./web-components.md).
 
 These commands target released packages. If you use docs from an unreleased branch, use the workspace packages until the matching release reaches npm.
 
@@ -30,39 +30,39 @@ The code uses ES2023 built-ins, such as `toSorted`, so it runs in browsers that 
 
 ## Size
 
-Each entry whole, minified and compressed with gzip, as a bundler adds it to your app. An adapter counts the code of `ui-sdk-table-core` that it uses. UI SDK and your framework do not count: your app has them already. A bundler that drops unused exports adds less than the whole entry. The `/browser` entries of the Web package hold UI SDK too, for a page without a bundler, and count as the file ships.
+Each entry whole, minified and compressed with gzip, as a bundler adds it to your app. An adapter counts the code of `@ui-sdk-table/core` that it uses. UI SDK and your framework do not count: your app has them already. A bundler that drops unused exports adds less than the whole entry. The `/browser` entries of the Web package hold UI SDK too, for a page without a bundler, and count as the file ships.
 
 | Entry | Minified | Gzip |
 | --- | --- | --- |
-| `ui-sdk-table-core` | 181.8 kB | 61.0 kB |
-| `ui-sdk-table-core/elements` | 0.3 kB | 0.2 kB |
-| `ui-sdk-table-core/reference` | 181.9 kB | 60.5 kB |
-| `ui-sdk-table-core/export` | 22.3 kB | 8.5 kB |
-| `ui-sdk-table-core/formulas` | 69.4 kB | 23.2 kB |
-| `ui-sdk-table-react` | 170.7 kB | 57.2 kB |
-| `ui-sdk-table-react/reference` | 183.5 kB | 61.1 kB |
-| `ui-sdk-table-solid` | 170.7 kB | 57.2 kB |
-| `ui-sdk-table-solid/reference` | 183.9 kB | 61.3 kB |
-| `ui-sdk-table-svelte` | 170.7 kB | 57.2 kB |
-| `ui-sdk-table-svelte/reference` | 187.8 kB | 62.4 kB |
-| `ui-sdk-table-vue` | 194.2 kB | 64.8 kB |
-| `ui-sdk-table-vue/reference` | 186.2 kB | 62.0 kB |
-| `ui-sdk-table-vue/export` | 22.3 kB | 8.5 kB |
-| `ui-sdk-table-vue/formulas` | 70.3 kB | 23.6 kB |
-| `ui-sdk-table-web` | 171.0 kB | 57.2 kB |
-| `ui-sdk-table-web/browser` | 253.7 kB | 86.1 kB |
-| `ui-sdk-table-web/reference` | 185.5 kB | 61.9 kB |
-| `ui-sdk-table-web/reference/browser` | 268.2 kB | 90.7 kB |
+| `@ui-sdk-table/core` | 181.8 kB | 61.0 kB |
+| `@ui-sdk-table/core/elements` | 0.3 kB | 0.2 kB |
+| `@ui-sdk-table/core/reference` | 181.9 kB | 60.5 kB |
+| `@ui-sdk-table/core/export` | 22.3 kB | 8.5 kB |
+| `@ui-sdk-table/core/formulas` | 69.4 kB | 23.2 kB |
+| `@ui-sdk-table/react` | 170.7 kB | 57.2 kB |
+| `@ui-sdk-table/react/reference` | 183.5 kB | 61.1 kB |
+| `@ui-sdk-table/solid` | 170.7 kB | 57.2 kB |
+| `@ui-sdk-table/solid/reference` | 183.9 kB | 61.3 kB |
+| `@ui-sdk-table/svelte` | 170.7 kB | 57.2 kB |
+| `@ui-sdk-table/svelte/reference` | 187.8 kB | 62.4 kB |
+| `@ui-sdk-table/vue` | 194.2 kB | 64.8 kB |
+| `@ui-sdk-table/vue/reference` | 186.2 kB | 62.0 kB |
+| `@ui-sdk-table/vue/export` | 22.3 kB | 8.5 kB |
+| `@ui-sdk-table/vue/formulas` | 70.3 kB | 23.6 kB |
+| `@ui-sdk-table/web` | 171.0 kB | 57.2 kB |
+| `@ui-sdk-table/web/browser` | 253.7 kB | 86.1 kB |
+| `@ui-sdk-table/web/reference` | 185.5 kB | 61.9 kB |
+| `@ui-sdk-table/web/reference/browser` | 268.2 kB | 90.7 kB |
 
 ## Package entries
 
 Use the adapter’s main entry to compose native parts. Its `/reference` entry provides an optional [complete composition](./reference-implementation.md). The [formula engine](./sheet-formulas.md) and [file writers](./export.md) are separate from the parts; import them only when you use them:
 
 ```ts
-import { createFormulaEngine } from 'ui-sdk-table-core/formulas'
+import { createFormulaEngine } from '@ui-sdk-table/core/formulas'
 
 // In the download handler:
-const { toCsv } = await import('ui-sdk-table-core/export')
+const { toCsv } = await import('@ui-sdk-table/core/export')
 ```
 
 ## Vue entries

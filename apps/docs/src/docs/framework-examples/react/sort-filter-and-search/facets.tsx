@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useState, useId } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, TableView } from '@ui-sdk-table/core'
 import { Toggle, ToggleGroup } from '@ui-sdk/react/toggle'
 
 type Shoe = { id: string; model: string; brand: string; color: string }

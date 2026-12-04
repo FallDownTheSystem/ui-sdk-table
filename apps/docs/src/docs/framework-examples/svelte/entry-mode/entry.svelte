@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { CellAttrsContext } from 'ui-sdk-table-core/reference'
-	import { applyEdits, type ColumnDef, type CellEdit, cellValue, cellKey } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellAttrsContext } from '@ui-sdk-table/core/reference'
+	import { applyEdits, type ColumnDef, type CellEdit, cellValue, cellKey } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
 	type Shift = { id: string; person: string; day: string; hours: number; note: string }

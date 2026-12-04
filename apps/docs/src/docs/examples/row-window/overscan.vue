@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 
 type Trade = { id: string; number: number; symbol: string; price: number }

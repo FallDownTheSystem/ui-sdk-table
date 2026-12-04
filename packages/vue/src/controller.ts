@@ -1,5 +1,5 @@
 import { createController } from '@ui-sdk/core'
-import type { TableController } from 'ui-sdk-table-core'
+import type { TableController } from '@ui-sdk-table/core'
 
 type Listener = (changed: readonly string[]) => void
 type Entry = { listener: Listener; stop?: () => void }

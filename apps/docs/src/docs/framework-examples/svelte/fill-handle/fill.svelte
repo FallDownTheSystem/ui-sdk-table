@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { applyEdits, type CellEdit, type ColumnDef } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import { applyEdits, type CellEdit, type ColumnDef } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
 	type Lesson = { id: string; week: number | null; day: string; room: string }

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { CellSlotProps } from 'ui-sdk-table-core/reference'
-	import type { ColumnDef, RowPinning } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellSlotProps } from '@ui-sdk-table/core/reference'
+	import type { ColumnDef, RowPinning } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Product = { id: string; name: string; stock: number }
 

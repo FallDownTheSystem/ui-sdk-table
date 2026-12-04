@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { count, euro, orders, type Order } from '../../data'
 
@@ -20,7 +20,7 @@ const said = shallowRef('No file written yet')
 
 async function write(kind: 'csv' | 'xlsx') {
 	// The writers are a chunk of their own, so a page that never exports does not carry them.
-	const { downloadCsv, downloadXlsx } = await import('ui-sdk-table-vue/export')
+	const { downloadCsv, downloadXlsx } = await import('@ui-sdk-table/vue/export')
 	const data = controller.exportData()
 	if (kind === 'csv') downloadCsv(data, 'orders')
 	else await downloadXlsx(data, 'orders')

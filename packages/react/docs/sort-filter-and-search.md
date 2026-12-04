@@ -11,8 +11,8 @@ A column with `sortable: true` gets a button in its header. A press sorts up, th
 ```tsx title="sort.tsx"
 'use client'
 
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
 type Runner = { id: string; name: string; club: string; time: number }
 
@@ -72,9 +72,9 @@ Press Club, then hold Shift and press 10 km. The clubs stay together, and inside
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, TableView } from '@ui-sdk-table/core'
 import { Input } from '@ui-sdk/react/input'
 
 type Member = { id: string; name: string; team: string; city: string }
@@ -163,9 +163,9 @@ A function `filter(value, filterValue, row)` on a column decides for itself. An 
 'use client'
 
 import { useEffect, useState, useId } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, TableView } from '@ui-sdk-table/core'
 import { Toggle, ToggleGroup } from '@ui-sdk/react/toggle'
 
 type Shoe = { id: string; model: string; brand: string; color: string }

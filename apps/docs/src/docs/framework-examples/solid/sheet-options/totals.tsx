@@ -1,7 +1,7 @@
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import { type AggregateName, type ColumnAggregates, type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type AggregateName, type ColumnAggregates, type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Trip = { id: string; city: string; nights: number; cost: number }
 

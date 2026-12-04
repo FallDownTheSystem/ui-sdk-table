@@ -6,7 +6,7 @@ Pinned rows are for what a person wants to see at all times: a starred product, 
 
 ```vue title="pinned.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef, type RowPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type RowPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Product = { id: string; name: string; stock: number }
@@ -125,7 +125,7 @@ Rows in `bottom` stay below the others, in their order. A sort leaves them there
 
 ```vue title="bottom.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Source = { id: string; name: string; visits: number }
 
@@ -176,7 +176,7 @@ controller.pinRow('rome', null)
 
 ```vue title="from-code.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef, type RowPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type RowPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type City = { id: string; name: string; temp: number }
@@ -247,7 +247,7 @@ Choose Lima and press Pin to bottom: Lima moves to the end and the line reads bo
 
 ```vue title="sticky.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Expense = { id: string; date: string; item: string; amount: number }
 
@@ -315,7 +315,7 @@ A filter or a page does not hide a pinned row. The totals are of the rows that p
 
 ```vue title="totals.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Seller = { id: string; name: string; region: string; sales: number }
 
@@ -378,7 +378,7 @@ A leaderboard of forty players where your own row is pinned to the bottom, so it
 
 ```vue title="leaderboard.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Player = { id: string; rank: number; name: string; points: number }
 
@@ -441,7 +441,7 @@ A paged list of stocks where a star pins a stock to the top. A page does not hid
 
 ```vue title="watchlist.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Stock = { id: string; symbol: string; name: string; change: number }
 

@@ -10,7 +10,7 @@ A table needs rows, columns and a name. Each row needs a stable `id`. Each colum
 
 ```vue title="people.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Person = { id: string; name: string; team: string; score: number }
 
@@ -54,7 +54,7 @@ The table has no looks of its own. Every element carries a `data-slot`, and its 
 
 ```vue title="styled.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Person = { id: string; name: string; team: string; score: number }
 

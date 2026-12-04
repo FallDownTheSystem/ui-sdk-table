@@ -5,9 +5,9 @@ Compute values with formulas as in a spreadsheet: a computed column, or a formul
 Use a column formula for a value that every row has, such as a total of price and quantity. Use a cell formula for a sheet where a person types `=` into a cell. A **column formula** makes a computed column: every row gets the value of the formula of its own row, also a row that comes later, and a group, a sort, a filter and a total read it as any column. A **cell formula** belongs to one cell: the table computes it, reports the result in the cell edit report as a plain value in the row, and reports again the cells that follow when a cell they read changes.
 
 ```ts title="column.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { formulaColumn } from 'ui-sdk-table-core/formulas'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { formulaColumn } from '@ui-sdk-table/core/formulas'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Order = { id: string; product: string; price: number; qty: number }
 
@@ -66,7 +66,7 @@ Total is the price times the quantity of its row, and Band an IFS of the price. 
 The engine is an entry of its own, so a table without formulas does not carry it:
 
 ```ts
-import { createFormulaEngine, formulaColumn } from 'ui-sdk-table-core/formulas'
+import { createFormulaEngine, formulaColumn } from '@ui-sdk-table/core/formulas'
 ```
 
 Create one engine for the life of the table: a new engine at each render computes every formula again.
@@ -114,9 +114,9 @@ import {
 	applyEdits,
 	rowNumberColumn,
 	type CellFormulas,
-} from 'ui-sdk-table-core'
-import { createFormulaEngine } from 'ui-sdk-table-core/formulas'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+} from '@ui-sdk-table/core'
+import { createFormulaEngine } from '@ui-sdk-table/core/formulas'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }
 

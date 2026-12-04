@@ -1,5 +1,5 @@
-import { applyEdits } from 'ui-sdk-table-core'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { applyEdits } from '@ui-sdk-table/core'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 import { people, sceneProps, type Person } from '../scenario'
 
 export default function mount(host: HTMLElement) {

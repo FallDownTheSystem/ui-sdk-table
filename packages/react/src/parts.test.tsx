@@ -3,7 +3,7 @@ import { act, memo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { expect, test } from 'vite-plus/test'
-import { table } from 'ui-sdk-table-core'
+import { table } from '@ui-sdk-table/core'
 import {
 	createTableController,
 	Table,

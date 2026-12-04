@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
-import { formulaColumn } from 'ui-sdk-table-vue/formulas'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
+import { formulaColumn } from '@ui-sdk-table/vue/formulas'
 
 type Order = { id: string; product: string; price: number; qty: number }
 

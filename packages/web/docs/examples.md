@@ -1,6 +1,6 @@
 # Web Components examples
 
-Start with the [Web Components parts](./web-components.md). Each link opens a complete example source file. Examples that import the adapter's `/reference` entry demonstrate the opt-in complete table. Install any packages the file imports directly, including `ui-sdk-table-core` if present.
+Start with the [Web Components parts](./web-components.md). Each link opens a complete example source file. Examples that import the adapter's `/reference` entry demonstrate the opt-in complete table. Install any packages the file imports directly, including `@ui-sdk-table/core` if present.
 
 Use a TypeScript bundler for these modules. Save the [first table](./first-table.md) as `people.ts`. Put an element with `id="people"` on the page, then call the module’s default export with that element:
 

@@ -77,7 +77,7 @@ describe('the docs of the package', () => {
 			const index = expected.get('llms.txt') ?? ''
 			expect(index).toContain(`](./${api})`)
 			expect(expected.get(`${guide}.md`)).toContain(`](./${api})`)
-			expect(expected.get(api)).toContain(`ui-sdk-table-${adapter}`)
+			expect(expected.get(api)).toContain(`@ui-sdk-table/${adapter}`)
 			for (const reference of commonReferences) {
 				expect(expected.has(`${reference}.md`)).toBe(true)
 				expect(index).toContain(`](./${reference}.md)`)
@@ -123,7 +123,7 @@ describe('the docs of the package', () => {
 			const local = installed.get(adapter)
 			expect(local?.get('llms.txt')).toContain(`](./${guide}.md)`)
 			for (const markdown of [local?.get(`${guide}.md`), site.get(markdownAddress(page, id))]) {
-				expect(markdown).toContain(`ui-sdk-table-${adapter}`)
+				expect(markdown).toContain(`@ui-sdk-table/${adapter}`)
 				expect(markdown?.match(/^```\w+ title="parts\./gm)).toHaveLength(1)
 				expect(markdown).not.toContain('<!-- framework:')
 				expect(markdown?.includes('title="parts.vue"')).toBe(id === 'vue')
@@ -200,7 +200,7 @@ describe('the docs of the package', () => {
 	test('installation uses the default release of each framework package', () => {
 		const install = files.get('installation.md') ?? ''
 		for (const framework of ['react', 'vue', 'svelte', 'solid', 'web']) {
-			expect(install).toContain(`\`ui-sdk-table-${framework}\``)
+			expect(install).toContain(`\`@ui-sdk-table/${framework}\``)
 		}
 		expect(files.get('introduction.md')).not.toMatch(/pinned to|from GitHub/i)
 	})
@@ -425,9 +425,9 @@ describe('the examples', () => {
 		expect(partial).toEqual([])
 	})
 
-	// A renderer of its own also reads the plan of the core from `ui-sdk-table-core`.
+	// A renderer of its own also reads the plan of the core from `@ui-sdk-table/core`.
 	const allowed =
-		/^(?:ui-sdk-table-vue(?:\/(?:export|formulas))?|ui-sdk-table-core|@ui-sdk\/vue(?:\/[\w-]+)?|vue)$/
+		/^(?:@ui-sdk-table\/vue(?:\/(?:export|formulas))?|@ui-sdk-table\/core|@ui-sdk\/vue(?:\/[\w-]+)?|vue)$/
 
 	for (const example of docs.pages.flatMap((page) => page.examples)) {
 		test(`${example.name} imports only what an app has`, () => {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef, type RowPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type RowPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Product = { id: string; name: string; stock: number }

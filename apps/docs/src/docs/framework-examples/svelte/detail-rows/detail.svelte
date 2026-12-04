@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { CellSlotProps, DetailSlotProps } from 'ui-sdk-table-core/reference'
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellSlotProps, DetailSlotProps } from '@ui-sdk-table/core/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Order = { id: string; customer: string; state: string; note: string }
 

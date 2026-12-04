@@ -7,7 +7,7 @@ import {
 	type FilterState,
 	type PageState,
 	type SortRule,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef, watch } from 'vue'
 import { requestPeople } from '../../../server/fake-server'
 import type { Person } from '../../data'

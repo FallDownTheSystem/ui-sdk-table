@@ -9,8 +9,8 @@ The rows pass a sort, then the filters. Sort is first on purpose: a filter keeps
 A column with `sortable: true` gets a button in its header. A press sorts up, the next press down, and the third press takes the sort away.
 
 ```tsx title="sort.tsx"
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Runner = { id: string; name: string; club: string; time: number }
 
@@ -67,9 +67,9 @@ Press Club, then hold Shift and press 10 km. The clubs stay together, and inside
 ```tsx title="search.tsx"
 import { Input } from '@ui-sdk/solid/input'
 import { createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Member = { id: string; name: string; team: string; city: string }
 
@@ -159,9 +159,9 @@ A function `filter(value, filterValue, row)` on a column decides for itself. An 
 ```tsx title="facets.tsx"
 import { Toggle, ToggleGroup } from '@ui-sdk/solid/toggle'
 import { For, createMemo, createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Shoe = { id: string; model: string; brand: string; color: string }
 

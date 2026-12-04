@@ -9,7 +9,7 @@ import {
 	type ColumnDef,
 	type DataLayoutRow,
 	type PartState,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -17,7 +17,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Pick = { id: string; item: string; qty: number }

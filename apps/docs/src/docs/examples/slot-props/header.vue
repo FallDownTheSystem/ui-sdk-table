@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { ref } from 'vue'
 
 type Week = { id: string; name: string; mon: number; tue: number; wed: number }

@@ -1,4 +1,4 @@
-import type { ColumnDef } from 'ui-sdk-table-core'
+import type { ColumnDef } from '@ui-sdk-table/core'
 import { createPeople, type Person } from '../data'
 import { LABEL, ROW_COUNT, ROW_HEIGHT } from './ids'
 

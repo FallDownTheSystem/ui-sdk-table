@@ -13,7 +13,7 @@ import {
 	Table,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Lesson = { id: string; week: number | null; day: string; room: string }
@@ -116,7 +116,7 @@ Near an edge of the scroll frame the table scrolls, also with a row window. Esca
 
 ```vue title="draw.vue"
 <script setup lang="ts">
-import { applyEdits, Table, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Reading = { id: string; day: string; north: number | null; south: number | null }
@@ -205,7 +205,7 @@ Select 40 and 45 under North, then drag the teal square down to Fri: the three c
 
 ```vue title="axis.vue"
 <script setup lang="ts">
-import { applyEdits, Table, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Task = { id: string; task: string; owner: string; status: string }
@@ -253,7 +253,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Stock = { id: string; day: string; left: number | null }
@@ -343,7 +343,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type FillWay,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Plan = { id: string; item: string; q1: number | null; q2: number | null; q3: number | null }
@@ -430,7 +430,7 @@ Two months of actual numbers, and a forecast that goes on with their step. Each 
 
 ```vue title="forecast.vue"
 <script setup lang="ts">
-import { applyEdits, Table, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Line = {
@@ -487,7 +487,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Sprint = { id: string; sprint: number | null; starts: string; team: string }

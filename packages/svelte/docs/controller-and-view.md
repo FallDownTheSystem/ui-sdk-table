@@ -6,9 +6,9 @@ A toolbar, a search field, a filter control and the pages of a table live outsid
 
 ```svelte title="outside.svelte"
 <script lang="ts">
-	import type { ColumnDef, TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Button } from '@ui-sdk/svelte/button'
 
@@ -56,7 +56,7 @@ Press Most delayed first, then Only delayed. The line above the table reads the 
 
 ## The controller
 
-Import `createTableController` from `ui-sdk-table-svelte`. Create the controller in the component’s script and pass it to the table as `{controller}`.
+Import `createTableController` from `@ui-sdk-table/svelte`. Create the controller in the component’s script and pass it to the table as `{controller}`.
 
 Use these methods to build controls:
 

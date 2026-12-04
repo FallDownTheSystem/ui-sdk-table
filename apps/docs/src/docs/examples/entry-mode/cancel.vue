@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { applyEdits, Table, useEditDraft, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, useEditDraft, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Fare = { id: string; route: string; adult: number; child: number }

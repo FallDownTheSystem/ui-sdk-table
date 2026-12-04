@@ -9,7 +9,7 @@ import {
 	type ColumnDef,
 	type StandardSchemaV1,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Person = {

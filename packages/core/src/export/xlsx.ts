@@ -26,7 +26,7 @@ export type XlsxOptions = {
 	/**
 	 * Writes the formulas of the cells as formulas of the file, with the
 	 * result beside each: `excelFormulas()` of the entry
-	 * `ui-sdk-table-core/formulas`. Without it, a cell holds its result.
+	 * `@ui-sdk-table/core/formulas`. Without it, a cell holds its result.
 	 */
 	formula?: XlsxFormulas
 }

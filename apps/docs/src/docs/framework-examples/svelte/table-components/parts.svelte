@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
+	import type { ColumnDef } from '@ui-sdk-table/core'
 	import {
 		TableBody,
 		TableCell,
@@ -8,7 +8,7 @@
 		TableHeaderRow,
 		TableRoot,
 		TableRow,
-	} from 'ui-sdk-table-svelte'
+	} from '@ui-sdk-table/svelte'
 
 	type Planet = { id: string; name: string; moons: number }
 

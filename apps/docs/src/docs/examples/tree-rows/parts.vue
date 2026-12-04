@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef, type DataRow } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type DataRow } from '@ui-sdk-table/vue'
 
 type Part = { code: string; name: string; count: number; price: number; parts?: Part[] }
 

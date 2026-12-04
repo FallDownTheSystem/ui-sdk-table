@@ -12,9 +12,9 @@ Use it in any table that a person edits: a price list, a shift plan, a grade boo
 		type ColumnDef,
 		type TableEditDetails,
 		type TableView,
-	} from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	} from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Button } from '@ui-sdk/svelte/button'
 

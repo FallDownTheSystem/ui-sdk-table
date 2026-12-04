@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { tableLayout, type TableApi } from 'ui-sdk-table-core'
-import { Table, type ColumnDef, type TableController } from 'ui-sdk-table-vue'
+import { tableLayout, type TableApi } from '@ui-sdk-table/core'
+import { Table, type ColumnDef, type TableController } from '@ui-sdk-table/vue'
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 
 type Order = { id: string; customer: string; total: number }

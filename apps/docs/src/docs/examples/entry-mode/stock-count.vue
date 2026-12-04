@@ -6,7 +6,7 @@ import {
 	useEditDraft,
 	type CellAttrsContext,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Shelf = { id: string; item: string; expected: number; counted: number | null }

@@ -2,14 +2,14 @@
 
 Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
 
-`controller.exportData()` collects the cells as plain data. The writers are in the entry `ui-sdk-table-core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
+`controller.exportData()` collects the cells as plain data. The writers are in the entry `@ui-sdk-table/core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
 
 ```tsx title="files.tsx"
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Order = { id: string; customer: string; city: string; total: number }
 
@@ -33,12 +33,12 @@ export default function ExportFiles() {
 
 	async function preview() {
 		// The writers are an entry of their own: they load at the first export.
-		const { toCsv } = await import('ui-sdk-table-core/export')
+		const { toCsv } = await import('@ui-sdk-table/core/export')
 		setCsv(toCsv(controller.exportData({ totals: true })))
 	}
 
 	async function download() {
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(controller.exportData(), 'orders')
 	}
 

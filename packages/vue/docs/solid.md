@@ -7,7 +7,7 @@ For exact imports and part signatures, see the [Solid API reference](./api-solid
 ## Install
 
 ```sh
-pnpm add ui-sdk-table-solid
+pnpm add @ui-sdk-table/solid
 ```
 
 Use Solid 2 (`solid-js` and `@solidjs/web`) and its JSX compiler. Set `jsx` to `preserve` and `jsxImportSource` to `@solidjs/web`. In a Vite app use `@solidjs/vite-plugin` and add `optimizeDeps: { exclude: ['@ui-sdk/core'] }` so your app and the renderer share a single core. See [installation](./installation.md) for peer dependencies.
@@ -21,7 +21,7 @@ import { createSignal, For } from 'solid-js'
 import {
 	TableRoot, TableHead, TableHeaderRow, TableHeaderCell,
 	TableBody, TableRow, TableCell,
-} from 'ui-sdk-table-solid'
+} from '@ui-sdk-table/solid'
 
 type Person = { id: string; name: string }
 const people: Person[] = [{ id: 'lin', name: 'Lin' }, { id: 'ada', name: 'Ada' }]
@@ -74,10 +74,10 @@ Use `TableRoot` for your own composition. The package root keeps `Table` as an a
 
 ## Optional reference composition
 
-To see a complete composition, import `Table` from `ui-sdk-table-solid/reference`. This separate entry generates headers, keyed rows, cells, editors and totals. It does not add styles. Prefer `TableRoot` and the separate parts for markup that your app owns.
+To see a complete composition, import `Table` from `@ui-sdk-table/solid/reference`. This separate entry generates headers, keyed rows, cells, editors and totals. It does not add styles. Prefer `TableRoot` and the separate parts for markup that your app owns.
 
 ```tsx
-import { Table } from 'ui-sdk-table-solid/reference'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 <Table aria-label="People" rows={people} columns={columns}
   slots={{ 'col-name': ({ row, text }) => <strong title={row.id}>{text}</strong> }} />

@@ -1044,7 +1044,7 @@ export type TableOptions<Row = unknown> = {
 
 	/**
 	 * Turns formulas on: the value of `createFormulaEngine()` of the entry
-	 * `ui-sdk-table-core/formulas`. Pass one engine for the life of the table;
+	 * `@ui-sdk-table/core/formulas`. Pass one engine for the life of the table;
 	 * a new engine at each render computes every formula again.
 	 */
 	formulas?: FormulaEngine

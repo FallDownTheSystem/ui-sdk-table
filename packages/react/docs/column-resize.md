@@ -8,8 +8,8 @@ Resizing is how a person makes room for what they read: a long title in a readin
 'use client'
 
 import { useState } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, ColumnWidths } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, ColumnWidths } from '@ui-sdk-table/core'
 
 type Book = { id: string; title: string; author: string; year: number; pages: number }
 

@@ -5,9 +5,9 @@ Let a person select a block of cells by dragging, or with Shift and the arrow ke
 A range is how a person points at numbers to compare, copy, sum or change at once: hours in a timesheet, amounts in a budget, a week in a schedule. Turn it on with `cellSelection`.
 
 ```ts title="range.ts"
-import { type ColumnDef, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Week = { id: string; name: string; mon: number; tue: number; wed: number }
 

@@ -2,13 +2,13 @@
 
 Walk the rows and cells of a table as data, to render them with parts of your own.
 
-The reference `Table` is one renderer of the table. To write your own, for markup it does not give or a framework it does not have, read the plan that it reads: `tableLayout(api)` from `ui-sdk-table-core` says which rows and cells there are, where each sits in the grid and which props its part takes. Each adapter's `/reference` code is built on it.
+The reference `Table` is one renderer of the table. To write your own, for markup it does not give or a framework it does not have, read the plan that it reads: `tableLayout(api)` from `@ui-sdk-table/core` says which rows and cells there are, where each sits in the grid and which props its part takes. Each adapter's `/reference` code is built on it.
 
 ```svelte title="plan.svelte"
 <script lang="ts">
 	import { Part, usePart, usePrimitive } from '@ui-sdk/svelte/primitive'
 	import { onDestroy, setContext } from 'svelte'
-	import { structureSnapshot, table, tableLayout, type ColumnDef } from 'ui-sdk-table-core'
+	import { structureSnapshot, table, tableLayout, type ColumnDef } from '@ui-sdk-table/core'
 	import {
 		TableBody,
 		TableCell,
@@ -16,7 +16,7 @@ The reference `Table` is one renderer of the table. To write your own, for marku
 		TableHeaderCell,
 		TableHeaderRow,
 		TableRow,
-	} from 'ui-sdk-table-svelte'
+	} from '@ui-sdk-table/svelte'
 
 	type Fruit = { id: string; name: string; price: number }
 
@@ -109,7 +109,7 @@ Press Price per kg: the rows sort by price, because the renderer reads the plan 
 ### Read the plan
 
 ```ts
-import { tableLayout } from 'ui-sdk-table-core'
+import { tableLayout } from '@ui-sdk-table/core'
 
 const layout = tableLayout(handle.api)
 // layout.columns: the columns in view, in order
@@ -181,7 +181,7 @@ The first spacer of the last header row has the `value` `gap-0`: it marks where 
 
 `structureSnapshot(instance)` returns a function. Call it from the `subscribe` of the instance: it gives the same array while each key of `tableStructureKeys` holds the same value, and a new array after one changed. A new selection, an active cell or a step of a resize give the same array, so they render no row; the parts render their own state.
 
-`tableStructureKeys` are `revision`, `presentation`, `sort`, `filter`, `groupBy`, `page`, `expanded`, `columnVisibility`, `columnOrder`, `columnPinning`, `columnDrag`, `rowPinning`, `rowWindow`, `columnWindow` and `columnAggregates`. `referenceStructureKeys` of `ui-sdk-table-core/reference` is the same array under its old name.
+`tableStructureKeys` are `revision`, `presentation`, `sort`, `filter`, `groupBy`, `page`, `expanded`, `columnVisibility`, `columnOrder`, `columnPinning`, `columnDrag`, `rowPinning`, `rowWindow`, `columnWindow` and `columnAggregates`. `referenceStructureKeys` of `@ui-sdk-table/core/reference` is the same array under its old name.
 
 An option changes the snapshot too. So the snapshot is the one signal to plan again.
 
@@ -235,7 +235,7 @@ The same plan, rendered as a list of cards for each data row, with the table par
 - **Rows:** `LettersLayoutRow`, `HeaderLayoutRow`, `DataLayoutRow`, `GroupLayoutRow`, `DetailLayoutRow`, `SpacerLayoutRow`, `EmptyLayoutRow`, `FootLayoutRow`, and `BodyLayoutRow` for any row of the body.
 - **Cells:** `LetterLayoutCell`, `HeaderLayoutCell`, `BodyLayoutCell`, `GroupLabelLayoutCell`, `GroupTotalLayoutCell`, `DetailLayoutCell`, `EmptyLayoutCell`, `FootLayoutCell`, and `SpacerLayoutCell` for a spacer of the column window.
 
-Every name is an export of `ui-sdk-table-core`. `referenceStructureKeys` stays an export of `ui-sdk-table-core/reference`, as an alias of `tableStructureKeys`.
+Every name is an export of `@ui-sdk-table/core`. `referenceStructureKeys` stays an export of `@ui-sdk-table/core/reference`, as an alias of `tableStructureKeys`.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

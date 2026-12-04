@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Part, usePart, usePrimitive } from '@ui-sdk/svelte/primitive'
 	import { onDestroy, setContext } from 'svelte'
-	import { structureSnapshot, table, tableLayout, type ColumnDef } from 'ui-sdk-table-core'
+	import { structureSnapshot, table, tableLayout, type ColumnDef } from '@ui-sdk-table/core'
 	import {
 		TableBody,
 		TableCell,
@@ -9,7 +9,7 @@
 		TableHeaderCell,
 		TableHeaderRow,
 		TableRow,
-	} from 'ui-sdk-table-svelte'
+	} from '@ui-sdk-table/svelte'
 
 	type Fruit = { id: string; name: string; price: number }
 

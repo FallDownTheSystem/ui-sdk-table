@@ -15,8 +15,8 @@ import {
 	type CellEdit,
 	type CellFormulas,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
-import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue'
+import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/vue/formulas'
 import { shallowRef } from 'vue'
 
 type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
@@ -47,7 +47,7 @@ const engine = createFormulaEngine()
 const controller = createTableController()
 
 async function download() {
-	const { downloadXlsx } = await import('ui-sdk-table-vue/export')
+	const { downloadXlsx } = await import('@ui-sdk-table/vue/export')
 	// `excelFormulas()` writes a formula into the file where it means the same in Excel.
 	await downloadXlsx(controller.exportData(), 'profit', { formula: excelFormulas() })
 }
@@ -109,10 +109,10 @@ See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=form
 
 ## Names
 
-- `ui-sdk-table-core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
-- `ui-sdk-table-core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
+- `@ui-sdk-table/core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
+- `@ui-sdk-table/core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
 
-The Vue package re-exports those names from `ui-sdk-table-vue/formulas` and `ui-sdk-table-vue/export`, respectively, as in the example above.
+The Vue package re-exports those names from `@ui-sdk-table/vue/formulas` and `@ui-sdk-table/vue/export`, respectively, as in the example above.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { expect, test } from 'vite-plus/test'
 import { createTableController, type ColumnDef } from './index'
-import { Table } from 'ui-sdk-table-react/reference'
+import { Table } from '@ui-sdk-table/react/reference'
 
 const people = [
 	{ id: 'lin', name: 'Lin', score: 3 },

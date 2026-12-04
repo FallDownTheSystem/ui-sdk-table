@@ -1,8 +1,8 @@
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import { type ColumnDef, type ColumnPinning, type ColumnVisibility } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type ColumnPinning, type ColumnVisibility } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type City = { id: string; name: string; country: string; people: number; area: number }
 

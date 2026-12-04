@@ -2,12 +2,12 @@
 
 Know which attributes of a row or cell are the table's, and drop them from what your own code passes.
 
-The table shows its roles and its state as attributes: `role`, `tabindex`, `aria-selected`, `data-selected`, `data-active` and many more. A caller that could set them could show a row as selected that is not, or give two rows one place. `tableOwnedAttrs` from `ui-sdk-table-core` names them, and `callerAttrs(attrs)` drops them from an object of attributes. The reference `Table` passes the answers of `rowAttrs`, `cellAttrs` and `sectionAttrs` through it; a renderer of your own can do the same.
+The table shows its roles and its state as attributes: `role`, `tabindex`, `aria-selected`, `data-selected`, `data-active` and many more. A caller that could set them could show a row as selected that is not, or give two rows one place. `tableOwnedAttrs` from `@ui-sdk-table/core` names them, and `callerAttrs(attrs)` drops them from an object of attributes. The reference `Table` passes the answers of `rowAttrs`, `cellAttrs` and `sectionAttrs` through it; a renderer of your own can do the same.
 
 ```tsx title="stock.tsx"
-import { callerAttrs, type ColumnDef } from 'ui-sdk-table-core'
-import type { CellAttrsContext } from 'ui-sdk-table-core/reference'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { callerAttrs, type ColumnDef } from '@ui-sdk-table/core'
+import type { CellAttrsContext } from '@ui-sdk-table/core/reference'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Item = { id: string; name: string; stock: number }
 
@@ -75,7 +75,7 @@ Return a class, a `data-*` name of your own or an `aria-label` from `rowAttrs` o
 Pass the attributes that come from outside your renderer through `callerAttrs` before you spread them on a part:
 
 ```ts
-import { callerAttrs } from 'ui-sdk-table-core'
+import { callerAttrs } from '@ui-sdk-table/core'
 
 const attrs = callerAttrs(themeAttrs) // undefined stays undefined
 ```
@@ -140,7 +140,7 @@ A list of the names that a theme sets on cells, with what `tableOwnedAttrs` says
 
 - **Types:** `PartAttrs`, the attributes of a part. `RowAttrsContext` and `CellAttrsContext` are the contexts of `rowAttrs` and `cellAttrs`.
 
-`tableOwnedAttrs` and `callerAttrs` are exports of `ui-sdk-table-core`.
+`tableOwnedAttrs` and `callerAttrs` are exports of `@ui-sdk-table/core`.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

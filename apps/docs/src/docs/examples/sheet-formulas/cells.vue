@@ -7,8 +7,8 @@ import {
 	type CellEdit,
 	type CellFormulas,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
-import { createFormulaEngine, useFormulaBar } from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue'
+import { createFormulaEngine, useFormulaBar } from '@ui-sdk-table/vue/formulas'
 import { shallowRef, useTemplateRef } from 'vue'
 
 // A cell that can hold a formula can hold the text of an error, such as `#DIV/0!`.

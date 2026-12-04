@@ -6,9 +6,9 @@ Use a column formula for a value that every row has, such as a total of price an
 
 ```svelte title="column.svelte"
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
-	import { formulaColumn } from 'ui-sdk-table-core/formulas'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
+	import { formulaColumn } from '@ui-sdk-table/core/formulas'
 
 	type Order = { id: string; product: string; price: number; qty: number }
 
@@ -59,7 +59,7 @@ Total is the price times the quantity of its row, and Band an IFS of the price. 
 The engine is an entry of its own, so a table without formulas does not carry it:
 
 ```ts
-import { createFormulaEngine, formulaColumn } from 'ui-sdk-table-core/formulas'
+import { createFormulaEngine, formulaColumn } from '@ui-sdk-table/core/formulas'
 ```
 
 Create one engine for the life of the table: a new engine at each render computes every formula again.
@@ -110,11 +110,11 @@ Include `week` in `columns` after the base columns. Set `groupBy` to `['week']` 
 		type ColumnDef,
 		type TableView,
 		type FormulaView,
-	} from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	} from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
-	import { createFormulaEngine } from 'ui-sdk-table-core/formulas'
+	import { createFormulaEngine } from '@ui-sdk-table/core/formulas'
 
 	// A cell that can hold a formula can hold the text of an error, such as `#DIV/0!`.
 	type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }

@@ -1,4 +1,4 @@
-import { createDebounce, type RangeSummary, type TableController } from 'ui-sdk-table-core'
+import { createDebounce, type RangeSummary, type TableController } from '@ui-sdk-table/core'
 import { getCurrentScope, onScopeDispose, shallowReadonly, shallowRef, type ShallowRef } from 'vue'
 
 export type SelectionSummaryOptions = {

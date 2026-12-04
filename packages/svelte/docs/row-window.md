@@ -6,9 +6,9 @@ A row window is for lists far longer than a screen: a server log, a year of sens
 
 ```svelte title="window.svelte"
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
 	type Reading = { id: string; number: number; sensor: string; value: number }

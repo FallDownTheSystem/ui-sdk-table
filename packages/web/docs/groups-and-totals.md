@@ -3,9 +3,9 @@
 Group the rows by the values of a column, and show a total of a column under it, for each group and for the table.
 
 ```ts title="groups.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Sale = { id: string; region: string; rep: string; deals: number; amount: number }
 

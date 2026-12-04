@@ -14,7 +14,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Item = { id: string; name: string; price: number; stock: number }
@@ -92,7 +92,7 @@ A person can change the function of a total, for example from a sum to an averag
 ```vue title="totals.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { Table, type AggregateName, type ColumnAggregates, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type AggregateName, type ColumnAggregates, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Trip = { id: string; city: string; nights: number; cost: number }

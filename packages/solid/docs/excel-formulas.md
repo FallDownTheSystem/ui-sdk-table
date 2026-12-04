@@ -7,10 +7,10 @@ Use it for a sheet with formulas that a person goes on with in a spreadsheet. Wi
 ```tsx title="file.tsx"
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import { applyEdits, rowNumberColumn, type CellFormulas, type ColumnDef } from 'ui-sdk-table-core'
-import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-core/formulas'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { applyEdits, rowNumberColumn, type CellFormulas, type ColumnDef } from '@ui-sdk-table/core'
+import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/core/formulas'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
 
@@ -41,7 +41,7 @@ export default function ExcelFormulasFile() {
 	const controller = createTableController()
 
 	async function download() {
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		// `excelFormulas()` writes a formula into the file where it means the same in Excel.
 		await downloadXlsx(controller.exportData(), 'profit', { formula: excelFormulas() })
 	}
@@ -104,8 +104,8 @@ See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=form
 
 ## Names
 
-- `ui-sdk-table-core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
-- `ui-sdk-table-core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
+- `@ui-sdk-table/core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
+- `@ui-sdk-table/core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

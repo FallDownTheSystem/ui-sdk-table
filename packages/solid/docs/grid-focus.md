@@ -6,9 +6,9 @@ The table is a grid: one cell holds the tab stop, and the arrow keys move betwee
 
 ```tsx title="roster.tsx"
 import { createSignal, onSettled } from 'solid-js'
-import type { CellRef, ColumnDef } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import type { CellRef, ColumnDef } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Week = {
 	id: string

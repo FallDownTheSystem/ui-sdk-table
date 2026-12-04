@@ -5,9 +5,9 @@ Let a person change the width of a column by dragging the edge of its header, or
 Resizing is how a person makes room for what they read: a long title in a reading list, a message in a log, a name that a narrow column cuts. Turn it on with `resizable`.
 
 ```ts title="widths.ts"
-import type { ColumnDef, ColumnWidths } from 'ui-sdk-table-core'
+import type { ColumnDef, ColumnWidths } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Book = { id: string; title: string; author: string; year: number; pages: number }
 

@@ -6,9 +6,9 @@ Use it for data that people change cell by cell, as in a spreadsheet: prices, st
 
 ```svelte title="sheet.svelte"
 <script lang="ts">
-	import { applyEdits, type CellEdit, type ColumnDef, type TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import { applyEdits, type CellEdit, type ColumnDef, type TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Button } from '@ui-sdk/svelte/button'
 
@@ -90,9 +90,9 @@ A person can change the function of a total, for example from a sum to an averag
 
 ```svelte title="totals.svelte"
 <script lang="ts">
-	import type { FootSlotProps } from 'ui-sdk-table-core/reference'
-	import type { AggregateName, ColumnAggregates, ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { FootSlotProps } from '@ui-sdk-table/core/reference'
+	import type { AggregateName, ColumnAggregates, ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
 	type Trip = { id: string; city: string; nights: number; cost: number }

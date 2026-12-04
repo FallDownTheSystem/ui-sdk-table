@@ -30,13 +30,13 @@ import type {
 	RowPinning,
 	SortRule,
 	TableOptions,
-} from 'ui-sdk-table-core'
-import type { PartAttrs, TableAttrsProps } from 'ui-sdk-table-core/reference'
-import type { TableRootProps as ReactProps } from 'ui-sdk-table-react'
-import type { TableRootProps as SolidProps } from 'ui-sdk-table-solid'
-import type { TableRootProps as SvelteProps } from 'ui-sdk-table-svelte'
-import type { TableProps as VueProps } from 'ui-sdk-table-vue'
-import type { TableElement } from 'ui-sdk-table-web'
+} from '@ui-sdk-table/core'
+import type { PartAttrs, TableAttrsProps } from '@ui-sdk-table/core/reference'
+import type { TableRootProps as ReactProps } from '@ui-sdk-table/react'
+import type { TableRootProps as SolidProps } from '@ui-sdk-table/solid'
+import type { TableRootProps as SvelteProps } from '@ui-sdk-table/svelte'
+import type { TableProps as VueProps } from '@ui-sdk-table/vue'
+import type { TableElement } from '@ui-sdk-table/web'
 
 type Row = { id: string }
 declare function held<T>(): T | undefined

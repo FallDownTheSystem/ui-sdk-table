@@ -1,6 +1,6 @@
 # Vue API reference
 
-Public imports, parts, state changes and content contracts for `ui-sdk-table-vue`.
+Public imports, parts, state changes and content contracts for `@ui-sdk-table/vue`.
 
 ## Which Table do I import?
 
@@ -90,7 +90,7 @@ These are the shared options of the reference `TableProps<Row>`; the reference a
 - `defaultColumnAggregates?` (`ColumnAggregates | undefined`)
 - `cellFormats?` (`CellFormats | undefined`): The formats of cells and of whole columns: how a value becomes text and how the cell looks, by row id and column id. A property of a cell wins over the same property of its column, and both win over the `format` of the column definition. The looks reach a cell as `data-align`, `data-bold`, `data-italic`, `data-color` and `data-fill`, and the style of the app gives them a meaning. The value is reported whole and shares what did not change, so an owner saves it as it is. Colour alone must not carry a meaning: a screen reader says the text of a cell, not its looks.
 - `defaultCellFormats?` (`CellFormats | undefined`)
-- `formulas?` (`FormulaEngine`): Turns formulas on: the value of `createFormulaEngine()` of the entry `ui-sdk-table-core/formulas`. Pass one engine for the life of the table; a new engine at each render computes every formula again.
+- `formulas?` (`FormulaEngine`): Turns formulas on: the value of `createFormulaEngine()` of the entry `@ui-sdk-table/core/formulas`. Pass one engine for the life of the table; a new engine at each render computes every formula again.
 - `cellFormulas?` (`CellFormulas | undefined`): The formulas of the table, as data of the owner, in the stored form. `columns` makes a column computed: each row gets the value of the formula, also a row that comes later, and its cells cannot be edited. A formula that cannot be read, or column formulas that read each other in a circle, show an error in every row. Read only with `formulas`.
 - `defaultCellFormulas?` (`CellFormulas | undefined`)
 - `formatColors?` (`readonly string[]`): The names that `color` and `fill` of a cell format can have, such as `['red', 'amber', 'green']`. The table writes a name into `data-color` or `data-fill`, and the style of the app maps it to its own colours for light and dark. Without the option, a format can carry no colour.
@@ -197,13 +197,13 @@ See the [controller methods](./reference-controller.md), [view fields](./referen
 
 ## Optional modules
 
-Import formula helpers from `ui-sdk-table-vue/formulas` and export writers from `ui-sdk-table-vue/export`. The root also exports Vue composables, including `useEditDraft`, `useSelectionSummary`, `useTableView` and `useTableSearch`.
+Import formula helpers from `@ui-sdk-table/vue/formulas` and export writers from `@ui-sdk-table/vue/export`. The root also exports Vue composables, including `useEditDraft`, `useSelectionSummary`, `useTableView` and `useTableSearch`.
 
 ## Public entries and exports
 
 Each heading is an import path. Use `import type` for a type-only export.
 
-### ui-sdk-table-vue
+### @ui-sdk-table/vue
 
 - `aggregateName` (value)
 - `AggregateName` (type)
@@ -359,7 +359,7 @@ Each heading is an import path. Use `import type` for a type-only export.
 - `useTableSearch` (value)
 - `useTableView` (value)
 
-### ui-sdk-table-vue/reference
+### @ui-sdk-table/vue/reference
 
 - `CellAttrsContext` (type)
 - `CellSlotProps` (type)
@@ -380,7 +380,7 @@ Each heading is an import path. Use `import type` for a type-only export.
 - `TableProps` (type)
 - `TableSlots` (type)
 
-### ui-sdk-table-vue/export
+### @ui-sdk-table/vue/export
 
 - `CsvOptions` (type)
 - `downloadCsv` (value)
@@ -399,7 +399,7 @@ Each heading is an import path. Use `import type` for a type-only export.
 - `zip` (value)
 - `ZipFile` (type)
 
-### ui-sdk-table-vue/formulas
+### @ui-sdk-table/vue/formulas
 
 - `CellFormulas` (type)
 - `compileRowFormula` (value)

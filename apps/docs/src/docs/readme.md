@@ -1,4 +1,4 @@
-# ui-sdk-table-vue docs
+# @ui-sdk-table/vue docs
 
 The docs of ui-sdk-table for Vue, as Markdown. Every page here is generated from the same source as the docs site, for the commit this package came from.
 

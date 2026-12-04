@@ -12,8 +12,8 @@ Editing is how a person fixes a price, counts stock, renames a task or corrects 
 		type ColumnDef,
 		type StandardSchemaV1,
 		type TableEditDetails,
-	} from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	} from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Product = { id: string; name: string; price: number; stock: number }
 

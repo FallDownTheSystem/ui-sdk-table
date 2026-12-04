@@ -71,7 +71,7 @@ export {
 	sliderBounds,
 	summarize,
 	toText,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 export type {
 	CellEdit,
 	CellPick,
@@ -153,4 +153,4 @@ export type {
 	FormatPlace,
 	FormatTarget,
 	TableStepReason,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'

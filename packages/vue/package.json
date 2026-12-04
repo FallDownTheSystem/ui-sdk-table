@@ -1,5 +1,5 @@
 {
-	"name": "ui-sdk-table-vue",
+	"name": "@ui-sdk-table/vue",
 	"version": "0.2.13",
 	"description": "Vue parts for the ui-sdk-table primitive: slots, v-model and controllers.",
 	"keywords": [
@@ -58,7 +58,7 @@
 		"prepack": "pnpm run build"
 	},
 	"dependencies": {
-		"ui-sdk-table-core": "workspace:*"
+		"@ui-sdk-table/core": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/jsdom": "catalog:",

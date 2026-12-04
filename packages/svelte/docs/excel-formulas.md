@@ -12,12 +12,12 @@ Use it for a sheet with formulas that a person goes on with in a spreadsheet. Wi
 		type CellEdit,
 		type CellFormulas,
 		type ColumnDef,
-	} from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	} from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
-	import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-core/formulas'
+	import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/core/formulas'
 
 	type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
 
@@ -47,7 +47,7 @@ Use it for a sheet with formulas that a person goes on with in a spreadsheet. Wi
 	const controller = createTableController()
 
 	async function download() {
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		// `excelFormulas()` writes a formula into the file where it means the same in Excel.
 		await downloadXlsx(controller.exportData(), 'profit', { formula: excelFormulas() })
 	}
@@ -107,8 +107,8 @@ See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=form
 
 ## Names
 
-- `ui-sdk-table-core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
-- `ui-sdk-table-core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
+- `@ui-sdk-table/core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
+- `@ui-sdk-table/core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

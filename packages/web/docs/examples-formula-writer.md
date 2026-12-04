@@ -11,14 +11,14 @@ import {
 	applyEdits,
 	rowNumberColumn,
 	type CellFormulas,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	createFormulaEngine,
 	FORMULA_FUNCTIONS,
 	formulaHelp,
 	insertReference,
-} from 'ui-sdk-table-core/formulas'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+} from '@ui-sdk-table/core/formulas'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }
 

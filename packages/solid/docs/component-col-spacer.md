@@ -6,7 +6,7 @@ Reserve the width of columns that the column window has not mounted.
 
 With `columnWindow`, render the `colgroup` from the `cols` of the plan: a [column part](./component-col.md) for each column in the page, and this part for each run of columns that is not. Each row has a [cell spacer](./component-cell-spacer.md) at the same place.
 
-Import `TableColSpacer` and its surrounding parts from `ui-sdk-table-solid`. See the [Solid guide](./solid.md) for the complete setup.
+Import `TableColSpacer` and its surrounding parts from `@ui-sdk-table/solid`. See the [Solid guide](./solid.md) for the complete setup.
 
 ```tsx
 <colgroup><TableColSpacer value="gap-1" size={gapWidth} /></colgroup>

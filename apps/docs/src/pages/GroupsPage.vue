@@ -12,7 +12,7 @@ import {
 	type MultiSortMode,
 	type RowAttrsContext,
 	type SortRule,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, onBeforeUnmount, shallowRef } from 'vue'
 import { createPeople, type Person } from '../benchmark/data'
 

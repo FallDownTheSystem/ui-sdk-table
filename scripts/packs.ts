@@ -71,7 +71,11 @@ for (const dir of dirs) {
 		cwd: folder,
 		stdio: ['ignore', 'ignore', 'inherit'],
 	})
-	const file = join(out, `${manifest.name}-${manifest.version}.tgz`)
+	// pnpm names the tarball of `@scope/name` `scope-name-<version>.tgz`.
+	const file = join(
+		out,
+		`${manifest.name.replace(/^@/, '').replace('/', '-')}-${manifest.version}.tgz`,
+	)
 	const data = readFileSync(file)
 	const tarball = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength)
 	const problems: string[] = []

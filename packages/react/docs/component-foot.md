@@ -6,7 +6,7 @@ Group the footer rows without turning a total into a selectable data record.
 
 Put the foot after the body. Inside it, render a [plain row](./component-plain-row.md) with `footer` set and cells for the totals you want to show. The foot does not calculate totals. Supply the totals from your data, or read them from a table controller with `getTotals`; do not sum just the rows currently mounted in the window.
 
-Import `TableFoot` and its surrounding parts from `ui-sdk-table-react`. See the [React guide](./react.md) for the complete setup.
+Import `TableFoot` and its surrounding parts from `@ui-sdk-table/react`. See the [React guide](./react.md) for the complete setup.
 
 ```tsx
 <TableFoot><TablePlainRow footer index={footerIndex} /></TableFoot>

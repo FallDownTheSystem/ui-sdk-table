@@ -14,7 +14,7 @@ import {
 	useTableView,
 	type ColumnDef,
 	type PageState,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Invoice = { id: string; number: string; client: string; amount: number }

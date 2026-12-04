@@ -5,7 +5,7 @@ import {
 	tableLayout,
 	type ColumnDef,
 	type DataLayoutRow,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 
 type Pick = { id: string; item: string; qty: number }
 

@@ -7,8 +7,8 @@ import {
 	type TableApi,
 	type TableController,
 	type TableOptions,
-} from 'ui-sdk-table-core'
-import { tableElements } from 'ui-sdk-table-core/elements'
+} from '@ui-sdk-table/core'
+import { tableElements } from '@ui-sdk-table/core/elements'
 
 // Named, so that a declaration file refers to `typeof table` and does not
 // write out the type of the primitive, its state and its slots, for each part.
@@ -106,4 +106,4 @@ export {
 	TableFillHandle,
 	TableResizer,
 }
-export type { ColumnDef, TableOptions, TableChangeDetails } from 'ui-sdk-table-core'
+export type { ColumnDef, TableOptions, TableChangeDetails } from '@ui-sdk-table/core'

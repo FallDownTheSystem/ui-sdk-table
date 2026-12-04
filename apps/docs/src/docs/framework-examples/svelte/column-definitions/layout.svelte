@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { ColumnDef, ColumnPinning, ColumnVisibility } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, ColumnPinning, ColumnVisibility } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 
 	type City = { id: string; name: string; country: string; people: number; area: number }

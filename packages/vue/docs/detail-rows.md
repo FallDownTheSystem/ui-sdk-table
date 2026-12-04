@@ -6,7 +6,7 @@ A detail row is for what does not fit in a cell: the note of a late order, the l
 
 ```vue title="detail.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Order = { id: string; customer: string; state: string; note: string }
@@ -86,7 +86,7 @@ The reference table's `detail` content fills the detail row. It receives `row`, 
 
 ```vue title="which-rows.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Flight = { id: string; flight: string; to: string; delay: number; reason: string }
@@ -161,7 +161,7 @@ The `detail` content gets the row object, its `node` (with its `id`) and `toggle
 
 ```vue title="content.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Room = { id: string; name: string; floor: number; seats: number; gear: string[] }
 
@@ -237,7 +237,7 @@ With `hasDetail`, the [row window](./row-window.md) measures each row, because a
 
 ```vue title="window.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Visit = { id: string; number: number; page: string; note: string }
 
@@ -316,7 +316,7 @@ Each invoice of more than one line opens to show its lines; an invoice of one li
 
 ```vue title="invoices.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Line = { item: string; amount: number }
 type Invoice = { id: string; client: string; date: string; lines: Line[] }
@@ -427,7 +427,7 @@ A list of changes where the detail holds the summary and an Approve button. The 
 
 ```vue title="review.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Request = { id: string; title: string; author: string; state: string; summary: string }

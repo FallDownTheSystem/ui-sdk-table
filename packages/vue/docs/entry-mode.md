@@ -13,7 +13,7 @@ import {
 	useEditDraft,
 	type CellAttrsContext,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Shift = { id: string; person: string; day: string; hours: number; note: string }
@@ -139,7 +139,7 @@ A column with `editable: false`, a computed column and a cell whose row says no 
 
 ```vue title="tab-order.vue"
 <script setup lang="ts">
-import { applyEdits, Table, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Room = {
@@ -207,7 +207,7 @@ Your draft knows which cells differ from your rows. Give those cells a mark thro
 
 ```vue title="changes.vue"
 <script setup lang="ts">
-import { Table, useEditDraft, type CellAttrsContext, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, useEditDraft, type CellAttrsContext, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Grade = { id: string; student: string; math: number; science: number; art: number }
@@ -269,7 +269,7 @@ Save gives the edits against your rows, one for each cell that differs; put them
 ```vue title="cancel.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { applyEdits, Table, useEditDraft, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, useEditDraft, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Fare = { id: string; route: string; adult: number; child: number }
@@ -363,7 +363,7 @@ import {
 	useEditDraft,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Line = { id: string; product: string; price: number; quantity: number; note: string }
@@ -474,7 +474,7 @@ import {
 	useEditDraft,
 	type CellAttrsContext,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Shelf = { id: string; item: string; expected: number; counted: number | null }

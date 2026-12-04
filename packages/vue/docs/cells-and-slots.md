@@ -8,7 +8,7 @@ Use a named slot such as `#col-state="{ row }"` on the reference `Table`.
 
 ```vue title="slots.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Task = {
 	id: string

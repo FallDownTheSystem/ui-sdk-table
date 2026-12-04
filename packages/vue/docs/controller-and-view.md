@@ -7,7 +7,7 @@ A toolbar, a search field, a filter control and the pages of a table live outsid
 ```vue title="outside.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Flight = { id: string; flight: string; to: string; gate: string; delay: number }
 
@@ -50,7 +50,7 @@ Press Most delayed first, then Only delayed. The line above the table reads the 
 
 ## The controller
 
-Import `createTableController` from `ui-sdk-table-vue`. Create the controller in setup and pass it as `:controller="controller"`.
+Import `createTableController` from `@ui-sdk-table/vue`. Create the controller in setup and pass it as `:controller="controller"`.
 
 Use these methods to build controls:
 

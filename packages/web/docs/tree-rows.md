@@ -5,9 +5,9 @@ Nest child rows under a row that opens and closes.
 A tree is for data that holds data of its own kind: folders and files, regions and offices, a task and its steps, an assembly and its parts. Turn it on with `getChildren(row)`, which gives the child rows of a row.
 
 ```ts title="tree.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Entry = { id: string; name: string; size?: number; children?: Entry[] }
 

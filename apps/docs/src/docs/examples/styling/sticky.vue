@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Toggle } from '@ui-sdk/vue/toggle'
 import { ref } from 'vue'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 const wide = ref(false)
 

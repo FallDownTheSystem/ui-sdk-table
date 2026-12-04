@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { ColumnDef, PageState, SortRule, TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, PageState, SortRule, TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Button } from '@ui-sdk/svelte/button'
 

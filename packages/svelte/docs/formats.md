@@ -6,9 +6,9 @@ Use it in a sheet with a toolbar. A format of a cell is data, as the values are:
 
 ```svelte title="formats.svelte"
 <script lang="ts">
-	import type { CellFormat, CellFormats, ColumnDef, TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellFormat, CellFormats, ColumnDef, TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Button } from '@ui-sdk/svelte/button'
 
