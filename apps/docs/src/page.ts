@@ -1,6 +1,8 @@
 import { groups, type DocView } from 'virtual:docs'
+import { h, type Component } from 'vue'
+import { renderFrameworks } from './benchmark/render/frameworks'
+import { renderFrameworkIds } from './benchmark/render/ids'
 import { movedPages } from './docs/nav'
-import type { Component } from 'vue'
 
 const query = new URLSearchParams(location.search)
 
@@ -120,6 +122,22 @@ export const pages: Record<string, Page> = {
 		styles: plain,
 		hidden: true,
 	},
+	// The render benchmark: one scene for each adapter, `render-vue` to `render-web`.
+	...Object.fromEntries(
+		renderFrameworkIds.map((framework): [string, Page] => [
+			`render-${framework}`,
+			{
+				kind: 'test',
+				title: `Render, ${renderFrameworks[framework].title}`,
+				load: async () => {
+					const { default: RenderPage } = await import('./pages/RenderPage.vue')
+					return { default: () => h(RenderPage, { framework }) }
+				},
+				styles: plain,
+				hidden: true,
+			},
+		]),
+	),
 }
 
 // A page of the docs and a test page share one parameter, so an id of the

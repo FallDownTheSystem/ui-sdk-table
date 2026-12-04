@@ -10,6 +10,8 @@
 		{ "path": "./apps/docs/tsconfig.json" },
 		{ "path": "./apps/adapter-tests/tsconfig.json" },
 		{ "path": "./apps/docs/src/docs/framework-examples/solid/tsconfig.json" },
-		{ "path": "./apps/docs/src/docs/framework-examples/react/tsconfig.json" }
+		{ "path": "./apps/docs/src/docs/framework-examples/react/tsconfig.json" },
+		{ "path": "./apps/docs/src/benchmark/render/solid/tsconfig.json" },
+		{ "path": "./apps/docs/src/benchmark/render/react/tsconfig.json" }
 	]
 }

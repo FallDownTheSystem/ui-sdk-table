@@ -1,0 +1,7 @@
+{
+	"extends": "../../../../../../packages/solid/tsconfig.json",
+	"include": ["**/*.tsx"],
+	"compilerOptions": {
+		"tsBuildInfoFile": "../../../../../../node_modules/.tmp/tsconfig.solid-render.tsbuildinfo"
+	}
+}

@@ -6,7 +6,8 @@
 	"scripts": {
 		"dev": "vp dev --port 5180 --strictPort",
 		"build": "vp build",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test",
+		"bench:render": "playwright test -c playwright.bench.config.ts"
 	},
 	"dependencies": {
 		"@solidjs/web": "catalog:",

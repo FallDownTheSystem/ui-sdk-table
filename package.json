@@ -7,7 +7,7 @@
 		"dev": "pnpm --filter docs dev",
 		"build": "pnpm --filter \"./packages/*\" build",
 		"check": "vp check",
-		"type-check": "vue-tsc --build && pnpm --filter ui-sdk-table-svelte type-check && pnpm --filter docs exec svelte-check --tsconfig ./src/docs/framework-examples/svelte/tsconfig.json",
+		"type-check": "vue-tsc --build && pnpm --filter ui-sdk-table-svelte type-check && pnpm --filter docs exec svelte-check --tsconfig ./src/docs/framework-examples/svelte/tsconfig.json && pnpm --filter docs exec svelte-check --tsconfig ./src/benchmark/render/svelte/tsconfig.json",
 		"test": "vp test",
 		"test:e2e": "pnpm --filter docs test:e2e && pnpm --filter adapter-tests test:e2e && pnpm --filter ui-sdk-table-web test:e2e",
 		"docs:write": "node apps/docs/plugins/docs/write.ts",

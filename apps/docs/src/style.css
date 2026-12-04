@@ -141,6 +141,12 @@ body {
 	block-size: 70vh;
 }
 
+/* The frame of the render benchmark has one height in pixels, so every run shows as many rows. */
+.scroller.render-frame {
+	block-size: 540px;
+	max-block-size: none;
+}
+
 /* A wrapper for a wide table. It scrolls sideways only, and the page scrolls the rows. */
 .sideways {
 	overflow-x: auto;
