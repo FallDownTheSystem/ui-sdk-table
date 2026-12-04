@@ -21,25 +21,29 @@ function marker(id: string): string {
 }
 
 test('every address of the site answers with its own HTML file', async ({ request }) => {
-	const wrong: string[] = []
 	// `docs/guides` is a page and the folder of the guides: a host may answer it as either.
 	const folders = folderAddresses()
-	for (const { address, id } of siteAddresses()) {
-		const asked = [address, ...(folders.has(address) ? [`${address}/`] : [])]
-		for (const path of asked) {
+	const pages = siteAddresses().flatMap(({ address, id }) =>
+		[address, ...(folders.has(address) ? [`${address}/`] : [])].map((path) => ({
+			path,
+			// The HTML of a page of the docs links the Markdown beside it; of another page, its title.
+			holds: [marker(id), docAddresses.has(id) ? `${address}.md" />` : ''],
+		})),
+	)
+	const redirects = redirectAddresses().map(({ address }) => ({
+		path: address,
+		holds: ['name="site-root"'],
+	}))
+	const wrong = await Promise.all(
+		[...pages, ...redirects].map(async ({ path, holds }) => {
 			const response = await request.get(path)
 			const html = await response.text()
-			const markdown = docAddresses.has(id) ? `${address}.md" />` : ''
-			if (!response.ok() || !html.includes(marker(id)) || !html.includes(markdown))
-				wrong.push(`${path}: ${response.status()}`)
-		}
-	}
-	for (const { address } of redirectAddresses()) {
-		const response = await request.get(address)
-		if (!response.ok() || !(await response.text()).includes('name="site-root"'))
-			wrong.push(`${address}: ${response.status()}`)
-	}
-	expect(wrong).toEqual([])
+			return response.ok() && holds.every((text) => html.includes(text))
+				? undefined
+				: `${path}: ${response.status()}`
+		}),
+	)
+	expect(wrong.filter(Boolean)).toEqual([])
 })
 
 /** The responses of the page that failed, while it loads. */
