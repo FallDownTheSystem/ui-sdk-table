@@ -147,7 +147,7 @@ A cell that shows `25%` opens with `25`, and `30` or `30%` in the field is 0.3, 
 
 ## Whole columns
 
-When the selected cells are every row that the table has, `formatCells` formats the columns. The format then holds for rows that come later, and the value stays small. Never with `manualPage`, where the table does not have every row.
+When the selected cells are every row that the table has, `formatCells` formats the columns. The format then holds for rows that come later, and the value stays small. Never with `manualPage` or `hasMore`, where the table does not have every row.
 
 Format a column, not 50,000 cells, when the value is saved as JSON: cells that share a format share one object in memory, but JSON writes one entry for each row.
 

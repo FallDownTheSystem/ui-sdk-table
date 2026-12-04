@@ -7,6 +7,7 @@ import {
 	type RowMetrics,
 	type RowRange,
 } from '../window/metrics'
+import { scrollParents } from '../window/frame'
 
 export type RowAlign = 'start' | 'center' | 'end' | 'nearest'
 
@@ -122,7 +123,6 @@ const FIRST_FRAME = 800
  * negated distances from the left edge of the screen.
  */
 type Axis = {
-	overflow(style: CSSStyleDeclaration): string
 	/** Whether the content of an element is longer than the element, along the axis. */
 	scrolls: (el: HTMLElement) => boolean
 	/** Where a box starts and ends along the axis. */
@@ -142,7 +142,6 @@ type Axis = {
 // An animated scroll would leave the frame at its old place for the read
 // that comes next, and a jump to a far item would never arrive.
 const block: Axis = {
-	overflow: (style) => style.overflowY,
 	scrolls: (el) => el.scrollHeight > el.clientHeight,
 	edges: (rect) => [rect.top, rect.bottom],
 	inside(el) {
@@ -163,7 +162,6 @@ const block: Axis = {
 // From right to left, the scroll position of a frame is 0 at the start and
 // goes below 0 toward the end, so a move toward the end is a smaller number.
 const inline: Axis = {
-	overflow: (style) => style.overflowX,
 	scrolls: (el) => el.scrollWidth > el.clientWidth,
 	edges: (rect, rtl) => (rtl ? [-rect.right, -rect.left] : [rect.left, rect.right]),
 	inside(el, rtl) {
@@ -473,17 +471,6 @@ function createListWindow<State extends object>(
 	}
 	const INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
 
-	function scrollParents(el: HTMLElement): HTMLElement[] {
-		const view = el.ownerDocument.defaultView
-		const found: HTMLElement[] = []
-		for (let parent = el.parentElement; parent && view; parent = parent.parentElement) {
-			if (parent === el.ownerDocument.documentElement || parent === el.ownerDocument.body) break
-			const overflow = axis.overflow(view.getComputedStyle(parent))
-			if (overflow === 'auto' || overflow === 'scroll' || overflow === 'overlay') found.push(parent)
-		}
-		return found
-	}
-
 	// The items, the options or the items to keep can change with the state.
 	context.onDestroy(
 		context.store.subscribe((liveOnly) => {
@@ -508,7 +495,7 @@ function createListWindow<State extends object>(
 			const join = () => {
 				if (left || leave || !el.isConnected) return
 				const view = el.ownerDocument.defaultView
-				const parents = scrollParents(el)
+				const parents = scrollParents(el, options.axis)
 				candidates = parents
 				// Each of them can be the frame at some time, and so can the page.
 				const sources: (HTMLElement | Window)[] = view ? [...parents, view] : parents

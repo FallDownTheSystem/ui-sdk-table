@@ -97,6 +97,31 @@ test('the column window renders spacer columns and spacer cells', async () => {
 	expect(el.querySelector('td[data-column="w40"]')).toBeNull()
 })
 
+test('near the end of its rows the element fires `loadmore`', async () => {
+	defineReferenceTable()
+	const el = document.createElement('ui-reference-table')
+	el.setAttribute('aria-label', 'People')
+	el.rows = [
+		{ id: 'a', name: 'Ada' },
+		{ id: 'b', name: 'Kofi' },
+	]
+	el.columns = [{ id: 'name' }]
+	el.hasMore = true
+	const asked: unknown[] = []
+	el.addEventListener('loadmore', (event) => asked.push(event.detail))
+	document.body.append(el)
+	await tick()
+	expect(el.getAttribute('aria-rowcount')).toBe('-1')
+	// jsdom has no layout: give the body a box at the top of the screen, so its end is near.
+	const body = el.querySelector('tbody')
+	if (body) {
+		body.getClientRects = () => [new DOMRect()] as unknown as DOMRectList
+		body.getBoundingClientRect = () => new DOMRect(0, 0, 400, 80)
+	}
+	window.dispatchEvent(new Event('scroll'))
+	expect(asked).toEqual([{ value: { rowCount: 2, lastRowId: 'b' } }])
+})
+
 test('a renderer can replace a DOM element without replacing its grid cell', async () => {
 	defineReferenceTable()
 	const el = document.createElement('ui-reference-table')

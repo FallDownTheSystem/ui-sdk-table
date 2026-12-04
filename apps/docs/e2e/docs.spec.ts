@@ -554,6 +554,19 @@ test('Pages and server mode: the pages move, and the server answers with its pag
 	await people.getByRole('button', { name: 'Score' }).click()
 	await expect(server.getByRole('status')).toHaveText('Page 1 of 8')
 	await expect(people.locator('tbody tr td[data-column="score"]').first()).toHaveText('0')
+
+	const more = page.locator('[data-example="pages-and-server-mode/more"]')
+	const orders = grid(page, 'pages-and-server-mode/more', 'Orders, loaded as you scroll')
+	// A table far below the screen asks for nothing until the page comes near it.
+	await more.scrollIntoViewIfNeeded()
+	await expect(more.getByRole('status')).toHaveText('25 orders, more below')
+	const frame = orders.locator('xpath=..')
+	await frame.evaluate((el) => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }))
+	await expect(more.getByRole('status')).toHaveText('50 orders, more below')
+	await orders.getByRole('button', { name: 'Total' }).click()
+	await expect(more.getByRole('status')).toHaveText('25 orders, more below')
+	expect(await frame.evaluate((el) => el.scrollTop)).toBe(0)
+	await expect(orders.locator('tbody td[data-column="total"]').first()).toHaveText('20')
 })
 
 test('Rows: a folder opens, a detail row opens, a row pins, and the window jumps', async ({

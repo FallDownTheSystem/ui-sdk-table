@@ -70,6 +70,7 @@ export {
 	type TableCommitDetails,
 	type TableController,
 	type TableEditDetails,
+	type TableLoadMoreDetails,
 	type TableEditReason,
 	type FillWay,
 	type TableHistoryOptions,

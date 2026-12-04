@@ -401,7 +401,7 @@ Press Point for Kofi four times: the line says 3 of 3 steps kept. Press Undo thr
 
 ## Another document
 
-Call `controller.clearHistory()` when the rows become another document. With `manualPage`, another page, sort or filter empties the history.
+Call `controller.clearHistory()` when the rows become another document. With `manualPage`, another page, sort or filter empties the history, and with `hasMore` another sort, filter or grouping does.
 
 ## What's read out
 

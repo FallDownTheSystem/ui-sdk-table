@@ -112,6 +112,7 @@ These are the shared options of the reference `TableProps<Row>`; the reference a
 - `manualPage?` (`boolean`): The rows are one page from a server. The table shows them all, and the pages come from `rowCount`. Every other feature works on the rows that the table has: an export, the totals and "select all" are of this page. Give `totals` for the totals that the server knows.
 - `rowCount?` (`number`): How many rows the server has after its filter, for `manualPage`. Without it, a full page has a next page and a page that is not full is the last. An empty page after the first then sends the table one page back, so keep the rows of the page before, or set `loading`, while a page loads. `lastPage` needs the count.
 - `loading?` (`boolean`): Whether new rows are on their way. The table says so to assistive technology and keeps its rows.
+- `hasMore?` (`boolean`): Whether the server has more rows after the ones in `rows`. Give it to load rows while the person scrolls: when the end of the rows comes within one frame of the scroll frame, the table runs `onLoadMore`. Append the rows that come, and set `loading` while they load. A new sort, filter or grouping scrolls the frame up to the top of the table: replace the rows then. While it is true, `aria-rowcount` is -1, a count that is not known. As with `manualPage`, a formula cannot name a cell, and a new sort or filter empties the history. Not together with `manualPage`.
 
 ## Models and change notifications
 
@@ -155,6 +156,7 @@ Use the `default` form for initial state without owner updates. A commit reports
 - `pickedCellsChange` (`(value: CellPick | null, details: TableChangeDetails) => void`)
 - `pickedCellsCommit` (`(value: CellPick, details: TableCommitDetails) => void`)
 - `cellEdit` (`(edits: readonly CellEdit<any>[], details: TableEditDetails) => void`): Cells got new values. Put them into the rows; `details.cancel()` refuses them.
+- `loadMore` (`(details: TableLoadMoreDetails) => void`)
 
 ## Reference content
 
@@ -336,6 +338,7 @@ Each heading is an import path. Use `import type` for a type-only export.
 - `TableHeaderRow` (value)
 - `TableHistoryOptions` (type)
 - `TableInstance` (type)
+- `TableLoadMoreDetails` (type)
 - `TableMessages` (type)
 - `TablePlainRow` (value)
 - `TableProps` (type)

@@ -57,7 +57,7 @@ export function describeFormulaIssue(issue: FormulaIssue): string {
 		case 'columnCell':
 			return `Column \`${issue.column}\` is computed: type a formula that starts with \`=\` for the whole column.`
 		case 'noDocument':
-			return 'This table gets its rows page by page, so a formula cannot name a cell.'
+			return 'This table has a part of the rows of a server, so a formula cannot name a cell.'
 	}
 }
 

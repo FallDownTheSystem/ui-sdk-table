@@ -81,6 +81,7 @@ export type {
 	CellRef,
 	StandardSchemaV1,
 	TableEditDetails,
+	TableLoadMoreDetails,
 	ColumnDef,
 	ColumnFacets,
 	ColumnFacetsSource,

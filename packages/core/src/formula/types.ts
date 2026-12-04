@@ -47,7 +47,7 @@ export type FormulaIssue =
 	| { code: 'notHere'; column: string }
 	/** A cell of a computed column takes a formula for the whole column, and no value. */
 	| { code: 'columnCell'; column: string }
-	/** The table has its rows from a server page by page (`manualPage`), so no address names a row. */
+	/** The table has a part of the rows of a server (`manualPage`, `hasMore`), so no address names a row. */
 	| { code: 'noDocument' }
 
 export type FormulaIssueCode = FormulaIssue['code']

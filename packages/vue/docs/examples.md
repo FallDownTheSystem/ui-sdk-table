@@ -218,6 +218,7 @@
 
 - [pages-and-server-mode/pages](./pages-and-server-mode.md)
 - [pages-and-server-mode/server](./pages-and-server-mode.md)
+- [pages-and-server-mode/more](./pages-and-server-mode.md)
 
 ## Export
 

@@ -25,8 +25,9 @@ type Node = {
  * `tableOwnedAttrs`) and of the check of a header group in `selectColumnCells`, which are no glue.
  * 1,002 bytes of the state of now for every key (`createHeldState`, and the actions that read it), which are no glue.
  * 4,773 bytes of the column window (`columnWindow`, its spacer slots and the plan of its parts), which are no glue.
+ * 2,656 bytes of the rows that load while the person scrolls (`hasMore`, `onLoadMore`), which are no glue.
  */
-const BEFORE = 165_365
+const BEFORE = 168_021
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 
