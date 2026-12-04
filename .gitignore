@@ -1,5 +1,7 @@
 node_modules
 dist
+# svelte-package writes the build here before it copies it to `dist`.
+.svelte-kit
 coverage
 *.log
 *.local

@@ -1,7 +1,7 @@
 <script lang="ts" generics="Row">
-	import { TableRoot } from '../index'
+	import { TableRoot } from '../index.js'
 	import Content from './Content.svelte'
-	import type { ReferenceProps } from './types'
+	import type { ReferenceProps } from './types.js'
 
 	let {
 		snippets, rowAttrs, cellAttrs, sectionAttrs,

@@ -4,8 +4,8 @@
 	import {
 		TableHead, TableBody, TableFoot, TableCol, TableHeaderRow, TablePlainRow, TableSpacer,
 		TableRow, TableCell, TableHeaderCell, TableEditor, TableEditError, TableFillHandle, TableResizer,
-	} from '../index'
-	import type { ViewContent, ViewNode } from './types'
+	} from '../index.js'
+	import type { ViewContent, ViewNode } from './types.js'
 
 	let { content }: { content: ViewContent } = $props()
 	const parts = {

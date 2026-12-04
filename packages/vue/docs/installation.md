@@ -22,19 +22,11 @@ With npm, use `npm install` instead of `pnpm add`. For a plain HTML page without
 
 The adapter and your app must share one compatible copy of UI SDK. npm and pnpm normally install missing peers automatically. If your project disables automatic peer installation, check the adapter’s `peerDependencies` and install the listed peers. Resolve any conflict before you continue.
 
-## TypeScript source
+## JavaScript and types
 
-The package entries expose TypeScript source. Use a bundler that compiles TypeScript, such as Vite. Follow your framework guide for its compiler setup.
+The packages ship JavaScript with type declarations (`.d.ts`). Any bundler can use them, and the compiler options of your app, strict or loose, do not reach into the library. TypeScript reads the declarations with `moduleResolution` set to `bundler`, as a Vite project has it. The Svelte package ships its components as `.svelte` files, which the Svelte plugin of your bundler compiles.
 
-The source uses ES2023 built-ins, such as `toSorted`. Set `lib` to ES2023 or newer:
-
-```jsonc title="tsconfig.app.json"
-{
-	"compilerOptions": {
-		"lib": ["ES2023", "DOM", "DOM.Iterable"]
-	}
-}
-```
+The code uses ES2023 built-ins, such as `toSorted`, so it runs in browsers that have them.
 
 ## Package entries
 

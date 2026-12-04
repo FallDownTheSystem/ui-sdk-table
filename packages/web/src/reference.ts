@@ -1,4 +1,4 @@
-import { createParts } from '@ui-sdk/web'
+import { createParts, type Parts } from '@ui-sdk/web'
 import { table, type TableController } from 'ui-sdk-table-core'
 import type { ReferenceSlots, TableAttrsProps } from 'ui-sdk-table-core/reference'
 import type { TableElement, TableElementApi } from './index'
@@ -22,7 +22,8 @@ const views = new WeakMap<
 	{ instance: ReturnType<typeof table>; view: View; generation: number }
 >()
 
-export function defineReferenceTable() {
+// Named by its one slot: the options of the root hold the whole type of `table`.
+export function defineReferenceTable(): Parts<{ root: unknown }> {
 	return createParts(table, {
 		root: {
 			tag: 'ui-reference-table',

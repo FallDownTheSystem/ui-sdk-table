@@ -5,7 +5,9 @@ export default defineConfig(({ command, mode }) => {
 	const name = reference ? 'table-reference' : 'table'
 	return {
 		build: {
-			emptyOutDir: !reference,
+			// `vp pack` empties `dist` and writes the entries for a bundler there
+			// first; the standalone modules go beside them.
+			emptyOutDir: false,
 			license: { fileName: `${name}-licenses.md` },
 			lib: {
 				entry: reference ? 'src/reference-browser.ts' : 'src/browser.ts',
