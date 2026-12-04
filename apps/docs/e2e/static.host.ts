@@ -1,27 +1,29 @@
 import { expect, test, type Page } from '@playwright/test'
-import { docAddresses, redirectAddresses, siteAddresses, testPages } from '../src/address'
+import {
+	docAddresses,
+	folderAddresses,
+	redirectAddresses,
+	siteAddresses,
+	titleOf,
+} from '../src/address'
 
 // Run by `playwright.static.config.ts` against the build, not the dev server,
 // once at the root of the host and once in a folder. Every path here is
 // relative to `baseURL`, the root of the site.
 
-/** What only the HTML file of one address holds: the Markdown beside a page of the docs, or the title of the page. */
+/**
+ * What only the HTML file of one address holds, and not the `index.html` that
+ * a host answers for an address it does not know: the Markdown beside a page
+ * of the docs, or the start of the title of the page.
+ */
 function marker(id: string): string {
-	if (docAddresses.has(id)) return `type="text/markdown" href="`
-	if (id === 'sink') return '<title>Sink · ui-sdk-table</title>'
-	const test = testPages[id]
-	return test ? `<title>${test.title} · ui-sdk-table</title>` : '<title>UI SDK Table</title>'
+	return docAddresses.has(id) ? `type="text/markdown" href="` : `<title>${titleOf(id)}`
 }
 
 test('every address of the site answers with its own HTML file', async ({ request }) => {
 	const wrong: string[] = []
 	// `docs/guides` is a page and the folder of the guides: a host may answer it as either.
-	const folders = new Set(
-		siteAddresses().flatMap(({ address }) => {
-			const parts = address.split('/')
-			return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'))
-		}),
-	)
+	const folders = folderAddresses()
 	for (const { address, id } of siteAddresses()) {
 		const asked = [address, ...(folders.has(address) ? [`${address}/`] : [])]
 		for (const path of asked) {

@@ -1,6 +1,6 @@
 import { groups, type DocView } from 'virtual:docs'
 import { h, type Component } from 'vue'
-import { addressOf, oldPageAddress, pageAt, testPages } from './address'
+import { addressOf, oldPageAddress, pageAt, testPages, titleOf } from './address'
 import { renderFrameworkIds } from './benchmark/render/ids'
 import { sections, groups as navGroups, type SectionId } from './docs/nav'
 
@@ -64,21 +64,21 @@ export const pages: Record<string, Page> = {
 	),
 	home: {
 		kind: 'landing',
-		title: 'UI SDK Table',
+		title: titleOf('home'),
 		load: () => import('./landing/LandingPage.vue'),
 		styles: () => import('./landing/landing.css'),
 	},
 	sink: {
 		kind: 'sink',
-		title: 'Sink',
+		title: titleOf('sink'),
 		load: () => import('./pages/SinkPage.vue'),
 		styles: () => import('./sink.css'),
 	},
 	...Object.fromEntries(
-		Object.entries(testPages).map(([id, { title }]): [string, Page] => {
+		Object.keys(testPages).map((id): [string, Page] => {
 			const load = tests[id]
 			if (!load) throw new Error(`The test page "${id}" of address.ts has no component in page.ts.`)
-			return [id, { kind: 'test', title, load, styles: plain }]
+			return [id, { kind: 'test', title: titleOf(id), load, styles: plain }]
 		}),
 	),
 }
@@ -123,12 +123,7 @@ function open(): { id: string; address: string; search: string; hash: string } {
 		const target = oldPageAddress(old)
 		if (target) {
 			const hash = location.hash || (target.heading ? `#${target.heading}` : '')
-			return {
-				id: pageAt(target.address)?.id ?? 'introduction',
-				address: target.address,
-				search,
-				hash,
-			}
+			return { id: target.id, address: target.address, search, hash }
 		}
 	} else {
 		const found = pageAt(path)
