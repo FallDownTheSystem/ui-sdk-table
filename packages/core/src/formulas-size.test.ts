@@ -29,8 +29,9 @@ type Node = {
  * 19 bytes of the named factory of the api (`createTableApi`), which the type `TableApi` needs and which is no glue.
  * 26 bytes of an `aria-colspan` that stays the caller's where the column window cuts no cell (`callerAttrs` with `cut`), which are no glue.
  * 90 bytes of spacer keys that no column id meets (`spacerPrefix`), which are no glue.
+ * 71 bytes of the tab stop that the column window keeps before the first focus (`tabStop`), which are no glue.
  */
-const BEFORE = 168_156
+const BEFORE = 168_227
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

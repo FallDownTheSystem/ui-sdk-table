@@ -72,6 +72,12 @@ export type TableGrid = GridFocus & {
 	/** Whether focus is in the table: on a cell or on a control inside one. */
 	hasFocus(): boolean
 	/**
+	 * The cell that holds the tab stop: the active cell, or before the grid is
+	 * entered the first cell, which UI SDK gives it (the table disables no
+	 * cell). `undefined` for a grid without cells.
+	 */
+	tabStop(): GridCell | undefined
+	/**
 	 * Moves the active cell onto a cell that exists. Call it when the number
 	 * of rows or columns changed, or when cells joined or split.
 	 */
@@ -209,6 +215,8 @@ export function createTableGrid<State extends object>(
 		...grid,
 		keydown,
 		settle,
+		tabStop: () =>
+			grid.active() ?? (options.rows() > 0 && options.cols() > 0 ? { row: 0, col: 0 } : undefined),
 		move(key, event) {
 			const next = target({ key }, !!bound && isRTL(bound))
 			return !!next && go(next, event, false)

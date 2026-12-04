@@ -110,6 +110,22 @@ test('the column of the active cell stays in the page, so Tab comes back to it a
 	expect(await inFrame(page, cell(table, 3, 5))).toBe(true)
 })
 
+test('before the first focus, a scroll sideways keeps the tab stop of the table', async ({
+	page,
+}) => {
+	const table = await open(page)
+	await scroller(page).evaluate((el) => (el.scrollLeft = 12000))
+	await expect.poll(() => columnsOf(table, 2)).toContain(82)
+	// No cell was active yet: the tab stop is the first cell, whose column is far out of the frame.
+	await expect(cell(table, 1, 1)).toHaveAttribute('tabindex', '0')
+	await page.getByRole('checkbox', { name: 'Column window' }).focus()
+	await page.keyboard.press('Tab')
+	await expect(cell(table, 1, 1)).toBeFocused()
+	await page.keyboard.press('ArrowRight')
+	await expect(cell(table, 1, 2)).toBeFocused()
+	expect(await inFrame(page, cell(table, 1, 2))).toBe(true)
+})
+
 test('a range that grows past the rendered columns copies every value', async ({ page }) => {
 	const table = await open(page)
 	await cell(table, 2, 2).click()

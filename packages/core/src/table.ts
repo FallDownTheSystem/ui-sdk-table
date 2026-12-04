@@ -2126,17 +2126,18 @@ function createTableApi(context: TableContext) {
 			widths[columnId] ?? columns.byId.get(columnId)?.width ?? DEFAULT_COLUMN_WIDTH,
 	)
 	/**
-	 * The columns that stay rendered: the column of the active cell, so the
-	 * table keeps its tab stop, and a column that moves. A column that leads
-	 * the table inside a header group is among the columns that scroll, and
-	 * it stays too.
+	 * The columns that stay rendered: the column of the cell that holds the tab
+	 * stop, so Tab reaches the table, and a column that moves. Before the first
+	 * focus no cell is active, and the first cell holds the tab stop. A column
+	 * that leads the table inside a header group is among the columns that
+	 * scroll, and it stays too.
 	 */
 	const keptColumns = (): readonly string[] => {
-		const active = state().active
+		const stop = grid.tabStop()
 		const kept = windowColumns(layout())
 			.filter(isLead)
 			.map((column) => column.id)
-		const column = active ? layout().leaves[active.col] : undefined
+		const column = stop ? layout().leaves[stop.col] : undefined
 		if (column) kept.push(column.id)
 		const drag = state().columnDrag
 		if (drag) kept.push(drag.key)
