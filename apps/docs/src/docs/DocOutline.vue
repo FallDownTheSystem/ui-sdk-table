@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { DocView } from 'virtual:docs'
 import DocIcon from './DocIcon.vue'
-import { markdownFilename } from './nav'
+import { markdownAddress } from '../address'
+import { siteHref } from '../page'
 import { setupFramework } from './setup-framework'
 
 function scrollToTop() {
@@ -28,7 +29,7 @@ defineProps<{ doc: DocView; fragment: string }>()
 			</li>
 		</ul>
 		<div class="outline-actions">
-			<a :href="`docs/${markdownFilename(doc, setupFramework)}`" target="_blank" rel="noreferrer"
+			<a :href="siteHref(markdownAddress(doc, setupFramework))" target="_blank" rel="noreferrer"
 				><DocIcon name="external" />Open as Markdown</a
 			>
 			<button v-if="doc.headings.length > 1" type="button" @click="scrollToTop">

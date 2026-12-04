@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function open(page: Page, query = '') {
-	await page.goto(`/?page=groups${query}`)
+	await page.goto(`/test/groups${query}`)
 	const table = page.getByRole('treegrid', { name: 'People in groups' })
 	await expect(table).toBeVisible()
 	return table
@@ -335,7 +335,7 @@ test('the choices of a filter follow the search and the other filters, and never
 test('the search field shows each letter at once, and the table filters once after the pause', async ({
 	page,
 }) => {
-	const table = await open(page, '&debounce=500')
+	const table = await open(page, '?debounce=500')
 	const field = page.getByRole('searchbox', { name: 'Search' })
 	const state = page.getByTestId('search-state')
 	const changes = page.getByTestId('filter-changes')

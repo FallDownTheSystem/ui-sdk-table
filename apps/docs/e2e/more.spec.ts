@@ -7,7 +7,7 @@ const count = async (page: Page, id: string) =>
 /** Opens the page and waits until the table stopped asking: no request for a while. */
 async function open(page: Page, query = '') {
 	await page.setViewportSize({ width: 1280, height: 900 })
-	await page.goto(`/?page=more${query}`)
+	await page.goto(`/test/more${query}`)
 	await quiet(page)
 	return page.getByRole('grid', { name: 'People' })
 }
@@ -64,7 +64,7 @@ test('a scroll to the end asks once for each end, and the rows stay in their pla
 test('a short first answer is followed by more asks until the frame is full, one for each', async ({
 	page,
 }) => {
-	await open(page, '&batch=5')
+	await open(page, '?batch=5')
 	const requests = await count(page, 'requests')
 	expect(await count(page, 'loaded')).toBe(requests * 5)
 	// The frame is 630 pixels high and asks one frame ahead: about 35 rows of 36 pixels.
@@ -119,7 +119,7 @@ test('a sort starts the list at its top, with one request, and focus stays on th
 })
 
 test('rows for the old sort that come late are not added to the new list', async ({ page }) => {
-	const table = await open(page, '&delay=600')
+	const table = await open(page, '?delay=600')
 	await toEnd(page)
 	await expect(page.getByTestId('status')).toHaveText('Loading')
 	await table.getByRole('columnheader', { name: 'Name' }).locator('button').click()
@@ -141,11 +141,11 @@ test('the count of rows is known once the server has no more', async ({ page }) 
 	await expect(table).toHaveAttribute('aria-rowcount', String(loaded + 1))
 })
 
-for (const query of ['&plain', '&frame=page']) {
+for (const query of ['?plain', '?frame=page']) {
 	test(`with ${query.slice(1)}, a scroll to the end asks once`, async ({ page }) => {
 		await open(page, query)
 		const first = await count(page, 'requests')
-		if (query === '&frame=page') {
+		if (query === '?frame=page') {
 			await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
 		} else await toEnd(page)
 		await quiet(page)

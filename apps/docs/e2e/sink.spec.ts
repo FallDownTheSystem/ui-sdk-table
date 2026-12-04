@@ -33,7 +33,7 @@ function watchErrors(page: Page): string[] {
 }
 
 async function open(page: Page, query = '') {
-	await page.goto(`/?page=sink${query}`)
+	await page.goto(`/sink${query}`)
 	await expect(page.locator('.tile[data-placed]').first()).toBeVisible()
 }
 
@@ -89,14 +89,14 @@ const headerBoxes = (table: Locator) =>
 	)
 
 test('the sink page opens at its address', async ({ page }) => {
-	await page.goto('/?page=sink')
+	await page.goto('/sink')
 	await expect(page.getByRole('heading', { level: 1, name: 'Table sink' })).toBeVisible()
 	await expect(page.getByRole('link', { name: 'Sink' })).toHaveAttribute('aria-current', 'page')
 })
 
 test('every tile shows a table with rows, and the console stays clean', async ({ page }) => {
 	const errors = watchErrors(page)
-	await open(page, '&eager')
+	await open(page, '?eager')
 	const all = await ids(page)
 	expect(all.length).toBeGreaterThanOrEqual(30)
 
@@ -137,7 +137,7 @@ test('one broken tile shows its error, and the others go on', async ({ page }) =
 			body: 'export default { setup() { throw new Error("broken on purpose") } }',
 		}),
 	)
-	await open(page, '&only=sort&eager')
+	await open(page, '?only=sort&eager')
 	await expect(tile(page, 'sort-always').getByRole('alert')).toHaveText(
 		'sort-always failed: broken on purpose',
 	)
@@ -198,7 +198,7 @@ test('a name under a tile filters the page: any, all, one less, clear', async ({
 })
 
 test('the address holds the filter, and a filter that fits no tile says so', async ({ page }) => {
-	await open(page, '&uses=multiSort,stickyHeader&mode=all')
+	await open(page, '?uses=multiSort,stickyHeader&mode=all')
 	const shown = await ids(page)
 	expect(shown.length).toBeGreaterThan(0)
 	for (const id of shown) {
@@ -208,13 +208,13 @@ test('the address holds the filter, and a filter that fits no tile says so', asy
 	await expect(filter(page).getByRole('radio', { name: 'All' })).toBeChecked()
 
 	// `only` takes a group or single tiles.
-	await open(page, '&only=sort')
+	await open(page, '?only=sort')
 	expect((await ids(page)).every((id) => id.startsWith('sort-'))).toBe(true)
 	await expect(tiles(page)).toHaveCount(4)
-	await open(page, '&only=edit-price,rows-window')
+	await open(page, '?only=edit-price,rows-window')
 	expect(await ids(page)).toEqual(['rows-window', 'edit-price'])
 
-	await page.goto('/?page=sink&uses=alwaysSorted,rowWindow&mode=all')
+	await page.goto('/sink?uses=alwaysSorted,rowWindow&mode=all')
 	await expect(page.getByText('No tile uses all of these names together.')).toBeVisible()
 	await expect(tiles(page)).toHaveCount(0)
 	await expect(filter(page).getByRole('status')).toHaveText('0 tiles')
@@ -224,7 +224,7 @@ test('the address holds the filter, and a filter that fits no tile says so', asy
 })
 
 test('Tab goes through the tiles as they read, and a table is one stop', async ({ page }) => {
-	await open(page, '&only=sort')
+	await open(page, '?only=sort')
 	const order = await ids(page)
 	for (const id of order) await expect(tableOf(page, id)).toBeVisible()
 
@@ -272,7 +272,7 @@ test('Tab goes through the tiles as they read, and a table is one stop', async (
 })
 
 test('the keys sort a table in a tile, and the arrow keys stay inside it', async ({ page }) => {
-	await open(page, '&only=sort-two-columns,sort-mode')
+	await open(page, '?only=sort-two-columns,sort-mode')
 	const table = tableOf(page, 'sort-two-columns')
 	await expect(table).toBeVisible()
 	await expect(header(table, 'city')).toHaveAttribute('data-sort-index', '1')
@@ -330,7 +330,7 @@ test('a name pressed with the keyboard keeps the focus when the tiles move', asy
 test('a drag in one tile moves nothing in the tile beside it', async ({ page }) => {
 	// Both tiles in view at once, so a drag in one can be held against the boxes of the other.
 	await page.setViewportSize({ width: 1280, height: 1200 })
-	await open(page, '&only=columns-resize,columns-drag')
+	await open(page, '?only=columns-resize,columns-drag')
 	const resize = tableOf(page, 'columns-resize')
 	const move = tableOf(page, 'columns-drag')
 	await expect(resize).toBeVisible()
@@ -370,7 +370,7 @@ test('a drag in one tile moves nothing in the tile beside it', async ({ page }) 
 })
 
 test('a price is edited in its cell, and a price below zero is refused', async ({ page }) => {
-	await open(page, '&only=edit-price')
+	await open(page, '?only=edit-price')
 	const table = tableOf(page, 'edit-price')
 	const price = cell(table, 'Espresso beans', 'price')
 	const editor = table.locator('[data-slot="table-editor"]')
@@ -417,7 +417,7 @@ test('a price is edited in its cell, and a price below zero is refused', async (
 })
 
 test('a switch in a cell reports its edit, and the row follows', async ({ page }) => {
-	await open(page, '&only=edit-switch')
+	await open(page, '?only=edit-switch')
 	const weekly = tile(page, 'edit-switch').getByRole('switch', { name: 'Weekly summary' })
 	await expect(weekly).not.toBeChecked()
 	await weekly.click()
@@ -431,7 +431,7 @@ test('a switch in a cell reports its edit, and the row follows', async ({ page }
 test('a sheet in a tile takes a typed number, goes down, and Control+Z takes it back', async ({
 	page,
 }) => {
-	await open(page, '&only=sheet-type')
+	await open(page, '?only=sheet-type')
 	const table = tableOf(page, 'sheet-type')
 	const food = cell(table, 'Food', 'mar')
 	const total = table.locator('tfoot td[data-column="mar"]')
@@ -461,7 +461,7 @@ test('a sheet in a tile takes a typed number, goes down, and Control+Z takes it 
 test('the tiles of formulas: a typed formula, a refused circle, a period, a decimal comma, a saved file', async ({
 	page,
 }) => {
-	await open(page, '&eager&only=formula')
+	await open(page, '?eager&only=formula')
 
 	// A price changes, and the total of its line and the sum under it follow; Control+Z takes it back.
 	const sheet = tableOf(page, 'formula-sheet')
@@ -548,7 +548,7 @@ test('the tiles of formulas: a typed formula, a refused circle, a period, a deci
 test('the square of a fill tile goes on with a series, and another tile does not move', async ({
 	page,
 }) => {
-	await open(page, '&only=sheet-fill,sheet-numbers')
+	await open(page, '?only=sheet-fill,sheet-numbers')
 	const table = tableOf(page, 'sheet-fill')
 	const week = (row: number) => table.locator(`tbody tr:nth-child(${row}) td[data-column="week"]`)
 	const other = await tableOf(page, 'sheet-numbers').locator('tbody').innerText()
@@ -583,7 +583,7 @@ test('the square of a fill tile goes on with a series, and another tile does not
 test('the tile of letters: a letter selects its column over a header group, Shift more columns, and the arrows go down through the group', async ({
 	page,
 }) => {
-	await open(page, '&eager&only=sheet-letters')
+	await open(page, '?eager&only=sheet-letters')
 	const table = tableOf(page, 'sheet-letters')
 	const said = page.getByTestId('letters-said')
 	const letter = (id: string) => table.locator(`th[data-kind="letter"][data-column="${id}"]`)
@@ -613,7 +613,7 @@ test('the tile of letters: a letter selects its column over a header group, Shif
 test('the tiles of a sheet: a number selects its row, a format is data, a total changes its function', async ({
 	page,
 }) => {
-	await open(page, '&eager&only=sheet-numbers,sheet-formats,sheet-totals,sheet-sum,sheet-cut')
+	await open(page, '?eager&only=sheet-numbers,sheet-formats,sheet-totals,sheet-sum,sheet-cut')
 	const numbers = tableOf(page, 'sheet-numbers')
 	await numbers.locator('tbody tr:nth-child(2) th[data-row-header]').click()
 	await expect(page.getByTestId('numbers-said')).toHaveText('1 by 3 cells')
@@ -660,7 +660,7 @@ test('the tiles of a sheet: a number selects its row, a format is data, a total 
 })
 
 test('a row window works in a tile of fixed height', async ({ page }) => {
-	await open(page, '&only=rows-window')
+	await open(page, '?only=rows-window')
 	const table = tableOf(page, 'rows-window')
 	const frame = frameOf(page, 'rows-window')
 	await expect(table).toHaveAttribute('aria-rowcount', '50001')
@@ -760,7 +760,7 @@ for (const { width, columns, pinScrolls = true } of [
 		page,
 	}) => {
 		await page.setViewportSize({ width, height: 800 })
-		await open(page, '&eager')
+		await open(page, '?eager')
 		const count = await tiles(page).count()
 		// Every demo is a chunk of its own, and `eager` loads 69 of them at once.
 		await expect(page.locator('.tile [data-slot="table"]')).toHaveCount(count, { timeout: 20_000 })
@@ -837,7 +837,7 @@ for (const { width, sticks } of [
 		page,
 	}) => {
 		await page.setViewportSize({ width, height: 800 })
-		await open(page, '&only=more-app')
+		await open(page, '?only=more-app')
 		const deal = header(tableOf(page, 'more-app'), 'deal')
 		await deal.scrollIntoViewIfNeeded()
 		const start = (await box(deal)).x
@@ -882,7 +882,7 @@ for (const tone of TONES) {
 	}) => {
 		await installContrast(page)
 		await page.setViewportSize({ width: 1280, height: 900 })
-		await open(page, `&eager&tone=${tone}&only=${CONTRAST_TILES.join(',')}`)
+		await open(page, `?eager&tone=${tone}&only=${CONTRAST_TILES.join(',')}`)
 		for (const id of CONTRAST_TILES) {
 			await expect(tile(page, id)).toHaveAttribute('data-tone', tone)
 			await expect(tableOf(page, id)).toBeVisible()
@@ -1234,7 +1234,7 @@ for (const tone of TONES) {
 test('the tiles with a look of their own hold their text at 4.5 to 1', async ({ page }) => {
 	await installContrast(page)
 	await page.setViewportSize({ width: 1280, height: 900 })
-	await open(page, '&eager&only=style')
+	await open(page, '?eager&only=style')
 	const part = (id: string, selector: string) => tile(page, id).locator(selector).first()
 	const pairs: Pair[] = []
 	for (const id of ['style-brutal', 'style-pixel', 'style-swiss', 'style-deco']) {
@@ -1286,7 +1286,7 @@ test('the bar of the filter holds its text at 4.5 to 1 and its controls at 3 to 
 	page,
 }) => {
 	await installContrast(page)
-	await open(page, '&uses=multiSort,stickyHeader')
+	await open(page, '?uses=multiSort,stickyHeader')
 	const bar = filter(page)
 	await expect(bar).toHaveAttribute('data-open', '')
 	// The bar slides in; its colours are read when it stands.

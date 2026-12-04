@@ -15,7 +15,12 @@ function excerpt(line: string, at: number) {
 	return `${start ? '…' : ''}${line.slice(start, end).trim()}${line.length > end ? '…' : ''}`
 }
 
-export function searchDocs(sections: readonly SearchSection[], query: string): SearchHit[] {
+/** `href` gives the link of a page, so the value of a hit opens its page and heading. */
+export function searchDocs(
+	sections: readonly SearchSection[],
+	query: string,
+	href: (page: string) => string,
+): SearchHit[] {
 	const phrase = query.trim().toLowerCase()
 	if (!phrase) return []
 	const terms = phrase.split(/\s+/)
@@ -54,7 +59,7 @@ export function searchDocs(sections: readonly SearchSection[], query: string): S
 			score = 40
 			snippet = `${label} · ${query.trim()}`
 		}
-		const value = `?page=${page}${anchor ? `#${anchor}` : ''}`
+		const value = `${href(page)}${anchor ? `#${anchor}` : ''}`
 		if (score > (best.get(value)?.score ?? 0)) best.set(value, { value, label, snippet, score })
 	}
 	return [...best.values()].sort((a, b) => b.score - a.score).slice(0, 24)

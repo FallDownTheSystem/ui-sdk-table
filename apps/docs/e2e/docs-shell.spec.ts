@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test'
 test('title arrows match the real footer neighbours, including at the start of the guide', async ({
 	page,
 }) => {
-	await page.goto('/?page=introduction')
+	await page.goto('/docs')
 	const top = page.getByRole('navigation', { name: 'Adjacent pages' })
 	const bottom = page.getByRole('navigation', { name: 'Previous and next' })
 	await expect(top.locator('[rel=prev]')).toHaveCount(0)
-	await expect(top.locator('[rel=next]')).toHaveAttribute('href', '?page=installation')
+	await expect(top.locator('[rel=next]')).toHaveAttribute('href', '/docs/installation')
 	await top.getByRole('link', { name: 'Next: Installation' }).press('Enter')
 	for (const rel of ['prev', 'next']) {
 		await expect(top.locator(`[rel=${rel}]`)).toHaveAttribute(
@@ -21,7 +21,7 @@ test('search uses a compact desktop palette and the keyboard can open the highli
 	page,
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 })
-	await page.goto('/?page=vue')
+	await page.goto('/docs/frameworks/vue')
 	const trigger = page.getByRole('button', { name: 'Search the docs' })
 	await expect(trigger).toBeVisible()
 	await page.keyboard.press('ControlOrMeta+k')
@@ -36,12 +36,12 @@ test('search uses a compact desktop palette and the keyboard can open the highli
 	await input.fill('formula writer')
 	await expect(dialog.getByRole('option', { name: 'A formula writer' })).toBeVisible()
 	await input.press('Enter')
-	await expect(page).toHaveURL(/page=formula-writer$/)
+	await expect(page).toHaveURL(/\/docs\/data-sheet\/formula-writer$/)
 })
 
 test('phone overlays start below the header and close back to their trigger', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 780 })
-	await page.goto('/?page=solid#install')
+	await page.goto('/docs/frameworks/solid#install')
 	const url = page.url()
 	const search = page.getByRole('button', { name: 'Search the docs' })
 	await page.getByRole('button', { name: 'Menu', exact: true }).press('Enter')
@@ -68,18 +68,18 @@ test('phone overlays start below the header and close back to their trigger', as
 	await expect(framework).toHaveText('React')
 	await expect(menu.getByRole('link', { name: 'Reference', exact: true })).toHaveAttribute(
 		'href',
-		'?page=api-react',
+		'/docs/reference/react',
 	)
 	await expect(page).toHaveURL(url)
 	await menu.getByRole('link', { name: 'React', exact: true }).click()
-	await expect(page).toHaveURL(/page=react$/)
+	await expect(page).toHaveURL(/\/docs\/frameworks\/react$/)
 })
 
 test('the footer follows the OS until a reader overrides the scheme and remembers their choice', async ({
 	page,
 }) => {
 	await page.emulateMedia({ colorScheme: 'light' })
-	await page.goto('/?page=installation')
+	await page.goto('/docs/installation')
 	const theme = page.getByRole('group', { name: 'Theme' })
 	const header = page.getByRole('banner')
 	await expect(theme.getByRole('button', { name: 'System' })).toHaveAttribute(

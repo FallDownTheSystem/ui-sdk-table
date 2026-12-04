@@ -1,4 +1,4 @@
-import type { RenderFramework } from './ids'
+import { renderFrameworkTitles as titles, type RenderFramework } from './ids'
 
 // A glob, so the type check of the docs app does not follow these files: the
 // React and Solid scenes are TSX that the configs of the framework examples check.
@@ -18,9 +18,9 @@ function scene(path: string) {
 
 /** The scene of the render benchmark for each adapter, mounted through the runtimes of the docs examples. */
 export const renderFrameworks = {
-	vue: { title: 'Vue', runtime: 'vue', load: scene('./People.vue') },
-	react: { title: 'React', runtime: 'react', load: scene('./react/People.tsx') },
-	svelte: { title: 'Svelte', runtime: 'svelte', load: scene('./svelte/People.svelte') },
-	solid: { title: 'Solid', runtime: 'solid', load: scene('./solid/People.tsx') },
-	web: { title: 'Web Components', runtime: 'web-components', load: scene('./web/people.ts') },
+	vue: { title: titles.vue, runtime: 'vue', load: scene('./People.vue') },
+	react: { title: titles.react, runtime: 'react', load: scene('./react/People.tsx') },
+	svelte: { title: titles.svelte, runtime: 'svelte', load: scene('./svelte/People.svelte') },
+	solid: { title: titles.solid, runtime: 'solid', load: scene('./solid/People.tsx') },
+	web: { title: titles.web, runtime: 'web-components', load: scene('./web/people.ts') },
 } as const satisfies Record<RenderFramework, unknown>

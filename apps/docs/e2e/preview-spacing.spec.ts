@@ -16,7 +16,7 @@ for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
 		)
 		for (const width of [1440, 390]) {
 			await page.setViewportSize({ width, height: 900 })
-			await page.goto('/?page=column-definitions')
+			await page.goto('/docs/guides/column-definitions')
 			const cities = page.locator('[data-example="column-definitions/layout"] .example-preview')
 			const grid = cities.getByRole('grid', { name: 'Cities' })
 			const hide = cities.getByRole('button', { name: 'Hide the country' })
@@ -35,7 +35,7 @@ for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
 				expect(table.y - third.y - third.height).toBeCloseTo(16, 0)
 			}).toPass({ timeout: 5000 })
 
-			await page.goto('/?page=pages-and-server-mode')
+			await page.goto('/docs/guides/pages-and-server-mode')
 			const server = page.locator('[data-example="pages-and-server-mode/server"] .example-preview')
 			const previous = server.getByRole('button', { name: 'Previous' })
 			await expect(previous).toBeVisible()

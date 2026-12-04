@@ -2,6 +2,7 @@
 import { Button } from '@ui-sdk/vue/button'
 import { nextTick, ref, useTemplateRef } from 'vue'
 import { installPrompt } from './install-prompt'
+import { pageHref } from '../page'
 defineProps<{ final?: boolean }>()
 const status = ref('')
 const manual = ref(false)
@@ -22,7 +23,7 @@ async function copy() {
 </script>
 <template>
 	<div class="home-actions" :data-final="final || undefined">
-		<a :href="final ? '?page=sink' : '?page=introduction'">{{
+		<a :href="pageHref(final ? 'sink' : 'introduction')">{{
 			final ? 'Browse Components' : 'Read the Docs'
 		}}</a>
 		<Button @click="copy">Copy Prompt</Button>

@@ -3,6 +3,7 @@ import { onMounted, onBeforeUnmount, shallowRef } from 'vue'
 import DocHeader from '../docs/DocHeader.vue'
 import DocFooter from '../docs/DocFooter.vue'
 import HomeActions from './HomeActions.vue'
+import { pageHref } from '../page'
 import HomeBlueprint from './HomeBlueprint.vue'
 import HomeStrip from './HomeStrip.vue'
 import HomeAsk from './HomeAsk.vue'
@@ -120,7 +121,7 @@ const behaviors = [
 		</section>
 		<div class="home-ending">
 			<section class="home-poster start-poster">
-				<span aria-hidden="true">→</span><a href="?page=installation">Start building.</a>
+				<span aria-hidden="true">→</span><a :href="pageHref('installation')">Start building.</a>
 			</section>
 			<HomeActions final />
 		</div>

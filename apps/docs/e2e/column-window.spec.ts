@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
 
 async function open(page: Page, query = '') {
-	await page.goto(`/?page=wide${query}`)
+	await page.goto(`/test/wide${query}`)
 	// Rows in groups make a tree grid.
 	const table = page.getByRole(query.includes('group') ? 'treegrid' : 'grid', { name: 'Readings' })
 	await expect(table).toBeVisible()
@@ -191,7 +191,7 @@ const widths = (table: Locator) =>
 	})
 
 test('header groups and pinned columns keep the columns of every row in line', async ({ page }) => {
-	const table = await open(page, '&pin&months')
+	const table = await open(page, '?pin&months')
 	const month = table.getByRole('columnheader', { name: 'Month 2' })
 	// Station and Total stand beside the months, so the header has two rows.
 	await expect(table.locator('thead tr')).toHaveCount(2)
@@ -220,7 +220,7 @@ test('header groups and pinned columns keep the columns of every row in line', a
 test('a header group that the window cuts stands over its own columns, and over no others', async ({
 	page,
 }) => {
-	const table = await open(page, '&months')
+	const table = await open(page, '?months')
 	/** The box of a month header, from the start of the table, at a scroll of the frame. */
 	const box = async (month: string, left: number) => {
 		await scroller(page).evaluate((el, to) => (el.scrollLeft = to), left)
@@ -245,7 +245,7 @@ test('a header group that the window cuts stands over its own columns, and over 
 test('after the header rows of a group go, a scroll sideways still renders the columns in view', async ({
 	page,
 }) => {
-	const table = await open(page, '&early')
+	const table = await open(page, '?early')
 	await expect(table.locator('thead tr')).toHaveCount(2)
 	await page.getByRole('checkbox', { name: 'Early days' }).uncheck()
 	await expect(table.locator('thead tr')).toHaveCount(1)
@@ -258,7 +258,7 @@ test('after the header rows of a group go, a scroll sideways still renders the c
 })
 
 test('group rows keep their label and the totals of the days in view', async ({ page }) => {
-	const table = await open(page, '&group&pin')
+	const table = await open(page, '?group&pin')
 	const north = table.getByRole('row', { name: /North/ }).first()
 	await expect(north).toHaveAttribute('data-kind', 'group')
 	await scroller(page).evaluate((el) => (el.scrollLeft = 160 + 100 + 120 * 150))
@@ -296,7 +296,7 @@ test('a column far from the start resizes, and the columns after it move with it
 })
 
 test('from right to left, the window follows the frame toward the left', async ({ page }) => {
-	const table = await open(page, '&rtl')
+	const table = await open(page, '?rtl')
 	const station = cell(table, 1, 1)
 	const frame = await scroller(page).boundingBox()
 	const box = await station.boundingBox()

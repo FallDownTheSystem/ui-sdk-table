@@ -2,7 +2,7 @@
 import { defineAsyncComponent, type Component } from 'vue'
 import type { DocView } from 'virtual:docs'
 import DocBrand from './docs/DocBrand.vue'
-import { currentPage, pages } from './page'
+import { currentPage, pageHref, pages } from './page'
 
 defineProps<{
 	/** The component of the page in view, for the sink and the test pages. */
@@ -20,8 +20,8 @@ const REPOSITORY = 'https://github.com/FallDownTheSystem/ui-sdk-table'
 <template>
 	<nav v-if="!doc && kind !== 'landing'" class="pages" aria-label="Site">
 		<DocBrand />
-		<a href="?page=introduction">Docs</a>
-		<a href="?page=sink" :aria-current="kind === 'sink' ? 'page' : undefined">Sink</a>
+		<a :href="pageHref('introduction')">Docs</a>
+		<a :href="pageHref('sink')" :aria-current="kind === 'sink' ? 'page' : undefined">Sink</a>
 		<a class="repository" :href="REPOSITORY">GitHub</a>
 	</nav>
 	<DocsShell v-if="doc" :doc="doc" />

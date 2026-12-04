@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
 
 async function open(page: Page, query = '') {
-	await page.goto(`/?page=sheet${query}`)
+	await page.goto(`/test/sheet${query}`)
 	const table = page.locator('[data-slot="table"]')
 	await expect(table).toBeVisible()
 	await expect(table).toHaveAttribute('data-sheet', '')
@@ -386,7 +386,7 @@ test('an editor of the page gets the character that opened it, and its Enter mov
 test('from right to left, the arrow to the left saves and goes on, and Enter goes down', async ({
 	page,
 }) => {
-	const table = await open(page, '&dir=rtl')
+	const table = await open(page, '?dir=rtl')
 	await cell(table, 2, PRICE).click()
 	await page.keyboard.type('7')
 	await page.keyboard.press('ArrowLeft')
@@ -850,7 +850,7 @@ test('with 50,000 rows the letters stick above the header, and a letter selects 
 test('from right to left, Shift with the left arrow on a letter takes the column after it', async ({
 	page,
 }) => {
-	const table = await open(page, '&dir=rtl')
+	const table = await open(page, '?dir=rtl')
 	await letter(table, PRICE).click()
 	await page.keyboard.press('Shift+ArrowLeft')
 	await expect(status(page)).toHaveText('No cell, 12 by 2 cells from p1 price to p12 discount')
@@ -1036,7 +1036,7 @@ test('the handle sits at the end corner of its cell: the right side, and the lef
 	expect(at.x).toBeGreaterThan(box.x + box.width - 12)
 	expect(at.y).toBeGreaterThan(box.y + box.height - 12)
 
-	const rtl = await open(page, '&dir=rtl')
+	const rtl = await open(page, '?dir=rtl')
 	await cell(rtl, 3, STOCK).click()
 	at = await center(handle(rtl))
 	box = (await center(cell(rtl, 3, STOCK))).box

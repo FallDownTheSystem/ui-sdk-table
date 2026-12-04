@@ -6,7 +6,7 @@ for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
 			(id) => localStorage.setItem('ui-sdk-table:setup-framework', id),
 			framework,
 		)
-		await page.goto('/?page=formula-writer')
+		await page.goto('/docs/data-sheet/formula-writer')
 		const preview = page.locator('.example-preview')
 		const grid = preview.getByRole('grid', { name: 'An order with a formula writer' })
 		const totals = grid.locator('tbody td[data-column="total"]')

@@ -18,6 +18,36 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 - [Solid](./solid.md): Render the table’s sorted row model with a keyed `For` and control selection with a Solid signal.
 - [Web Components](./web-components.md): Use the table primitive from plain HTML with custom elements, JavaScript properties and DOM events.
 
+## Guides
+
+- [Guides](./guides.md): Choose a guide by what you want someone to do with the table.
+- [Column definitions](./column-definitions.md): Say what each column shows, how its value becomes text, and how a person can change its place and width.
+- [Cells and slots](./cells-and-slots.md): Put your own content in a header, a cell, a footer or the empty table, and give rows and cells your own attributes.
+- [A styled table for an app](./styled-table.md): Build the table component of your design system on the headless table: the order of the work, and for each control what the library gives and what your app writes.
+- [Styling](./styling.md): Give the table the looks of your app with CSS that reads its parts and its state.
+- [State and events](./state-and-events.md): Start a state where you want it, hold it in your app, and hear each change with its reason.
+- [Controller and view](./controller-and-view.md): Change the table from a control beside it, and read what it shows now.
+- [Sort, filter and search](./sort-filter-and-search.md): Sort by one or more columns, filter each column, and search every column with a pause in the typing.
+- [Groups and totals](./groups-and-totals.md): Group the rows by the values of a column, and show a total of a column under it, for each group and for the table.
+- [Pages and server mode](./pages-and-server-mode.md): Show the rows a page at a time, and take the rows, the pages, the sort and the filters from a server.
+- [Export](./export.md): Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
+- [Versions and stability](./versioning.md): Know what a new version of the table can change before you upgrade.
+
+## Data sheet
+
+- [The sheet options](./sheet-options.md): Turn a table into a data sheet: cells that a person types into, ranges, undo and a fill handle.
+- [Formats](./formats.md): Let a person make cells bold, give them a colour, or show a number as a percentage, and save that with the document.
+- [Row numbers and letters](./row-numbers-and-letters.md): Give a sheet a column of row numbers and a row of column letters, where a person selects whole rows and columns.
+- [Formulas](./sheet-formulas.md): Compute values with formulas as in a spreadsheet: a computed column, or a formula in one cell.
+- [A formula writer](./formula-writer.md): Build a field that helps a person write a formula: suggestions of functions, a hint for the argument at the caret, references picked with the pointer or the arrow keys, and the cells of each reference in colour.
+- [An Excel file with formulas](./excel-formulas.md): Download a sheet as an Excel file whose cells keep their formulas, where Excel computes them the same way.
+
+## Agents
+
+- [Agents](./agents.md): Let an agent find a table on the page, read it and act on it, with the same actions that a person has.
+- [WebMCP](./webmcp.md): Let a coding agent in your terminal, such as Claude Code or Codex, read and use a table that is open in your browser.
+- [Skills](./skills.md): Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid or Web Components.
+
 ## Components
 
 - [Table components](./table-components.md): Compose a table from native parts. Start with the root, add the header and body, then choose the interactive parts you need.
@@ -61,36 +91,6 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 - [Table layout](./table-layout.md): Walk the rows and cells of a table as data, to render them with parts of your own.
 - [Slot props](./slot-props.md): Build what each slot of a cell gets, for a renderer of your own that walks the table layout.
 - [Owned attributes](./owned-attributes.md): Know which attributes of a row or cell are the table's, and drop them from what your own code passes.
-
-## Guides
-
-- [Guides](./guides.md): Choose a guide by what you want someone to do with the table.
-- [Column definitions](./column-definitions.md): Say what each column shows, how its value becomes text, and how a person can change its place and width.
-- [Cells and slots](./cells-and-slots.md): Put your own content in a header, a cell, a footer or the empty table, and give rows and cells your own attributes.
-- [A styled table for an app](./styled-table.md): Build the table component of your design system on the headless table: the order of the work, and for each control what the library gives and what your app writes.
-- [Styling](./styling.md): Give the table the looks of your app with CSS that reads its parts and its state.
-- [State and events](./state-and-events.md): Start a state where you want it, hold it in your app, and hear each change with its reason.
-- [Controller and view](./controller-and-view.md): Change the table from a control beside it, and read what it shows now.
-- [Sort, filter and search](./sort-filter-and-search.md): Sort by one or more columns, filter each column, and search every column with a pause in the typing.
-- [Groups and totals](./groups-and-totals.md): Group the rows by the values of a column, and show a total of a column under it, for each group and for the table.
-- [Pages and server mode](./pages-and-server-mode.md): Show the rows a page at a time, and take the rows, the pages, the sort and the filters from a server.
-- [Export](./export.md): Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
-- [Versions and stability](./versioning.md): Know what a new version of the table can change before you upgrade.
-
-## Data sheet
-
-- [The sheet options](./sheet-options.md): Turn a table into a data sheet: cells that a person types into, ranges, undo and a fill handle.
-- [Formats](./formats.md): Let a person make cells bold, give them a colour, or show a number as a percentage, and save that with the document.
-- [Row numbers and letters](./row-numbers-and-letters.md): Give a sheet a column of row numbers and a row of column letters, where a person selects whole rows and columns.
-- [Formulas](./sheet-formulas.md): Compute values with formulas as in a spreadsheet: a computed column, or a formula in one cell.
-- [A formula writer](./formula-writer.md): Build a field that helps a person write a formula: suggestions of functions, a hint for the argument at the caret, references picked with the pointer or the arrow keys, and the cells of each reference in colour.
-- [An Excel file with formulas](./excel-formulas.md): Download a sheet as an Excel file whose cells keep their formulas, where Excel computes them the same way.
-
-## Agents
-
-- [Agents](./agents.md): Let an agent find a table on the page, read it and act on it, with the same actions that a person has.
-- [WebMCP](./webmcp.md): Let a coding agent in your terminal, such as Claude Code or Codex, read and use a table that is open in your browser.
-- [Skills](./skills.md): Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid or Web Components.
 
 ## Reference
 

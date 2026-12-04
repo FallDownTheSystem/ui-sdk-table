@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const open = async (page: Page, delay = 50) => {
-	await page.goto(`/?page=server&delay=${delay}`)
+	await page.goto(`/test/server?delay=${delay}`)
 	const table = page.getByRole('grid', { name: 'People' })
 	await expect(page.getByTestId('status')).toHaveText('Ready')
 	return table
@@ -100,7 +100,7 @@ test('while rows load, the table is busy and keeps its rows; a late answer does 
 })
 
 test('the first load says so in the body', async ({ page }) => {
-	await page.goto('/?page=server&delay=600')
+	await page.goto('/test/server?delay=600')
 	const table = page.getByRole('grid', { name: 'People' })
 	await expect(table).toHaveAttribute('aria-busy', 'true')
 	await expect(table.locator('tbody')).toHaveText('Loading rows.')
@@ -198,7 +198,7 @@ test('the CSV file and the Excel file hold the rows as the screen shows them', a
 })
 
 test('focus stays where it is while a page or a sort of the server loads', async ({ page }) => {
-	await page.goto('/?page=server&delay=500')
+	await page.goto('/test/server?delay=500')
 	const table = page.getByRole('grid', { name: 'People' })
 	const status = page.getByTestId('status')
 	await expect(status).toHaveText('Ready')

@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue'
-import { menu } from '../page'
+import { menuOf, pageHref, sectionOf, sections } from '../page'
 
-defineProps<{
+const props = defineProps<{
 	current: string
 	headings?: readonly { id: string; text: string; level: number }[]
 	active?: string
 }>()
+const section = sectionOf(props.current)
+// Each section has its own sidebar: Components lists the components only.
+const menu = menuOf(section)
+const label = sections.find((item) => item.id === section)?.title ?? 'Docs'
 const list = useTemplateRef('list')
 
 onMounted(() => {
@@ -22,7 +26,7 @@ onMounted(() => {
 </script>
 
 <template>
-	<nav ref="list" class="page-list" aria-label="Docs">
+	<nav ref="list" class="page-list" :aria-label="label">
 		<div v-for="group in menu" :key="group.title" class="group">
 			<p class="group-title">{{ group.title }}</p>
 			<ul :aria-label="group.title">
@@ -30,7 +34,7 @@ onMounted(() => {
 					<p v-if="page.topic && page.topic !== group.pages[index - 1]?.topic" class="topic-title">
 						{{ page.topic }}
 					</p>
-					<a :href="`?page=${page.id}`" :aria-current="page.id === current ? 'page' : undefined">
+					<a :href="pageHref(page.id)" :aria-current="page.id === current ? 'page' : undefined">
 						{{ page.title }}
 					</a>
 					<ul

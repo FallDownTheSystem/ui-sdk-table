@@ -10,7 +10,7 @@ for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
 				(id) => localStorage.setItem('ui-sdk-table:setup-framework', id),
 				framework,
 			)
-			await page.goto('/?page=styled-table')
+			await page.goto('/docs/guides/styled-table')
 			const example = page.locator('[data-example="styled-table/toolbar"]')
 			const toolbar = example.getByRole('toolbar', { name: 'Books' })
 			const table = example.getByRole('grid', { name: 'Books' })

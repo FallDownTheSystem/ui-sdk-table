@@ -3,6 +3,7 @@ import { Toggle, ToggleGroup } from '@ui-sdk/vue/toggle'
 import { shallowRef } from 'vue'
 import { readColorScheme, setColorScheme } from './color-scheme'
 import DocIcon from './DocIcon.vue'
+import { siteHref } from '../page'
 
 const themes = ['system', 'light', 'dark'] as const
 const scheme = shallowRef(readColorScheme())
@@ -19,7 +20,7 @@ function changeTheme(values: readonly string[]) {
 		<div class="footer-bar">
 			<div class="footer-credit">
 				<a class="footer-brand" href="https://fdts.dev/">
-					<img src="/fdts.svg" alt="fdts.dev" width="32" height="32" />
+					<img :src="siteHref('fdts.svg')" alt="fdts.dev" width="32" height="32" />
 				</a>
 				<p>
 					The

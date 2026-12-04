@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 import type { HomeDemo } from './home-demos'
 import HomeReadTable from './HomeReadTable.vue'
+import { pageHref } from '../page'
 
 const props = defineProps<{ demo: HomeDemo; build: boolean }>()
 const phone = matchMedia('(width < 40rem)')
@@ -64,7 +65,10 @@ onBeforeUnmount(() => observer?.disconnect())
 			</div>
 			<div class="card-caption">
 				<p>{{ demo.note }}</p>
-				<a v-if="build" :href="`?page=sink#${demo.id}`" :aria-label="`Try ${demo.name} in the sink`"
+				<a
+					v-if="build"
+					:href="`${pageHref('sink')}#${demo.id}`"
+					:aria-label="`Try ${demo.name} in the sink`"
 					>Try it <span aria-hidden="true">↗</span></a
 				>
 			</div>

@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-// The pick mode (`pickCells`) on `?page=pick`: a press and a drag on cells
+// The pick mode (`pickCells`) on `/test/pick`: a press and a drag on cells
 // report them, and the field where a person writes a formula keeps its editor,
 // its focus and its caret, while the active cell and the selected cells stay.
 
@@ -39,7 +39,7 @@ const fields = [
 
 for (const { name, field, input } of fields) {
 	test(`with ${name}, a press and a drag pick cells and change nothing else`, async ({ page }) => {
-		await page.goto(`/?page=pick&field=${field}`)
+		await page.goto(`/test/pick?field=${field}`)
 		await cell(page, 4, 'total').click()
 		if (field === 'bar') await page.locator(input).click()
 		else await page.keyboard.press('Enter')
@@ -73,7 +73,7 @@ for (const { name, field, input } of fields) {
 test('a press on a letter picks its column, and a press on a row number picks nothing', async ({
 	page,
 }) => {
-	await page.goto('/?page=pick')
+	await page.goto('/test/pick')
 	await cell(page, 4, 'total').click()
 	const bar = page.getByRole('textbox', { name: 'Formula bar' })
 	await bar.click()
@@ -89,7 +89,7 @@ test('a press on a letter picks its column, and a press on a row number picks no
 test('with the pick mode off, a press on a cell ends the edit and moves the active cell', async ({
 	page,
 }) => {
-	await page.goto('/?page=pick&field=own&pick=off')
+	await page.goto('/test/pick?field=own&pick=off')
 	await cell(page, 4, 'total').click()
 	await page.keyboard.press('Enter')
 	await page.locator('[data-slot="table-editor"]').fill('7')
@@ -103,7 +103,7 @@ test('with the pick mode off, a press on a cell ends the edit and moves the acti
 
 for (const { name, field, input } of fields) {
 	test(`with ${name}, the arrow keys pick cells from the cell of the field`, async ({ page }) => {
-		await page.goto(`/?page=pick&field=${field}`)
+		await page.goto(`/test/pick?field=${field}`)
 		await cell(page, 4, 'total').click()
 		if (field === 'bar') await page.locator(input).click()
 		else await page.keyboard.press('Enter')
@@ -145,7 +145,7 @@ for (const { name, field, input } of fields) {
 }
 
 test('a pick with the arrow keys scrolls its cell into the row window', async ({ page }) => {
-	await page.goto('/?page=pick&field=own&rows=50000&attrs=off')
+	await page.goto('/test/pick?field=own&rows=50000&attrs=off')
 	await table(page).locator('td[data-column="total"]').first().click()
 	await page.keyboard.press('Enter')
 	const text = page.locator('[data-slot="table-editor"]')
@@ -160,7 +160,7 @@ test('a pick with the arrow keys scrolls its cell into the row window', async ({
 test('with the pick mode off, an arrow in the editor is the caret of its field, as before', async ({
 	page,
 }) => {
-	await page.goto('/?page=pick&field=own&pick=off')
+	await page.goto('/test/pick?field=own&pick=off')
 	await cell(page, 4, 'total').click()
 	await page.keyboard.press('Enter')
 	const text = page.locator('[data-slot="table-editor"]')
@@ -177,7 +177,7 @@ test('with the pick mode off, an arrow in the editor is the caret of its field, 
 
 for (const { name, field, input } of fields.filter((each) => each.field !== 'slot')) {
 	test(`with ${name}, the arrow keys follow a right-to-left table`, async ({ page }) => {
-		await page.goto(`/?page=pick&field=${field}&dir=rtl`)
+		await page.goto(`/test/pick?field=${field}&dir=rtl`)
 		await cell(page, 4, 'qty').click()
 		if (field === 'bar') await page.locator(input).click()
 		else await page.keyboard.press('Enter')
@@ -200,7 +200,7 @@ for (const { name, field, input } of fields.filter((each) => each.field !== 'slo
 test('a first arrow with no cell in its direction picks nothing, also in an editor that = opened', async ({
 	page,
 }) => {
-	await page.goto('/?page=pick&field=own')
+	await page.goto('/test/pick?field=own')
 	await cell(page, 1, 'total').click()
 	await page.keyboard.type('=')
 	const text = page.locator('[data-slot="table-editor"]')
@@ -220,7 +220,7 @@ for (const { name, field, input } of fields) {
 	test(`with ${name}, a press on a header cell or a footer cell changes nothing`, async ({
 		page,
 	}) => {
-		await page.goto(`/?page=pick&field=${field}`)
+		await page.goto(`/test/pick?field=${field}`)
 		await cell(page, 4, 'total').click()
 		if (field === 'bar') await page.locator(input).click()
 		else await page.keyboard.press('Enter')

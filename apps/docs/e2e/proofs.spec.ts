@@ -49,7 +49,7 @@ async function record(page: Page) {
 test('P3: a cut event reaches a cell that has focus, and a table without `sheet` leaves it alone', async ({
 	page,
 }) => {
-	await page.goto('/?page=sheet')
+	await page.goto('/test/sheet')
 	const sheet = page.locator('[data-slot="table"]')
 	let seen = await record(page)
 	// Row 1 of the sheet is the row of letters, and row 2 the header row.
@@ -60,7 +60,7 @@ test('P3: a cut event reaches a cell that has focus, and a table without `sheet`
 	expect(cut).toMatchObject({ tag: 'TD', prevented: true, cancelable: true })
 	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Bolt M6')
 
-	await page.goto('/?page=editing')
+	await page.goto('/test/editing')
 	const table = page.getByRole('grid', { name: 'People' })
 	seen = await record(page)
 	await table.locator('tr[aria-rowindex="2"] > [aria-colindex="2"]').click()
@@ -74,7 +74,7 @@ test('P3: a cut event reaches a cell that has focus, and a table without `sheet`
 test('P3: the keys of a sheet that a browser also uses reach the page and can be taken', async ({
 	page,
 }) => {
-	await page.goto('/?page=sheet')
+	await page.goto('/test/sheet')
 	const seen = await record(page)
 	await page.locator('[data-slot="table"] tr[aria-rowindex="3"] > [aria-colindex="2"]').click()
 	// Control+Y is the history of the browser, Control+D a bookmark, Control+R a reload.
@@ -94,7 +94,7 @@ test('P3: the keys of a sheet that a browser also uses reach the page and can be
 test('P4: a drag that is bound to the root of the table goes on while the row window takes the pressed row away', async ({
 	page,
 }) => {
-	await page.goto('/?page=proofs')
+	await page.goto('/test/proofs')
 	const table = page.getByRole('grid', { name: 'People' })
 	const frame = page.locator('.scroller')
 	const pressed = table.locator('tr[aria-rowindex="4"] > [aria-colindex="2"]')

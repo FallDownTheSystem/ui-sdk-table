@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function open(page: Page, query = '') {
-	await page.goto(`/?page=formulas${query}`)
+	await page.goto(`/test/formulas${query}`)
 	const table = page
 		.getByRole('grid', { name: 'Orders' })
 		.or(page.getByRole('treegrid', { name: 'Orders' }))
@@ -103,7 +103,7 @@ test('a new formula from the field changes the column, and a wrong one is refuse
 test('in fi-FI, a formula is typed with a decimal comma and `;`, and stored as in every locale', async ({
 	page,
 }) => {
-	const table = await open(page, '&locale=fi-FI')
+	const table = await open(page, '?locale=fi-FI')
 	const field = page.getByTestId('formula')
 	await field.fill('=ROUND([Price]*[Quantity]*1,24; 2)')
 	await field.press('Enter')
@@ -362,7 +362,7 @@ test('the gutter shows the numbers of the document after a sort, and the letters
 })
 
 async function openLines(page: Page, query = '') {
-	await page.goto(`/?page=formulas${query}`)
+	await page.goto(`/test/formulas${query}`)
 	const table = page.getByRole('grid', { name: 'Lines' })
 	await expect(table).toBeVisible()
 	return table
@@ -467,7 +467,7 @@ test('after a sort, a formula reads the same cells and its text names the same a
 test('in fi-FI, a formula of a cell takes a decimal comma and `;`, and is stored with `.` and `,`', async ({
 	page,
 }) => {
-	const table = await openLines(page, '&locale=fi-FI')
+	const table = await openLines(page, '?locale=fi-FI')
 	const total = lineCell(table, 0, 'total')
 	await total.click()
 	await page.keyboard.type('=ROUND(B1*1,5; 1)')

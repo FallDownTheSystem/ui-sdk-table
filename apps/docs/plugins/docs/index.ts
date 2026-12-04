@@ -1,9 +1,11 @@
-import { extname, resolve } from 'node:path'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, extname, join, resolve } from 'node:path'
 import { normalizePath, type Plugin } from 'vite'
 import { frameworkChoices } from '../../src/docs/nav.ts'
 import { buildSearch } from './search.ts'
 import { referenceSources } from '../../src/docs/reference-sources.ts'
 import { siteFiles } from './files.ts'
+import { siteHtml } from './site-html.ts'
 import { highlight, renderPage } from './html.ts'
 import { readExampleVariants } from './variants.ts'
 import { DOCS_ROOT, readDocs, readText } from './source.ts'
@@ -29,13 +31,18 @@ const referenceFiles = new Map<string, { path: string; file: string }>(
  * The docs pages of the site. Markdown becomes HTML here, at build time, so
  * the browser carries no Markdown parser. `virtual:docs` lists the pages,
  * and `virtual:docs-page/<id>` is one page with its example components.
- * The site serves the files of `packages/vue/docs` at `docs/<file>`.
+ * The site serves the files of `packages/vue/docs` at `docs/<file>`, the
+ * Markdown of each page beside its address, and one HTML file for each address.
  */
 export function docs(): Plugin {
 	let search: ReturnType<typeof buildSearch> | undefined
+	let base = '/'
 	const sources = new Map<string, { path: string; lang: string }>()
 	return {
 		name: 'docs',
+		configResolved(config) {
+			base = config.base
+		},
 		resolveId(id) {
 			if (
 				id === INDEX ||
@@ -121,7 +128,7 @@ export function docs(): Plugin {
 		},
 		configureServer(server) {
 			server.middlewares.use((request, response, next) => {
-				const file = /^\/docs\/([\w.-]+)$/.exec(request.url?.split(/[?#]/)[0] ?? '')?.[1]
+				const file = /^\/([\w./-]+\.(?:md|txt))$/.exec(request.url?.split(/[?#]/)[0] ?? '')?.[1]
 				const text = file ? siteFiles(readDocs()).get(file) : undefined
 				if (!file || text === undefined) return next()
 				const type = file.endsWith('.md') ? 'text/markdown' : 'text/plain'
@@ -162,7 +169,16 @@ export function docs(): Plugin {
 		},
 		generateBundle() {
 			for (const [file, text] of siteFiles(readDocs())) {
-				this.emitFile({ type: 'asset', fileName: `docs/${file}`, source: text })
+				this.emitFile({ type: 'asset', fileName: file, source: text })
+			}
+		},
+		writeBundle({ dir }) {
+			if (!dir) return
+			const template = readFileSync(join(dir, 'index.html'), 'utf8')
+			for (const [file, html] of siteHtml(template, readDocs(), base)) {
+				const path = join(dir, file)
+				mkdirSync(dirname(path), { recursive: true })
+				writeFileSync(path, html)
 			}
 		},
 	}

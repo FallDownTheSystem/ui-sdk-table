@@ -2,9 +2,10 @@
 import DocHeader from './DocHeader.vue'
 import DocFooter from './DocFooter.vue'
 import DocIcon from './DocIcon.vue'
-import { groups, type DocView } from 'virtual:docs'
+import type { DocView } from 'virtual:docs'
 import { defineAsyncComponent, onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { setupFramework } from './setup-framework'
+import { menuOf, pageHref, sectionOf } from '../page'
 
 const DocReferenceSource = defineAsyncComponent(() => import('./DocReferenceSource.vue'))
 import DocExample from './DocExample.vue'
@@ -14,7 +15,8 @@ import DocPageList from './DocPageList.vue'
 
 const props = defineProps<{ doc: DocView }>()
 const sections = props.doc.headings.filter((heading) => heading.level === 2)
-const order = groups.flatMap((group) => group.pages)
+// Previous and Next stay in the section of the page, as its sidebar does.
+const order = menuOf(sectionOf(props.doc.id)).flatMap((group) => group.pages)
 const at = order.findIndex((page) => page.id === props.doc.id)
 const previous = order[at - 1]
 const next = order[at + 1]
@@ -81,12 +83,12 @@ onBeforeUnmount(() => {
 					<nav v-if="previous || next" class="title-pager" aria-label="Adjacent pages">
 						<a
 							v-if="previous"
-							:href="`?page=${previous.id}`"
+							:href="pageHref(previous.id)"
 							:aria-label="`Previous: ${previous.title}`"
 							rel="prev"
 							><DocIcon name="back"
 						/></a>
-						<a v-if="next" :href="`?page=${next.id}`" :aria-label="`Next: ${next.title}`" rel="next"
+						<a v-if="next" :href="pageHref(next.id)" :aria-label="`Next: ${next.title}`" rel="next"
 							><DocIcon name="next"
 						/></a>
 					</nav>
@@ -102,10 +104,10 @@ onBeforeUnmount(() => {
 					<DocReferenceSource v-if="doc.id === 'reference-implementation'" />
 				</article>
 				<nav class="pager" aria-label="Previous and next">
-					<a v-if="previous" class="previous" :href="`?page=${previous.id}`" rel="prev">
+					<a v-if="previous" class="previous" :href="pageHref(previous.id)" rel="prev">
 						<span class="pager-hint">Previous</span>{{ previous.title }}
 					</a>
-					<a v-if="next" class="next" :href="`?page=${next.id}`" rel="next">
+					<a v-if="next" class="next" :href="pageHref(next.id)" rel="next">
 						<span class="pager-hint">Next</span>{{ next.title }}
 					</a>
 				</nav>

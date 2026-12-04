@@ -1,5 +1,9 @@
+<script setup lang="ts">
+import { pageHref } from '../page'
+</script>
+
 <template>
-	<a class="brand" href="./" aria-label="UI SDK Table home">
+	<a class="brand" :href="pageHref('home')" aria-label="UI SDK Table home">
 		<svg aria-hidden="true" width="24" height="24" viewBox="0 0 32 32" fill="currentColor">
 			<path
 				fill-rule="evenodd"

@@ -13,7 +13,7 @@ const frameworks = [
 test('the reference viewer displays the selected adapter files and the shared implementation', async ({
 	page,
 }) => {
-	await page.goto('/?page=reference-implementation#source-code')
+	await page.goto('/docs/components/reference-implementation#source-code')
 	const url = page.url()
 	const tab = page.getByRole('tab', { name: 'Framework source' })
 	await expect(tab).toHaveAttribute('aria-selected', 'true')
@@ -63,7 +63,7 @@ test('the reference viewer displays the selected adapter files and the shared im
 test('the architecture article switches terminology with the framework, in place', async ({
 	page,
 }) => {
-	await page.goto('/?page=table-components#two-kinds-of-slot')
+	await page.goto('/docs/components#two-kinds-of-slot')
 	const article = page.getByRole('article')
 	const url = page.url()
 	for (const [label, adapter] of frameworks) {
@@ -73,7 +73,7 @@ test('the architecture article switches terminology with the framework, in place
 			article
 				.getByRole('link')
 				.filter({ visible: true })
-				.and(page.locator(`[href="?page=api-${adapter === 'web' ? 'web-components' : adapter}"]`))
+				.and(page.locator(`[href$="reference/${adapter === 'web' ? 'web-components' : adapter}"]`))
 				.first(),
 		).toBeVisible()
 		await expect(article).toContainText(

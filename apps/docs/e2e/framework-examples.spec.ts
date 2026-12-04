@@ -7,7 +7,7 @@ for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
 			(id) => localStorage.setItem('ui-sdk-table:setup-framework', id),
 			framework,
 		)
-		await page.goto('/?page=undo-and-redo')
+		await page.goto('/docs/behaviors/undo-and-redo')
 		const preview = page.locator('[data-example="undo-and-redo/undo"] .example-preview')
 		const actions = preview.getByRole('button', { name: /^(Add a seat|Undo|Redo)$/ })
 		await expect(actions).toHaveCount(3)
@@ -38,7 +38,7 @@ for (const [id, label, adapter] of [
 				},
 			})
 		})
-		await page.goto('/?page=first-table#add-looks')
+		await page.goto('/docs/first-table#add-looks')
 		const url = page.url()
 		const documentStart = await page.evaluate(() => performance.timeOrigin)
 		const example = page.locator('[data-example="first-table/styled"]')

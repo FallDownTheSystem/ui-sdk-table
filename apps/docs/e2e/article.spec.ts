@@ -5,7 +5,7 @@ test('a prompt and an untitled fence copy their own text, not the toolbar or lin
 	context,
 }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-	await page.goto('/?page=introduction')
+	await page.goto('/docs')
 	const frame = page.locator('[data-code-frame]:has([data-prompt-bar])').first()
 	const copy = frame.getByRole('button', { name: 'Copy Prompt' })
 	await copy.focus()
@@ -15,7 +15,7 @@ test('a prompt and an untitled fence copy their own text, not the toolbar or lin
 		await frame.locator('pre').textContent(),
 	)
 	await expect(copy).toBeVisible()
-	await page.goto('/?page=installation')
+	await page.goto('/docs/installation')
 	const fence = page.locator('.code-block:has([data-copy-float])').first()
 	await fence.getByRole('button', { name: 'Copy code' }).click()
 	await expect(fence.getByRole('status')).toHaveText('Copied')
@@ -29,7 +29,7 @@ test('example tabs share their height, switch tools and keep the sort until Rese
 	context,
 }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-	await page.goto('/?page=first-table')
+	await page.goto('/docs/first-table')
 	const figure = page.locator('figure[data-example="first-table/people"]')
 	const panels = figure.locator('.example-panels')
 	await expect(figure.getByRole('tabpanel')).toHaveCount(1)
