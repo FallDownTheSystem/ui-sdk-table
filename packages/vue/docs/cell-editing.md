@@ -13,7 +13,7 @@ import {
 	type ColumnDef,
 	type StandardSchemaV1,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Product = { id: string; name: string; price: number; stock: number }
@@ -147,7 +147,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Parcel = { id: string; to: string; grams: number }
@@ -226,7 +226,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Member = { id: string; name: string; handle: string }
@@ -300,7 +300,7 @@ In the [reference implementation](./reference-implementation.md), `editor` and `
 
 ```vue title="own-editor.vue"
 <script setup lang="ts">
-import { applyEdits, Table, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Order = { id: string; customer: string; status: string }
@@ -381,7 +381,7 @@ import {
 	type ColumnDef,
 	type StandardSchemaV1,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Product = { id: string; name: string; price: number; stock: number }
@@ -474,7 +474,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Item = { id: string; item: string; count: number; cost: number; retired: boolean }
@@ -561,7 +561,7 @@ import {
 	type RowAttrsContext,
 	type StandardSchemaV1,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Person = { id: string; name: string; email: string; city: string }

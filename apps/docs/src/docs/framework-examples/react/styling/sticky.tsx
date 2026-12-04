@@ -2,8 +2,8 @@
 
 import { Toggle } from '@ui-sdk/react/toggle'
 import { useState } from 'react'
-import type { ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/react/reference'
 
 const stations = [
 	{ station: 'Bergen', low: 3, high: 8, rain: 12, wind: 34 },

@@ -6,7 +6,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type FillWay,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Plan = { id: string; item: string; q1: number | null; q2: number | null; q3: number | null }

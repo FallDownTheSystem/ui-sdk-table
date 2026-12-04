@@ -8,9 +8,9 @@ A selection is how a person points at rows to act on together: mails to archive,
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, TableView } from '@ui-sdk-table/core'
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
 
 type Mail = { id: string; from: string; subject: string; locked: boolean }

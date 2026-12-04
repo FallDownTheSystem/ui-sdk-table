@@ -6,7 +6,7 @@ Place an empty message or a footer in the grid without giving it a data-row id.
 
 Use a plain row in the body when there are no records to show, or inside the foot to hold totals. Add the cells yourself. Use a [data row](./component-row.md) instead when a row should reflect record selection, expansion or pinning.
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
 
 ```html
 <ui-table-plain-row index="1">

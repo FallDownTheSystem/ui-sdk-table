@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Flight = { id: string; flight: string; to: string; gate: string; delay: number }
 

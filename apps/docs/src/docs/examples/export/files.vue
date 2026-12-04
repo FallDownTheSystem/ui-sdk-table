@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Order = { id: string; customer: string; city: string; total: number }
@@ -24,12 +24,12 @@ const csv = shallowRef('')
 
 async function preview() {
 	// The writers are an entry of their own: they load at the first export.
-	const { toCsv } = await import('ui-sdk-table-vue/export')
+	const { toCsv } = await import('@ui-sdk-table/vue/export')
 	csv.value = toCsv(controller.exportData({ totals: true }))
 }
 
 async function download() {
-	const { downloadXlsx } = await import('ui-sdk-table-vue/export')
+	const { downloadXlsx } = await import('@ui-sdk-table/vue/export')
 	await downloadXlsx(controller.exportData(), 'orders')
 }
 </script>

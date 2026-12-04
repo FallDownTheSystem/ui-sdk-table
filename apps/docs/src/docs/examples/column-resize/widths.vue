@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef, type ColumnWidths } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type ColumnWidths } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Book = { id: string; title: string; author: string; year: number; pages: number }

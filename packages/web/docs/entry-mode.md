@@ -5,9 +5,9 @@ Turn the table into a form for many cells at once, with Save and Cancel: a perso
 The entry mode is for a table that a person fills in as a whole: the hours of a timesheet, the lines of an order, the numbers of a stock count. Turn it on and off with `entry` from your own Edit button; while it is on, cells can be edited as with `editable`, unless `editable` is false or a column says otherwise. Checks, reports and your own editors work as on [Editing](./cell-editing.md).
 
 ```ts title="entry.ts"
-import { type ColumnDef, type CellEdit, cellKey, sameValue, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, type CellEdit, cellKey, sameValue, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Shift = { id: string; person: string; day: string; hours: number; note: string }
 

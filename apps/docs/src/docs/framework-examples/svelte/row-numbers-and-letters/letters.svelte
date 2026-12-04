@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { rowNumberColumn, type ColumnDef, type TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import { rowNumberColumn, type ColumnDef, type TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 
 	type City = { id: string; city: string; country: string; people: number }

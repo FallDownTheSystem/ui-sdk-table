@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef, type RowAttrsContext } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type RowAttrsContext } from '@ui-sdk-table/vue'
 
 type Task = { id: string; title: string; state: 'todo' | 'doing' | 'done' }
 

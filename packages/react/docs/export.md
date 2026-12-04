@@ -2,15 +2,15 @@
 
 Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
 
-`controller.exportData()` collects the cells as plain data. The writers are in the entry `ui-sdk-table-core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
+`controller.exportData()` collects the cells as plain data. The writers are in the entry `@ui-sdk-table/core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
 
 ```tsx title="files.tsx"
 'use client'
 
 import { useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Order = { id: string; customer: string; city: string; total: number }
@@ -33,11 +33,11 @@ export default function Files() {
 	const [controller] = useState(createTableController)
 	const [csv, setCsv] = useState('')
 	async function preview() {
-		const { toCsv } = await import('ui-sdk-table-core/export')
+		const { toCsv } = await import('@ui-sdk-table/core/export')
 		setCsv(toCsv(controller.exportData({ totals: true })))
 	}
 	async function download() {
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(controller.exportData(), 'orders')
 	}
 	return (

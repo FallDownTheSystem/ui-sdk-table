@@ -1,8 +1,8 @@
 import { createAgent } from '@ui-sdk/solid/agent'
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Ship = { id: string; name: string; port: string; tons: number }
 

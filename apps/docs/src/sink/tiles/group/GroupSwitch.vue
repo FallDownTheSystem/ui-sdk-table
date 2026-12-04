@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { createOrders, euro, type Order } from '../../data'
 import SinkSegment from '../../parts/SinkSegment.vue'

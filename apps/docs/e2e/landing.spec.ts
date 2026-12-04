@@ -89,7 +89,7 @@ for (const [name, adapter] of [
 			'\n',
 		)
 		for (const pkg of ['vue', 'web', 'svelte', 'solid', 'react']) {
-			expect(text.includes(`@ui-sdk/${pkg} and ui-sdk-table-${pkg}`)).toBe(pkg === adapter)
+			expect(text.includes(`@ui-sdk/${pkg} and @ui-sdk-table/${pkg}`)).toBe(pkg === adapter)
 		}
 		for (const phrase of [
 			'@ui-sdk/core',
@@ -102,7 +102,7 @@ for (const [name, adapter] of [
 		for (const instruction of [
 			'plain HTML',
 			'ui-sdk.dev/web.js',
-			'ui-sdk-table-web@latest/dist/table.js',
+			'@ui-sdk-table/web@latest/dist/table.js',
 		])
 			expect(text.includes(instruction)).toBe(adapter === 'web')
 		expect(text).not.toMatch(/@[\d~^]/)

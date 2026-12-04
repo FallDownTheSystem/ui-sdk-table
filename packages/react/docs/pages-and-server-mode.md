@@ -10,9 +10,9 @@ A `page` state of `{ page, pageSize }` shows one page of the rows. Without it, t
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, PageState, TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, PageState, TableView } from '@ui-sdk-table/core'
 import {
 	Pagination,
 	PaginationList,
@@ -115,9 +115,9 @@ Press 3 or Next to go to another page. The line under the pages says where you a
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, PageState, SortRule, TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, PageState, SortRule, TableView } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Person = { id: string; name: string; score: number }

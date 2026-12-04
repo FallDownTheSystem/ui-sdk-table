@@ -13,9 +13,9 @@ import {
 	type ColumnDef,
 	type TableEditDetails,
 	type TableView,
-} from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+} from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Room = { id: string; room: string; seats: number }
 

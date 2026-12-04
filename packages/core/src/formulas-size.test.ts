@@ -1,7 +1,7 @@
 import { expect, test } from 'vite-plus/test'
 
 // The glue of the formulas in the main entry stays under `LIMIT`: everything
-// that runs only with an engine lives in the entry `ui-sdk-table-core/formulas`
+// that runs only with an engine lives in the entry `@ui-sdk-table/core/formulas`
 // and comes in through the engine object. This builds the three entries as
 // `docs/benchmarks.md` measures them ("Size of the build") and adds up the
 // main entry and every chunk that it loads.

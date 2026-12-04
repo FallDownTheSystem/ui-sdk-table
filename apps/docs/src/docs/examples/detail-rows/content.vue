@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Room = { id: string; name: string; floor: number; seats: number; gear: string[] }
 

@@ -6,7 +6,7 @@ Give a level of column headings its grid position and its own sticky-row identit
 
 Nest this row in the head and place [header cells](./component-header-cell.md) inside it. For a grouped header, render one row per level. A row of column letters, when enabled, comes before all other headings.
 
-Import `TableHeaderRow` and its surrounding parts from `ui-sdk-table-solid`. See the [Solid guide](./solid.md) for the complete setup.
+Import `TableHeaderRow` and its surrounding parts from `@ui-sdk-table/solid`. See the [Solid guide](./solid.md) for the complete setup.
 
 ```tsx
 <TableHeaderRow value="head" index={0}>

@@ -96,7 +96,7 @@ test.each(['react', 'svelte', 'solid', 'web'] as const)(
 	(adapter) => {
 		const page = adapterReference(adapter)
 		expect(page).not.toMatch(/v-model|update:selected|useEditDraft/)
-		expect(page).toContain('`ui-sdk-table-core/formulas`')
+		expect(page).toContain('`@ui-sdk-table/core/formulas`')
 	},
 )
 

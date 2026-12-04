@@ -7,8 +7,8 @@ import {
 	type CellEdit,
 	type CellFormulas,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
-import { createFormulaEngine, useFormulaBar } from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue'
+import { createFormulaEngine, useFormulaBar } from '@ui-sdk-table/vue/formulas'
 import { shallowRef, useTemplateRef } from 'vue'
 
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }

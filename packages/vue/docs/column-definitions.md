@@ -6,7 +6,7 @@ A column is a plain object of the type `ColumnDef<Row>`. The table reads the lis
 
 ```vue title="formats.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Book = {
 	id: string
@@ -128,7 +128,7 @@ import {
 	type ColumnDef,
 	type ColumnPinning,
 	type ColumnVisibility,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type City = { id: string; name: string; country: string; people: number; area: number }

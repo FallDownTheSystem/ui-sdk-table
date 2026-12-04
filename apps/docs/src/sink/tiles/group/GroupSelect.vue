@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef, type GroupRow } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type GroupRow } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { createPeople, type Person } from '../../data'
 import SinkCheck from '../../parts/SinkCheck.vue'

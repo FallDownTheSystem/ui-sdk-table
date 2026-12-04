@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef, type PageState } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type PageState } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { createPeople, type Person } from '../../data'
 import SinkSwitch from '../../parts/SinkSwitch.vue'

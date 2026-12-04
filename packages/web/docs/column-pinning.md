@@ -5,9 +5,9 @@ Keep columns at the start or the end edge of the table while the other columns s
 Pinning is how a wide table stays readable: the name of a person beside their hours, the stop beside each time of a timetable, the total of a year beside its months. Pin columns with `columnPinning`, or let a person pin them with `pinColumn`.
 
 ```ts title="pin.ts"
-import type { ColumnDef, ColumnPinning } from 'ui-sdk-table-core'
+import type { ColumnDef, ColumnPinning } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Week = {
 	id: string

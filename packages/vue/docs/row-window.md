@@ -7,7 +7,7 @@ A row window is for lists far longer than a screen: a server log, a year of sens
 ```vue title="window.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Reading = { id: string; number: number; sensor: string; value: number }
 
@@ -114,7 +114,7 @@ controller.scrollToRow('p1500', 'center')
 
 ```vue title="jump.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Parcel = { id: string; number: number; city: string; weight: number }
@@ -205,7 +205,7 @@ estimatedRowHeight: 56,
 
 ```vue title="heights.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Message = { id: string; author: string; text: string }
 
@@ -279,7 +279,7 @@ The window works with the [grid focus](./grid-focus.md): an arrow key, Page Down
 
 ```vue title="overscan.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 
 type Trade = { id: string; number: number; symbol: string; price: number }
@@ -395,7 +395,7 @@ Style the spacers so that they add no width of their own:
 
 ```vue title="columns.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 
 type Store = { id: string; name: string; sales: number[] }
@@ -484,7 +484,7 @@ Twenty thousand lines of a log with a search. The search filters the full list; 
 
 ```vue title="log.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Line = { id: string; time: string; level: string; text: string }
 
@@ -574,7 +574,7 @@ A long contact list with a letter bar, like the one on a phone. A letter jumps t
 
 ```vue title="contacts.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Contact = { id: string; name: string; city: string }
 

@@ -56,7 +56,7 @@ Read the view again in `subscribe`. Vue also provides `useTableView(controller)`
 
 ## TableSearch
 
-Vue only: the result of `useTableSearch(controller)` from `ui-sdk-table-vue`.
+Vue only: the result of `useTableSearch(controller)` from `@ui-sdk-table/vue`.
 
 - `text` (`WritableComputedRef<string>`): The text of the search field, for `v-model`. A new text shows at once, and the table filters when the typing pauses (`searchDebounce` of the table). A search text that the table gets from elsewhere shows here too.
 - `pending` (`Readonly<ShallowRef<boolean>>`): Whether a text waits for its pause, so the rows do not follow the field yet.
@@ -65,7 +65,7 @@ Vue only: the result of `useTableSearch(controller)` from `ui-sdk-table-vue`.
 
 ## EditDraft
 
-Vue only: the result of `useEditDraft` from `ui-sdk-table-vue`.
+Vue only: the result of `useEditDraft` from `@ui-sdk-table/vue`.
 
 - `rows` (`ComputedRef<Row[]>`): The rows to pass to the table: the rows of the owner with the values of the draft in them.
 - `formulas` (`ComputedRef<CellFormulas>`): The formulas to pass to the table as `cell-formulas`: the formulas of the owner with those of the draft over them. Without the `formulas` option, those of the draft alone.

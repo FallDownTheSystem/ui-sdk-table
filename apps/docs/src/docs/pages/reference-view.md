@@ -18,13 +18,13 @@ Read the view again in `subscribe`. Vue also provides `useTableView(controller)`
 
 ## TableSearch
 
-Vue only: the result of `useTableSearch(controller)` from `ui-sdk-table-vue`.
+Vue only: the result of `useTableSearch(controller)` from `@ui-sdk-table/vue`.
 
 <Members of="TableSearch" />
 
 ## EditDraft
 
-Vue only: the result of `useEditDraft` from `ui-sdk-table-vue`.
+Vue only: the result of `useEditDraft` from `@ui-sdk-table/vue`.
 
 <Members of="EditDraft" />
 

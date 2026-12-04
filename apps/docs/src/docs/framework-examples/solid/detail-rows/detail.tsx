@@ -1,6 +1,6 @@
 import { createSignal } from 'solid-js'
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Order = { id: string; customer: string; state: string; note: string }
 

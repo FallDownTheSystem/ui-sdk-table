@@ -6,7 +6,7 @@ Connect rows and columns to one grid and supply the parts that render it.
 
 Start here. Put a head and a body inside the root; add a column group or foot if you render widths or totals. Give the root an accessible name with `aria-label` or `aria-labelledby`. A root with data but no children does not generate a single cell.
 
-Import `TableRoot` and its surrounding parts from `ui-sdk-table-svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
+Import `TableRoot` and its surrounding parts from `@ui-sdk-table/svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
 
 ```svelte
 <TableRoot aria-label="Orders" rows={orders} {columns} selection="multiple" bind:selected>

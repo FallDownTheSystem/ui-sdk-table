@@ -5,7 +5,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Item = { id: string; item: string; count: number; cost: number; retired: boolean }

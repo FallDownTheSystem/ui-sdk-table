@@ -158,6 +158,15 @@ importers:
       '@types/react-dom':
         specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.3)
+      '@ui-sdk-table/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@ui-sdk-table/solid':
+        specifier: workspace:*
+        version: link:../../packages/solid
+      '@ui-sdk-table/svelte':
+        specifier: workspace:*
+        version: link:../../packages/svelte
       '@ui-sdk/core':
         specifier: 'catalog:'
         version: 0.1.0-beta.23
@@ -182,15 +191,6 @@ importers:
       svelte:
         specifier: 'catalog:'
         version: 5.60.0
-      ui-sdk-table-react:
-        specifier: workspace:*
-        version: link:../../packages/react
-      ui-sdk-table-solid:
-        specifier: workspace:*
-        version: link:../../packages/solid
-      ui-sdk-table-svelte:
-        specifier: workspace:*
-        version: link:../../packages/svelte
       vite:
         specifier: npm:@voidzero-dev/vite-plus-core@8.3.8001
         version: '@voidzero-dev/vite-plus-core@8.3.8001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(@volar/typescript@2.4.30(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.3.14(typescript@6.0.3))'
@@ -203,6 +203,24 @@ importers:
       '@solidjs/web':
         specifier: 'catalog:'
         version: 2.0.4(solid-js@2.0.4)
+      '@ui-sdk-table/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@ui-sdk-table/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@ui-sdk-table/solid':
+        specifier: workspace:*
+        version: link:../../packages/solid
+      '@ui-sdk-table/svelte':
+        specifier: workspace:*
+        version: link:../../packages/svelte
+      '@ui-sdk-table/vue':
+        specifier: workspace:*
+        version: link:../../packages/vue
+      '@ui-sdk-table/web':
+        specifier: workspace:*
+        version: link:../../packages/web
       '@ui-sdk/core':
         specifier: 'catalog:'
         version: 0.1.0-beta.23
@@ -236,24 +254,6 @@ importers:
       svelte:
         specifier: 'catalog:'
         version: 5.60.0
-      ui-sdk-table-core:
-        specifier: workspace:*
-        version: link:../../packages/core
-      ui-sdk-table-react:
-        specifier: workspace:*
-        version: link:../../packages/react
-      ui-sdk-table-solid:
-        specifier: workspace:*
-        version: link:../../packages/solid
-      ui-sdk-table-svelte:
-        specifier: workspace:*
-        version: link:../../packages/svelte
-      ui-sdk-table-vue:
-        specifier: workspace:*
-        version: link:../../packages/vue
-      ui-sdk-table-web:
-        specifier: workspace:*
-        version: link:../../packages/web
       vue:
         specifier: 'catalog:'
         version: 3.5.46(typescript@6.0.3)
@@ -327,7 +327,7 @@ importers:
 
   packages/react:
     dependencies:
-      ui-sdk-table-core:
+      '@ui-sdk-table/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -361,7 +361,7 @@ importers:
 
   packages/solid:
     dependencies:
-      ui-sdk-table-core:
+      '@ui-sdk-table/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -395,7 +395,7 @@ importers:
 
   packages/svelte:
     dependencies:
-      ui-sdk-table-core:
+      '@ui-sdk-table/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -429,7 +429,7 @@ importers:
 
   packages/vue:
     dependencies:
-      ui-sdk-table-core:
+      '@ui-sdk-table/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -463,7 +463,7 @@ importers:
 
   packages/web:
     dependencies:
-      ui-sdk-table-core:
+      '@ui-sdk-table/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

@@ -23,7 +23,7 @@ Each component page explains its inputs, the events it handles and the behavior 
 ## The four layers
 
 1. **Behaviors** implement individual interactions. For example, `createTableGrid` handles grid focus and `createTableRange` handles a range of cells. These are pieces of the table implementation, not separate imports you need in an app.
-2. **The primitive**, `table` from `ui-sdk-table-core`, connects those behaviors to the row model and table state. It defines what each element does: which cell can take focus, which role and attributes it exposes, and how it responds to a key. It doesn't render the rows.
+2. **The primitive**, `table` from `@ui-sdk-table/core`, connects those behaviors to the row model and table state. It defines what each element does: which cell can take focus, which role and attributes it exposes, and how it responds to a key. It doesn't render the rows.
 3. **Parts** bind the primitive to elements you compose. In the example, the app supplies the header, rows, cells and their text. The cell part supplies the focus and keyboard behavior; your CSS can target it with `[data-slot="table-cell"]`.
 4. **The reference implementation** is an optional composition of those parts. It turns rows and columns into a complete table, including grouped headers, editors and a footer. Read the [reference implementation source code](./reference-implementation.md#source-code) to see where it puts an editor or how it renders a group. You don't need the reference to use the parts.
 
@@ -33,31 +33,31 @@ A **primitive slot** describes an element's job: for example, both a column head
 
 <!-- framework:react -->
 
-In React, put JSX children inside `TableCell`, or pass a function as children to read part state. The reference `Table` from `ui-sdk-table-react/reference` accepts render functions: `slots={{ 'col-name': ({ text }) => <strong>{text}</strong> }}` changes just the `name` column. To control selection with React state, pass `selected={selected} onSelectedChange={setSelected}`.
+In React, put JSX children inside `TableCell`, or pass a function as children to read part state. The reference `Table` from `@ui-sdk-table/react/reference` accepts render functions: `slots={{ 'col-name': ({ text }) => <strong>{text}</strong> }}` changes just the `name` column. To control selection with React state, pass `selected={selected} onSelectedChange={setSelected}`.
 
 <!-- /framework -->
 
 <!-- framework:vue -->
 
-In Vue, put content inside `TableCell`. The reference `Table` from `ui-sdk-table-vue/reference` also offers named scoped slots: `<template #col-name="{ text }"><strong>{{ text }}</strong></template>` changes just the `name` column. Bind selection with `v-model:selected="selected"`. The scoped slot supplies content; it doesn't replace the primitive's `cell` slot.
+In Vue, put content inside `TableCell`. The reference `Table` from `@ui-sdk-table/vue/reference` also offers named scoped slots: `<template #col-name="{ text }"><strong>{{ text }}</strong></template>` changes just the `name` column. Bind selection with `v-model:selected="selected"`. The scoped slot supplies content; it doesn't replace the primitive's `cell` slot.
 
 <!-- /framework -->
 
 <!-- framework:svelte -->
 
-In Svelte, put content inside `TableCell` or use a `children` snippet to read part state. The reference `Table` from `ui-sdk-table-svelte/reference` takes a `snippets` prop: declare `{#snippet nameCell({ text }: { text: string })}<strong>{text}</strong>{/snippet}` and pass `snippets={{ 'col-name': nameCell }}`. Bind selection to a `$state` variable with `bind:selected`.
+In Svelte, put content inside `TableCell` or use a `children` snippet to read part state. The reference `Table` from `@ui-sdk-table/svelte/reference` takes a `snippets` prop: declare `{#snippet nameCell({ text }: { text: string })}<strong>{text}</strong>{/snippet}` and pass `snippets={{ 'col-name': nameCell }}`. Bind selection to a `$state` variable with `bind:selected`.
 
 <!-- /framework -->
 
 <!-- framework:solid -->
 
-In Solid, put JSX children inside `TableCell`, or use its child function to read part state. The reference `Table` from `ui-sdk-table-solid/reference` accepts render functions: `slots={{ 'col-name': ({ text }) => <strong>{text}</strong> }}` changes just the `name` column. To control selection with a signal, pass `selected={selected()} onSelectedChange={next => setSelected(next)}`.
+In Solid, put JSX children inside `TableCell`, or use its child function to read part state. The reference `Table` from `@ui-sdk-table/solid/reference` accepts render functions: `slots={{ 'col-name': ({ text }) => <strong>{text}</strong> }}` changes just the `name` column. To control selection with a signal, pass `selected={selected()} onSelectedChange={next => setSelected(next)}`.
 
 <!-- /framework -->
 
 <!-- framework:web-components -->
 
-With Web Components, put text or DOM nodes inside `<ui-table-cell>`; a primitive slot isn't an HTML `<slot>`. For a complete table, `defineReferenceTable()` from `ui-sdk-table-web/reference` registers `<ui-reference-table>`. Assign `grid.renderers = { 'col-name': ({ text }) => text.toUpperCase() }` on that element to change just the `name` column. To control selection, set `grid.selected`, listen for `selectedchange` on the root, and assign accepted `event.detail.value` values back to the property.
+With Web Components, put text or DOM nodes inside `<ui-table-cell>`; a primitive slot isn't an HTML `<slot>`. For a complete table, `defineReferenceTable()` from `@ui-sdk-table/web/reference` registers `<ui-reference-table>`. Assign `grid.renderers = { 'col-name': ({ text }) => text.toUpperCase() }` on that element to change just the `name` column. To control selection, set `grid.selected`, listen for `selectedchange` on the root, and assign accepted `event.detail.value` values back to the property.
 
 <!-- /framework -->
 
@@ -69,31 +69,31 @@ Give the root `rows`, `columns` and an accessible name. Give each row a stable `
 
 <!-- framework:react -->
 
-Import `TableRoot`, `TableRow` and `TableCell` from `ui-sdk-table-react`. The root infers `Planet` from `planets: Planet[]` and accepts `ColumnDef<Planet>[]`. In a list, `<TableRow key={planet.id} value={planet.id} index={i + 1}>` gives both React and the primitive the row's identity. Use a `<TableBody<Planet>>` child function to render the model's rows. See the [React guide](./react.md) and [React API](./api-react.md).
+Import `TableRoot`, `TableRow` and `TableCell` from `@ui-sdk-table/react`. The root infers `Planet` from `planets: Planet[]` and accepts `ColumnDef<Planet>[]`. In a list, `<TableRow key={planet.id} value={planet.id} index={i + 1}>` gives both React and the primitive the row's identity. Use a `<TableBody<Planet>>` child function to render the model's rows. See the [React guide](./react.md) and [React API](./api-react.md).
 
 <!-- /framework -->
 
 <!-- framework:vue -->
 
-Import `TableRoot`, `TableRow` and `TableCell` from `ui-sdk-table-vue`. Pass `:rows="planets" :columns="columns"`. The parts root isn't generic: keep `planets` typed as `Planet[]`, but declare `columns: ColumnDef[]`, not `ColumnDef<Planet>[]`. In a `v-for`, use `:key="planet.id" :value="planet.id" :index="i + 1"` on `TableRow`. See the [Vue guide](./vue.md) and [Vue API](./api-vue.md).
+Import `TableRoot`, `TableRow` and `TableCell` from `@ui-sdk-table/vue`. Pass `:rows="planets" :columns="columns"`. The parts root isn't generic: keep `planets` typed as `Planet[]`, but declare `columns: ColumnDef[]`, not `ColumnDef<Planet>[]`. In a `v-for`, use `:key="planet.id" :value="planet.id" :index="i + 1"` on `TableRow`. See the [Vue guide](./vue.md) and [Vue API](./api-vue.md).
 
 <!-- /framework -->
 
 <!-- framework:svelte -->
 
-Import `TableRoot`, `TableRow` and `TableCell` from `ui-sdk-table-svelte`. Pass `rows={planets} {columns}` with `Planet[]` and `ColumnDef<Planet>[]`. Inside `{#each planets as planet, i (planet.id)}`, use `<TableRow value={planet.id} index={i + 1}>`. To render the model instead, specialize the body with `const PlanetBody = TableBody<Planet>` and read `rows` in its `children` snippet. See the [Svelte guide](./svelte.md) and [Svelte API](./api-svelte.md).
+Import `TableRoot`, `TableRow` and `TableCell` from `@ui-sdk-table/svelte`. Pass `rows={planets} {columns}` with `Planet[]` and `ColumnDef<Planet>[]`. Inside `{#each planets as planet, i (planet.id)}`, use `<TableRow value={planet.id} index={i + 1}>`. To render the model instead, specialize the body with `const PlanetBody = TableBody<Planet>` and read `rows` in its `children` snippet. See the [Svelte guide](./svelte.md) and [Svelte API](./api-svelte.md).
 
 <!-- /framework -->
 
 <!-- framework:solid -->
 
-Import `TableRoot`, `TableRow` and `TableCell` from `ui-sdk-table-solid`. Pass `rows={planets} columns={columns}` with `Planet[]` and `ColumnDef<Planet>[]`. To follow the model, read `body.rows` in a `<TableBody<Planet>>` child function and key `<For each={body.rows} keyed={entry => entry.id}>` by row id. In its callback, `value={entry().id}` identifies the row and `index={body.headerRowCount + i()}` tracks its position. See the [Solid guide](./solid.md) and [Solid API](./api-solid.md).
+Import `TableRoot`, `TableRow` and `TableCell` from `@ui-sdk-table/solid`. Pass `rows={planets} columns={columns}` with `Planet[]` and `ColumnDef<Planet>[]`. To follow the model, read `body.rows` in a `<TableBody<Planet>>` child function and key `<For each={body.rows} keyed={entry => entry.id}>` by row id. In its callback, `value={entry().id}` identifies the row and `index={body.headerRowCount + i()}` tracks its position. See the [Solid guide](./solid.md) and [Solid API](./api-solid.md).
 
 <!-- /framework -->
 
 <!-- framework:web-components -->
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`. The root is `<ui-table>`: assign `grid.rows = planets` and `grid.columns = columns` as properties, not HTML attributes. In TypeScript, `document.createElement('ui-table')` has type `TableElement<unknown>`, so the example uses `Planet[]` and `ColumnDef[]`. For a root typed `TableElement<Planet>`, the columns are `ColumnDef<Planet>[]`. Set `value` and `index` on `<ui-table-row>`; use `<ui-table-cell header>` for a column header and `<ui-table-cell>` for a data cell. Read `grid.api.rows()` on the connected root for display order. See the [Web Components guide](./web-components.md) and [Web Components API](./api-web-components.md).
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`. The root is `<ui-table>`: assign `grid.rows = planets` and `grid.columns = columns` as properties, not HTML attributes. In TypeScript, `document.createElement('ui-table')` has type `TableElement<unknown>`, so the example uses `Planet[]` and `ColumnDef[]`. For a root typed `TableElement<Planet>`, the columns are `ColumnDef<Planet>[]`. Set `value` and `index` on `<ui-table-row>`; use `<ui-table-cell header>` for a column header and `<ui-table-cell>` for a data cell. Read `grid.api.rows()` on the connected root for display order. See the [Web Components guide](./web-components.md) and [Web Components API](./api-web-components.md).
 
 <!-- /framework -->
 

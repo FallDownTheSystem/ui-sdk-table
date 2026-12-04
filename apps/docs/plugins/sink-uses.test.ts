@@ -5,7 +5,7 @@ describe('usesOf', () => {
 	it('reads the imports from the library, without the types and the table itself', () => {
 		const source = `
 			import { Button } from '@ui-sdk/vue/button'
-			import { applyEdits, Table, useTableSearch, type ColumnDef } from 'ui-sdk-table-vue'
+			import { applyEdits, Table, useTableSearch, type ColumnDef } from '@ui-sdk-table/vue'
 			import { shallowRef } from 'vue'
 		`
 		expect(usesOf(source)).toEqual(['applyEdits', 'useTableSearch'])
@@ -14,13 +14,13 @@ describe('usesOf', () => {
 	it('reads an import that waits for its first use', () => {
 		const source = `
 			// The writers load on the first press, { not before }.
-			const { toCsv, toXlsx: excel } = await import('ui-sdk-table-vue/export')
+			const { toCsv, toXlsx: excel } = await import('@ui-sdk-table/vue/export')
 		`
 		expect(usesOf(source)).toEqual(['toCsv', 'toXlsx'])
 	})
 
 	it('reads the formulas entry', () => {
-		const source = `import { createFormulaEngine, formulaColumn } from 'ui-sdk-table-vue/formulas'`
+		const source = `import { createFormulaEngine, formulaColumn } from '@ui-sdk-table/vue/formulas'`
 		expect(usesOf(source)).toEqual(['createFormulaEngine', 'formulaColumn'])
 	})
 

@@ -1,4 +1,4 @@
-import type { TableController, TableView } from 'ui-sdk-table-core'
+import type { TableController, TableView } from '@ui-sdk-table/core'
 import { getCurrentScope, onScopeDispose, shallowReadonly, shallowRef, type ShallowRef } from 'vue'
 
 /**

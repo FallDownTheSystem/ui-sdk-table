@@ -4,7 +4,7 @@ import {
 	type CellAttrsContext,
 	type ColumnDef,
 	type RowAttrsContext,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 
 type Invoice = { id: string; customer: string; days: number; balance: number }
 

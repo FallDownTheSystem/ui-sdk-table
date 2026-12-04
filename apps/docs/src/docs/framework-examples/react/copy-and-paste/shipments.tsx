@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import { applyEdits, type ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import { applyEdits, type ColumnDef } from '@ui-sdk-table/core'
 
 type Region = { id: string; region: string; w1: number; w2: number; w3: number }
 

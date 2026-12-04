@@ -6,7 +6,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Shift = { id: string; name: string; mon: string; tue: string; wed: string }

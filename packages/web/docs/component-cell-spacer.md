@@ -6,7 +6,7 @@ Stand in for the cells of a row in columns that the column window has not mounte
 
 With `columnWindow`, render the `parts` of each row of the plan: its cells, and this part in each gap. Keep the first spacer of the last header row in place even when its size is zero: it marks where the columns that scroll start.
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
 
 ```html
 <ui-table-cell-spacer value="gap-0" size="0"></ui-table-cell-spacer>

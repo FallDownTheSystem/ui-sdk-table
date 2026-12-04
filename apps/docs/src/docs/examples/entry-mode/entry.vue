@@ -6,7 +6,7 @@ import {
 	useEditDraft,
 	type CellAttrsContext,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Shift = { id: string; person: string; day: string; hours: number; note: string }

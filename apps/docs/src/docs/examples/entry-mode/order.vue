@@ -6,7 +6,7 @@ import {
 	useEditDraft,
 	type ColumnDef,
 	type StandardSchemaV1,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Line = { id: string; product: string; price: number; quantity: number; note: string }

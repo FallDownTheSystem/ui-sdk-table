@@ -7,13 +7,13 @@
 		"dev": "pnpm --filter docs dev",
 		"build": "pnpm --filter \"./packages/*\" build",
 		"check": "vp check",
-		"type-check": "vue-tsc --build && pnpm --filter ui-sdk-table-svelte type-check && pnpm --filter docs exec svelte-check --tsconfig ./src/docs/framework-examples/svelte/tsconfig.json",
+		"type-check": "vue-tsc --build && pnpm --filter @ui-sdk-table/svelte type-check && pnpm --filter docs exec svelte-check --tsconfig ./src/docs/framework-examples/svelte/tsconfig.json",
 		"test": "vp test",
-		"test:e2e": "pnpm --filter docs test:e2e && pnpm --filter adapter-tests test:e2e && pnpm --filter ui-sdk-table-web test:e2e",
+		"test:e2e": "pnpm --filter docs test:e2e && pnpm --filter adapter-tests test:e2e && pnpm --filter @ui-sdk-table/web test:e2e",
 		"docs:write": "node apps/docs/plugins/docs/write.ts",
 		"size": "node scripts/sizes.ts",
 		"packs": "node scripts/packs.ts",
-		"docs:build": "pnpm --filter docs exec vp build --base ./ && pnpm --filter ui-sdk-table-web build:browser && node apps/docs/copy-web-modules.mjs"
+		"docs:build": "pnpm --filter docs exec vp build --base ./ && pnpm --filter @ui-sdk-table/web build:browser && node apps/docs/copy-web-modules.mjs"
 	},
 	"devDependencies": {
 		"@arethetypeswrong/core": "^0.18.5",

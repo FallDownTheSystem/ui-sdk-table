@@ -8,7 +8,7 @@ import {
 	type ColumnDef,
 	type DataLayoutRow,
 	type PartState,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -16,7 +16,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-solid'
+} from '@ui-sdk-table/solid'
 
 type Pick = { id: string; item: string; qty: number }
 

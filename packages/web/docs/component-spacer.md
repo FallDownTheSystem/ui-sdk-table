@@ -6,7 +6,7 @@ Reserve the height of rows that a windowed body has not mounted.
 
 Insert a spacer in the body wherever the row window leaves a gap. Keep the leading spacer in place even when its size is zero: it marks where the row list begins for scroll measurements.
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
 
 ```html
 <ui-table-spacer value="gap-0" size="144"></ui-table-spacer>

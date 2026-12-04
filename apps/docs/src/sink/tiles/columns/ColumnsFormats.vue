@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { linkOf, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { linkOf, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import SinkSwitch from '../../parts/SinkSwitch.vue'
 

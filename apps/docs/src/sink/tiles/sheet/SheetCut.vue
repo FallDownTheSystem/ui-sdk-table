@@ -7,7 +7,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Shift = { id: string; day: string; early: string | null; late: string | null }

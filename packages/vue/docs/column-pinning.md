@@ -7,7 +7,7 @@ Pinning is how a wide table stays readable: the name of a person beside their ho
 ```vue title="pin.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef, type ColumnPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type ColumnPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Week = {
@@ -171,7 +171,7 @@ The last pinned cell before the free ones has `data-pinned-edge`: the last one a
 
 ```vue title="edge.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Stop = {
 	id: string
@@ -316,7 +316,7 @@ Scroll the timetable sideways: Stop and Zone stay, each with a shadow on the sid
 ```vue title="lead.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef, type ColumnPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type ColumnPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Part = { id: string; part: string; maker: string; stock: number; price: number; bin: string }
@@ -409,7 +409,7 @@ A header slot can hold a control that pins its own column, for a table where a p
 
 ```vue title="header-button.vue"
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef, type ColumnPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type ColumnPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Fund = {
@@ -546,7 +546,7 @@ A pricing table where the feature names stay and a person keeps the plans they w
 ```vue title="compare.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Feature = { id: string; feature: string; [plan: string]: string }
 
@@ -674,7 +674,7 @@ Sales for every month of a year, with the region at the start and the total of t
 
 ```vue title="report.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 type Region = { id: string; region: string; sales: number[] }

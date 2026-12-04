@@ -1,6 +1,6 @@
-import type { ColumnDef } from 'ui-sdk-table-core'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Planet = { id: string; name: string; moons: number; day: number; year: number }
 

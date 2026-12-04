@@ -6,7 +6,7 @@ Keep a visible row attached to the same record when the model changes order.
 
 Render a row inside the body, then add one cell per visible column for an ordinary data row. Use a [plain row](./component-plain-row.md) for a footer or empty message; neither represents a record.
 
-Import `TableRow` and its surrounding parts from `ui-sdk-table-vue`. See the [Vue guide](./vue.md) for the complete setup.
+Import `TableRow` and its surrounding parts from `@ui-sdk-table/vue`. See the [Vue guide](./vue.md) for the complete setup.
 
 ```vue
 <TableRow :key="flat.id" :value="flat.id" :index="index">

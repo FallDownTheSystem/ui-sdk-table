@@ -1,8 +1,8 @@
 import { Button } from '@ui-sdk/solid/button'
 import { createMemo, createSignal } from 'solid-js'
-import { applyEdits, cellKey, cellValue, type CellEdit, type ColumnDef } from 'ui-sdk-table-core'
-import { type CellAttrsContext } from 'ui-sdk-table-core/reference'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { applyEdits, cellKey, cellValue, type CellEdit, type ColumnDef } from '@ui-sdk-table/core'
+import { type CellAttrsContext } from '@ui-sdk-table/core/reference'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Shift = { id: string; person: string; day: string; hours: number; note: string }
 

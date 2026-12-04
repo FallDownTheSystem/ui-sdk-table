@@ -1,6 +1,6 @@
 import { expect, test } from 'vite-plus/test'
 
-// The formula engine is an entry of its own (`ui-sdk-table-core/formulas`),
+// The formula engine is an entry of its own (`@ui-sdk-table/core/formulas`),
 // so a table without formulas does not carry it. That holds only while no
 // file outside `src/formulas/` imports from that folder, not even a type.
 
@@ -31,7 +31,7 @@ test('no file outside `src/formulas/` imports from it', () => {
 			const target = spec.startsWith('.')
 				? new URL(spec, `file:///src/${path.slice(2)}`).pathname
 				: spec
-			if (/^\/src\/formulas(\/|$)|^ui-sdk-table-core\/formulas$/.test(target)) {
+			if (/^\/src\/formulas(\/|$)|^@ui-sdk-table\/core\/formulas$/.test(target)) {
 				breaches.push(`${path}: ${spec}`)
 			}
 		}

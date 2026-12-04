@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, ColumnPinning, ColumnVisibility } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, ColumnPinning, ColumnVisibility } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type City = { id: string; name: string; country: string; people: number; area: number }

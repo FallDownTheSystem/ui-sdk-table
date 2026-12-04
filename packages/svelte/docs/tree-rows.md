@@ -6,9 +6,9 @@ A tree is for data that holds data of its own kind: folders and files, regions a
 
 ```svelte title="tree.svelte"
 <script lang="ts">
-	import type { CellSlotProps } from 'ui-sdk-table-core/reference'
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellSlotProps } from '@ui-sdk-table/core/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Entry = { id: string; name: string; size?: number; children?: Entry[] }
 

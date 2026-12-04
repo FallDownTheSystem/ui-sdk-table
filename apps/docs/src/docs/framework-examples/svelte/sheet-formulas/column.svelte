@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
-	import { formulaColumn } from 'ui-sdk-table-core/formulas'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
+	import { formulaColumn } from '@ui-sdk-table/core/formulas'
 
 	type Order = { id: string; product: string; price: number; qty: number }
 

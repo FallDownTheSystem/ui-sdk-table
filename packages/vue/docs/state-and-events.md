@@ -6,7 +6,7 @@ Every state of the table works the same way, as the state of a UI SDK component 
 
 ```vue title="controlled.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef, type SortRule, type TableChangeDetails } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type SortRule, type TableChangeDetails } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Player = { id: string; name: string; club: string; goals: number }

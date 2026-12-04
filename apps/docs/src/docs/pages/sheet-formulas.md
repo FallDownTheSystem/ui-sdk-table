@@ -11,7 +11,7 @@ Use a column formula for a value that every row has, such as a total of price an
 The engine is an entry of its own, so a table without formulas does not carry it:
 
 ```ts
-import { createFormulaEngine, formulaColumn } from 'ui-sdk-table-core/formulas'
+import { createFormulaEngine, formulaColumn } from '@ui-sdk-table/core/formulas'
 ```
 
 Create one engine for the life of the table: a new engine at each render computes every formula again.
@@ -66,7 +66,7 @@ Include `week` in `columns` after the base columns. Set `groupBy` to `['week']` 
 <!-- framework:vue -->
 - **Rendering.** A new formula renders its cell and the cells that read it, when the table holds the formulas (`default-cell-formulas`). `v-model:cell-formulas` renders the table at each change, as every prop of the owner does.
 
-`useFormulaBar(controller)` from `ui-sdk-table-vue/formulas` gives:
+`useFormulaBar(controller)` from `@ui-sdk-table/vue/formulas` gives:
 
 - `address` (`D7`), `cell` (its `rowId` and `columnId`, or `null`) and `ready` (a cell is active);
 - `text`: the draft, else the formula as a person reads it, else the value as the field of the cell shows it;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, useEditDraft, type CellAttrsContext, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, useEditDraft, type CellAttrsContext, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Grade = { id: string; student: string; math: number; science: number; art: number }

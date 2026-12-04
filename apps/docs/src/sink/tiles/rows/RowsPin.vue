@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef, type RowPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type RowPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { products, type Product } from '../../data'
 import SinkIcon from '../../parts/SinkIcon.vue'

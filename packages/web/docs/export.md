@@ -2,12 +2,12 @@
 
 Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
 
-`controller.exportData()` collects the cells as plain data. The writers are in the entry `ui-sdk-table-core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
+`controller.exportData()` collects the cells as plain data. The writers are in the entry `@ui-sdk-table/core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
 
 ```ts title="files.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Order = { id: string; customer: string; city: string; total: number }
 
@@ -49,14 +49,14 @@ export default function mount(host: HTMLElement) {
 	async function preview() {
 		const api = table.api
 		if (!api) return
-		const { toCsv } = await import('ui-sdk-table-core/export')
+		const { toCsv } = await import('@ui-sdk-table/core/export')
 		csv.textContent = toCsv(api.exportData({ totals: true }))
 		csv.hidden = false
 	}
 	async function download() {
 		const api = table.api
 		if (!api) return
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(api.exportData(), 'orders')
 	}
 	host.prepend(

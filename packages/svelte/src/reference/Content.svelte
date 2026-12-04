@@ -1,8 +1,8 @@
 <script lang="ts" generics="Row">
 	import { getContext, onDestroy, type Snippet } from 'svelte'
 	import type { PrimitiveHandle } from '@ui-sdk/svelte/primitive'
-	import { structureSnapshot, table } from 'ui-sdk-table-core'
-	import { renderReference, type ReferenceOptions } from 'ui-sdk-table-core/reference'
+	import { structureSnapshot, table } from '@ui-sdk-table/core'
+	import { renderReference, type ReferenceOptions } from '@ui-sdk-table/core/reference'
 	import Tree from './Tree.svelte'
 	import type { ReferenceProps, ViewNode } from './types.js'
 

@@ -1,6 +1,6 @@
 import type { PropsOf, SlotName } from '@ui-sdk/core'
 import { createParts, wrappedChild, type UiDetailedChangeEvent, type UiElement } from '@ui-sdk/web'
-import { table, type TableApi, type TableOptions } from 'ui-sdk-table-core'
+import { table, type TableApi, type TableOptions } from '@ui-sdk-table/core'
 
 const methods = [
 	'rows',

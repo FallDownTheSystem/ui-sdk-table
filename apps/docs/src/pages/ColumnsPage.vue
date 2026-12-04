@@ -6,7 +6,7 @@ import {
 	type ColumnPinning,
 	type ColumnVisibility,
 	type ColumnWidths,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { createPeople, type Person } from '../benchmark/data'
 

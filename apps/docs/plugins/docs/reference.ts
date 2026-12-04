@@ -7,9 +7,9 @@ import ts from 'typescript'
  * that exports it.
  */
 const ENTRIES: Record<string, string> = {
-	'ui-sdk-table-vue': '../../../../packages/vue/src/index.ts',
-	'ui-sdk-table-vue/formulas': '../../../../packages/vue/src/formulas.ts',
-	'ui-sdk-table-vue/export': '../../../../packages/vue/src/export.ts',
+	'@ui-sdk-table/vue': '../../../../packages/vue/src/index.ts',
+	'@ui-sdk-table/vue/formulas': '../../../../packages/vue/src/formulas.ts',
+	'@ui-sdk-table/vue/export': '../../../../packages/vue/src/export.ts',
 }
 
 /** The core entry: the Vue entry hides its `TableOptions`, whose callbacks hold the words of the events. */

@@ -1,7 +1,7 @@
 import { createController, type StateOf } from '@ui-sdk/core'
 import { createParts, type PartProps, type Parts } from '@ui-sdk/solid/primitive'
-import { table, type FlatRow, type TableController, type TableOptions } from 'ui-sdk-table-core'
-import { tableElements } from 'ui-sdk-table-core/elements'
+import { table, type FlatRow, type TableController, type TableOptions } from '@ui-sdk-table/core'
+import { tableElements } from '@ui-sdk-table/core/elements'
 
 export function createTableController() {
 	return createController<TableController>()
@@ -65,4 +65,4 @@ export {
 	TableFillHandle,
 	TableResizer,
 }
-export type { ColumnDef, TableOptions, TableChangeDetails, SortRule } from 'ui-sdk-table-core'
+export type { ColumnDef, TableOptions, TableChangeDetails, SortRule } from '@ui-sdk-table/core'

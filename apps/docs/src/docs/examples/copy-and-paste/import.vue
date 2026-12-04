@@ -5,7 +5,7 @@ import {
 	Table,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Contact = { id: string; name: string; city: string; seats: number | null }

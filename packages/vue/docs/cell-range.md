@@ -13,7 +13,7 @@ import {
 	useSelectionSummary,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Week = { id: string; name: string; mon: number; tue: number; wed: number }
@@ -98,7 +98,7 @@ controller.selectCellRows('w1', 'w2')
 
 ```vue title="from-code.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Week = { id: string; name: string; mon: number; tue: number; wed: number }
 
@@ -189,7 +189,7 @@ Read `data-selected` for the tint and `data-range-edge` for the outline. A cell 
 
 ```vue title="outline.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Stock = { id: string; item: string; north: number; south: number; east: number }
 
@@ -262,7 +262,7 @@ The table has `data-cell-selection`, and the active cell has `data-active`. Turn
 
 ```vue title="changes.vue"
 <script setup lang="ts">
-import { Table, type CellRange, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type CellRange, type ColumnDef } from '@ui-sdk-table/vue'
 import { ref } from 'vue'
 
 type Score = { id: string; team: string; q1: number; q2: number; q3: number }
@@ -332,7 +332,12 @@ A status bar like a spreadsheet's: count, sum, average, smallest and largest of 
 
 ```vue title="budget.vue"
 <script setup lang="ts">
-import { createTableController, Table, useSelectionSummary, type ColumnDef } from 'ui-sdk-table-vue'
+import {
+	createTableController,
+	Table,
+	useSelectionSummary,
+	type ColumnDef,
+} from '@ui-sdk-table/vue'
 
 type Line = { id: string; item: string; jan: number; feb: number; mar: number }
 
@@ -434,7 +439,7 @@ import {
 	type CellAttrsContext,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Slot = { id: string; hour: string; mon: string; tue: string; wed: string; thu: string }

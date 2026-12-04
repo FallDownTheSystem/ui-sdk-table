@@ -6,7 +6,7 @@ import {
 	table,
 	tableLayout,
 	type ColumnDef,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -14,7 +14,7 @@ import {
 	TableHeaderCell,
 	TableHeaderRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Room = { id: string; name: string; seats: number }

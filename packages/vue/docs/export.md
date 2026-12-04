@@ -2,12 +2,12 @@
 
 Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
 
-`controller.exportData()` collects the cells as plain data. The writers are in the entry `ui-sdk-table-core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
+`controller.exportData()` collects the cells as plain data. The writers are in the entry `@ui-sdk-table/core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
 
 ```vue title="files.vue"
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Order = { id: string; customer: string; city: string; total: number }
@@ -31,12 +31,12 @@ const csv = shallowRef('')
 
 async function preview() {
 	// The writers are an entry of their own: they load at the first export.
-	const { toCsv } = await import('ui-sdk-table-vue/export')
+	const { toCsv } = await import('@ui-sdk-table/vue/export')
 	csv.value = toCsv(controller.exportData({ totals: true }))
 }
 
 async function download() {
-	const { downloadXlsx } = await import('ui-sdk-table-vue/export')
+	const { downloadXlsx } = await import('@ui-sdk-table/vue/export')
 	await downloadXlsx(controller.exportData(), 'orders')
 }
 </script>

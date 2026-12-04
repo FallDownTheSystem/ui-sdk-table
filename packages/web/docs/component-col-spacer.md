@@ -6,7 +6,7 @@ Reserve the width of columns that the column window has not mounted.
 
 With `columnWindow`, render the `colgroup` from the `cols` of the plan: a [column part](./component-col.md) for each column in the page, and this part for each run of columns that is not. Each row has a [cell spacer](./component-cell-spacer.md) at the same place.
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
 
 ```html
 <ui-table-col-spacer value="gap-1" size="3300"></ui-table-col-spacer>

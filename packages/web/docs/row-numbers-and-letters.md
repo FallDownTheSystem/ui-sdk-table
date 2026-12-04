@@ -5,9 +5,9 @@ Give a sheet a column of row numbers and a row of column letters, where a person
 Use them together with `cellSelection`, and always with formulas, so a person sees the addresses that a formula names.
 
 ```ts title="letters.ts"
-import { type ColumnDef, rowNumberColumn } from 'ui-sdk-table-core'
+import { type ColumnDef, rowNumberColumn } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type City = { id: string; city: string; country: string; people: number }
 

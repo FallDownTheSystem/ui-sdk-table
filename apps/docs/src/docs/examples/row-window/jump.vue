@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Parcel = { id: string; number: number; city: string; weight: number }

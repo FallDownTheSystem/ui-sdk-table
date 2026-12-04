@@ -6,7 +6,7 @@ Stand in for the cells of a row in columns that the column window has not mounte
 
 With `columnWindow`, render the `parts` of each row of the plan: its cells, and this part in each gap. Keep the first spacer of the last header row in place even when its size is zero: it marks where the columns that scroll start.
 
-Import `TableCellSpacer` and its surrounding parts from `ui-sdk-table-solid`. See the [Solid guide](./solid.md) for the complete setup.
+Import `TableCellSpacer` and its surrounding parts from `@ui-sdk-table/solid`. See the [Solid guide](./solid.md) for the complete setup.
 
 ```tsx
 <TableCellSpacer value="gap-0" size={0} />

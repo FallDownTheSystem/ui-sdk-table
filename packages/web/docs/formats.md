@@ -5,9 +5,9 @@ Let a person make cells bold, give them a colour, or show a number as a percenta
 Use it in a sheet with a toolbar. A format of a cell is data, as the values are: the app saves it and passes it back.
 
 ```ts title="formats.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Fund = { id: string; fund: string; fee: number; year: number }
 

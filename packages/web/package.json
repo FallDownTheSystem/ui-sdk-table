@@ -1,5 +1,5 @@
 {
-	"name": "ui-sdk-table-web",
+	"name": "@ui-sdk-table/web",
 	"version": "0.2.13",
 	"description": "Headless Web Components for the ui-sdk-table primitive.",
 	"license": "MIT",
@@ -59,7 +59,7 @@
 		"test:e2e": "pnpm run build:browser && playwright test"
 	},
 	"dependencies": {
-		"ui-sdk-table-core": "workspace:*"
+		"@ui-sdk-table/core": "workspace:*"
 	},
 	"devDependencies": {
 		"@playwright/test": "catalog:",

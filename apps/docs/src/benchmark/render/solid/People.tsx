@@ -1,6 +1,6 @@
 import { createSignal } from 'solid-js'
-import { applyEdits, type CellEdit } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { applyEdits, type CellEdit } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 import { people, sceneProps, type Person } from '../scenario'
 
 export default function People() {

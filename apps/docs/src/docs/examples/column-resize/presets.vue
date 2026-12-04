@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { Table, type ColumnDef, type ColumnWidths } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type ColumnWidths } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Entry = { id: string; time: string; level: string; service: string; message: string }

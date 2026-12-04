@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Toggle, ToggleGroup } from '@ui-sdk/vue/toggle'
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed } from 'vue'
 
 type Shoe = { id: string; model: string; brand: string; color: string }

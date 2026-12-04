@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Planet = { id: string; name: string; moons: number; day: number; year: number }
 

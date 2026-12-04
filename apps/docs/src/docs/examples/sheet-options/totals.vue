@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { Table, type AggregateName, type ColumnAggregates, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type AggregateName, type ColumnAggregates, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Trip = { id: string; city: string; nights: number; cost: number }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { applyEdits, Table, type CellEdit } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { people, sceneProps, type Person } from './scenario'
 

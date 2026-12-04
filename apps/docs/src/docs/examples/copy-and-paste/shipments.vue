@@ -5,7 +5,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Region = { id: string; region: string; w1: number; w2: number; w3: number }

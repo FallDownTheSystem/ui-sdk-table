@@ -5,11 +5,11 @@ Build the table component of your design system on the headless table: the order
 The example uses the [reference table](./reference-implementation.md) to show how search, column visibility and pagination work together. For your own design system, build on the [native parts](./table-components.md). Each page can then pass rows and columns to the same styled table.
 
 ```ts title="toolbar.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 import '@ui-sdk/web/toolbar'
 import '@ui-sdk/web/button'
 import '@ui-sdk/web/checkbox'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Book = { id: string; title: string; author: string; year: number }
 
@@ -212,7 +212,7 @@ Type an author into the search field, take Year out of the table with its box, a
 
 ## The export menu
 
-- **What the library gives:** `controller.exportData(options)`; `toCsv`, `toXlsx`, `downloadCsv` and `downloadXlsx` in `ui-sdk-table-core/export`; `excelFormulas()` in `ui-sdk-table-core/formulas`.
+- **What the library gives:** `controller.exportData(options)`; `toCsv`, `toXlsx`, `downloadCsv` and `downloadXlsx` in `@ui-sdk-table/core/export`; `excelFormulas()` in `@ui-sdk-table/core/formulas`.
 - **What the app writes:** the menu, and a message when the file fails. Load the entry with `import()` when a person asks for a file, never with a static import. See [Export](./export.md).
 
 ## The sheet toolbar, the formula bar and the summary

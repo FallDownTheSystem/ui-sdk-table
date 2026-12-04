@@ -7,7 +7,7 @@ import {
 	type ColumnDef,
 	type PageState,
 	type SortRule,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef, watch } from 'vue'
 
 type Person = { id: string; name: string; score: number }

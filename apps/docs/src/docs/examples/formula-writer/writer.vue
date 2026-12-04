@@ -10,14 +10,14 @@ import {
 	type CellFormulas,
 	type CellPick,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import {
 	createFormulaEngine,
 	FORMULA_FUNCTIONS,
 	formulaHelp,
 	insertReference,
 	useFormulaBar,
-} from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue/formulas'
 import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }

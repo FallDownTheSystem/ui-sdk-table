@@ -9,8 +9,8 @@ This example uses the complete [reference implementation](./reference-implementa
 A table needs rows, columns and a name. Each row needs a stable `id`. Each column has an `id`, which is also the key of its value in the row.
 
 ```tsx title="people.tsx"
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Person = { id: string; name: string; team: string; score: number }
 
@@ -52,8 +52,8 @@ The table has no looks of its own. Every element carries a `data-slot`, and its 
 | The sort of a column | `aria-sort` and `data-sorted` (`asc` or `desc`) on its header cell |
 
 ```tsx title="styled.tsx"
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Person = { id: string; name: string; team: string; score: number }
 

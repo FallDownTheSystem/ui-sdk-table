@@ -9,8 +9,8 @@ import {
 	type CellEdit,
 	type CellFormulas,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
-import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue'
+import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/vue/formulas'
 import { computed, shallowRef } from 'vue'
 
 type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
@@ -75,7 +75,7 @@ function goToTotal() {
 	controller.selectCells(cell)
 }
 async function download() {
-	const { downloadXlsx } = await import('ui-sdk-table-vue/export')
+	const { downloadXlsx } = await import('@ui-sdk-table/vue/export')
 	await downloadXlsx(controller.exportData(), 'year', { formula: excelFormulas() })
 }
 </script>

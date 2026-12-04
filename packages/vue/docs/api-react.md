@@ -1,6 +1,6 @@
 # React API reference
 
-Public imports, parts, state changes and content contracts for `ui-sdk-table-react`.
+Public imports, parts, state changes and content contracts for `@ui-sdk-table/react`.
 
 ## Which Table do I import?
 
@@ -90,7 +90,7 @@ The root accepts `TableOptions<Row>` and native table props. The reference also 
 - `defaultColumnAggregates?` (`ColumnAggregates | undefined`)
 - `cellFormats?` (`CellFormats | undefined`): The formats of cells and of whole columns: how a value becomes text and how the cell looks, by row id and column id. A property of a cell wins over the same property of its column, and both win over the `format` of the column definition. The looks reach a cell as `data-align`, `data-bold`, `data-italic`, `data-color` and `data-fill`, and the style of the app gives them a meaning. The value is reported whole and shares what did not change, so an owner saves it as it is. Colour alone must not carry a meaning: a screen reader says the text of a cell, not its looks.
 - `defaultCellFormats?` (`CellFormats | undefined`)
-- `formulas?` (`FormulaEngine`): Turns formulas on: the value of `createFormulaEngine()` of the entry `ui-sdk-table-core/formulas`. Pass one engine for the life of the table; a new engine at each render computes every formula again.
+- `formulas?` (`FormulaEngine`): Turns formulas on: the value of `createFormulaEngine()` of the entry `@ui-sdk-table/core/formulas`. Pass one engine for the life of the table; a new engine at each render computes every formula again.
 - `cellFormulas?` (`CellFormulas | undefined`): The formulas of the table, as data of the owner, in the stored form. `columns` makes a column computed: each row gets the value of the formula, also a row that comes later, and its cells cannot be edited. A formula that cannot be read, or column formulas that read each other in a circle, show an error in every row. Read only with `formulas`.
 - `defaultCellFormulas?` (`CellFormulas | undefined`)
 - `formatColors?` (`readonly string[]`): The names that `color` and `fill` of a cell format can have, such as `['red', 'amber', 'green']`. The table writes a name into `data-color` or `data-fill`, and the style of the app maps it to its own colours for light and dark. Without the option, a format can carry no colour.
@@ -273,19 +273,19 @@ Column-specific keys take precedence over their generic counterparts. Each entry
 
 ## Controller and ref
 
-Pass one stable `createTableController()` result as `controller`. Call it after mount. Use `TableController` from `ui-sdk-table-core` for the method signatures; a DOM ref is not a table controller.
+Pass one stable `createTableController()` result as `controller`. Call it after mount. Use `TableController` from `@ui-sdk-table/core` for the method signatures; a DOM ref is not a table controller.
 
 See the [controller methods](./reference-controller.md), [view fields](./reference-view.md), [column definitions](./reference-columns.md) and [messages](./reference-messages.md).
 
 ## Optional modules
 
-Import the formula engine from `ui-sdk-table-core/formulas` and the export writers from `ui-sdk-table-core/export`. `ui-sdk-table-react` has neither adapter subpath. Import shared row, format and formula types from `ui-sdk-table-core` unless listed below.
+Import the formula engine from `@ui-sdk-table/core/formulas` and the export writers from `@ui-sdk-table/core/export`. `@ui-sdk-table/react` has neither adapter subpath. Import shared row, format and formula types from `@ui-sdk-table/core` unless listed below.
 
 ## Public entries and exports
 
 Each heading is an import path. Use `import type` for a type-only export.
 
-### ui-sdk-table-react
+### @ui-sdk-table/react
 
 - `ColumnDef` (type)
 - `createTableController` (value)
@@ -313,7 +313,7 @@ Each heading is an import path. Use `import type` for a type-only export.
 - `TableRow` (value)
 - `TableSpacer` (value)
 
-### ui-sdk-table-react/reference
+### @ui-sdk-table/react/reference
 
 - `Table` (value)
 - `TableProps` (type)

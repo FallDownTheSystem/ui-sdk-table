@@ -1,6 +1,6 @@
-import { type ColumnDef, type StandardSchemaV1, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, type StandardSchemaV1, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Product = { id: string; name: string; price: number; stock: number }
 

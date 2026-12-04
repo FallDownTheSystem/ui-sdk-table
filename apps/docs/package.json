@@ -11,6 +11,12 @@
 	},
 	"dependencies": {
 		"@solidjs/web": "catalog:",
+		"@ui-sdk-table/core": "workspace:*",
+		"@ui-sdk-table/react": "workspace:*",
+		"@ui-sdk-table/solid": "workspace:*",
+		"@ui-sdk-table/svelte": "workspace:*",
+		"@ui-sdk-table/vue": "workspace:*",
+		"@ui-sdk-table/web": "workspace:*",
 		"@ui-sdk/core": "catalog:",
 		"@ui-sdk/react": "catalog:",
 		"@ui-sdk/solid": "catalog:",
@@ -22,12 +28,6 @@
 		"react-dom": "catalog:",
 		"solid-js": "catalog:",
 		"svelte": "catalog:",
-		"ui-sdk-table-core": "workspace:*",
-		"ui-sdk-table-react": "workspace:*",
-		"ui-sdk-table-solid": "workspace:*",
-		"ui-sdk-table-svelte": "workspace:*",
-		"ui-sdk-table-vue": "workspace:*",
-		"ui-sdk-table-web": "workspace:*",
 		"vue": "catalog:"
 	},
 	"devDependencies": {

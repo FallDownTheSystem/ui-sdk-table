@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
-import { createTableController, Table, type ColumnDef, type ColumnPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type ColumnPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Part = { id: string; part: string; maker: string; stock: number; price: number; bin: string }

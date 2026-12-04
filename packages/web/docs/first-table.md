@@ -9,9 +9,9 @@ This example uses the complete [reference implementation](./reference-implementa
 A table needs rows, columns and a name. Each row needs a stable `id`. Each column has an `id`, which is also the key of its value in the row.
 
 ```ts title="people.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Person = { id: string; name: string; team: string; score: number }
 
@@ -59,9 +59,9 @@ The table has no looks of its own. Every element carries a `data-slot`, and its 
 | The sort of a column | `aria-sort` and `data-sorted` (`asc` or `desc`) on its header cell |
 
 ```ts title="styled.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Person = { id: string; name: string; team: string; score: number }
 

@@ -7,8 +7,8 @@ A tree is for data that holds data of its own kind: folders and files, regions a
 ```tsx title="tree.tsx"
 'use client'
 
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
 type Entry = { id: string; name: string; size?: number; children?: Entry[] }
 

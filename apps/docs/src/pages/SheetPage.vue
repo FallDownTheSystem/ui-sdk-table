@@ -19,7 +19,7 @@ import {
 	type StandardSchemaV1,
 	type TableChangeDetails,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Product = {
@@ -217,7 +217,7 @@ function onFormats(_value: CellFormats, details: TableChangeDetails) {
 
 /** A file with the cells as the screen shows them. The writers load at the first export. */
 async function exportCsv() {
-	const { downloadCsv } = await import('ui-sdk-table-vue/export')
+	const { downloadCsv } = await import('@ui-sdk-table/vue/export')
 	downloadCsv(controller.exportData({ totals: true }), 'price-list')
 }
 

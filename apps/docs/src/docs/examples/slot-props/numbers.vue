@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { rowNumberColumn, Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { rowNumberColumn, Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Expense = { id: string; item: string; jan: number; feb: number }
 

@@ -1,5 +1,5 @@
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Entry = { id: string; name: string; size?: number; children?: Entry[] }
 

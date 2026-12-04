@@ -6,7 +6,7 @@ import {
 	useTableView,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Cost = { id: string; item: string; amount: number }

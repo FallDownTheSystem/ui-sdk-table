@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Input } from '@ui-sdk/vue/input'
-import { applyEdits, Table, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef, type VNode } from 'vue'
 import { check } from '../../data'
 

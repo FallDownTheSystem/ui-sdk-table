@@ -6,10 +6,10 @@ import {
 	type ColumnDef,
 	type FormulaView,
 	type TableView,
-} from 'ui-sdk-table-core'
-import { createFormulaEngine } from 'ui-sdk-table-core/formulas'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+} from '@ui-sdk-table/core'
+import { createFormulaEngine } from '@ui-sdk-table/core/formulas'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 // A cell that can hold a formula can hold the text of an error, such as `#DIV/0!`.
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }

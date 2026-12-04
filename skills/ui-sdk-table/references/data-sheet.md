@@ -9,7 +9,7 @@ A sheet is a table with editing and cell interactions. Keep your app’s native 
 
 ## Vue convenience APIs only
 
-When working on Vue’s complete composition or adapting its source, `ui-sdk-table-vue` ships these additional pages under its own `docs/` directory:
+When working on Vue’s complete composition or adapting its source, `@ui-sdk-table/vue` ships these additional pages under its own `docs/` directory:
 
 | Need | Where to look |
 | --- | --- |
@@ -17,7 +17,7 @@ When working on Vue’s complete composition or adapting its source, `ui-sdk-tab
 | `@cell-edit`, `applyEdits`, draft Save/Cancel | `docs/cell-editing.md` |
 | Range, copy, paste, fill and history | `docs/cell-range.md`, `docs/copy-and-paste.md`, `docs/fill-handle.md`, `docs/undo-and-redo.md` |
 | `v-model:cell-formats`, addresses and number formats | `docs/formats.md`, `docs/row-numbers-and-letters.md` |
-| Optional `ui-sdk-table-vue/formulas` engine, functions and formula errors | `docs/sheet-formulas.md`, `docs/reference-formulas.md` |
+| Optional `@ui-sdk-table/vue/formulas` engine, functions and formula errors | `docs/sheet-formulas.md`, `docs/reference-formulas.md` |
 | Exporting formulas in Excel files | `docs/excel-formulas.md` |
 
 For React, Svelte, Solid or Web Components, open the selected adapter’s `docs/examples.md`. Look under Editing for validation and drafts, Formulas for computed cells, or A formula writer for the formula input. Each link opens native source for that adapter. Use the imports in that file; do not install Vue to implement a sheet.

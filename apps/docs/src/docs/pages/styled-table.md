@@ -59,7 +59,7 @@ Vue reads an absent boolean prop as `false`. Give boolean props on the wrapper a
 
 ## The export menu
 
-- **What the library gives:** `controller.exportData(options)`; `toCsv`, `toXlsx`, `downloadCsv` and `downloadXlsx` in `ui-sdk-table-core/export`; `excelFormulas()` in `ui-sdk-table-core/formulas`.
+- **What the library gives:** `controller.exportData(options)`; `toCsv`, `toXlsx`, `downloadCsv` and `downloadXlsx` in `@ui-sdk-table/core/export`; `excelFormulas()` in `@ui-sdk-table/core/formulas`.
 - **What the app writes:** the menu, and a message when the file fails. Load the entry with `import()` when a person asks for a file, never with a static import. See [Export](./export.md).
 
 ## The sheet toolbar, the formula bar and the summary

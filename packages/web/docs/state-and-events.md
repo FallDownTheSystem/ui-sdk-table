@@ -5,9 +5,9 @@ Start a state where you want it, hold it in your app, and hear each change with 
 Every state of the table works the same way, as the state of a UI SDK component does. Use `default<Key>` to choose an initial value, or pass the current value and handle change requests to keep the state in your app.
 
 ```ts title="controlled.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Player = { id: string; name: string; club: string; goals: number }
 

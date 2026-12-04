@@ -10,8 +10,8 @@ A table needs rows, columns and a name. Each row needs a stable `id`. Each colum
 
 ```svelte title="people.svelte"
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Person = { id: string; name: string; team: string; score: number }
 
@@ -53,8 +53,8 @@ The table has no looks of its own. Every element carries a `data-slot`, and its 
 
 ```svelte title="styled.svelte"
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Person = { id: string; name: string; team: string; score: number }
 

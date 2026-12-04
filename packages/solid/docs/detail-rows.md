@@ -6,8 +6,8 @@ A detail row is for what does not fit in a cell: the note of a late order, the l
 
 ```tsx title="detail.tsx"
 import { createSignal } from 'solid-js'
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Order = { id: string; customer: string; state: string; note: string }
 

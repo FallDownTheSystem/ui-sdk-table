@@ -8,8 +8,8 @@ import {
 	TableHeaderRow,
 	TableRoot,
 	TableRow,
-} from 'ui-sdk-table-react'
-import type { ColumnDef } from 'ui-sdk-table-core'
+} from '@ui-sdk-table/react'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
 type Planet = { id: string; name: string; moons: number }
 

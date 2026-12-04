@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Table, useTableView, createTableController, type ColumnDef } from 'ui-sdk-table-vue'
-import { formulaColumn } from 'ui-sdk-table-vue/formulas'
+import { Table, useTableView, createTableController, type ColumnDef } from '@ui-sdk-table/vue'
+import { formulaColumn } from '@ui-sdk-table/vue/formulas'
 import { computed, shallowRef } from 'vue'
 import { euro } from '../../data'
 import SinkSegment from '../../parts/SinkSegment.vue'

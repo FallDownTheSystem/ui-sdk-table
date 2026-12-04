@@ -6,7 +6,7 @@ For exact imports, elements and DOM events, see the [Web Components API referenc
 
 ## Run it without a framework
 
-From the repository root, run `pnpm --filter ui-sdk-table-web build`. Copy `packages/web/dist/table.js` beside an `index.html` containing the example below, serve that directory over HTTP, and open the page. No import map, framework, stylesheet or second script is required. For an HTML artifact, include `table.js` as a supporting file. The UI SDK browser script alone does **not** register these table elements.
+From the repository root, run `pnpm --filter @ui-sdk-table/web build`. Copy `packages/web/dist/table.js` beside an `index.html` containing the example below, serve that directory over HTTP, and open the page. No import map, framework, stylesheet or second script is required. For an HTML artifact, include `table.js` as a supporting file. The UI SDK browser script alone does **not** register these table elements.
 
 ```html
 <!doctype html>
@@ -63,7 +63,7 @@ The Pages deployment for this revision serves the same module at `https://ui-sdk
 In an app that resolves the workspace package, register the elements once in your client entry:
 
 ```ts
-import { defineTableElements } from 'ui-sdk-table-web'
+import { defineTableElements } from '@ui-sdk-table/web'
 
 defineTableElements()
 ```
@@ -102,7 +102,7 @@ For plain HTML, copy `packages/web/dist/table-reference.js` beside this page. Lo
 </html>
 ```
 
-For a bundled app, call `defineReferenceTable()` from `ui-sdk-table-web/reference` instead. The root's `.api` exposes the table controller while connected. Supply `renderers` as a property for custom content. For example, `grid.renderers = { 'col-item': ({ text }) => text.toUpperCase() }` changes one column. A renderer can return text or a DOM node. Reuse the node if it holds focus or local state. Set `rowAttrs`, `cellAttrs`, and `sectionAttrs` to customize generated elements. For a custom editor, take focus and call its `save` or `cancel` callback. Use change events and controlled properties exactly as you would with `<ui-table>`.
+For a bundled app, call `defineReferenceTable()` from `@ui-sdk-table/web/reference` instead. The root's `.api` exposes the table controller while connected. Supply `renderers` as a property for custom content. For example, `grid.renderers = { 'col-item': ({ text }) => text.toUpperCase() }` changes one column. A renderer can return text or a DOM node. Reuse the node if it holds focus or local state. Set `rowAttrs`, `cellAttrs`, and `sectionAttrs` to customize generated elements. For a custom editor, take focus and call its `save` or `cancel` callback. Use change events and controlled properties exactly as you would with `<ui-table>`.
 
 ## Bind data and state
 

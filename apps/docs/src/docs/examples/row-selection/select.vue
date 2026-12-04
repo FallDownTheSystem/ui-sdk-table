@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 
 type Mail = { id: string; from: string; subject: string; locked: boolean }

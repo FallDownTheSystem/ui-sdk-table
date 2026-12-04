@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import { applyEdits, type ColumnDef, type StandardSchemaV1 } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import { applyEdits, type ColumnDef, type StandardSchemaV1 } from '@ui-sdk-table/core'
 
 type Product = { id: string; name: string; price: number; stock: number }
 

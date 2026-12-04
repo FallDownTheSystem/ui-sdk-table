@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { callerAttrs, tableOwnedAttrs } from 'ui-sdk-table-core'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { callerAttrs, tableOwnedAttrs } from '@ui-sdk-table/core'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed, ref } from 'vue'
 
 type Check = { id: string; name: string }

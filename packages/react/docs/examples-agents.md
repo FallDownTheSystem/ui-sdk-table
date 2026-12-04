@@ -8,8 +8,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 import { createAgent } from '@ui-sdk/react/agent'
 import { Button } from '@ui-sdk/react/button'
 

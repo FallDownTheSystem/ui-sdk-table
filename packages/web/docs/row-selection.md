@@ -6,9 +6,9 @@ A selection is how a person points at rows to act on together: mails to archive,
 
 ```ts title="select.ts"
 import '@ui-sdk/web/checkbox'
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Mail = { id: string; from: string; subject: string; locked: boolean }
 

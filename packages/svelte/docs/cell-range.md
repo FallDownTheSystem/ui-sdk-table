@@ -6,9 +6,9 @@ A range is how a person points at numbers to compare, copy, sum or change at onc
 
 ```svelte title="range.svelte"
 <script lang="ts">
-	import { applyEdits, type CellEdit, type ColumnDef, type RangeSummary } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import { applyEdits, type CellEdit, type ColumnDef, type RangeSummary } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 
 	type Week = { id: string; name: string; mon: number; tue: number; wed: number }

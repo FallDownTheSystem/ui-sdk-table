@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ColumnDef } from 'ui-sdk-table-core'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef } from '@ui-sdk-table/core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { Button } from '@ui-sdk/svelte/button'
 	import { createAgent } from '@ui-sdk/svelte/agent'
 

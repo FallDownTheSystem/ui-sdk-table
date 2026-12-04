@@ -6,9 +6,9 @@ A range is how a person points at numbers to compare, copy, sum or change at onc
 
 ```tsx title="range.tsx"
 import { createSignal, onSettled } from 'solid-js'
-import { applyEdits, type ColumnDef } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { applyEdits, type ColumnDef } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Week = { id: string; name: string; mon: number; tue: number; wed: number }
 

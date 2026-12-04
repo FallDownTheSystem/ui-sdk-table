@@ -5,7 +5,7 @@ import {
 	useTableView,
 	type ColumnDef,
 	type PageState,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { createOrders, euro, type Order } from '../../data'
 import SinkPages from '../../parts/SinkPages.vue'

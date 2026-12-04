@@ -1,8 +1,8 @@
 import { Toggle, ToggleGroup } from '@ui-sdk/solid/toggle'
 import { For, createMemo, createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Shoe = { id: string; model: string; brand: string; color: string }
 

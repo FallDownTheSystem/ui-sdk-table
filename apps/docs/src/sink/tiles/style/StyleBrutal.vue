@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type CellAttrsContext, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type CellAttrsContext, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Task = {
 	id: string

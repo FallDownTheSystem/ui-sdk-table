@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createTableController, Table, type ColumnDef, type RowPinning } from 'ui-sdk-table-vue'
+import { createTableController, Table, type ColumnDef, type RowPinning } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type City = { id: string; name: string; temp: number }

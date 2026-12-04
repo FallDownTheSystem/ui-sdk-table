@@ -175,7 +175,7 @@ function addExamples(
 	const index = [`# ${title} examples`]
 	if (framework !== 'vue') {
 		index.push(
-			`Start with the [${title} parts](./${framework}.md). Each link opens a complete example source file. Examples that import the adapter's \`/reference\` entry demonstrate the opt-in complete table. Install any packages the file imports directly, including \`ui-sdk-table-core\` if present.`,
+			`Start with the [${title} parts](./${framework}.md). Each link opens a complete example source file. Examples that import the adapter's \`/reference\` entry demonstrate the opt-in complete table. Install any packages the file imports directly, including \`@ui-sdk-table/core\` if present.`,
 		)
 	}
 	if (framework === 'web-components') {
@@ -251,7 +251,7 @@ export function installedDocs(docs: Docs): Map<string, Map<string, string>> {
 			if (!text) throw new Error(`Missing installed guide: ${filename}`)
 			const install = outside(text).replace(
 				/^```bash setup-install\n[\s\S]*?^```$/m,
-				`\`\`\`bash\nnpm install ui-sdk-table-${adapter}\n\`\`\``,
+				`\`\`\`bash\nnpm install @ui-sdk-table/${adapter}\n\`\`\``,
 			)
 			// Optional links to other frameworks must also work outside the monorepo.
 			files.set(
@@ -274,7 +274,7 @@ For shared behavior, read the local [column types](./reference-columns.md), [con
 
 Read the [${page.title} examples by topic](./examples.md) for complete native source files, from a first table to a formula writer.
 
-To study a complete composition, follow the \`./reference\` export in the installed \`ui-sdk-table-${adapter}\` package.json to its source. The [reference implementation](./reference-implementation.md) is a working example, not the default renderer.
+To study a complete composition, follow the \`./reference\` export in the installed \`@ui-sdk-table/${adapter}\` package.json to its source. The [reference implementation](./reference-implementation.md) is a working example, not the default renderer.
 
 To have a coding agent build the table, see [Skills](./skills.md). For controls around the grid, use the ui-sdk skill and the docs/llms.txt in the installed @ui-sdk/${adapter} package.
 `,

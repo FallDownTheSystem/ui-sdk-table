@@ -8,7 +8,7 @@ import {
 	TableRoot,
 	TableRow,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 
 type Planet = { id: string; name: string; moons: number }
 

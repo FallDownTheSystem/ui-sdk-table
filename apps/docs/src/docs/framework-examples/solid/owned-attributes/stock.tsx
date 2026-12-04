@@ -1,6 +1,6 @@
-import { callerAttrs, type ColumnDef } from 'ui-sdk-table-core'
-import type { CellAttrsContext } from 'ui-sdk-table-core/reference'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { callerAttrs, type ColumnDef } from '@ui-sdk-table/core'
+import type { CellAttrsContext } from '@ui-sdk-table/core/reference'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Item = { id: string; name: string; stock: number }
 

@@ -1,6 +1,6 @@
 import { createSignal } from 'solid-js'
-import { type ColumnDef, type SortRule, type TableChangeDetails } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type SortRule, type TableChangeDetails } from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Player = { id: string; name: string; club: string; goals: number }
 

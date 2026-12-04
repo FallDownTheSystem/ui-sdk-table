@@ -10,7 +10,7 @@ import {
 	type Accessor,
 	type Component,
 } from 'solid-js'
-import { structureSnapshot, table, type TableOptions } from 'ui-sdk-table-core'
+import { structureSnapshot, table, type TableOptions } from '@ui-sdk-table/core'
 import {
 	renderReference,
 	type ReferenceContent,
@@ -20,7 +20,7 @@ import {
 	type ReferenceSlots,
 	type ReferenceState,
 	type TableAttrsProps,
-} from 'ui-sdk-table-core/reference'
+} from '@ui-sdk-table/core/reference'
 import * as parts from './index'
 
 const elements = {

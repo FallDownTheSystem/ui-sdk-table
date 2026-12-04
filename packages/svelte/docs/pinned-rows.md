@@ -6,10 +6,10 @@ Pinned rows are for what a person wants to see at all times: a starred product, 
 
 ```svelte title="pinned.svelte"
 <script lang="ts">
-	import type { CellSlotProps } from 'ui-sdk-table-core/reference'
-	import type { ColumnDef, RowPinning } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellSlotProps } from '@ui-sdk-table/core/reference'
+	import type { ColumnDef, RowPinning } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Product = { id: string; name: string; stock: number }
 

@@ -14,6 +14,9 @@
 		"@sveltejs/vite-plugin-svelte": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
+		"@ui-sdk-table/react": "workspace:*",
+		"@ui-sdk-table/solid": "workspace:*",
+		"@ui-sdk-table/svelte": "workspace:*",
 		"@ui-sdk/core": "catalog:",
 		"@ui-sdk/react": "catalog:",
 		"@ui-sdk/solid": "catalog:",
@@ -22,9 +25,6 @@
 		"react-dom": "catalog:",
 		"solid-js": "catalog:",
 		"svelte": "catalog:",
-		"ui-sdk-table-react": "workspace:*",
-		"ui-sdk-table-solid": "workspace:*",
-		"ui-sdk-table-svelte": "workspace:*",
 		"vite": "catalog:",
 		"vite-plus": "catalog:"
 	}

@@ -7,7 +7,7 @@ import {
 	type CellEdit,
 	type ColumnDef,
 	type TableEditDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Invoice = { id: string; client: string; amount: number }

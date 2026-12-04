@@ -1,4 +1,4 @@
-import type { FilterState, PageState, SortRule } from 'ui-sdk-table-vue'
+import type { FilterState, PageState, SortRule } from '@ui-sdk-table/vue'
 import { createPeople, type Person } from '../benchmark/data'
 
 export type PeopleQuery = {

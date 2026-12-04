@@ -5,7 +5,7 @@ import {
 	Table,
 	useTableView,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed } from 'vue'
 import { orders, type Order } from '../../data'
 

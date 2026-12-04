@@ -19,8 +19,8 @@ Compose a table from native parts. Start with the root, add the header and body,
 Each component page explains its inputs, the events it handles and the behavior supplied by the primitive. Structural parts do not introduce their own change events. Use the selected framework’s example below to see how the parts fit together.
 
 ```ts title="parts.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { defineTableElements } from 'ui-sdk-table-web'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { defineTableElements } from '@ui-sdk-table/web'
 
 type Planet = { id: string; name: string; moons: number }
 
@@ -76,7 +76,7 @@ Click Mars, then press ArrowRight to reach its moon count and ArrowDown to reach
 ## The four layers
 
 1. **Behaviors** implement individual interactions. For example, `createTableGrid` handles grid focus and `createTableRange` handles a range of cells. These are pieces of the table implementation, not separate imports you need in an app.
-2. **The primitive**, `table` from `ui-sdk-table-core`, connects those behaviors to the row model and table state. It defines what each element does: which cell can take focus, which role and attributes it exposes, and how it responds to a key. It doesn't render the rows.
+2. **The primitive**, `table` from `@ui-sdk-table/core`, connects those behaviors to the row model and table state. It defines what each element does: which cell can take focus, which role and attributes it exposes, and how it responds to a key. It doesn't render the rows.
 3. **Parts** bind the primitive to elements you compose. In the example, the app supplies the header, rows, cells and their text. The cell part supplies the focus and keyboard behavior; your CSS can target it with `[data-slot="table-cell"]`.
 4. **The reference implementation** is an optional composition of those parts. It turns rows and columns into a complete table, including grouped headers, editors and a footer. Read the [reference implementation source code](./reference-implementation.md#source-code) to see where it puts an editor or how it renders a group. You don't need the reference to use the parts.
 
@@ -84,7 +84,7 @@ Click Mars, then press ArrowRight to reach its moon count and ArrowDown to reach
 
 A **primitive slot** describes an element's job: for example, both a column header and a body cell use `cell`. Supplying **content** is a different job. With parts, you put the content inside the cell yourself. With the reference, you can replace the content of a column while keeping the cell element and its behavior.
 
-With Web Components, put text or DOM nodes inside `<ui-table-cell>`; a primitive slot isn't an HTML `<slot>`. For a complete table, `defineReferenceTable()` from `ui-sdk-table-web/reference` registers `<ui-reference-table>`. Assign `grid.renderers = { 'col-name': ({ text }) => text.toUpperCase() }` on that element to change just the `name` column. To control selection, set `grid.selected`, listen for `selectedchange` on the root, and assign accepted `event.detail.value` values back to the property.
+With Web Components, put text or DOM nodes inside `<ui-table-cell>`; a primitive slot isn't an HTML `<slot>`. For a complete table, `defineReferenceTable()` from `@ui-sdk-table/web/reference` registers `<ui-reference-table>`. Assign `grid.renderers = { 'col-name': ({ text }) => text.toUpperCase() }` on that element to change just the `name` column. To control selection, set `grid.selected`, listen for `selectedchange` on the root, and assign accepted `event.detail.value` values back to the property.
 
 ## Build a table from the parts
 
@@ -92,7 +92,7 @@ Give the root `rows`, `columns` and an accessible name. Give each row a stable `
 
 **Identity stays fixed; coordinates follow the view.** Here the header row has `value="header"` and `index` 0. The first body row has `index` 1; its moon count has `row` 1 and `col` 1. Set `header` on each column header. If you add sorting, filtering or paging, render the model's visible rows rather than the original array so the coordinates still match what the user sees.
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`. The root is `<ui-table>`: assign `grid.rows = planets` and `grid.columns = columns` as properties, not HTML attributes. In TypeScript, `document.createElement('ui-table')` has type `TableElement<unknown>`, so the example uses `Planet[]` and `ColumnDef[]`. For a root typed `TableElement<Planet>`, the columns are `ColumnDef<Planet>[]`. Set `value` and `index` on `<ui-table-row>`; use `<ui-table-cell header>` for a column header and `<ui-table-cell>` for a data cell. Read `grid.api.rows()` on the connected root for display order. See the [Web Components guide](./web-components.md) and [Web Components API](./api-web-components.md).
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`. The root is `<ui-table>`: assign `grid.rows = planets` and `grid.columns = columns` as properties, not HTML attributes. In TypeScript, `document.createElement('ui-table')` has type `TableElement<unknown>`, so the example uses `Planet[]` and `ColumnDef[]`. For a root typed `TableElement<Planet>`, the columns are `ColumnDef<Planet>[]`. Set `value` and `index` on `<ui-table-row>`; use `<ui-table-cell header>` for a column header and `<ui-table-cell>` for a data cell. Read `grid.api.rows()` on the connected root for display order. See the [Web Components guide](./web-components.md) and [Web Components API](./api-web-components.md).
 
 Inspect the example: the root has role `grid` and reports `aria-rowcount` and `aria-colcount`. The header and body cells have roles `columnheader` and `gridcell`. Grid coordinates start at zero in code, but `aria-rowindex` and `aria-colindex` start at one. As you move with the arrow keys, `tabindex="0"` follows the active cell.
 

@@ -12,9 +12,9 @@ import {
 	type CellFormats,
 	type ColumnDef,
 	type TableView,
-} from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+} from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Fund = { id: string; fund: string; fee: number; year: number }
 

@@ -6,14 +6,14 @@ For exact imports and part signatures, see the [Svelte API reference](./api-svel
 
 ## Sort and select people
 
-Install `ui-sdk-table-svelte`, `@ui-sdk/svelte` and `@ui-sdk/core` in your Svelte app. Paste this into a `.svelte` component:
+Install `@ui-sdk-table/svelte`, `@ui-sdk/svelte` and `@ui-sdk/core` in your Svelte app. Paste this into a `.svelte` component:
 
 ```svelte
 <script lang="ts">
 	import {
 		createTableController, TableRoot, TableHead, TableHeaderRow, TableHeaderCell,
 		TableBody, TableRow, TableCell,
-	} from 'ui-sdk-table-svelte'
+	} from '@ui-sdk-table/svelte'
 
 	const rows = [{ id: 'bo', name: 'Bo' }, { id: 'ada', name: 'Ada' }]
 	const columns = [{ id: 'name', sortable: true }]
@@ -59,15 +59,15 @@ For an initial selection without a binding, pass `defaultSelected={['ada']}`. To
 
 - Put `TableCol` in a native `colgroup`, with `value` set to the column id. Put `TableResizer` in the corresponding header cell when resizing is enabled.
 - Use `TableFoot` with `TablePlainRow` for a footer; `TablePlainRow` also works for an empty message. `TableSpacer` represents a gap in a virtualized body.
-- A `TableCell` snippet can render `TableEditor` when `state.editing`, `TableEditError` when `state.error`, and `TableFillHandle` when `state.fillHandle`. The editor and its error use the same `cellKey(rowId, columnId)` from `ui-sdk-table-core` as their `value`.
+- A `TableCell` snippet can render `TableEditor` when `state.editing`, `TableEditError` when `state.error`, and `TableFillHandle` when `state.fillHandle`. The editor and its error use the same `cellKey(rowId, columnId)` from `@ui-sdk-table/core` as their `value`.
 
 ## Inspect the optional reference
 
-Start with the parts above for your own table. To study a complete composition, import `Table` from `ui-sdk-table-svelte/reference`. This example lets the reference build the headers, rows and footer, but supplies its own markup for the name column:
+Start with the parts above for your own table. To study a complete composition, import `Table` from `@ui-sdk-table/svelte/reference`. This example lets the reference build the headers, rows and footer, but supplies its own markup for the name column:
 
 ```svelte
 <script lang="ts">
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 
 	type Person = { id: string; name: string }
 	const rows: Person[] = [{ id: 'ada', name: 'Ada' }, { id: 'bo', name: 'Bo' }]

@@ -7,9 +7,9 @@ A selection is how a person points at rows to act on together: mails to archive,
 ```tsx title="select.tsx"
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/solid/checkbox'
 import { createMemo, createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Mail = { id: string; from: string; subject: string; locked: boolean }
 

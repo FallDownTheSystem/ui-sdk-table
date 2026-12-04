@@ -2,7 +2,7 @@
 
 Build what each slot of a cell gets, for a renderer of your own that walks the table layout.
 
-A cell of your own still needs its text, its format, a way to select its row or to save an edit. The `*Props` builders of `ui-sdk-table-core` make those objects from the [table layout](./table-layout.md) and the state of the parts, the same objects that the reference `Table` hands its slots. Use them in a renderer of your own; with the reference `Table`, its slots already get them.
+A cell of your own still needs its text, its format, a way to select its row or to save an edit. The `*Props` builders of `@ui-sdk-table/core` make those objects from the [table layout](./table-layout.md) and the state of the parts, the same objects that the reference `Table` hands its slots. Use them in a renderer of your own; with the reference `Table`, its slots already get them.
 
 ```svelte title="picking.svelte"
 <script lang="ts">
@@ -15,7 +15,7 @@ A cell of your own still needs its text, its format, a way to select its row or 
 		tableLayout,
 		type ColumnDef,
 		type DataLayoutRow,
-	} from 'ui-sdk-table-core'
+	} from '@ui-sdk-table/core'
 	import {
 		TableBody,
 		TableCell,
@@ -23,7 +23,7 @@ A cell of your own still needs its text, its format, a way to select its row or 
 		TableHeaderCell,
 		TableHeaderRow,
 		TableRow,
-	} from 'ui-sdk-table-svelte'
+	} from '@ui-sdk-table/svelte'
 
 	type Pick = { id: string; item: string; qty: number }
 
@@ -142,7 +142,7 @@ Read the plan with `tableLayout(api)` and render each row and cell with its part
 A row part and a cell part hand their state to their content: a scoped slot in Vue, a function as children in React and Solid, a `children` snippet in Svelte. Pass those states to the builder:
 
 ```ts
-import { cellProps } from 'ui-sdk-table-core'
+import { cellProps } from '@ui-sdk-table/core'
 
 // In the content of the cell part, with `rowState` of the row part and `cellState` of the cell part:
 const props = cellProps(api, row, cell, rowState, cellState)
@@ -232,7 +232,7 @@ A button in the first cell opens the detail row, from `cellProps`, and the detai
 
 - **Types:** `HeaderSlotProps`, `LetterSlotProps`, `CellSlotProps`, `EditorSlotProps`, `RowHeaderSlotProps`, `DetailSlotProps`, `GroupSlotProps`, `GroupTotalSlotProps`, `FootSlotProps`, `PartState`, `PartAttrs`.
 
-Every name is an export of `ui-sdk-table-core`. The slot-prop types and the [layout types](./table-layout.md#types) live there; `ui-sdk-table-core/reference` re-exports the slot-prop types for existing code.
+Every name is an export of `@ui-sdk-table/core`. The slot-prop types and the [layout types](./table-layout.md#types) live there; `@ui-sdk-table/core/reference` re-exports the slot-prop types for existing code.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

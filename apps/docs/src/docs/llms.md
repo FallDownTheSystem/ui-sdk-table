@@ -2,9 +2,9 @@
 
 > UI SDK Table composes table behaviors into a shared primitive. Vue parts connect those behaviors to your markup. A person uses the keyboard or pointer; an agent operates the same table through its actions.
 
-This file is the context an agent needs to build a table with ui-sdk-table-vue: what the library is and the conventions every page shares, then the pages of "Get started", then every page with one line. Read the pages of the features you use. It is generated from the docs of the repository, for this commit.
+This file is the context an agent needs to build a table with @ui-sdk-table/vue: what the library is and the conventions every page shares, then the pages of "Get started", then every page with one line. Read the pages of the features you use. It is generated from the docs of the repository, for this commit.
 
-Start with `TableRoot` and the native Vue parts in [Vue](./vue.md). The full `Table` in `ui-sdk-table-vue/reference` is a [reference implementation](./reference-implementation.md), not the final table for your app. The slot names below describe that reference.
+Start with `TableRoot` and the native Vue parts in [Vue](./vue.md). The full `Table` in `@ui-sdk-table/vue/reference` is a [reference implementation](./reference-implementation.md), not the final table for your app. The slot names below describe that reference.
 
 ## Conventions
 

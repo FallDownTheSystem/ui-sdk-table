@@ -1,5 +1,5 @@
 {
-	"name": "ui-sdk-table-svelte",
+	"name": "@ui-sdk-table/svelte",
 	"version": "0.2.13",
 	"description": "Svelte 5 parts for the ui-sdk-table primitive.",
 	"license": "MIT",
@@ -46,7 +46,7 @@
 		"type-check": "svelte-check --tsconfig ./tsconfig.json"
 	},
 	"dependencies": {
-		"ui-sdk-table-core": "workspace:*"
+		"@ui-sdk-table/core": "workspace:*"
 	},
 	"devDependencies": {
 		"@sveltejs/package": "catalog:",

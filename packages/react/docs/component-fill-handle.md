@@ -6,7 +6,7 @@ Let a person drag from the corner of a selected range to fill neighbouring cells
 
 Inside the one cell whose `fillHandle` state is true, add the handle beside the displayed value. Give `[data-slot="table-fill-handle"]` a visible size and position in your stylesheet. Do not put a handle in every editable cell.
 
-Import `TableFillHandle` and its surrounding parts from `ui-sdk-table-react`. See the [React guide](./react.md) for the complete setup.
+Import `TableFillHandle` and its surrounding parts from `@ui-sdk-table/react`. See the [React guide](./react.md) for the complete setup.
 
 ```tsx
 <TableFillHandle />

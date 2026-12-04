@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef, type TableMessages } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type TableMessages } from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { euro } from '../../data'
 import SinkSegment from '../../parts/SinkSegment.vue'

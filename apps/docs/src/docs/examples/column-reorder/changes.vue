@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type ColumnDef, type TableChangeDetails } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type TableChangeDetails } from '@ui-sdk-table/vue'
 import { ref } from 'vue'
 
 type Crop = { id: string; crop: string; field: string; sown: string; tonnes: number }

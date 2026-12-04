@@ -162,5 +162,7 @@ jobs:
               echo "$name@$version is on npm already."
               continue
             fi
-            npm publish "$RUNNER_TEMP/packs/$name-$version.tgz" --access public
+            # pnpm names the tarball of `@scope/name` `scope-name-<version>.tgz`.
+            file=$(printf '%s' "$name" | sed -e 's/^@//' -e 's|/|-|')
+            npm publish "$RUNNER_TEMP/packs/$file-$version.tgz" --access public
           done

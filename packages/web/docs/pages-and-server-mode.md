@@ -7,9 +7,9 @@ Show the rows a page at a time, and take the rows, the pages, the sort and the f
 A `page` state of `{ page, pageSize }` shows one page of the rows. Without it, the table shows every row. The page counts from 1.
 
 ```ts title="pages.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Invoice = { id: string; number: string; client: string; amount: number }
 
@@ -87,9 +87,9 @@ Press 3 or Next to go to another page. The line under the pages says where you a
 ## Rows from a server
 
 ```ts title="server.ts"
-import { type ColumnDef, type PageState, type SortRule } from 'ui-sdk-table-core'
+import { type ColumnDef, type PageState, type SortRule } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Person = { id: string; name: string; score: number }
 

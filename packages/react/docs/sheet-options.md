@@ -8,9 +8,9 @@ Use it for data that people change cell by cell, as in a spreadsheet: prices, st
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import { applyEdits, type ColumnDef, type TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import { applyEdits, type ColumnDef, type TableView } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Item = { id: string; name: string; price: number; stock: number }
@@ -118,8 +118,8 @@ A person can change the function of a total, for example from a sum to an averag
 'use client'
 
 import { useState } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnAggregates, ColumnDef, AggregateName } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnAggregates, ColumnDef, AggregateName } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Trip = { id: string; city: string; nights: number; cost: number }

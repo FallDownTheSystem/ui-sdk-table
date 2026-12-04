@@ -2,7 +2,7 @@
 
 Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
 
-`controller.exportData()` collects the cells as plain data. The writers are in the entry `ui-sdk-table-core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
+`controller.exportData()` collects the cells as plain data. The writers are in the entry `@ui-sdk-table/core/export`, so a page without an export does not carry them: load it with `import()` where a person asks for a file.
 
 <Example name="export/files" caption="Press Show the CSV. The file holds the customer, the city and the total of each order and a row of totals, and no id. Download Excel saves the same rows as orders.xlsx." />
 

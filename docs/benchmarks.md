@@ -203,7 +203,7 @@ The size of each entry now is the table "Size" of the Installation page (`apps/d
 | `6bd796c`, with the writer, the history, the sheet keys, clear and cut | 128.3 kB | 45.2 kB |
 | With row numbers, the fill, the summary, the totals at run time and the cell formats | 154.4 kB | 53.9 kB |
 
-The formula engine is the entry `ui-sdk-table-core/formulas` (`vp pack src/index.ts src/export/index.ts src/formulas/index.ts --platform neutral --minify`). Measured on `f96f84c` and on the branch of the formulas with the engine of its own row (slice 1):
+The formula engine is the entry `@ui-sdk-table/core/formulas` (`vp pack src/index.ts src/export/index.ts src/formulas/index.ts --platform neutral --minify`). Measured on `f96f84c` and on the branch of the formulas with the engine of its own row (slice 1):
 
 | Code | Main entry, minified | Main entry, gzip | Formulas entry, minified | Formulas entry, gzip |
 | --- | --- | --- | --- | --- |

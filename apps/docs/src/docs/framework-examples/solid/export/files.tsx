@@ -1,8 +1,8 @@
 import { Button } from '@ui-sdk/solid/button'
 import { createSignal } from 'solid-js'
-import { type ColumnDef } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Order = { id: string; customer: string; city: string; total: number }
 
@@ -26,12 +26,12 @@ export default function ExportFiles() {
 
 	async function preview() {
 		// The writers are an entry of their own: they load at the first export.
-		const { toCsv } = await import('ui-sdk-table-core/export')
+		const { toCsv } = await import('@ui-sdk-table/core/export')
 		setCsv(toCsv(controller.exportData({ totals: true })))
 	}
 
 	async function download() {
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(controller.exportData(), 'orders')
 	}
 

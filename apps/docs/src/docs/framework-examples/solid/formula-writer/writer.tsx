@@ -7,16 +7,16 @@ import {
 	type ColumnDef,
 	type FormulaView,
 	type TableView,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	FORMULA_FUNCTIONS,
 	createFormulaEngine,
 	formulaHelp,
 	insertReference,
-} from 'ui-sdk-table-core/formulas'
-import { type CellAttrsContext } from 'ui-sdk-table-core/reference'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+} from '@ui-sdk-table/core/formulas'
+import { type CellAttrsContext } from '@ui-sdk-table/core/reference'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }
 

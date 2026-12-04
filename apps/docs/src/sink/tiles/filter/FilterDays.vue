@@ -6,7 +6,7 @@ import {
 	useTableView,
 	type ColumnDef,
 	type FilterState,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { orders, type Order } from '../../data'
 

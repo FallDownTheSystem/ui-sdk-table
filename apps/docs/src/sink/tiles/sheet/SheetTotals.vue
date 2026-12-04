@@ -5,7 +5,7 @@ import {
 	type AggregateName,
 	type ColumnAggregates,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { createOrders, euro, type Order } from '../../data'
 import SinkSegment from '../../parts/SinkSegment.vue'

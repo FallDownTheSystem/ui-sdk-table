@@ -6,7 +6,7 @@ import {
 	useTableSearch,
 	useTableView,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 
 type Member = { id: string; name: string; team: string; city: string }
 

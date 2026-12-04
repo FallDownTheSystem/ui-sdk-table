@@ -8,9 +8,9 @@ Use it in any table that a person edits: a price list, a shift plan, a grade boo
 'use client'
 
 import { useEffect, useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import { applyEdits, type ColumnDef, type TableView } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import { applyEdits, type ColumnDef, type TableView } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Room = { id: string; room: string; seats: number }

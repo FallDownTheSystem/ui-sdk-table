@@ -7,11 +7,11 @@
 		type ColumnDef,
 		type TableView,
 		type FormulaView,
-	} from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	} from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
-	import { createFormulaEngine } from 'ui-sdk-table-core/formulas'
+	import { createFormulaEngine } from '@ui-sdk-table/core/formulas'
 
 	// A cell that can hold a formula can hold the text of an error, such as `#DIV/0!`.
 	type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }

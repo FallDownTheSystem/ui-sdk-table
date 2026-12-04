@@ -8,7 +8,7 @@ import {
 	useTableSearch,
 	useTableView,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 
 type Book = { id: string; title: string; author: string; year: number }
 

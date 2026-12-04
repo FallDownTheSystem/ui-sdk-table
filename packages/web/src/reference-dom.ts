@@ -1,6 +1,6 @@
 import { applyAttrs, attrs, bind, commit, partState, subscribe } from '@ui-sdk/core/renderer'
-import { tableElements } from 'ui-sdk-table-core/elements'
-import { structureSnapshot, type table } from 'ui-sdk-table-core'
+import { tableElements } from '@ui-sdk-table/core/elements'
+import { structureSnapshot, type table } from '@ui-sdk-table/core'
 import {
 	renderReference,
 	type PartAttrs,
@@ -9,7 +9,7 @@ import {
 	type ReferenceKind,
 	type ReferenceOptions,
 	type ReferenceState,
-} from 'ui-sdk-table-core/reference'
+} from '@ui-sdk-table/core/reference'
 
 type Instance = ReturnType<typeof table>
 type Item = { kind: ReferenceKind; props: PartAttrs; children?: (state: ReferenceState) => Content }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
 import { createAgent } from '@ui-sdk/vue/agent'
-import { Table, type ColumnDef, type TableChangeDetails } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef, type TableChangeDetails } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { euro, orders, type Order } from '../../data'
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { CellSlotProps } from 'ui-sdk-table-core/reference'
-	import type { ColumnDef, TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { CellSlotProps } from '@ui-sdk-table/core/reference'
+	import type { ColumnDef, TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Checkbox, CheckboxIndicator } from '@ui-sdk/svelte/checkbox'
 

@@ -8,13 +8,13 @@ import {
 	type CellEdit,
 	type CellPick,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import {
 	createFormulaEngine,
 	formulaHelp,
 	insertReference,
 	useFormulaBar,
-} from 'ui-sdk-table-vue/formulas'
+} from '@ui-sdk-table/vue/formulas'
 import { computed, shallowRef, useTemplateRef } from 'vue'
 
 // The pick mode with each kind of field that writes a formula, for the

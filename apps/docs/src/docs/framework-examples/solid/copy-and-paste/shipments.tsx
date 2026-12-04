@@ -1,6 +1,11 @@
 import { createSignal } from 'solid-js'
-import { applyEdits, type CellEdit, type ColumnDef, type TableEditDetails } from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+import {
+	applyEdits,
+	type CellEdit,
+	type ColumnDef,
+	type TableEditDetails,
+} from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Region = { id: string; region: string; w1: number; w2: number; w3: number }
 

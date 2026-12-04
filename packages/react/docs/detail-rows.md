@@ -8,8 +8,8 @@ A detail row is for what does not fit in a cell: the note of a late order, the l
 'use client'
 
 import { useState } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 
 type Order = { id: string; customer: string; state: string; note: string }
 

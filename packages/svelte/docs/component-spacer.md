@@ -6,7 +6,7 @@ Reserve the height of rows that a windowed body has not mounted.
 
 Insert a spacer in the body wherever the row window leaves a gap. Keep the leading spacer in place even when its size is zero: it marks where the row list begins for scroll measurements.
 
-Import `TableSpacer` and its surrounding parts from `ui-sdk-table-svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
+Import `TableSpacer` and its surrounding parts from `@ui-sdk-table/svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
 
 ```svelte
 <TableSpacer value="gap-0" size={gapHeight} />

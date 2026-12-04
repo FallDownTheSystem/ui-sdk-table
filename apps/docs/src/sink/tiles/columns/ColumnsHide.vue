@@ -7,7 +7,7 @@ import {
 	useTableView,
 	type ColumnDef,
 	type ColumnVisibility,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { euro, orders, type Order } from '../../data'
 

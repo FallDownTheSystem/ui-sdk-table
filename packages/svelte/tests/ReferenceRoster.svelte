@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Table } from 'ui-sdk-table-svelte/reference'
-	import { createTableController, type ColumnDef, type TableChangeDetails } from 'ui-sdk-table-svelte'
-	import type { CellFormats } from 'ui-sdk-table-core'
+	import { Table } from '@ui-sdk-table/svelte/reference'
+	import { createTableController, type ColumnDef, type TableChangeDetails } from '@ui-sdk-table/svelte'
+	import type { CellFormats } from '@ui-sdk-table/core'
 
 	type Person = { id: string; name: string; age: number }
 	let rows = $state.raw<Person[]>([{ id: 'b', name: 'Ben', age: 41 }, { id: 'a', name: 'Ada', age: 27 }])

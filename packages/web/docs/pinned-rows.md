@@ -5,9 +5,9 @@ Keep rows, the header and the footer at an edge of the frame while the other row
 Pinned rows are for what a person wants to see at all times: a starred product, their own place on a leaderboard, an "Other" line at the bottom. Sticky header and footer rows keep the column names and the totals in view. Turn them on with `rowPinning`, `stickyHeader` and `stickyFooter`.
 
 ```ts title="pinned.ts"
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Product = { id: string; name: string; stock: number }
 

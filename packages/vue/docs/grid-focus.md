@@ -6,7 +6,7 @@ The table is a grid: one cell holds the tab stop, and the arrow keys move betwee
 
 ```vue title="roster.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed } from 'vue'
 
 type Week = {
@@ -98,7 +98,7 @@ Home and End go to the first and the last cell of the row; with Control or Comma
 
 ```vue title="jumps.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Stop = { id: string; time: string; street: string; parcels: number }
 
@@ -151,7 +151,7 @@ Enter on the header of a sortable column sorts by it. Enter on a row that opens 
 
 ```vue title="enter.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Order = { id: string; customer: string; amount: number; note: string }
 
@@ -197,7 +197,7 @@ A key from a control inside a cell belongs to that control: arrows move the care
 
 ```vue title="controls.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { reactive } from 'vue'
 
 type Task = { id: string; task: string; owner: string }
@@ -245,7 +245,7 @@ The grid gives focus back only when a change of the table took it away. A press 
 
 ```vue title="remove.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Guest = { id: string; name: string; table: number }
@@ -290,7 +290,7 @@ A month as a grid of days. The arrows move by a day and by a week, and the line 
 
 ```vue title="calendar.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed } from 'vue'
 
 const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
@@ -357,7 +357,7 @@ An inbox where the preview follows the row of the active cell, so a person reads
 
 ```vue title="preview.vue"
 <script setup lang="ts">
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed } from 'vue'
 
 type Mail = { id: string; from: string; subject: string; body: string }

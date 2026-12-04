@@ -6,7 +6,7 @@ import {
 	Table,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 import { check, products, type Product } from '../../data'
 

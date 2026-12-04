@@ -1,6 +1,6 @@
-import { type ColumnDef, type CellEdit, cellKey, sameValue, applyEdits } from 'ui-sdk-table-core'
+import { type ColumnDef, type CellEdit, cellKey, sameValue, applyEdits } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Shift = { id: string; person: string; day: string; hours: number; note: string }
 

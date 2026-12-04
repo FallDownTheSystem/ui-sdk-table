@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { applyEdits, Table, type CellEdit, type ColumnDef } from 'ui-sdk-table-vue'
+import { applyEdits, Table, type CellEdit, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Task = { id: string; task: string; owner: string; status: string }

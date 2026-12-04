@@ -10,7 +10,7 @@ A column with `sortable: true` gets a button in its header. A press sorts up, th
 
 ```vue title="sort.vue"
 <script setup lang="ts">
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Runner = { id: string; name: string; club: string; time: number }
 
@@ -72,7 +72,7 @@ import {
 	useTableSearch,
 	useTableView,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 
 type Member = { id: string; name: string; team: string; city: string }
 
@@ -153,7 +153,7 @@ A function `filter(value, filterValue, row)` on a column decides for itself. An 
 ```vue title="facets.vue"
 <script setup lang="ts">
 import { Toggle, ToggleGroup } from '@ui-sdk/vue/toggle'
-import { createTableController, Table, useTableView, type ColumnDef } from 'ui-sdk-table-vue'
+import { createTableController, Table, useTableView, type ColumnDef } from '@ui-sdk-table/vue'
 import { computed } from 'vue'
 
 type Shoe = { id: string; model: string; brand: string; color: string }

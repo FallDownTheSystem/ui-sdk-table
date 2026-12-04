@@ -8,7 +8,7 @@ import {
 	table,
 	tableLayout,
 	type ColumnDef,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	TableBody,
 	TableCell,
@@ -18,7 +18,7 @@ import {
 	TableHeaderRow,
 	TablePlainRow,
 	TableRow,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, defineComponent, onBeforeUnmount, shallowRef } from 'vue'
 
 type Sale = { id: string; region: string; rep: string; amount: number }

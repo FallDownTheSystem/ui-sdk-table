@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
 import { Tabs, TabsList, TabsTab, TabsPanel } from '@ui-sdk/vue/tabs'
-import { Table } from 'ui-sdk-table-vue/reference'
+import { Table } from '@ui-sdk-table/vue/reference'
 import { onBeforeUnmount, ref } from 'vue'
 
 const stages = ['Ask', 'Build', 'Component']
@@ -57,7 +57,7 @@ const arraySource = (items: readonly Record<string, unknown>[]) => {
 }
 const data = `const rows = ${arraySource(people)}\nconst columns = ${arraySource(columns)}`
 const componentImport = (framework: string) =>
-	`import { Table } from 'ui-sdk-table-${framework}/reference'`
+	`import { Table } from '@ui-sdk-table/${framework}/reference'`
 const jsx = (framework: string) =>
 	`${componentImport(framework)}\n\n${data}\n\nexport default function People() {\n  return (\n    <Table aria-label="People"\n      rows={rows} columns={columns}\n      selection="multiple" defaultSelected={['ada']} />\n  )\n}`
 const endScript = '</' + 'script>'

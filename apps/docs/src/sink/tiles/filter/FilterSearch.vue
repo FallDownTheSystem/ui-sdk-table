@@ -6,7 +6,7 @@ import {
 	useTableSearch,
 	useTableView,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { createPeople, type Person } from '../../data'
 import SinkIcon from '../../parts/SinkIcon.vue'
 

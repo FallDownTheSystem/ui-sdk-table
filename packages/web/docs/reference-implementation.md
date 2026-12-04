@@ -14,11 +14,11 @@ Each adapter also has an explicit `/reference` entry. The reference renders the 
 
 | Framework | Opt-in entry | Export |
 | --- | --- | --- |
-| React | `ui-sdk-table-react/reference` | `Table` |
-| Vue | `ui-sdk-table-vue/reference` | `Table` |
-| Svelte | `ui-sdk-table-svelte/reference` | `Table` |
-| Solid | `ui-sdk-table-solid/reference` | `Table` |
-| Web Components | `ui-sdk-table-web/reference` | `defineReferenceTable()` registers `<ui-reference-table>` |
+| React | `@ui-sdk-table/react/reference` | `Table` |
+| Vue | `@ui-sdk-table/vue/reference` | `Table` |
+| Svelte | `@ui-sdk-table/svelte/reference` | `Table` |
+| Solid | `@ui-sdk-table/solid/reference` | `Table` |
+| Web Components | `@ui-sdk-table/web/reference` | `defineReferenceTable()` registers `<ui-reference-table>` |
 
 Vue also retains its original `Table` export for existing applications. Its [first table example](./first-table.md) demonstrates the reference in action. Import from the explicit entry in new examples so readers can see which approach you chose.
 
@@ -26,6 +26,6 @@ Vue also retains its original `Table` export for existing applications. Its [fir
 
 **Framework source** shows the implementation behind the selected adapter’s `/reference` entry. Use the framework selector in the header to compare adapters without leaving this page. Select a file to read or copy its complete contents.
 
-**Shared composition** shows how `ui-sdk-table-core` builds the header, body, editor and footer from the same parts. Start there to see which decisions all five adapters share.
+**Shared composition** shows how `@ui-sdk-table/core` builds the header, body, editor and footer from the same parts. Start there to see which decisions all five adapters share.
 
-To read the source offline, open the source maps in the `dist` folder of the installed adapter: each `.js.map` holds the TypeScript source, with its comments, in `sourcesContent`. Start at `dist/reference.js.map`, or at the map of the file that `dist/reference.js` imports when it only passes a chunk on. The Svelte adapter ships its reference as `.svelte` files in `dist/reference`. For the shared composition, read `node_modules/ui-sdk-table-core/dist/reference.js.map` the same way.
+To read the source offline, open the source maps in the `dist` folder of the installed adapter: each `.js.map` holds the TypeScript source, with its comments, in `sourcesContent`. Start at `dist/reference.js.map`, or at the map of the file that `dist/reference.js` imports when it only passes a chunk on. The Svelte adapter ships its reference as `.svelte` files in `dist/reference`. For the shared composition, read `node_modules/@ui-sdk-table/core/dist/reference.js.map` the same way.

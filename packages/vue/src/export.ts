@@ -1,1 +1,1 @@
-export * from 'ui-sdk-table-core/export'
+export * from '@ui-sdk-table/core/export'

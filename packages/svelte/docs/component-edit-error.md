@@ -6,7 +6,7 @@ Show the validation message where the open editor can name it as its error.
 
 When the cell reports an `error`, put this part beside its editor inside the cell and render the message as its content. The part provides the association, not the error text or a second validation step.
 
-Import `TableEditError` and its surrounding parts from `ui-sdk-table-svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
+Import `TableEditError` and its surrounding parts from `@ui-sdk-table/svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
 
 ```svelte
 <TableEditError value={cellId}>{error}</TableEditError>

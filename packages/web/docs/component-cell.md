@@ -6,7 +6,7 @@ Make one displayed value a focusable grid cell without writing navigation or sel
 
 Put the cell in a row and supply its text or control as content. The coordinates connect it to the model; passing a number as `value` would not render that number. Render the [editor](./component-editor.md) in place of the value when the cell enters edit mode.
 
-Register the parts with `defineTableElements()` from `ui-sdk-table-web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
+Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or load the standalone parts module. See the [Web Components guide](./web-components.md) for the complete setup.
 
 ```html
 <ui-table-cell value="order-7:price" row="1" col="0">12</ui-table-cell>

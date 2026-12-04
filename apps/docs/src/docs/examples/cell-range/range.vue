@@ -6,7 +6,7 @@ import {
 	useSelectionSummary,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Week = { id: string; name: string; mon: number; tue: number; wed: number }

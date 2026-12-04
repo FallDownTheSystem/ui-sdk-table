@@ -6,9 +6,9 @@ Use them together with `cellSelection`, and always with formulas, so a person se
 
 ```tsx title="letters.tsx"
 import { createMemo, createSignal, onSettled } from 'solid-js'
-import { rowNumberColumn, type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { rowNumberColumn, type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type City = { id: string; city: string; country: string; people: number }
 

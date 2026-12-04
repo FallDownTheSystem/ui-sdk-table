@@ -1,6 +1,6 @@
 import '@ui-sdk/web/toggle'
-import type { ColumnDef } from 'ui-sdk-table-core'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 const stations = [
 	{ station: 'Bergen', low: 3, high: 8, rain: 12, wind: 34 },

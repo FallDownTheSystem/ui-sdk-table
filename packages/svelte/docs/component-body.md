@@ -6,11 +6,11 @@ Render the rows of the current view so the text on screen stays aligned with gri
 
 Place the body between the head and the optional foot. Render a [row](./component-row.md) for each ordinary entry in the displayed model; branch for groups or detail rows if you enable them. An empty message belongs in a plain row instead.
 
-Import `TableBody` and its surrounding parts from `ui-sdk-table-svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
+Import `TableBody` and its surrounding parts from `@ui-sdk-table/svelte`. See the [Svelte guide](./svelte.md) for the complete setup.
 
 ```svelte
 <script lang="ts">
-  import { TableBody, TableRow } from 'ui-sdk-table-svelte'
+  import { TableBody, TableRow } from '@ui-sdk-table/svelte'
   const OrderBody = TableBody<Order>
 </script>
 <OrderBody>

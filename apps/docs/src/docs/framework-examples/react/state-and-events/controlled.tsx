@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef, SortRule } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef, SortRule } from '@ui-sdk-table/core'
 
 type Player = { id: string; name: string; club: string; goals: number }
 

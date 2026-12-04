@@ -7,7 +7,7 @@ import {
 	type CellAttrsContext,
 	type CellEdit,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Slot = { id: string; hour: string; mon: string; tue: string; wed: string; thu: string }

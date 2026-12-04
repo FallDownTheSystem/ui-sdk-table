@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { callerAttrs } from 'ui-sdk-table-core'
-import { Table, type CellAttrsContext, type ColumnDef } from 'ui-sdk-table-vue'
+import { callerAttrs } from '@ui-sdk-table/core'
+import { Table, type CellAttrsContext, type ColumnDef } from '@ui-sdk-table/vue'
 
 type Item = { id: string; name: string; stock: number }
 

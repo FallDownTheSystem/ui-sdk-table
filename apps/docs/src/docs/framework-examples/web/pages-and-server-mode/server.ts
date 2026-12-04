@@ -1,6 +1,6 @@
-import { type ColumnDef, type PageState, type SortRule } from 'ui-sdk-table-core'
+import { type ColumnDef, type PageState, type SortRule } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Person = { id: string; name: string; score: number }
 

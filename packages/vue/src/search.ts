@@ -1,4 +1,4 @@
-import type { TableController } from 'ui-sdk-table-core'
+import type { TableController } from '@ui-sdk-table/core'
 import {
 	computed,
 	getCurrentScope,

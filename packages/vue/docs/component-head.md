@@ -6,7 +6,7 @@ Group the header rows so their cells can share the pinned-column offsets and sti
 
 Put the head before the body. Add one [header row](./component-header-row.md) for each level of headings, and one more above them if you render column letters. Put header cells inside those rows, not directly in the head.
 
-Import `TableHead` and its surrounding parts from `ui-sdk-table-vue`. See the [Vue guide](./vue.md) for the complete setup.
+Import `TableHead` and its surrounding parts from `@ui-sdk-table/vue`. See the [Vue guide](./vue.md) for the complete setup.
 
 ```vue
 <TableHead><TableHeaderRow value="head" :index="0" /></TableHead>

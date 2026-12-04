@@ -8,9 +8,9 @@ A row window is for lists far longer than a screen: a server log, a year of sens
 'use client'
 
 import { useState } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
-import type { ColumnDef } from 'ui-sdk-table-core'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
+import type { ColumnDef } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Reading = { id: string; number: number; sensor: string; value: number }

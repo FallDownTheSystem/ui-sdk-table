@@ -12,7 +12,7 @@ The example below runs an agent inside this page. It demonstrates table actions;
 <script setup lang="ts">
 import { Button } from '@ui-sdk/vue/button'
 import { createAgent } from '@ui-sdk/vue/agent'
-import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type ColumnDef } from '@ui-sdk-table/vue'
 import { shallowRef } from 'vue'
 
 type Ship = { id: string; name: string; port: string; tons: number }

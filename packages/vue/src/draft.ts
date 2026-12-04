@@ -4,7 +4,7 @@ import {
 	type CellEdit,
 	type CellFormulas,
 	type ColumnDef,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import { computed, shallowRef, toValue, type ComputedRef, type MaybeRefOrGetter } from 'vue'
 
 export type EditDraftOptions<Row> = {

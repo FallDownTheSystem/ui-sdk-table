@@ -1,6 +1,6 @@
 import { createParts, type Parts } from '@ui-sdk/vue/primitive'
-import { table } from 'ui-sdk-table-core'
-import { tableElements } from 'ui-sdk-table-core/elements'
+import { table } from '@ui-sdk-table/core'
+import { tableElements } from '@ui-sdk-table/core/elements'
 
 // Named, so that a declaration file refers to `typeof table` and does not
 // write out the type of the primitive, its state and its slots, for each part.

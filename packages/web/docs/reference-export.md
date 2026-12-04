@@ -1,6 +1,6 @@
 # Export
 
-The shared types of `controller.exportData()` and the file writers from `ui-sdk-table-core/export`.
+The shared types of `controller.exportData()` and the file writers from `@ui-sdk-table/core/export`.
 
 See [Export](./export.md) for how they work together.
 
@@ -56,4 +56,4 @@ What `controller.exportData(options)` takes.
 - `sheetName?` (`string`): The name of the sheet. Defaults to `Sheet1`.
 - `freezeHeader?` (`boolean`): Whether the header row stays in view while the rows scroll. Defaults to true.
 - `compress?` (`boolean`): Whether the file is compressed, where the environment can do that. Defaults to true.
-- `formula?` (`XlsxFormulas`): Writes the formulas of the cells as formulas of the file, with the result beside each: `excelFormulas()` of the entry `ui-sdk-table-core/formulas`. Without it, a cell holds its result.
+- `formula?` (`XlsxFormulas`): Writes the formulas of the cells as formulas of the file, with the result beside each: `excelFormulas()` of the entry `@ui-sdk-table/core/formulas`. Without it, a cell holds its result.

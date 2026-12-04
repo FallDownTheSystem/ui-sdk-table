@@ -41,11 +41,11 @@ See the [Formula tiles of the sink](../sink?only=formula) and the page [Export](
 
 ## Names
 
-- `ui-sdk-table-core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
-- `ui-sdk-table-core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
+- `@ui-sdk-table/core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
+- `@ui-sdk-table/core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
 
 <!-- framework:vue -->
-The Vue package re-exports those names from `ui-sdk-table-vue/formulas` and `ui-sdk-table-vue/export`, respectively, as in the example above.
+The Vue package re-exports those names from `@ui-sdk-table/vue/formulas` and `@ui-sdk-table/vue/export`, respectively, as in the example above.
 <!-- /framework -->
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).

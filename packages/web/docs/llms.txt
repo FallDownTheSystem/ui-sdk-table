@@ -8,6 +8,6 @@ For shared behavior, read the local [column types](./reference-columns.md), [con
 
 Read the [Web Components examples by topic](./examples.md) for complete native source files, from a first table to a formula writer.
 
-To study a complete composition, follow the `./reference` export in the installed `ui-sdk-table-web` package.json to its source. The [reference implementation](./reference-implementation.md) is a working example, not the default renderer.
+To study a complete composition, follow the `./reference` export in the installed `@ui-sdk-table/web` package.json to its source. The [reference implementation](./reference-implementation.md) is a working example, not the default renderer.
 
 To have a coding agent build the table, see [Skills](./skills.md). For controls around the grid, use the ui-sdk skill and the docs/llms.txt in the installed @ui-sdk/web package.

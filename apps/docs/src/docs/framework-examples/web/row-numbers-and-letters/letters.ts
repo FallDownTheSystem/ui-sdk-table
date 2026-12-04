@@ -1,6 +1,6 @@
-import { type ColumnDef, rowNumberColumn } from 'ui-sdk-table-core'
+import { type ColumnDef, rowNumberColumn } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type City = { id: string; city: string; country: string; people: number }
 

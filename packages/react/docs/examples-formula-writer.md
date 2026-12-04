@@ -8,8 +8,8 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useState, useRef, Fragment, type KeyboardEvent } from 'react'
-import { createTableController } from 'ui-sdk-table-react'
-import { Table } from 'ui-sdk-table-react/reference'
+import { createTableController } from '@ui-sdk-table/react'
+import { Table } from '@ui-sdk-table/react/reference'
 import {
 	applyEdits,
 	rowNumberColumn,
@@ -18,13 +18,13 @@ import {
 	type ColumnDef,
 	type FormulaView,
 	type TableView,
-} from 'ui-sdk-table-core'
+} from '@ui-sdk-table/core'
 import {
 	createFormulaEngine,
 	formulaHelp,
 	insertReference,
 	FORMULA_FUNCTIONS,
-} from 'ui-sdk-table-core/formulas'
+} from '@ui-sdk-table/core/formulas'
 
 type Line = { id: string; item: string; price: number | null; qty: number | null; total?: unknown }
 

@@ -8,8 +8,8 @@ The entry mode is for a table that a person fills in as a whole: the hours of a 
 'use client'
 
 import { useState, useMemo } from 'react'
-import { Table } from 'ui-sdk-table-react/reference'
-import { applyEdits, cellKey, type CellEdit, type ColumnDef } from 'ui-sdk-table-core'
+import { Table } from '@ui-sdk-table/react/reference'
+import { applyEdits, cellKey, type CellEdit, type ColumnDef } from '@ui-sdk-table/core'
 import { Button } from '@ui-sdk/react/button'
 
 type Shift = { id: string; person: string; day: string; hours: number; note: string }

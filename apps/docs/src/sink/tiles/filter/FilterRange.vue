@@ -13,7 +13,7 @@ import {
 	Table,
 	useTableView,
 	type ColumnDef,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { computed, shallowRef } from 'vue'
 import { euro, products, type Product } from '../../data'
 

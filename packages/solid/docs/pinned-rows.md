@@ -6,9 +6,9 @@ Pinned rows are for what a person wants to see at all times: a starred product, 
 
 ```tsx title="pinned.tsx"
 import { createSignal } from 'solid-js'
-import { type ColumnDef, type RowPinning } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type RowPinning } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Product = { id: string; name: string; stock: number }
 

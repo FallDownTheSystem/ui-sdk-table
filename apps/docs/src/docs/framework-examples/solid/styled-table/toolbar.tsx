@@ -3,9 +3,9 @@ import { Checkbox } from '@ui-sdk/solid/checkbox'
 import { Input } from '@ui-sdk/solid/input'
 import { Toolbar } from '@ui-sdk/solid/toolbar'
 import { For, createSignal, onSettled } from 'solid-js'
-import { type ColumnDef, type TableView } from 'ui-sdk-table-core'
-import { createTableController } from 'ui-sdk-table-solid'
-import { Table } from 'ui-sdk-table-solid/reference'
+import { type ColumnDef, type TableView } from '@ui-sdk-table/core'
+import { createTableController } from '@ui-sdk-table/solid'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Book = { id: string; title: string; author: string; year: number }
 

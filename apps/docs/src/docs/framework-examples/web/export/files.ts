@@ -1,6 +1,6 @@
-import { type ColumnDef } from 'ui-sdk-table-core'
+import { type ColumnDef } from '@ui-sdk-table/core'
 
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Order = { id: string; customer: string; city: string; total: number }
 
@@ -42,14 +42,14 @@ export default function mount(host: HTMLElement) {
 	async function preview() {
 		const api = table.api
 		if (!api) return
-		const { toCsv } = await import('ui-sdk-table-core/export')
+		const { toCsv } = await import('@ui-sdk-table/core/export')
 		csv.textContent = toCsv(api.exportData({ totals: true }))
 		csv.hidden = false
 	}
 	async function download() {
 		const api = table.api
 		if (!api) return
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(api.exportData(), 'orders')
 	}
 	host.prepend(

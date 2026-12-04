@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, type CellRange, type ColumnDef } from 'ui-sdk-table-vue'
+import { Table, type CellRange, type ColumnDef } from '@ui-sdk-table/vue'
 import { ref } from 'vue'
 
 type Score = { id: string; team: string; q1: number; q2: number; q3: number }

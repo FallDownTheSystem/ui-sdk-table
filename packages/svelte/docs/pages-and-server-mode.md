@@ -8,9 +8,9 @@ A `page` state of `{ page, pageSize }` shows one page of the rows. Without it, t
 
 ```svelte title="pages.svelte"
 <script lang="ts">
-	import type { ColumnDef, PageState, TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, PageState, TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import {
 		Pagination,
@@ -86,9 +86,9 @@ Press 3 or Next to go to another page. The line under the pages says where you a
 
 ```svelte title="server.svelte"
 <script lang="ts">
-	import type { ColumnDef, PageState, SortRule, TableView } from 'ui-sdk-table-core'
-	import { createTableController } from 'ui-sdk-table-svelte'
-	import { Table } from 'ui-sdk-table-svelte/reference'
+	import type { ColumnDef, PageState, SortRule, TableView } from '@ui-sdk-table/core'
+	import { createTableController } from '@ui-sdk-table/svelte'
+	import { Table } from '@ui-sdk-table/svelte/reference'
 	import { onMount } from 'svelte'
 	import { Button } from '@ui-sdk/svelte/button'
 

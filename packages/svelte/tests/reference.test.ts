@@ -1,9 +1,9 @@
 import { createAgent } from '@ui-sdk/svelte/agent'
 import { mount, tick, unmount } from 'svelte'
 import { afterEach, expect, test } from 'vite-plus/test'
-import { Table } from 'ui-sdk-table-svelte/reference'
+import { Table } from '@ui-sdk-table/svelte/reference'
 import ReferenceRoster from './ReferenceRoster.svelte'
-import type { TableChangeDetails } from 'ui-sdk-table-svelte'
+import type { TableChangeDetails } from '@ui-sdk-table/svelte'
 
 const target = document.createElement('div')
 let view: object | undefined

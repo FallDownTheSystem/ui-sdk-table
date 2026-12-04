@@ -1,4 +1,4 @@
-# ui-sdk-table-vue docs
+# @ui-sdk-table/vue docs
 
 The docs of ui-sdk-table for Vue, as Markdown. Every page here is generated from the same source as the docs site, for the commit this package came from.
 
@@ -94,18 +94,18 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 
 ## Reference
 
-- [React API reference](./api-react.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-react`.
-- [Vue API reference](./api-vue.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-vue`.
-- [Svelte API reference](./api-svelte.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-svelte`.
-- [Solid API reference](./api-solid.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-solid`.
-- [Web Components API reference](./api-web-components.md): Public imports, parts, state changes and content contracts for `ui-sdk-table-web`.
-- [Vue reference Table](./reference-table.md): The props, events and slots of the complete `Table` from `ui-sdk-table-vue/reference`, including each slot’s arguments.
+- [React API reference](./api-react.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/react`.
+- [Vue API reference](./api-vue.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/vue`.
+- [Svelte API reference](./api-svelte.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/svelte`.
+- [Solid API reference](./api-solid.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/solid`.
+- [Web Components API reference](./api-web-components.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/web`.
+- [Vue reference Table](./reference-table.md): The props, events and slots of the complete `Table` from `@ui-sdk-table/vue/reference`, including each slot’s arguments.
 - [ColumnDef](./reference-columns.md): Every key of a column definition, and the shapes of the state that names columns.
-- [Controller](./reference-controller.md): The shared `TableController` methods and their argument and result types from `ui-sdk-table-core`.
+- [Controller](./reference-controller.md): The shared `TableController` methods and their argument and result types from `@ui-sdk-table/core`.
 - [View](./reference-view.md): The shared `getView()` result and row types, plus the Vue helpers for search and edit drafts.
 - [Messages](./reference-messages.md): Every text that the table writes itself, for the `messages` prop.
-- [Formulas](./reference-formulas.md): The shared types of `ui-sdk-table-core/formulas` and the separate Vue formula bar helper.
-- [Export](./reference-export.md): The shared types of `controller.exportData()` and the file writers from `ui-sdk-table-core/export`.
+- [Formulas](./reference-formulas.md): The shared types of `@ui-sdk-table/core/formulas` and the separate Vue formula bar helper.
+- [Export](./reference-export.md): The shared types of `controller.exportData()` and the file writers from `@ui-sdk-table/core/export`.
 
 ## Source and licence
 

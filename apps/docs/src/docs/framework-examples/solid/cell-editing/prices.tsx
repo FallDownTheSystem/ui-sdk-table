@@ -5,8 +5,8 @@ import {
 	type ColumnDef,
 	type StandardSchemaV1,
 	type TableEditDetails,
-} from 'ui-sdk-table-core'
-import { Table } from 'ui-sdk-table-solid/reference'
+} from '@ui-sdk-table/core'
+import { Table } from '@ui-sdk-table/solid/reference'
 
 type Product = { id: string; name: string; price: number; stock: number }
 

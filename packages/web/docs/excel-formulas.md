@@ -5,9 +5,9 @@ Download a sheet as an Excel file whose cells keep their formulas, where Excel c
 Use it for a sheet with formulas that a person goes on with in a spreadsheet. Without it, the file holds the results only.
 
 ```ts title="file.ts"
-import { type ColumnDef, applyEdits, rowNumberColumn, type CellFormulas } from 'ui-sdk-table-core'
-import { createFormulaEngine, excelFormulas } from 'ui-sdk-table-core/formulas'
-import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
+import { type ColumnDef, applyEdits, rowNumberColumn, type CellFormulas } from '@ui-sdk-table/core'
+import { createFormulaEngine, excelFormulas } from '@ui-sdk-table/core/formulas'
+import { defineReferenceTable, type ReferenceTableElement } from '@ui-sdk-table/web/reference'
 
 type Month = { id: string; month: string; income: number; costs: number; profit?: unknown }
 
@@ -63,7 +63,7 @@ export default function mount(host: HTMLElement) {
 	async function download() {
 		const api = table.api
 		if (!api) return
-		const { downloadXlsx } = await import('ui-sdk-table-core/export')
+		const { downloadXlsx } = await import('@ui-sdk-table/core/export')
 		await downloadXlsx(api.exportData(), 'profit', { formula: excelFormulas() })
 	}
 	host.prepend(
@@ -111,8 +111,8 @@ See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=form
 
 ## Names
 
-- `ui-sdk-table-core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
-- `ui-sdk-table-core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
+- `@ui-sdk-table/core/formulas` exports `excelFormulas` and `EXCEL_FUNCTIONS`.
+- `@ui-sdk-table/core/export` exports `downloadXlsx`, `toXlsx` and the type `XlsxFormulas`.
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

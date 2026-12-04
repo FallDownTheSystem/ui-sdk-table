@@ -5,7 +5,7 @@ import {
 	type ColumnWidths,
 	type TableChangeDetails,
 	type TableCommitDetails,
-} from 'ui-sdk-table-vue'
+} from '@ui-sdk-table/vue'
 import { ref } from 'vue'
 
 type Item = { id: string; item: string; shelf: string; count: number }
