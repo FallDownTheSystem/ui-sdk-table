@@ -8,11 +8,12 @@ import { docs } from './plugins/docs/index.ts'
 import { sinkUses } from './plugins/sink-uses'
 
 // React and Solid both use TSX. Compile React explicitly before Solid handles its own files.
+const REACT_TSX = /\/(?:framework-examples|benchmark\/render)\/react\/.*\.tsx$/
 const reactExamples: Plugin = {
 	name: 'docs-react-examples',
 	enforce: 'pre',
 	transform(code, id) {
-		if (!/\/framework-examples\/react\/.*\.tsx$/.test(id)) return
+		if (!REACT_TSX.test(id)) return
 		return transformWithOxc(code, id, { jsx: { runtime: 'automatic', importSource: 'react' } })
 	},
 }
@@ -38,13 +39,19 @@ export default defineConfig({
 		// which the scan from `index.html` does not follow. A dependency found
 		// later makes Vite reload every open page, also a page in the middle of a
 		// browser test.
-		entries: ['index.html', 'src/docs/framework-examples/**/*.{ts,tsx,svelte}'],
+		entries: [
+			'index.html',
+			'src/docs/framework-examples/**/*.{ts,tsx,svelte}',
+			'src/benchmark/render/**/*.{ts,tsx,svelte}',
+		],
 		// `docs-react-examples` adds this import as it compiles, after the scan.
 		include: ['react/jsx-runtime'],
 	},
 	plugins: [
 		reactExamples,
-		solid({ exclude: '**/framework-examples/react/**/*.tsx' }),
+		solid({
+			exclude: ['**/framework-examples/react/**/*.tsx', '**/benchmark/render/react/**/*.tsx'],
+		}),
 		svelte(),
 		vue(),
 		docs(),

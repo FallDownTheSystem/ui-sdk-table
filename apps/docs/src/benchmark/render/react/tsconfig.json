@@ -1,0 +1,7 @@
+{
+	"extends": "../../../../../../packages/react/tsconfig.json",
+	"include": ["**/*.tsx"],
+	"compilerOptions": {
+		"tsBuildInfoFile": "../../../../../../node_modules/.tmp/tsconfig.react-render.tsbuildinfo"
+	}
+}

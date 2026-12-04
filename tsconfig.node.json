@@ -6,6 +6,7 @@
 		"apps/*/vite.config.ts",
 		"apps/*/plugins/**/*.ts",
 		"apps/*/playwright.config.ts",
+		"apps/*/playwright.bench.config.ts",
 		"scripts/**/*.ts"
 	],
 	"compilerOptions": {
