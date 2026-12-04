@@ -16,6 +16,7 @@ import {
 	type ChangeSource,
 	type CommitDetails,
 	type PrimitiveContext,
+	type PropSchema,
 } from '@ui-sdk/core'
 import { createCellEdit, type LateSave, type SaveResult } from './behaviors/edit'
 import { byFillDraft, createFillHandle, type FillDirection, type FillDraft } from './behaviors/fill'
@@ -1279,6 +1280,12 @@ type TableState = {
 	 * 50,000 rows in state would be compared on each change.
 	 */
 	revision: number
+	/**
+	 * Goes up when an option that is no state changes, such as `stickyHeader`
+	 * or `editable`. A part reads options through the api, so this number is
+	 * what tells a part whose props stay the same to read again.
+	 */
+	presentation: number
 }
 
 const NO_ROWS: readonly unknown[] = []
@@ -1316,6 +1323,126 @@ function columnTrack(layout: ColumnLayout): string[] {
 		.filter((column) => !layout.pins.has(column.id) && !isLead(column))
 		.map((column) => column.id)
 }
+
+/** The kind of each option of the table, for the adapters. */
+const OPTION_KINDS = {
+	rows: 'value',
+	columns: 'value',
+	getRowId: 'value',
+	getChildren: 'value',
+	locale: 'string',
+	searchMode: 'string',
+	fuzzyThreshold: 'number',
+	sortChildren: 'boolean',
+	canGroup: 'value',
+	selection: 'string',
+	canSelect: 'value',
+	resizable: 'boolean',
+	reorderable: 'boolean',
+	columnMinWidth: 'number',
+	columnMaxWidth: 'number',
+	messages: 'value',
+	controller: 'value',
+	multiSort: 'string',
+	alwaysSorted: 'boolean',
+	searchDebounce: 'number',
+	groupTotals: 'boolean',
+	totals: 'value',
+	sort: 'value',
+	defaultSort: 'value',
+	onSortChange: 'callback',
+	filter: 'value',
+	defaultFilter: 'value',
+	onFilterChange: 'callback',
+	groupBy: 'value',
+	defaultGroupBy: 'value',
+	onGroupByChange: 'callback',
+	page: 'value',
+	defaultPage: 'value',
+	onPageChange: 'callback',
+	expanded: 'value',
+	defaultExpanded: 'value',
+	onExpandedChange: 'callback',
+	selected: 'value',
+	defaultSelected: 'value',
+	onSelectedChange: 'callback',
+	columnVisibility: 'value',
+	defaultColumnVisibility: 'value',
+	onColumnVisibilityChange: 'callback',
+	columnOrder: 'value',
+	defaultColumnOrder: 'value',
+	onColumnOrderChange: 'callback',
+	columnWidths: 'value',
+	defaultColumnWidths: 'value',
+	onColumnWidthsChange: 'callback',
+	onColumnWidthsCommit: 'callback',
+	columnPinning: 'value',
+	defaultColumnPinning: 'value',
+	onColumnPinningChange: 'callback',
+	rowWindow: 'boolean',
+	rowHeight: 'number',
+	estimatedRowHeight: 'number',
+	overscan: 'number',
+	columnWindow: 'boolean',
+	stickyHeader: 'boolean',
+	stickyFooter: 'boolean',
+	hasDetail: 'value',
+	rowPinning: 'value',
+	defaultRowPinning: 'value',
+	onRowPinningChange: 'callback',
+	columnAggregates: 'value',
+	defaultColumnAggregates: 'value',
+	onColumnAggregatesChange: 'callback',
+	cellFormats: 'value',
+	defaultCellFormats: 'value',
+	onCellFormatsChange: 'callback',
+	formulas: 'value',
+	cellFormulas: 'value',
+	defaultCellFormulas: 'value',
+	onCellFormulasChange: 'callback',
+	formatColors: 'value',
+	sheet: 'boolean',
+	history: 'value',
+	fillHandle: 'value',
+	editable: 'boolean',
+	entry: 'boolean',
+	onCellEdit: 'callback',
+	cellSelection: 'boolean',
+	columnLetters: 'boolean',
+	cellRange: 'value',
+	defaultCellRange: 'value',
+	onCellRangeChange: 'callback',
+	onCellRangeCommit: 'callback',
+	pickCells: 'boolean',
+	pickedCells: 'value',
+	defaultPickedCells: 'value',
+	onPickedCellsChange: 'callback',
+	onPickedCellsCommit: 'callback',
+	manualSort: 'boolean',
+	manualFilter: 'boolean',
+	facets: 'value',
+	manualPage: 'boolean',
+	rowCount: 'number',
+	loading: 'boolean',
+	hasMore: 'boolean',
+	onLoadMore: 'callback',
+} satisfies PropSchema<TableOptions>
+
+/**
+ * The options that are no state and no callback. A part reads them through
+ * the api, so `presentation` counts their changes. A key of the state
+ * contract has a `default` option and reaches the parts as state. New
+ * `rows` come with every edit, and `revision` tells of them.
+ */
+export const PRESENTATION_KEYS = (
+	Object.keys(OPTION_KINDS) as (keyof typeof OPTION_KINDS)[]
+).filter(
+	(key) =>
+		key !== 'rows' &&
+		OPTION_KINDS[key] !== 'callback' &&
+		!key.startsWith('default') &&
+		!Object.hasOwn(OPTION_KINDS, `default${key.charAt(0).toUpperCase()}${key.slice(1)}`),
+)
 
 /** Every state key that a part reads only through its own entry or not at all. */
 const QUIET = {
@@ -1410,6 +1537,23 @@ function createTableApi(context: TableContext) {
 	/** The state of the last render, and inside an action the state of now (`createHeldState`). */
 	const state = () => held.get()
 	/**
+	 * Keeps the answer of `read` while the state and the options are the same
+	 * objects. A part asks for the columns and the rows many times in one
+	 * render, and each ask would check every memo on the way again, each check
+	 * a read of the state.
+	 */
+	function perState<Value>(read: () => Value): () => Value {
+		let kept: { now: TableState; given: TableOptions; value: Value } | undefined
+		return () => {
+			const now = state()
+			const given = options()
+			if (kept?.now === now && kept.given === given) return kept.value
+			const value = read()
+			kept = { now, given, value }
+			return value
+		}
+	}
+	/**
 	 * The context of the code that computes a change: its store reads the
 	 * state of now, and a reaction to the store or to new options reads the
 	 * store. Only code that reads the store through `get`, `set` and
@@ -1453,23 +1597,31 @@ function createTableApi(context: TableContext) {
 	const pagesOf = (next: TableOptions) =>
 		`${next.manualPage}|${next.rowCount}|${next.loading}|${next.hasMore}|${next.locale}`
 	let seenPages = pagesOf(options())
+	let seenOptions = options()
 	nowContext.onOptions((next) => {
 		// The count and the end of a load can come after the rows, and each
 		// can change the last page as new rows can. A locale and an engine
 		// change the texts of the view, so a listener of `subscribe` reads again.
 		const pages = pagesOf(next)
-		if (
-			next.rows === seenRows &&
-			next.columns === seenColumns &&
-			next.formulas === seenEngine &&
-			pages === seenPages
-		)
-			return
+		const structure =
+			next.rows !== seenRows ||
+			next.columns !== seenColumns ||
+			next.formulas !== seenEngine ||
+			pages !== seenPages
+		// UI SDK tells a part of a change of state only. An option that a part
+		// reads in `attrs` would leave the parts on screen as they were.
+		const shown = PRESENTATION_KEYS.some((key) => !Object.is(next[key], seenOptions[key]))
+		seenOptions = next
+		if (!structure && !shown) return
 		seenRows = next.rows
 		seenColumns = next.columns
 		seenEngine = next.formulas
 		seenPages = pages
-		context.store.set({ revision: state().revision + 1 })
+		// One write, so a part hears both at once.
+		context.store.set({
+			...(structure ? { revision: state().revision + 1 } : undefined),
+			...(shown ? { presentation: state().presentation + 1 } : undefined),
+		})
 	})
 	// A person who cannot see the table hears that rows are on their way.
 	let wasLoading = options().loading ?? false
@@ -1533,7 +1685,7 @@ function createTableApi(context: TableContext) {
 	 * The columns as the table shows them. Every part reads the columns from
 	 * here, so the header, the cells, the footer and the keyboard agree.
 	 */
-	const layout = (): ColumnLayout => {
+	const layout = perState((): ColumnLayout => {
 		const drag = state().columnDrag
 		if (!drag) return committed()
 		const order = stableOrder(state().columnOrder)
@@ -1543,7 +1695,7 @@ function createTableApi(context: TableContext) {
 			movingOrder(definitions(), order, drag.order),
 			stablePinning(state().columnPinning),
 		)
-	}
+	})
 	const headerMap = memo(headerCellMap)
 	/** The row of letters above the header rows: grid row 0 with `columnLetters`. */
 	const letterRowCount = () => (options().columnLetters ? 1 : 0)
@@ -1764,7 +1916,7 @@ function createTableApi(context: TableContext) {
 			bottom: readonly FlatRow<unknown>[],
 		) => (top.length || bottom.length ? [...top, ...list, ...bottom] : list),
 	)
-	const bodyRows = () => joinRows(pinned().top, model.flat(), pinned().bottom)
+	const bodyRows = perState(() => joinRows(pinned().top, model.flat(), pinned().bottom))
 
 	const flatIndex = memo(
 		(flat: readonly FlatRow<unknown>[]) => new Map(flat.map((row, index) => [row.id, index])),
@@ -5062,7 +5214,13 @@ function createTableApi(context: TableContext) {
 			if (typeof listener !== 'function') throw new Error('`subscribe` takes a function.')
 			let active = true
 			const leave = nowContext.store.subscribe((liveOnly, _delivered, changed) => {
-				if (active && !liveOnly) listener(changed)
+				if (!active || liveOnly) return
+				// A new option is the owner's own change, and it tells the parts only. An
+				// owner that renders again on each change, and passes a new function
+				// each time, would otherwise never stop.
+				if (!changed.includes('presentation')) return listener(changed)
+				const told = changed.filter((key) => key !== 'presentation')
+				if (told.length) listener(told)
 			})
 			const stop = () => {
 				active = false
@@ -6178,108 +6336,7 @@ export interface TableApi extends ReturnType<typeof createTableApi> {}
 
 export const table = definePrimitive({
 	name: 'table',
-	options: {
-		rows: 'value',
-		columns: 'value',
-		getRowId: 'value',
-		getChildren: 'value',
-		locale: 'string',
-		searchMode: 'string',
-		fuzzyThreshold: 'number',
-		sortChildren: 'boolean',
-		canGroup: 'value',
-		selection: 'string',
-		canSelect: 'value',
-		resizable: 'boolean',
-		reorderable: 'boolean',
-		columnMinWidth: 'number',
-		columnMaxWidth: 'number',
-		messages: 'value',
-		controller: 'value',
-		multiSort: 'string',
-		alwaysSorted: 'boolean',
-		searchDebounce: 'number',
-		groupTotals: 'boolean',
-		totals: 'value',
-		sort: 'value',
-		defaultSort: 'value',
-		onSortChange: 'callback',
-		filter: 'value',
-		defaultFilter: 'value',
-		onFilterChange: 'callback',
-		groupBy: 'value',
-		defaultGroupBy: 'value',
-		onGroupByChange: 'callback',
-		page: 'value',
-		defaultPage: 'value',
-		onPageChange: 'callback',
-		expanded: 'value',
-		defaultExpanded: 'value',
-		onExpandedChange: 'callback',
-		selected: 'value',
-		defaultSelected: 'value',
-		onSelectedChange: 'callback',
-		columnVisibility: 'value',
-		defaultColumnVisibility: 'value',
-		onColumnVisibilityChange: 'callback',
-		columnOrder: 'value',
-		defaultColumnOrder: 'value',
-		onColumnOrderChange: 'callback',
-		columnWidths: 'value',
-		defaultColumnWidths: 'value',
-		onColumnWidthsChange: 'callback',
-		onColumnWidthsCommit: 'callback',
-		columnPinning: 'value',
-		defaultColumnPinning: 'value',
-		onColumnPinningChange: 'callback',
-		rowWindow: 'boolean',
-		rowHeight: 'number',
-		estimatedRowHeight: 'number',
-		overscan: 'number',
-		columnWindow: 'boolean',
-		stickyHeader: 'boolean',
-		stickyFooter: 'boolean',
-		hasDetail: 'value',
-		rowPinning: 'value',
-		defaultRowPinning: 'value',
-		onRowPinningChange: 'callback',
-		columnAggregates: 'value',
-		defaultColumnAggregates: 'value',
-		onColumnAggregatesChange: 'callback',
-		cellFormats: 'value',
-		defaultCellFormats: 'value',
-		onCellFormatsChange: 'callback',
-		formulas: 'value',
-		cellFormulas: 'value',
-		defaultCellFormulas: 'value',
-		onCellFormulasChange: 'callback',
-		formatColors: 'value',
-		sheet: 'boolean',
-		history: 'value',
-		fillHandle: 'value',
-		editable: 'boolean',
-		entry: 'boolean',
-		onCellEdit: 'callback',
-		cellSelection: 'boolean',
-		columnLetters: 'boolean',
-		cellRange: 'value',
-		defaultCellRange: 'value',
-		onCellRangeChange: 'callback',
-		onCellRangeCommit: 'callback',
-		pickCells: 'boolean',
-		pickedCells: 'value',
-		defaultPickedCells: 'value',
-		onPickedCellsChange: 'callback',
-		onPickedCellsCommit: 'callback',
-		manualSort: 'boolean',
-		manualFilter: 'boolean',
-		facets: 'value',
-		manualPage: 'boolean',
-		rowCount: 'number',
-		loading: 'boolean',
-		hasMore: 'boolean',
-		onLoadMore: 'callback',
-	},
+	options: OPTION_KINDS,
 	controlled: [
 		'sort',
 		'filter',
@@ -6344,6 +6401,7 @@ export const table = definePrimitive({
 			editErrors: NO_ERRORS,
 			active: null,
 			revision: 0,
+			presentation: 0,
 		}
 	},
 	sync: (options) => {

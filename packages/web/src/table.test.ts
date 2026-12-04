@@ -82,3 +82,18 @@ test('a controlled selection waits for its owner to supply the proposed value', 
 	await tick()
 	expect(row?.getAttribute('aria-selected')).toBe('true')
 })
+
+test('an option that the parts read reaches the parts on screen', async () => {
+	const root = people()
+	document.body.append(root)
+	await tick()
+	const head = () => root.querySelector('ui-table-header-row')
+	const cell = () => root.querySelector('ui-table-row ui-table-cell')
+	expect(head()?.hasAttribute('data-sticky')).toBe(false)
+	expect(cell()?.hasAttribute('data-editable')).toBe(false)
+	root.stickyHeader = true
+	root.editable = true
+	await tick()
+	expect(head()?.getAttribute('data-sticky')).toBe('top')
+	expect(cell()?.hasAttribute('data-editable')).toBe(true)
+})

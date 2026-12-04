@@ -12,6 +12,8 @@
 	]
 	let rows = $state.raw<Person[]>([{ code: 'a', name: 'Alice' }, { code: 'b', name: 'Ben' }])
 	let selected = $state<string[]>([])
+	let stickyHeader = $state(false)
+	let editable = $state(false)
 	let { onSelectedChange }: {
 		onSelectedChange?: (ids: string[], details: TableChangeDetails) => void
 	} = $props()
@@ -23,10 +25,15 @@
 	export function selectBen() {
 		selected = ['b']
 	}
+
+	export function stickAndEdit() {
+		stickyHeader = true
+		editable = true
+	}
 </script>
 
 <TableRoot aria-label="Roster" {controller} {rows} {columns} getRowId={(person) => person.code}
-	selection="multiple" bind:selected {onSelectedChange} resizable>
+	selection="multiple" bind:selected {onSelectedChange} resizable {stickyHeader} {editable}>
 	<colgroup><TableCol value="name" /></colgroup>
 	<TableHead>
 		<TableHeaderRow value="head" index={0}>

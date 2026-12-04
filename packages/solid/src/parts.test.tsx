@@ -111,3 +111,55 @@ test('native parts track signals, route agent changes to their owner, and unregi
 		agent.snapshot().filter((component) => component.label === 'People' && !component.offPage),
 	).toHaveLength(0)
 })
+
+test('an option that the parts read reaches the parts on screen, whose props stay the same', () => {
+	const host = document.body.appendChild(document.createElement('div'))
+	const [on, setOn] = createSignal(false)
+	const dispose = render(
+		() => (
+			<Table
+				rows={people}
+				columns={columns}
+				aria-label="People"
+				stickyHeader={on()}
+				editable={on()}
+			>
+				<TableHead>
+					<TableHeaderRow value="head" index={0}>
+						<TableHeaderCell header row={0} col={0} value="h|name">
+							Name
+						</TableHeaderCell>
+					</TableHeaderRow>
+				</TableHead>
+				<TableBody>
+					{() => (
+						<For each={people} keyed={(person) => person.id}>
+							{(person, i) => (
+								<TableRow value={person().id} index={i() + 1}>
+									<TableCell row={i() + 1} col={0} value={`r|${person().id}|name`}>
+										{person().name}
+									</TableCell>
+								</TableRow>
+							)}
+						</For>
+					)}
+				</TableBody>
+			</Table>
+		),
+		host,
+	)
+	try {
+		flush()
+		const head = () => host.querySelector('thead tr')
+		const cell = () => host.querySelector('tbody td')
+		expect(head()?.hasAttribute('data-sticky')).toBe(false)
+		expect(cell()?.hasAttribute('data-editable')).toBe(false)
+		setOn(true)
+		flush()
+		expect(head()?.getAttribute('data-sticky')).toBe('top')
+		expect(cell()?.hasAttribute('data-editable')).toBe(true)
+	} finally {
+		dispose()
+		host.remove()
+	}
+})
