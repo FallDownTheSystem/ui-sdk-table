@@ -1,0 +1,33 @@
+{
+	"core": {
+		".": 60700,
+		"./elements": 200,
+		"./reference": 60200,
+		"./export": 9000,
+		"./formulas": 24500
+	},
+	"react": {
+		".": 57300,
+		"./reference": 61000
+	},
+	"solid": {
+		".": 57300,
+		"./reference": 61100
+	},
+	"svelte": {
+		".": 57300,
+		"./reference": 62000
+	},
+	"vue": {
+		".": 64700,
+		"./reference": 61800,
+		"./export": 9000,
+		"./formulas": 24800
+	},
+	"web": {
+		".": 57300,
+		"./browser": 99600,
+		"./reference": 61700,
+		"./reference/browser": 104700
+	}
+}

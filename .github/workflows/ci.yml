@@ -46,6 +46,10 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Measures the built entries against `scripts/size-budgets.json`.
+      - name: Size budgets
+        run: pnpm size --check
+
   # The repository has no branch rule that waits for the checks, so the merge
   # of an update is a job that runs after them.
   dependabot:
