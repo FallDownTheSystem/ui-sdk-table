@@ -1537,6 +1537,23 @@ function createTableApi(context: TableContext) {
 	/** The state of the last render, and inside an action the state of now (`createHeldState`). */
 	const state = () => held.get()
 	/**
+	 * Keeps the answer of `read` while the state and the options are the same
+	 * objects. A part asks for the columns and the rows many times in one
+	 * render, and each ask would check every memo on the way again, each check
+	 * a read of the state.
+	 */
+	function perState<Value>(read: () => Value): () => Value {
+		let kept: { now: TableState; given: TableOptions; value: Value } | undefined
+		return () => {
+			const now = state()
+			const given = options()
+			if (kept?.now === now && kept.given === given) return kept.value
+			const value = read()
+			kept = { now, given, value }
+			return value
+		}
+	}
+	/**
 	 * The context of the code that computes a change: its store reads the
 	 * state of now, and a reaction to the store or to new options reads the
 	 * store. Only code that reads the store through `get`, `set` and
@@ -1668,7 +1685,7 @@ function createTableApi(context: TableContext) {
 	 * The columns as the table shows them. Every part reads the columns from
 	 * here, so the header, the cells, the footer and the keyboard agree.
 	 */
-	const layout = (): ColumnLayout => {
+	const layout = perState((): ColumnLayout => {
 		const drag = state().columnDrag
 		if (!drag) return committed()
 		const order = stableOrder(state().columnOrder)
@@ -1678,7 +1695,7 @@ function createTableApi(context: TableContext) {
 			movingOrder(definitions(), order, drag.order),
 			stablePinning(state().columnPinning),
 		)
-	}
+	})
 	const headerMap = memo(headerCellMap)
 	/** The row of letters above the header rows: grid row 0 with `columnLetters`. */
 	const letterRowCount = () => (options().columnLetters ? 1 : 0)
@@ -1899,7 +1916,7 @@ function createTableApi(context: TableContext) {
 			bottom: readonly FlatRow<unknown>[],
 		) => (top.length || bottom.length ? [...top, ...list, ...bottom] : list),
 	)
-	const bodyRows = () => joinRows(pinned().top, model.flat(), pinned().bottom)
+	const bodyRows = perState(() => joinRows(pinned().top, model.flat(), pinned().bottom))
 
 	const flatIndex = memo(
 		(flat: readonly FlatRow<unknown>[]) => new Map(flat.map((row, index) => [row.id, index])),
