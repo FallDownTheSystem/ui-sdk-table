@@ -6478,6 +6478,9 @@ export const table = definePrimitive({
 				'data-empty': props.size > 0 ? undefined : '',
 				style: `--table-spacer-size:${props.size}px`,
 			}),
+			// The key is the value, which names the part: a spacer that becomes the
+			// origin, when the header rows below it go, is a new part, and every
+			// renderer binds its element again.
 			bind: (el, { key, api }) => (key === 'gap-0' ? api.columnWindow.bindOrigin(el) : () => {}),
 		}),
 		/**

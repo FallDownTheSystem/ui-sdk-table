@@ -217,6 +217,21 @@ test('header groups and pinned columns keep the columns of every row in line', a
 	expect(span).toBeLessThan(30)
 })
 
+test('after the header rows of a group go, a scroll sideways still renders the columns in view', async ({
+	page,
+}) => {
+	const table = await open(page, '&early')
+	await expect(table.locator('thead tr')).toHaveCount(2)
+	await page.getByRole('checkbox', { name: 'Early days' }).uncheck()
+	await expect(table.locator('thead tr')).toHaveCount(1)
+	await expect(table).toHaveAttribute('aria-colcount', '199')
+	// Day 100 is column 98 now, and starts 160 + 96 × 150 pixels from the start.
+	await scroller(page).evaluate((el) => (el.scrollLeft = 160 + 96 * 150))
+	await expect.poll(() => columnsOf(table, 2)).toContain(98)
+	await expect(cell(table, 2, 98)).toHaveText('10.00')
+	expect(await inFrame(page, cell(table, 2, 98))).toBe(true)
+})
+
 test('group rows keep their label and the totals of the days in view', async ({ page }) => {
 	const table = await open(page, '&group&pin')
 	const north = table.getByRole('row', { name: /North/ }).first()
