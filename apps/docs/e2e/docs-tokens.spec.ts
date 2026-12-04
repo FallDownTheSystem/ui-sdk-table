@@ -11,7 +11,7 @@ for (const scheme of ['light', 'dark'] as const) {
 		page,
 	}) => {
 		await page.emulateMedia({ colorScheme: scheme })
-		await page.goto('/?page=introduction')
+		await page.goto('/docs')
 		await expect(
 			page.getByRole('article').getByRole('link', { name: 'UI SDK’s behaviors', exact: true }),
 		).toHaveAttribute('href', 'https://ui-sdk.dev/docs')

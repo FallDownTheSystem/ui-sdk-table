@@ -10,7 +10,7 @@ export { renderFrameworkIds as FRAMEWORKS, ROW_HEIGHT } from '../src/benchmark/r
 export const SCORE = 4
 
 export async function openScene(page: Page, framework: RenderFramework) {
-	await page.goto(`/?page=render-${framework}`)
+	await page.goto(`/test/render-${framework}`)
 	const table = page.getByRole('grid', { name: LABEL })
 	// The row count (the header row is one) says that every row came, also on
 	// an adapter that renders the body after the root.

@@ -5,6 +5,7 @@ import {
 	markdownFilename,
 	type FrameworkId,
 } from '../../src/docs/nav.ts'
+import { markdownAddress, relativeAddress } from '../../src/address.ts'
 import { splitFrameworkProse } from './framework-prose.ts'
 import { MARKER, type DocPage, type Docs } from './source.ts'
 import { readExampleVariants } from './variants.ts'
@@ -76,26 +77,51 @@ export function packageFiles(docs: Docs): Map<string, string> {
 	return files
 }
 
-export function siteFiles(docs: Docs) {
-	const files = packageFiles(docs)
+/**
+ * The Markdown files of the site, by their path in the site. `docs/<file>` is
+ * the docs of the package, which `llms.txt` and the installed docs link to.
+ * Beside the address of each page stands its Markdown (`docs/guides/styling.md`),
+ * one file for each framework where the page differs by framework, with
+ * links to the Markdown beside the other pages.
+ */
+export function siteFiles(docs: Docs): Map<string, string> {
+	const flat = packageFiles(docs)
 	const guides = new Map(
 		docs.pages.filter((page) => page.frameworkMarkdown).map((page) => [page.id, page]),
 	)
 	for (const { id } of frameworkChoices) {
 		if (id === 'vue') continue
 		for (const page of guides.values()) {
-			const text = pageMarkdown(page, id).replace(
-				/\]\(\.\/([\w-]+)\.md(?=[#)])/g,
-				(link, slug: string) => {
-					const target = guides.get(slug)
-					return target ? `](./${markdownFilename(target, id)}` : link
-				},
-			)
-			files.set(markdownFilename(page, id), text)
+			const text = pageMarkdown(page, id).replace(LINK, (link, slug: string) => {
+				const target = guides.get(slug)
+				return target ? `](./${markdownFilename(target, id)}` : link
+			})
+			flat.set(markdownFilename(page, id), text)
+		}
+	}
+	const files = new Map([...flat].map(([file, text]) => [`docs/${file}`, text]))
+	const pages = new Map(docs.pages.map((page) => [page.id, page]))
+	for (const page of docs.pages) {
+		const frameworks = page.frameworkMarkdown
+			? frameworkChoices.map(({ id }) => id)
+			: ['vue' as const]
+		for (const framework of frameworks) {
+			const path = markdownAddress(page, framework)
+			// The Get started pages and the pages at the path of a group (`docs/guides.md`) have
+			// the path of a file of the package already: the same page, which keeps its links.
+			if (files.has(path)) continue
+			const text = pageMarkdown(page, framework).replace(LINK, (link, slug: string) => {
+				const target = pages.get(slug)
+				return target ? `](${relativeAddress(path, markdownAddress(target, framework))}` : link
+			})
+			files.set(path, text)
 		}
 	}
 	return files
 }
+
+/** A link of a page to another page: `](./styling.md` before a `)` or a `#`. */
+const LINK = /\]\(\.\/([\w-]+)\.md(?=[#)])/g
 
 function exampleTopics(docs: Docs) {
 	// A guide may reuse another topic's example. Keep one canonical link per source file.

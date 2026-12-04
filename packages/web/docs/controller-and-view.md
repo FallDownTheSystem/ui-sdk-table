@@ -105,4 +105,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 For custom elements, properties and DOM events, see the [Web Components API reference](./api-web-components.md).
 
-See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=more).
+See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=more).

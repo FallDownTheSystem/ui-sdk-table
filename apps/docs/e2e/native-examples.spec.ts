@@ -1,4 +1,5 @@
 /// <reference types="node" />
+import { addressOf } from '../src/address'
 import { existsSync, readdirSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
@@ -27,7 +28,7 @@ for (const framework of ['react', 'svelte', 'solid', 'web-components']) {
 		)
 		for (const { name, ids } of pages) {
 			if (ids.length === 0) continue
-			await page.goto(`/?page=${name}`)
+			await page.goto(`/${addressOf(name)}`)
 			for (const id of ids) {
 				const frame = page.locator(`[data-example="${id}"]`)
 				const native = frame.locator(`[data-preview-framework="${framework}"]`)

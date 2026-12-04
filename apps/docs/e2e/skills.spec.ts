@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('the Agents guide distinguishes building a table from connecting to one', async ({ page }) => {
-	await page.goto('/?page=agents')
+	await page.goto('/docs/agents')
 	const article = page.getByRole('article')
 	await article.getByRole('link', { name: 'Skills', exact: true }).click()
 	await expect(article.getByRole('heading', { name: 'Skills', level: 1 })).toBeVisible()

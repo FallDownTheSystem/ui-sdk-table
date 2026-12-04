@@ -23,7 +23,7 @@ Look in the **target app** (not just the workspace root): check its `package.jso
 
 For skill installation or discovery, point the developer to `docs/skills.md` in the installed adapter. A skill helps an agent write the app; to connect an agent to a running table, follow the connection guide linked there. For an agent in a terminal that must use a table open in a browser, read `docs/webmcp.md`.
 
-**Standalone HTML, no bundler:** read the [Web Components guide](https://ui-sdk-table.fdts.dev/docs/web-components.md). Serve the table project’s standalone `table.js` as a module (copy `dist/table.js` from `ui-sdk-table-web` to pin the version). It registers the table parts; do not also call `defineTableElements()` or write npm imports in that HTML. UI SDK’s own `web.js` does **not** register these table elements. There is no Vue mount or `node_modules` lookup on the page.
+**Standalone HTML, no bundler:** read the [Web Components guide](https://ui-sdk-table.fdts.dev/docs/frameworks/web-components.md). Serve the table project’s standalone `table.js` as a module (copy `dist/table.js` from `ui-sdk-table-web` to pin the version). It registers the table parts; do not also call `defineTableElements()` or write npm imports in that HTML. UI SDK’s own `web.js` does **not** register these table elements. There is no Vue mount or `node_modules` lookup on the page.
 
 ## Build the app's table
 

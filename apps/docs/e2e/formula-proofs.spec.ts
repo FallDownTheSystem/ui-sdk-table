@@ -8,7 +8,7 @@ import { expect, test, type Page } from '@playwright/test'
 // The sheet page has the row of letters (grid row 1) and the header row (2): row 3 is the first row of parts.
 
 async function facts(page: Page) {
-	await page.goto('/?page=formula-proofs')
+	await page.goto('/test/formula-proofs')
 	const text = await page.getByTestId('facts').textContent()
 	return JSON.parse(text ?? '{}') as {
 		week: Record<string, string>
@@ -31,7 +31,7 @@ test('P9: `=` opens the editor of a sheet cell on a keyboard where it is Shift+0
 	browserName,
 }) => {
 	test.skip(browserName !== 'chromium', 'The key of another layout is sent through Chromium')
-	await page.goto('/?page=sheet')
+	await page.goto('/test/sheet')
 	const cell = page.locator('[data-slot="table"] tr[aria-rowindex="3"] > [aria-colindex="2"]')
 	await cell.click()
 	// What a Finnish keyboard sends for Shift+0: the key `=` on the code of the digit 0.
@@ -49,7 +49,7 @@ test('P9: `=` opens the editor of a sheet cell on a keyboard where it is Shift+0
 })
 
 test('P9: a key of a composition does not open the editor of a sheet cell', async ({ page }) => {
-	await page.goto('/?page=sheet')
+	await page.goto('/test/sheet')
 	const cell = page.locator('[data-slot="table"] tr[aria-rowindex="3"] > [aria-colindex="2"]')
 	await cell.click()
 	const opened = await cell.evaluate((el) => {

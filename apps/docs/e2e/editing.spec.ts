@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
 
 async function open(page: Page) {
-	await page.goto('/?page=editing')
+	await page.goto('/test/editing')
 	const table = page.getByRole('grid', { name: 'People' })
 	await expect(table).toBeVisible()
 	return table

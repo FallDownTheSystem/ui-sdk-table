@@ -76,4 +76,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 <AdapterReference />
 
-See the [Sort tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=sort) and the [Filter tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=filter) of the sink.
+See the [Sort tiles](https://ui-sdk-table.fdts.dev/sink?only=sort) and the [Filter tiles](https://ui-sdk-table.fdts.dev/sink?only=filter) of the sink.

@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function open(page: Page) {
-	await page.goto('/?page=columns')
+	await page.goto('/test/columns')
 	const table = page.getByRole('grid', { name: 'People' })
 	await expect(table).toBeVisible()
 	return table

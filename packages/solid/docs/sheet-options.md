@@ -182,7 +182,7 @@ The field stays a text field and never `type="number"`: such a field refuses a d
 
 `getView()` returns `canUndo`, `canRedo`, `activeCell` (`{ rowId, columnId }` or `null`), `cellSelection` (`{ from, to, rows, columns }`, by id, data rows only) and `columnAggregates`.
 
-See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=sheet).
+See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=sheet).
 
 ## Names
 

@@ -7,7 +7,7 @@ test('the header table mark follows the theme and aligns with sink links at both
 		await page.setViewportSize({ width, height: 900 })
 		for (const scheme of ['light', 'dark'] as const) {
 			await page.emulateMedia({ colorScheme: scheme })
-			await page.goto('/?page=introduction')
+			await page.goto('/docs')
 			const mark = page.getByRole('link', { name: 'UI SDK Table home' }).locator('svg')
 			await expect(mark).toHaveCSS(
 				'fill',
@@ -15,7 +15,7 @@ test('the header table mark follows the theme and aligns with sink links at both
 			)
 			await expect(mark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 		}
-		await page.goto('/?page=sink&only=edit-price')
+		await page.goto('/sink?only=edit-price')
 		const site = page.getByRole('navigation', { name: 'Site', exact: true })
 		await site.waitFor()
 		await page.evaluate(() => document.fonts.ready)
@@ -60,7 +60,7 @@ test('the homepage names the project, sorts a real grid, and opens the docs', as
 	await page.keyboard.press('ArrowRight')
 	await expect(row.getByRole('gridcell').nth(1)).toBeFocused()
 	await page.getByRole('link', { name: 'Read the Docs' }).click()
-	await expect(page).toHaveURL(/\?page=introduction$/)
+	await expect(page).toHaveURL(/\/docs$/)
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Introduction')
 })
 
@@ -352,5 +352,5 @@ test('a phone shows the independence notice and lets the reader copy manually', 
 		'true',
 	)
 	await page.getByRole('link', { name: 'Try Spreadsheet in the sink' }).click()
-	await expect(page).toHaveURL(/\?page=sink#formula-sheet$/)
+	await expect(page).toHaveURL(/\/sink#formula-sheet$/)
 })

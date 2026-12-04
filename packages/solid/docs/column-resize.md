@@ -197,4 +197,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 For props, callbacks and JSX children, see the [Solid API reference](./api-solid.md).
 
-See the [Columns tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=columns).
+See the [Columns tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=columns).

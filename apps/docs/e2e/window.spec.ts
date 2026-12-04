@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function open(page: Page, query = '') {
-	await page.goto(`/?page=window${query}`)
+	await page.goto(`/test/window${query}`)
 	const table = page.getByRole('grid', { name: 'People' })
 	await expect(table).toBeVisible()
 	return table
@@ -293,7 +293,7 @@ test('a detail row opens under its row, by the pointer and by Enter', async ({ p
 })
 
 test('without a frame around the table, the page scrolls the rows', async ({ page }) => {
-	const table = await open(page, '&frame=page')
+	const table = await open(page, '?frame=page')
 	expect(await dataRows(table).count()).toBeLessThan(80)
 	await page.evaluate(() => window.scrollTo(0, 180000))
 	await expect(rowOf(table, 'p5000')).toBeVisible()
@@ -313,7 +313,7 @@ test('without a frame around the table, the page scrolls the rows', async ({ pag
 test('under a header and a footer of the page, the sticky rows stop at them by two variables', async ({
 	page,
 }) => {
-	const table = await open(page, '&frame=page&bars')
+	const table = await open(page, '?frame=page&bars')
 	const bar = await page.getByTestId('app-bar').boundingBox()
 	const footer = await page.getByTestId('app-foot').boundingBox()
 	const view = page.viewportSize()
@@ -350,7 +350,7 @@ test('under a header and a footer of the page, the sticky rows stop at them by t
 })
 
 test('a wrapper that scrolls only sideways leaves the page as the frame', async ({ page }) => {
-	const table = await open(page, '&frame=wide')
+	const table = await open(page, '?frame=wide')
 	await expect(page.getByTestId('scroller')).toHaveCSS('overflow-y', 'auto')
 	expect(await dataRows(table).count()).toBeLessThan(80)
 	await page.evaluate(() => window.scrollTo(0, 180000))
@@ -361,7 +361,7 @@ test('a wrapper that scrolls only sideways leaves the page as the frame', async 
 test('a jump is one step on a page that animates its scrolls, and lands at the right place', async ({
 	page,
 }) => {
-	const table = await open(page, '&frame=page')
+	const table = await open(page, '?frame=page')
 	await page.addStyleTag({ content: 'html { scroll-behavior: smooth }' })
 	await page.getByRole('checkbox', { name: 'Rows with their own heights' }).check()
 	await page.getByRole('button', { name: 'Go to the last row' }).dispatchEvent('click')
@@ -482,7 +482,7 @@ test('the row window switches off and on, and a row is still found', async ({ pa
 test('in the entry mode Tab goes to the next row also when it is not rendered', async ({
 	page,
 }) => {
-	const table = await open(page, '&entry')
+	const table = await open(page, '?entry')
 	const first = cell(table, 2, 5)
 	await first.click()
 	await page.keyboard.press('Escape')

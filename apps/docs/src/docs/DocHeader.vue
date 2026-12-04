@@ -24,7 +24,14 @@ import { groups, loadSearch, type DocView } from 'virtual:docs'
 import { searchDocs, type SearchSection } from './search'
 import DocIcon from './DocIcon.vue'
 import DocBrand from './DocBrand.vue'
-import { markdownFilename } from './nav'
+import {
+	NavigationMenu,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+} from '@ui-sdk/vue/navigation-menu'
+import { markdownAddress } from '../address'
+import { menuOf, pageHref, sectionOf, sections as navSections, siteHref } from '../page'
 import { setupFramework } from './setup-framework'
 import DocPageList from './DocPageList.vue'
 
@@ -32,24 +39,22 @@ import '../docs-shell.css'
 
 const props = defineProps<{ doc?: DocView; desktop: boolean }>()
 const all = groups.flatMap((group) => group.pages)
-const sections = computed(() => {
-	const section = groups.find((group) =>
-		group.pages.some((page) => page.id === props.doc?.id),
-	)?.title
-	return [
-		{ id: 'introduction', title: 'Docs', current: section === 'Get started' },
-		{ id: 'table-components', title: 'Components', current: section === 'Components' },
-		{ id: 'behaviors', title: 'Behaviors', current: section === 'Behaviors' },
-		{ id: 'agents', title: 'Agents', current: section === 'Agents' },
-		{ id: 'guides', title: 'Guides', current: section === 'Guides' || section === 'Data sheet' },
-		{
-			id: `api-${setupFramework.value}`,
-			title: 'Reference',
-			current: section === 'Reference',
-		},
-		{ id: 'sink', title: 'Sink', current: false },
-	]
-})
+const current = props.doc ? sectionOf(props.doc.id) : undefined
+// A section opens at its first page. The reference opens at the API of the framework in use.
+const sections = computed(() => [
+	...navSections.map((section) => ({
+		id: section.id,
+		title: section.title,
+		href: pageHref(
+			section.id === 'reference'
+				? `api-${setupFramework.value}`
+				: (menuOf(section.id)[0]?.pages[0]?.id ?? 'introduction'),
+		),
+		current: section.id === current,
+	})),
+	{ id: 'sink', title: 'Sink', href: pageHref('sink'), current: false },
+])
+const quickstart = `${pageHref('introduction')}#quick-start`
 const tucked = shallowRef(false)
 let lastY = 0
 let turnY = 0
@@ -101,9 +106,9 @@ watch([searchOpen, setupFramework], async ([open, framework], _, cleanup) => {
 		if (current) failed.value = true
 	}
 })
-const pages = all.map((page) => ({ value: `?page=${page.id}`, label: page.title, snippet: '' }))
+const pages = all.map((page) => ({ value: pageHref(page.id), label: page.title, snippet: '' }))
 const hits = computed(() =>
-	query.value.trim() ? searchDocs(index.value ?? [], query.value) : pages,
+	query.value.trim() ? searchDocs(index.value ?? [], query.value, pageHref) : pages,
 )
 const highlighted = shallowRef<string | null>(null)
 watch(
@@ -126,16 +131,20 @@ const openGuide = (value: unknown) => {
 		<nav aria-label="Site" class="pages">
 			<a class="skip-link" href="#doc-content">Skip to content</a>
 			<DocBrand />
-			<div v-if="desktop" class="header-sections">
-				<template v-for="section in sections" :key="section.id">
-					<a :href="`?page=${section.id}`" :aria-current="section.current ? 'page' : undefined">{{
-						section.title
-					}}</a>
-					<FrameworkSelect v-if="section.id === 'introduction'" />
-				</template>
-			</div>
+			<NavigationMenu v-if="desktop" class="header-sections" aria-label="Sections">
+				<NavigationMenuList>
+					<template v-for="section in sections" :key="section.id">
+						<NavigationMenuItem>
+							<NavigationMenuLink :href="section.href" :current="section.current">{{
+								section.title
+							}}</NavigationMenuLink>
+						</NavigationMenuItem>
+						<li v-if="section.id === 'docs'"><FrameworkSelect /></li>
+					</template>
+				</NavigationMenuList>
+			</NavigationMenu>
 			<div class="header-actions">
-				<a class="quickstart" href="?page=introduction#quick-start">Quickstart</a>
+				<a class="quickstart" :href="quickstart">Quickstart</a>
 				<Dialog :open="searchOpen" @open-change="changeSearch">
 					<DialogTrigger class="search-trigger" aria-label="Search the docs" shortcut="mod+k">
 						<DocIcon v-if="!desktop" name="search" :size="20" /><span>{{
@@ -206,17 +215,15 @@ const openGuide = (value: unknown) => {
 								<p class="group-title">Menu</p>
 								<ul>
 									<li v-for="section in sections" :key="section.id">
-										<a
-											:href="`?page=${section.id}`"
-											:aria-current="section.current ? 'page' : undefined"
-											>{{ section.title }}</a
-										>
+										<a :href="section.href" :aria-current="section.current ? 'page' : undefined">{{
+											section.title
+										}}</a>
 									</li>
 									<li v-if="doc">
-										<a :href="`docs/${markdownFilename(doc, setupFramework)}`">Open as Markdown</a>
+										<a :href="siteHref(markdownAddress(doc, setupFramework))">Open as Markdown</a>
 									</li>
 									<li class="small-repository">
-										<a href="?page=introduction#quick-start">Quickstart</a>
+										<a :href="quickstart">Quickstart</a>
 									</li>
 									<li class="small-repository">
 										<a href="https://github.com/FallDownTheSystem/ui-sdk-table"

@@ -1,4 +1,5 @@
 import MarkdownIt from 'markdown-it'
+import { addressOf, relativeAddress } from '../../src/address.ts'
 import { splitFrameworkProse } from './framework-prose.ts'
 import { fenceIcon } from './fence-icons.ts'
 import { createHighlighter, type Highlighter } from 'shiki'
@@ -50,13 +51,19 @@ export type RenderedSegment =
 	| { html: string; framework?: string }
 	| { example: string; code: string }
 
-/** A link to another page of the docs, `./first-table.md#looks`, as an address of the site. */
-export function siteHref(href: string): string {
+/**
+ * A link to another page of the docs, `./first-table.md#looks`, as an address
+ * of the site, relative to the page `from`: the same build is served at the
+ * root of a domain and in a folder, and the site makes the address of a page
+ * canonical before it shows the page.
+ */
+export function docLink(href: string, from: string): string {
 	const page = /^(?:\.\/)?([\w-]+)\.md(#[\w-]*)?$/.exec(href)
-	return page ? `?page=${page[1]}${page[2] ?? ''}` : href
+	if (!page?.[1]) return href
+	return `${relativeAddress(addressOf(from), addressOf(page[1]))}${page[2] ?? ''}`
 }
 
-function markdown(highlighted: Map<string, string>, headings: Heading[]) {
+function markdown(highlighted: Map<string, string>, headings: Heading[], from: string) {
 	const md = new MarkdownIt({ html: false, linkify: false, typographer: false })
 	md.renderer.rules.code_inline = (tokens, index) => {
 		const text = tokens[index]?.content ?? ''
@@ -101,7 +108,7 @@ function markdown(highlighted: Map<string, string>, headings: Heading[]) {
 		for (const token of state.tokens) {
 			for (const child of token.children ?? []) {
 				const href = child.type === 'link_open' ? child.attrGet('href') : null
-				if (typeof href === 'string') child.attrSet('href', siteHref(href))
+				if (typeof href === 'string') child.attrSet('href', docLink(href, from))
 			}
 		}
 	})
@@ -127,7 +134,7 @@ export async function renderPage(
 	page: DocPage,
 ): Promise<{ segments: RenderedSegment[]; headings: Heading[] }> {
 	const headings: Heading[] = []
-	const md = markdown(await highlightFences(page.source), headings)
+	const md = markdown(await highlightFences(page.source), headings, page.id)
 	const segments: RenderedSegment[] = []
 	const prose = (text: string) => {
 		for (const section of splitFrameworkProse(text)) {

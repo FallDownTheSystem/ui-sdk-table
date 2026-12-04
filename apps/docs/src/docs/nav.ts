@@ -71,26 +71,49 @@ export const movedPages: Readonly<Record<string, string>> = {
 	rows: 'behaviors#rows',
 }
 
+/** The parts of the site. Each has its own sidebar, which lists the groups of that section only. */
+export const sections = [
+	{ id: 'docs', title: 'Docs' },
+	{ id: 'components', title: 'Components' },
+	{ id: 'behaviors', title: 'Behaviors' },
+	{ id: 'reference', title: 'Reference' },
+] as const
+
+export type SectionId = (typeof sections)[number]['id']
+
 // This order drives navigation, adjacent pages, and the machine-readable docs.
+// The address of a page is the `path` of its group and its id without a prefix
+// that the group names already (`component-root` is `docs/components/root`).
+// The `index` page of a group stands at the path itself.
 export const groups: readonly {
 	title: string
+	section: SectionId
+	path: string
+	index?: string
+	strip?: readonly string[]
 	inline?: boolean
 	pages: readonly string[]
 	topics?: typeof behaviorTopics
 }[] = [
-	{ title: 'Get started', inline: true, pages: ['introduction', 'installation', 'first-table'] },
-	{ title: 'Frameworks', pages: frameworkChoices.map(({ id }) => id) },
 	{
-		title: 'Components',
-		pages: [architectureGuide, ...componentIds, 'reference-implementation'],
+		title: 'Get started',
+		section: 'docs',
+		path: 'docs',
+		index: 'introduction',
+		inline: true,
+		pages: ['introduction', 'installation', 'first-table'],
 	},
 	{
-		title: 'Behaviors',
-		pages: ['behaviors', ...behaviorTopics.flatMap((topic) => topic.pages)],
-		topics: behaviorTopics,
+		title: 'Frameworks',
+		section: 'docs',
+		path: 'docs/frameworks',
+		pages: frameworkChoices.map(({ id }) => id),
 	},
 	{
 		title: 'Guides',
+		section: 'docs',
+		path: 'docs/guides',
+		index: 'guides',
 		pages: [
 			'guides',
 			'column-definitions',
@@ -108,6 +131,9 @@ export const groups: readonly {
 	},
 	{
 		title: 'Data sheet',
+		section: 'docs',
+		path: 'docs/data-sheet',
+		strip: ['sheet-'],
 		pages: [
 			'sheet-options',
 			'formats',
@@ -117,9 +143,34 @@ export const groups: readonly {
 			'excel-formulas',
 		],
 	},
-	{ title: 'Agents', pages: ['agents', 'webmcp', 'skills'] },
+	{
+		title: 'Agents',
+		section: 'docs',
+		path: 'docs/agents',
+		index: 'agents',
+		pages: ['agents', 'webmcp', 'skills'],
+	},
+	{
+		title: 'Components',
+		section: 'components',
+		path: 'docs/components',
+		index: architectureGuide,
+		strip: ['component-'],
+		pages: [architectureGuide, ...componentIds, 'reference-implementation'],
+	},
+	{
+		title: 'Behaviors',
+		section: 'behaviors',
+		path: 'docs/behaviors',
+		index: 'behaviors',
+		pages: ['behaviors', ...behaviorTopics.flatMap((topic) => topic.pages)],
+		topics: behaviorTopics,
+	},
 	{
 		title: 'Reference',
+		section: 'reference',
+		path: 'docs/reference',
+		strip: ['api-', 'reference-'],
 		pages: [
 			...frameworkChoices.map(({ id }) => `api-${id}`),
 			'reference-table',

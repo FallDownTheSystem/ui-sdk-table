@@ -16,7 +16,7 @@ for (const framework of ['vue', 'react', 'solid', 'svelte', 'web-components']) {
 			)
 			await page.setViewportSize({ width, height: 900 })
 			await page.emulateMedia({ colorScheme })
-			await page.goto('/?page=styling')
+			await page.goto('/docs/guides/styling')
 			const log = page.locator('[data-example="styling/sticky"]')
 			if (framework !== 'vue')
 				await expect(log.locator(`[data-preview-framework="${framework}"]`)).toBeVisible()

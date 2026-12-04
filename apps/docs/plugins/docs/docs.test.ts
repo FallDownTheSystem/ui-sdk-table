@@ -6,14 +6,21 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vite-plus/test'
 import {
+	addressOf,
+	markdownAddress,
+	redirectAddresses,
+	relativeAddress,
+	siteAddresses,
+} from '../../src/address.ts'
+import {
 	behaviorTopics,
 	commonReferences,
 	frameworkChoices,
-	markdownFilename,
 	movedPages,
 } from '../../src/docs/nav.ts'
 import { docsFolder, installedDocs, packageFiles, pageMarkdown, siteFiles } from './files.ts'
 import { renderPage } from './html.ts'
+import { siteHtml } from './site-html.ts'
 import { members, MEMBERS } from './reference.ts'
 import { exampleNames, readDocs, readText, slug } from './source.ts'
 import { readExampleVariants } from './variants.ts'
@@ -115,7 +122,7 @@ describe('the docs of the package', () => {
 		for (const { id, adapter } of frameworkChoices) {
 			const local = installed.get(adapter)
 			expect(local?.get('llms.txt')).toContain(`](./${guide}.md)`)
-			for (const markdown of [local?.get(`${guide}.md`), site.get(markdownFilename(page, id))]) {
+			for (const markdown of [local?.get(`${guide}.md`), site.get(markdownAddress(page, id))]) {
 				expect(markdown).toContain(`ui-sdk-table-${adapter}`)
 				expect(markdown?.match(/^```\w+ title="parts\./gm)).toHaveLength(1)
 				expect(markdown).not.toContain('<!-- framework:')
@@ -141,12 +148,18 @@ describe('the docs of the package', () => {
 					.filter((s) => 'html' in s && s.framework === id)
 					.map((s) => ('html' in s ? s.html : ''))
 					.join('')
-				expect(footer).toContain(`href="?page=api-${id}">${name} API reference</a>`)
-				for (const text of [
-					site.get(markdownFilename(page, id)),
-					installed.get(adapter)?.get(`${page.id}.md`),
+				const api = { id: `api-${id}`, frameworkMarkdown: false }
+				expect(footer).toContain(
+					`href="${relativeAddress(addressOf(page.id), addressOf(api.id))}">${name} API reference</a>`,
+				)
+				for (const [text, link] of [
+					[
+						site.get(markdownAddress(page, id)),
+						relativeAddress(markdownAddress(page, id), markdownAddress(api)),
+					],
+					[installed.get(adapter)?.get(`${page.id}.md`), `./${api.id}.md`],
 				]) {
-					expect(text).toContain(`[${name} API reference](./api-${id}.md)`)
+					expect(text).toContain(`[${name} API reference](${link})`)
 					expect(text).not.toContain('<AdapterReference')
 					// An example written only in Vue stays out of the other frameworks' Markdown.
 					const shown = page.examples.flatMap((example) => {
@@ -210,7 +223,11 @@ describe('the docs of the package', () => {
 function brokenLinks(texts: Map<string, string>, headings: Map<string, Set<string>>): string[] {
 	const broken: string[] = []
 	for (const [file, text] of texts) {
-		for (const [link, target = '', anchor] of text.matchAll(/\]\(\.\/([^)#]+)(?:#([^)]+))?\)/g)) {
+		for (const [link, relative = '', anchor] of text.matchAll(
+			/\]\((\.{1,2}\/[^)#]+)(?:#([^)]+))?\)/g,
+		)) {
+			// A link of a file in a folder of the site, `../reference/vue.md`, from the folder of its file.
+			const target = new URL(relative, `file:///${file}`).pathname.slice(1)
 			const page = target.replace(/\.md$/, '')
 			if (!texts.has(target) || (anchor && !headings.get(page)?.has(anchor))) {
 				broken.push(`${file}: ${link}`)
@@ -228,6 +245,78 @@ function markdownHeadings(texts: Map<string, string>) {
 		]),
 	)
 }
+
+describe('the files of the site', () => {
+	const template = [
+		'<!doctype html>',
+		'<html lang="en">',
+		'\t<head>',
+		'\t\t<meta name="description" content="Tables." />',
+		'\t\t<link rel="icon" href="./favicon.svg" />',
+		'\t\t<title>UI SDK Table</title>',
+		'\t\t<script type="module" crossorigin src="./assets/index.js"></script>',
+		'\t</head>',
+		'\t<body><div id="app"></div></body>',
+		'</html>',
+	].join('\n')
+	const html = siteHtml(template, docs, './')
+
+	test('every address has an HTML file, and a folder that is an address has an index.html too', () => {
+		const names = [
+			...siteAddresses().map(({ address }) => (address === '' ? 'index.html' : `${address}.html`)),
+			...redirectAddresses().map(({ address }) => `${address}.html`),
+			...['docs', 'docs/guides', 'docs/components', 'docs/frameworks'].map(
+				(folder) => `${folder}/index.html`,
+			),
+		]
+		expect(names.filter((name) => !html.has(name))).toEqual([])
+		expect(html.has('docs/guides/styling/index.html')).toBe(false)
+	})
+
+	test('a file finds the assets and the root of the site from its own folder', () => {
+		const styling = html.get('docs/guides/styling.html') ?? ''
+		expect(styling).toContain('src="../../assets/index.js"')
+		expect(styling).toContain('href="../../favicon.svg"')
+		expect(styling).toContain('<meta name="site-root" content="../../" />')
+		expect(styling).toContain('<title>Styling · ui-sdk-table</title>')
+		expect(styling).toContain(
+			'<link rel="alternate" type="text/markdown" href="../../docs/guides/styling.md" />',
+		)
+		expect(styling).not.toContain('content="Tables."')
+		expect(html.get('docs/guides/index.html')).toContain(
+			'<meta name="site-root" content="../../" />',
+		)
+		expect(html.get('docs.html')).toContain('<meta name="site-root" content="./" />')
+		expect(html.get('docs/index.html')).toContain('src="../assets/index.js"')
+		expect(html.get('index.html')).toContain('<title>UI SDK Table</title>')
+		expect(html.get('test/sheet.html')).toContain('<title>Sheet · ui-sdk-table</title>')
+		expect(html.get('sink.html')).toContain('<meta name="site-root" content="./" />')
+	})
+
+	test('with an absolute base, the assets keep their links and the root is the base', () => {
+		const absolute = siteHtml(template.replaceAll('./', '/ui-sdk-table/'), docs, '/ui-sdk-table/')
+		const styling = absolute.get('docs/guides/styling.html') ?? ''
+		expect(styling).toContain('src="/ui-sdk-table/assets/index.js"')
+		expect(styling).toContain('<meta name="site-root" content="/ui-sdk-table/" />')
+	})
+
+	test('the Markdown of each page stands beside its address, and the docs of the package stay', () => {
+		const missing = docs.pages.flatMap((page) => [
+			...[`docs/${page.id}.md`, markdownAddress(page)].filter((path) => !site.has(path)),
+			...(page.frameworkMarkdown ? frameworkChoices : [])
+				.map(({ id }) => markdownAddress(page, id))
+				.filter((path) => !site.has(path)),
+		])
+		expect(missing).toEqual([])
+		const titles = docs.pages.filter(
+			(page) => site.get(markdownAddress(page))?.split('\n')[0] !== `# ${page.title}`,
+		)
+		expect(titles.map(({ id }) => id)).toEqual([])
+		expect(site.get('docs.md')).toContain('](./docs/installation.md)')
+		// The Markdown beside `docs/installation` is the file of the package at that path.
+		expect(site.get('docs/installation.md')).toBe(files.get('installation.md'))
+	})
+})
 
 describe('the links of the docs', () => {
 	const headings = markdownHeadings(files)
@@ -298,7 +387,7 @@ describe('the examples', () => {
 		const { segments, headings } = await renderPage(page)
 		expect(headings.map((heading) => heading.id)).toContain('add-looks')
 		const html = segments.map((segment) => ('html' in segment ? segment.html : '')).join('')
-		expect(html).toContain('href="?page=installation"')
+		expect(html).toContain('href="./installation"')
 		expect(segments.filter((segment) => 'example' in segment)).toHaveLength(page.examples.length)
 	})
 })

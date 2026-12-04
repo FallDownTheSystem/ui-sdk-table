@@ -259,7 +259,7 @@ A function whose name Excel has behaves as in Excel, with its arguments and edge
 - `data-formula-error` (`div0`, `value`, `ref`, `name`, `num`, `na`, `cycle`) with the words of the error as `aria-description`.
 - `data-formula-column` on the header and the cells of a computed column.
 
-See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=formula).
+See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=formula).
 
 ## Names
 

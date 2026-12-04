@@ -297,7 +297,7 @@ The table marks what sticks. The style makes it stick. Which rows stick is on [P
 
 Set `dir="rtl"` on the page or a parent. The arrow keys follow the reading direction, and a pin to the start sticks at the right edge. Use logical properties, such as `inset-inline-start`, in your style.
 
-See the [Style tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=style): four looks of the same table, each in CSS of its own.
+See the [Style tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=style): four looks of the same table, each in CSS of its own.
 
 ## Keep going
 
