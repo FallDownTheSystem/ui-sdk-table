@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { frameworkChoices, groups } from '../../src/docs/nav.ts'
+import { frameworkChoices, groups, type SectionId } from '../../src/docs/nav.ts'
 import { adapterReference } from './adapter-reference.ts'
 import { componentPage } from './component-pages.ts'
 import { expandMembers } from './reference.ts'
@@ -38,7 +38,7 @@ export type DocPage = {
 
 export type Docs = {
 	pages: DocPage[]
-	groups: { title: string; inline: boolean; pages: DocPage[] }[]
+	groups: { title: string; section: SectionId; inline: boolean; pages: DocPage[] }[]
 	/** The text above the pages in `llms.txt`. */
 	llms: string
 	/** The text above the list of the pages in the `README.md` of the package docs. */
@@ -47,6 +47,31 @@ export type Docs = {
 
 /** A marker of an example stands on a line of its own. */
 export const MARKER = /^<Example name="([^"]+)" caption="([^"]+)" \/>$/gm
+
+/** A link of a page to another page names the Markdown file of that page: `styling.md`. */
+const PAGE_FILE = String.raw`([\w-]+)\.md`
+/** A link in the Markdown of a page: `](./styling.md` before a `)` or a `#`. */
+const TEXT_LINK = new RegExp(String.raw`\]\(\.\/${PAGE_FILE}(?=[#)])`, 'g')
+/** A link as markdown-it reads it: `./styling.md#looks`. */
+const HREF_LINK = new RegExp(String.raw`^(?:\.\/)?${PAGE_FILE}(#[\w-]*)?$`)
+
+/**
+ * The links of a Markdown text to other pages, each to the path that `to`
+ * gives for the id of its page; a heading after it stays. A link for which
+ * `to` gives nothing stays as it is.
+ */
+export function rewritePageLinks(text: string, to: (id: string) => string | undefined): string {
+	return text.replace(TEXT_LINK, (link, id: string) => {
+		const path = to(id)
+		return path === undefined ? link : `](${path}`
+	})
+}
+
+/** One link of a page as markdown-it reads it, to the path that `to` gives for the id of its page, with its heading. */
+export function rewritePageHref(href: string, to: (id: string) => string): string {
+	const [, id, heading = ''] = HREF_LINK.exec(href) ?? []
+	return id ? `${to(id)}${heading}` : href
+}
 
 /** The id of a heading, as the site gives it and a link with `#` names it. */
 export const slug = (text: string) =>
@@ -120,6 +145,7 @@ export function readDocs(root = DOCS_ROOT): Docs {
 	}
 	const read = groups.map((group) => ({
 		title: group.title,
+		section: group.section,
 		inline: group.inline ?? false,
 		pages: group.pages.map((id) =>
 			readPage(

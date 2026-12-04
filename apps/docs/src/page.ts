@@ -1,8 +1,8 @@
 import { groups, type DocView } from 'virtual:docs'
 import { h, type Component } from 'vue'
-import { addressOf, oldPageAddress, pageAt, testPages } from './address'
+import { addressOf, oldPageAddress, pageAt, testPages, titleOf } from './address'
 import { renderFrameworkIds } from './benchmark/render/ids'
-import { sections, groups as navGroups, type SectionId } from './docs/nav'
+import type { SectionId } from './docs/nav'
 
 type Page = {
 	title: string
@@ -64,21 +64,21 @@ export const pages: Record<string, Page> = {
 	),
 	home: {
 		kind: 'landing',
-		title: 'UI SDK Table',
+		title: titleOf('home'),
 		load: () => import('./landing/LandingPage.vue'),
 		styles: () => import('./landing/landing.css'),
 	},
 	sink: {
 		kind: 'sink',
-		title: 'Sink',
+		title: titleOf('sink'),
 		load: () => import('./pages/SinkPage.vue'),
 		styles: () => import('./sink.css'),
 	},
 	...Object.fromEntries(
-		Object.entries(testPages).map(([id, { title }]): [string, Page] => {
+		Object.keys(testPages).map((id): [string, Page] => {
 			const load = tests[id]
 			if (!load) throw new Error(`The test page "${id}" of address.ts has no component in page.ts.`)
-			return [id, { kind: 'test', title, load, styles: plain }]
+			return [id, { kind: 'test', title: titleOf(id), load, styles: plain }]
 		}),
 	),
 }
@@ -123,12 +123,7 @@ function open(): { id: string; address: string; search: string; hash: string } {
 		const target = oldPageAddress(old)
 		if (target) {
 			const hash = location.hash || (target.heading ? `#${target.heading}` : '')
-			return {
-				id: pageAt(target.address)?.id ?? 'introduction',
-				address: target.address,
-				search,
-				hash,
-			}
+			return { id: target.id, address: target.address, search, hash }
 		}
 	} else {
 		const found = pageAt(path)
@@ -149,15 +144,13 @@ export const currentPage = opened.id
 
 /** The section of a page of the docs, which picks the sidebar and the link of the header that is current. */
 export function sectionOf(id: string): SectionId | undefined {
-	return navGroups.find((group) => group.pages.includes(id))?.section
+	return groups.find((group) => group.pages.some((page) => page.id === id))?.section
 }
 
 /** The groups of the docs by section, as the sidebar of a section lists them. */
 export function menuOf(section: SectionId | undefined) {
-	const titles = new Set(
-		navGroups.filter((group) => group.section === section).map((group) => group.title),
-	)
-	return groups.filter((group) => titles.has(group.title))
+	return groups.filter((group) => group.section === section)
 }
 
-export { sections }
+/** The groups of the section of a page of the docs: its sidebar, and its Previous and Next. */
+export const menuFor = (id: string) => menuOf(sectionOf(id))

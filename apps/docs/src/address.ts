@@ -1,5 +1,5 @@
 import { renderFrameworkIds, renderFrameworkTitles } from './benchmark/render/ids.ts'
-import { groups, movedPages, type FrameworkId } from './docs/nav.ts'
+import { groups, markdownFilename, movedPages, type FrameworkId } from './docs/nav.ts'
 
 // The addresses of the site. An address here has no leading slash and no
 // root: the same build is served at the root of a domain and in a folder of
@@ -42,13 +42,15 @@ const docEntries = groups.flatMap((group) =>
 /** The address of each page of the docs, by its id: `styling` is `docs/guides/styling`. */
 export const docAddresses: ReadonlyMap<string, string> = new Map(docEntries)
 
-/** The page of each address of the site, also the landing page (`''`), the sink and the test pages. */
-const pageByAddress = new Map<string, string>([
-	['', 'home'],
+/** The address of each page of the site by its id: the landing page (`''`), the sink, the pages of the docs and the test pages. */
+const addressById = new Map<string, string>([
+	['home', ''],
 	['sink', 'sink'],
-	...docEntries.map(([id, address]): [string, string] => [address, id]),
-	...Object.keys(testPages).map((id): [string, string] => [`test/${id}`, id]),
+	...docEntries,
+	...Object.keys(testPages).map((id): [string, string] => [id, `test/${id}`]),
 ])
+
+const pageByAddress = new Map([...addressById].map(([id, address]) => [address, id]))
 
 /** The folder of a group without a page of its own opens the first page of the group. */
 const groupFolders = new Map(
@@ -57,13 +59,22 @@ const groupFolders = new Map(
 
 /** The address of a page of the site by its id: a page of the docs, `home`, `sink` or a test page. */
 export function addressOf(id: string): string {
-	const doc = docAddresses.get(id)
-	if (doc !== undefined) return doc
-	if (id === 'home') return ''
-	if (id === 'sink') return 'sink'
-	if (Object.hasOwn(testPages, id)) return `test/${id}`
+	const address = addressById.get(id)
+	if (address !== undefined) return address
+	throw new Error(`No page "${id}". The pages are ${[...addressById.keys()].join(', ')}.`)
+}
+
+/**
+ * The title of a page that has no Markdown: the landing page, the sink and a
+ * test page. A page of the docs has the heading of its Markdown as its title.
+ */
+export function titleOf(id: string): string {
+	if (id === 'home') return 'UI SDK Table'
+	if (id === 'sink') return 'Sink'
+	const test = Object.hasOwn(testPages, id) ? testPages[id] : undefined
+	if (test) return test.title
 	throw new Error(
-		`No page "${id}". The pages are home, sink, ${[...docAddresses.keys(), ...Object.keys(testPages)].join(', ')}.`,
+		`No title for "${id}". A page of the docs has the title of its Markdown; the other pages are home, sink, ${Object.keys(testPages).join(', ')}.`,
 	)
 }
 
@@ -72,9 +83,25 @@ export function siteAddresses(): readonly { address: string; id: string }[] {
 	return [...pageByAddress].map(([address, id]) => ({ address, id }))
 }
 
-/** The addresses that open another address: the folder of a group without a page of its own. */
-export function redirectAddresses(): readonly { address: string; to: string }[] {
-	return [...groupFolders].flatMap(([address, id]) => (id ? [{ address, to: addressOf(id) }] : []))
+/** The addresses that open another address: the folder of a group without a page of its own, with the page it opens. */
+export function redirectAddresses(): readonly { address: string; to: string; id: string }[] {
+	return [...groupFolders].flatMap(([address, id]) =>
+		id ? [{ address, to: addressOf(id), id }] : [],
+	)
+}
+
+/**
+ * The folders that hold an address of the site (`docs`, `docs/guides`). A
+ * folder that is an address too gets two files, because hosts differ in which
+ * one they serve for it.
+ */
+export function folderAddresses(): ReadonlySet<string> {
+	return new Set(
+		[...siteAddresses(), ...redirectAddresses()].flatMap(({ address }) => {
+			const parts = address.split('/')
+			return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'))
+		}),
+	)
 }
 
 /**
@@ -105,17 +132,13 @@ export function pageAt(path: string): { id: string; canonical: string } | undefi
  * paths. A page that became another page (`movedPages`) opens the new one,
  * with its heading when the old link has none.
  */
-export function oldPageAddress(id: string): { address: string; heading?: string } | undefined {
+export function oldPageAddress(
+	id: string,
+): { id: string; address: string; heading?: string } | undefined {
 	const moved = Object.hasOwn(movedPages, id) ? movedPages[id] : undefined
 	const [page = '', heading] = (moved ?? id).split('#')
-	if (
-		page !== 'home' &&
-		page !== 'sink' &&
-		!docAddresses.has(page) &&
-		!Object.hasOwn(testPages, page)
-	)
-		return undefined
-	return { address: addressOf(page), heading }
+	const address = addressById.get(page)
+	return address === undefined ? undefined : { id: page, address, heading }
 }
 
 /** The address of the Markdown of a page: the address of the page with `.md`, and the framework for a page that differs by framework. */
@@ -123,10 +146,7 @@ export function markdownAddress(
 	page: { id: string; frameworkMarkdown: boolean },
 	framework: FrameworkId = 'vue',
 ): string {
-	const address = addressOf(page.id)
-	return page.frameworkMarkdown && framework !== 'vue'
-		? `${address}.${framework}.md`
-		: `${address}.md`
+	return markdownFilename(page, framework, addressOf(page.id))
 }
 
 /** The link from the file at one address to another address, relative, so it works under any root. */

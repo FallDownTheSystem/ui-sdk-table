@@ -2,12 +2,14 @@ import { describe, expect, test } from 'vite-plus/test'
 import {
 	addressOf,
 	docAddresses,
+	folderAddresses,
 	markdownAddress,
 	oldPageAddress,
 	pageAt,
 	redirectAddresses,
 	relativeAddress,
 	siteAddresses,
+	titleOf,
 } from './address'
 import { groups, movedPages, sections } from './docs/nav'
 
@@ -40,6 +42,17 @@ describe('addresses', () => {
 		expect(addressOf('sheet')).toBe('test/sheet')
 		expect(addressOf('render-web')).toBe('test/render-web')
 		expect(() => addressOf('nothing')).toThrow(/No page "nothing". The pages are home, sink, /)
+		expect(titleOf('home')).toBe('UI SDK Table')
+		expect(titleOf('sink')).toBe('Sink')
+		expect(titleOf('sheet')).toBe('Sheet')
+		expect(() => titleOf('styling')).toThrow(/has the title of its Markdown/)
+	})
+
+	test('a folder that holds an address', () => {
+		const folders = folderAddresses()
+		for (const folder of ['docs', 'docs/guides', 'docs/frameworks', 'test'])
+			expect(folders.has(folder)).toBe(true)
+		expect(folders.has('docs/guides/styling')).toBe(false)
 	})
 
 	test('every address is one page, and a path opens the page of its address', () => {
@@ -74,25 +87,35 @@ describe('addresses', () => {
 			canonical: 'docs/reference/react',
 		})
 		expect(redirectAddresses()).toEqual([
-			{ address: 'docs/frameworks', to: 'docs/frameworks/react' },
-			{ address: 'docs/data-sheet', to: 'docs/data-sheet/options' },
-			{ address: 'docs/reference', to: 'docs/reference/react' },
+			{ address: 'docs/frameworks', to: 'docs/frameworks/react', id: 'react' },
+			{ address: 'docs/data-sheet', to: 'docs/data-sheet/options', id: 'sheet-options' },
+			{ address: 'docs/reference', to: 'docs/reference/react', id: 'api-react' },
 		])
 	})
 
 	test('an old link ?page=<id> opens the address of the page, and a moved page its new page', () => {
 		expect(oldPageAddress('styling')).toEqual({
+			id: 'styling',
 			address: 'docs/guides/styling',
 			heading: undefined,
 		})
-		expect(oldPageAddress('sink')).toEqual({ address: 'sink', heading: undefined })
-		expect(oldPageAddress('home')).toEqual({ address: '', heading: undefined })
-		expect(oldPageAddress('pick')).toEqual({ address: 'test/pick', heading: undefined })
+		expect(oldPageAddress('sink')).toEqual({ id: 'sink', address: 'sink', heading: undefined })
+		expect(oldPageAddress('home')).toEqual({ id: 'home', address: '', heading: undefined })
+		expect(oldPageAddress('pick')).toEqual({
+			id: 'pick',
+			address: 'test/pick',
+			heading: undefined,
+		})
 		expect(oldPageAddress('fill')).toEqual({
+			id: 'fill-handle',
 			address: 'docs/behaviors/fill-handle',
 			heading: undefined,
 		})
-		expect(oldPageAddress('rows')).toEqual({ address: 'docs/behaviors', heading: 'rows' })
+		expect(oldPageAddress('rows')).toEqual({
+			id: 'behaviors',
+			address: 'docs/behaviors',
+			heading: 'rows',
+		})
 		expect(oldPageAddress('nothing')).toBeUndefined()
 		for (const id of Object.keys(movedPages)) expect(oldPageAddress(id)).toBeDefined()
 	})

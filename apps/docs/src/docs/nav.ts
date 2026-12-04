@@ -28,13 +28,17 @@ export const componentIds = [
 	'component-resizer',
 ] as const
 
+/**
+ * The Markdown file of a page under a name, its id unless the caller gives
+ * another (the address of the page): `<name>.md`, and `<name>.<framework>.md`
+ * for a page that differs by framework.
+ */
 export function markdownFilename(
 	page: { id: string; frameworkMarkdown: boolean },
 	framework: FrameworkId,
+	name = page.id,
 ) {
-	return page.frameworkMarkdown && framework !== 'vue'
-		? `${page.id}.${framework}.md`
-		: `${page.id}.md`
+	return page.frameworkMarkdown && framework !== 'vue' ? `${name}.${framework}.md` : `${name}.md`
 }
 
 export const commonReferences = [

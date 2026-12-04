@@ -3,7 +3,7 @@ import { addressOf, relativeAddress } from '../../src/address.ts'
 import { splitFrameworkProse } from './framework-prose.ts'
 import { fenceIcon } from './fence-icons.ts'
 import { createHighlighter, type Highlighter } from 'shiki'
-import { MARKER, slug, type DocPage } from './source.ts'
+import { MARKER, rewritePageHref, slug, type DocPage } from './source.ts'
 
 const themes = { light: 'github-light-default', dark: 'github-dark-default' } as const
 const LANGS = [
@@ -58,9 +58,7 @@ export type RenderedSegment =
  * canonical before it shows the page.
  */
 export function docLink(href: string, from: string): string {
-	const page = /^(?:\.\/)?([\w-]+)\.md(#[\w-]*)?$/.exec(href)
-	if (!page?.[1]) return href
-	return `${relativeAddress(addressOf(from), addressOf(page[1]))}${page[2] ?? ''}`
+	return rewritePageHref(href, (id) => relativeAddress(addressOf(from), addressOf(id)))
 }
 
 function markdown(highlighted: Map<string, string>, headings: Heading[], from: string) {

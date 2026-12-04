@@ -66,6 +66,8 @@ declare module 'virtual:docs' {
 
 	export const groups: readonly {
 		title: string
+		/** The section of the site whose sidebar lists the group. */
+		section: import('./src/docs/nav').SectionId
 		pages: readonly (DocLink & { load: () => Promise<{ default: DocView }> })[]
 	}[]
 }

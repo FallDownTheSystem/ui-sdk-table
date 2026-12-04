@@ -7,7 +7,7 @@ import {
 } from '../../src/docs/nav.ts'
 import { markdownAddress, relativeAddress } from '../../src/address.ts'
 import { splitFrameworkProse } from './framework-prose.ts'
-import { MARKER, type DocPage, type Docs } from './source.ts'
+import { MARKER, rewritePageLinks, type DocPage, type Docs } from './source.ts'
 import { readExampleVariants } from './variants.ts'
 
 export function docsFolder(adapter: string): URL {
@@ -59,14 +59,14 @@ function list(docs: Docs, level: string): string {
 }
 
 /** The site serves these Markdown files directly; the Vue package includes them too. */
-export function packageFiles(docs: Docs): Map<string, string> {
+export function packageFiles(docs: Docs, markdown = markdownOnce()): Map<string, string> {
 	const files = new Map<string, string>()
-	for (const page of docs.pages) files.set(`${page.id}.md`, pageMarkdown(page))
+	for (const page of docs.pages) files.set(`${page.id}.md`, markdown(page))
 
 	const inline = docs.groups
 		.filter((group) => group.inline)
 		.flatMap((group) => group.pages)
-		.map((page) => demote(pageMarkdown(page)).trim())
+		.map((page) => demote(markdown(page)).trim())
 	files.set(
 		'llms.txt',
 		[docs.llms, ...inline, `## Every page\n\n${list(docs, '###')}`].join('\n\n') + '\n',
@@ -85,22 +85,21 @@ export function packageFiles(docs: Docs): Map<string, string> {
  * links to the Markdown beside the other pages.
  */
 export function siteFiles(docs: Docs): Map<string, string> {
-	const flat = packageFiles(docs)
-	const guides = new Map(
-		docs.pages.filter((page) => page.frameworkMarkdown).map((page) => [page.id, page]),
-	)
-	for (const { id } of frameworkChoices) {
-		if (id === 'vue') continue
-		for (const page of guides.values()) {
-			const text = pageMarkdown(page, id).replace(LINK, (link, slug: string) => {
-				const target = guides.get(slug)
-				return target ? `](./${markdownFilename(target, id)}` : link
+	const markdown = markdownOnce()
+	const flat = packageFiles(docs, markdown)
+	const pages = new Map(docs.pages.map((page) => [page.id, page]))
+	const guides = docs.pages.filter((page) => page.frameworkMarkdown)
+	for (const { id: framework } of frameworkChoices) {
+		if (framework === 'vue') continue
+		for (const page of guides) {
+			const text = rewritePageLinks(markdown(page, framework), (id) => {
+				const target = pages.get(id)
+				return target?.frameworkMarkdown ? `./${markdownFilename(target, framework)}` : undefined
 			})
-			flat.set(markdownFilename(page, id), text)
+			flat.set(markdownFilename(page, framework), text)
 		}
 	}
 	const files = new Map([...flat].map(([file, text]) => [`docs/${file}`, text]))
-	const pages = new Map(docs.pages.map((page) => [page.id, page]))
 	for (const page of docs.pages) {
 		const frameworks = page.frameworkMarkdown
 			? frameworkChoices.map(({ id }) => id)
@@ -110,9 +109,9 @@ export function siteFiles(docs: Docs): Map<string, string> {
 			// The Get started pages and the pages at the path of a group (`docs/guides.md`) have
 			// the path of a file of the package already: the same page, which keeps its links.
 			if (files.has(path)) continue
-			const text = pageMarkdown(page, framework).replace(LINK, (link, slug: string) => {
-				const target = pages.get(slug)
-				return target ? `](${relativeAddress(path, markdownAddress(target, framework))}` : link
+			const text = rewritePageLinks(markdown(page, framework), (id) => {
+				const target = pages.get(id)
+				return target && relativeAddress(path, markdownAddress(target, framework))
 			})
 			files.set(path, text)
 		}
@@ -120,8 +119,18 @@ export function siteFiles(docs: Docs): Map<string, string> {
 	return files
 }
 
-/** A link of a page to another page: `](./styling.md` before a `)` or a `#`. */
-const LINK = /\]\(\.\/([\w-]+)\.md(?=[#)])/g
+/** `pageMarkdown` that reads the examples of a page once for each framework, however often a caller asks. */
+function markdownOnce(): (page: DocPage, framework?: FrameworkId) => string {
+	const texts = new Map<string, string>()
+	return (page, framework = 'vue') => {
+		const key = `${page.id} ${framework}`
+		const known = texts.get(key)
+		if (known !== undefined) return known
+		const text = pageMarkdown(page, framework)
+		texts.set(key, text)
+		return text
+	}
+}
 
 function exampleTopics(docs: Docs) {
 	// A guide may reuse another topic's example. Keep one canonical link per source file.
@@ -189,7 +198,8 @@ function addExamples(
 }
 
 export function installedDocs(docs: Docs): Map<string, Map<string, string>> {
-	const allPages = packageFiles(docs)
+	const markdown = markdownOnce()
+	const allPages = packageFiles(docs, markdown)
 	const topics = exampleTopics(docs)
 	const guides = new Map(
 		docs.pages.filter((page) => page.frameworkMarkdown).map((page) => [`${page.id}.md`, page]),
@@ -217,19 +227,20 @@ export function installedDocs(docs: Docs): Map<string, Map<string, string>> {
 		const files = new Map<string, string>()
 		for (const filename of filenames) {
 			const guide = guides.get(filename)
-			const text = guide ? pageMarkdown(guide, id) : allPages.get(filename)
+			const text = guide ? markdown(guide, id) : allPages.get(filename)
 			if (!text) throw new Error(`Missing installed guide: ${filename}`)
+			const install = text.replace(
+				/^```bash setup-install\n[\s\S]*?^```$/m,
+				`\`\`\`bash\nnpm install ui-sdk-table-${adapter}\n\`\`\``,
+			)
 			// Optional links to other frameworks must also work outside the monorepo.
 			files.set(
 				filename,
-				text
-					.replace(
-						/^```bash setup-install\n[\s\S]*?^```$/m,
-						`\`\`\`bash\nnpm install ui-sdk-table-${adapter}\n\`\`\``,
-					)
-					.replace(/\]\(\.\/([\w-]+\.md)(?=[#)])/g, (link, target: string) =>
-						filenames.has(target) ? link : `](https://ui-sdk-table.fdts.dev/docs/${target}`,
-					),
+				rewritePageLinks(install, (target) =>
+					filenames.has(`${target}.md`)
+						? undefined
+						: `https://ui-sdk-table.fdts.dev/docs/${target}.md`,
+				),
 			)
 		}
 		addExamples(files, topics, id, page.title)

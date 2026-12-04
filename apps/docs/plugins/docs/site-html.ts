@@ -1,12 +1,14 @@
-import { markdownAddress, redirectAddresses, siteAddresses, testPages } from '../../src/address.ts'
+import MarkdownIt from 'markdown-it'
+import {
+	folderAddresses,
+	markdownAddress,
+	redirectAddresses,
+	siteAddresses,
+	titleOf,
+} from '../../src/address.ts'
 import type { Docs } from './source.ts'
 
-const escape = (text: string) =>
-	text
-		.replaceAll('&', '&amp;')
-		.replaceAll('<', '&lt;')
-		.replaceAll('>', '&gt;')
-		.replaceAll('"', '&quot;')
+const { escapeHtml } = new MarkdownIt().utils
 
 /**
  * One HTML file for each address of the site, so a static host such as
@@ -22,23 +24,9 @@ const escape = (text: string) =>
 export function siteHtml(template: string, docs: Docs, base: string): Map<string, string> {
 	const relative = !base.startsWith('/')
 	const pages = new Map(docs.pages.map((page) => [page.id, page]))
-	const all = [
-		...siteAddresses().map(({ address, id }) => ({ address, id })),
-		...redirectAddresses().map(({ address, to }) => ({
-			address,
-			id: siteAddresses().find((item) => item.address === to)?.id ?? 'home',
-		})),
-	]
-	const folders = new Set(
-		all.flatMap(({ address }) =>
-			address
-				.split('/')
-				.slice(0, -1)
-				.map((_, index, parts) => parts.slice(0, index + 1).join('/')),
-		),
-	)
+	const folders = folderAddresses()
 	const files = new Map<string, string>()
-	for (const { address, id } of all) {
+	for (const { address, id } of [...siteAddresses(), ...redirectAddresses()]) {
 		const names = address === '' ? ['index.html'] : [`${address}.html`]
 		if (folders.has(address)) names.push(`${address}/index.html`)
 		for (const name of names) {
@@ -47,16 +35,16 @@ export function siteHtml(template: string, docs: Docs, base: string): Map<string
 			let html = relative ? template.replace(/(\s(?:src|href)=")\.\//g, `$1${root}`) : template
 			const head = [`<meta name="site-root" content="${root}" />`]
 			const page = pages.get(id)
-			const title = page?.title ?? (id === 'sink' ? 'Sink' : testPages[id]?.title)
-			if (title)
+			// The landing page keeps the title of `index.html`, the name of the site.
+			if (id !== 'home')
 				html = html.replace(
 					/<title>[^<]*<\/title>/,
-					`<title>${escape(title)} · ui-sdk-table</title>`,
+					`<title>${escapeHtml(page?.title ?? titleOf(id))} · ui-sdk-table</title>`,
 				)
 			if (page) {
 				html = html.replace(
 					/(<meta\s+name="description"\s+content=")[^"]*(")/,
-					`$1${escape(page.description)}$2`,
+					`$1${escapeHtml(page.description)}$2`,
 				)
 				head.push(
 					`<link rel="alternate" type="text/markdown" href="${root}${markdownAddress(page)}" />`,
