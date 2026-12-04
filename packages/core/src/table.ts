@@ -1462,6 +1462,23 @@ export const PRESENTATION_KEYS = (
 		!Object.hasOwn(OPTION_KINDS, `default${key.charAt(0).toUpperCase()}${key.slice(1)}`),
 )
 
+/**
+ * The options whose change counts as new rows (`revision`). The count and the
+ * end of a load can come after the rows, and each can change the last page
+ * as new rows can. A locale and an engine change the texts of the view, so a
+ * listener of `subscribe` reads again.
+ */
+const REVISION_KEYS = [
+	'rows',
+	'columns',
+	'formulas',
+	'manualPage',
+	'rowCount',
+	'loading',
+	'hasMore',
+	'locale',
+] as const satisfies readonly (keyof TableOptions)[]
+
 /** Every state key that a part reads only through its own entry or not at all. */
 const QUIET = {
 	selected: [],
@@ -1613,18 +1630,7 @@ function createTableApi(context: TableContext) {
 	nowContext.onOptions((next) => {
 		const seen = seenOptions
 		seenOptions = next
-		// The count and the end of a load can come after the rows, and each
-		// can change the last page as new rows can. A locale and an engine
-		// change the texts of the view, so a listener of `subscribe` reads again.
-		const structure =
-			next.rows !== seen.rows ||
-			next.columns !== seen.columns ||
-			next.formulas !== seen.formulas ||
-			next.manualPage !== seen.manualPage ||
-			next.rowCount !== seen.rowCount ||
-			next.loading !== seen.loading ||
-			next.hasMore !== seen.hasMore ||
-			next.locale !== seen.locale
+		const structure = REVISION_KEYS.some((key) => next[key] !== seen[key])
 		// UI SDK tells a part of a change of state only. An option that a part
 		// reads in `attrs` would leave the parts on screen as they were. The
 		// count is no key of `sync`: a key of `sync` reaches a part of Solid

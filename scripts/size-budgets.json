@@ -1,14 +1,14 @@
 {
 	"core": {
-		".": 61000,
+		".": 60900,
 		"./elements": 500,
-		"./reference": 60600,
+		"./reference": 60400,
 		"./export": 9000,
 		"./formulas": 24500
 	},
 	"react": {
 		".": 500,
-		"./reference": 1000
+		"./reference": 900
 	},
 	"solid": {
 		".": 500,
@@ -20,7 +20,7 @@
 	},
 	"vue": {
 		".": 4300,
-		"./reference": 2000,
+		"./reference": 1900,
 		"./export": 500,
 		"./formulas": 600
 	},
