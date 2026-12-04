@@ -30,8 +30,9 @@ type Node = {
  * 26 bytes of an `aria-colspan` that stays the caller's where the column window cuts no cell (`callerAttrs` with `cut`), which are no glue.
  * 90 bytes of spacer keys that no column id meets (`spacerPrefix`), which are no glue.
  * 71 bytes of the tab stop that the column window keeps before the first focus (`tabStop`), which are no glue.
+ * 12 bytes of the lower limit of an end of the rows that asks for more, which are no glue.
  */
-const BEFORE = 168_227
+const BEFORE = 168_239
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

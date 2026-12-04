@@ -54,7 +54,13 @@ export function createLoadMore(
 	/** The element that scrolls the rows, or `undefined` for the page. */
 	const frame = () => candidates.find((el) => el.scrollHeight > el.clientHeight)
 
-	/** Whether the end of the rows is within one frame of the end of the frame. */
+	/**
+	 * Whether the end of the rows is within one frame of the end of the frame,
+	 * and not more than one frame above its top. An end far above is a page
+	 * that the person scrolled on past the table: rows added there move
+	 * nothing into view, and with scroll anchoring the end stays above after
+	 * each load.
+	 */
 	function nearEnd(el: HTMLElement): boolean {
 		// A table in a closed tab or a hidden panel has no box: it is near nothing.
 		if (!el.isConnected || el.getClientRects().length === 0) return false
@@ -63,7 +69,8 @@ export function createLoadMore(
 		const scroller = frame()
 		const top = scroller ? scroller.getBoundingClientRect().top + scroller.clientTop : 0
 		const height = scroller ? scroller.clientHeight : view.innerHeight
-		return el.getBoundingClientRect().bottom <= top + height * 2
+		const bottom = el.getBoundingClientRect().bottom
+		return bottom >= top - height && bottom <= top + height * 2
 	}
 
 	function check(settled = false): void {

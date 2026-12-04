@@ -178,6 +178,32 @@ describe('the ask for more rows', () => {
 		}
 	})
 
+	test('an end far above the screen is near nothing: the page went on past the table', () => {
+		const asked: LoadedEnd[] = []
+		let bottom = -3 * window.innerHeight
+		const more = createLoadMore(
+			{ onDestroy: () => {} },
+			{
+				enabled: () => true,
+				ready: () => true,
+				end: () => ({ count: 20, first: 'r0', last: 'r19' }),
+				ask: (end) => asked.push(end),
+			},
+		)
+		const body = document.createElement('tbody')
+		body.getClientRects = () => [new DOMRect()] as unknown as DOMRectList
+		body.getBoundingClientRect = () => new DOMRect(0, bottom - 600, 400, 600)
+		document.body.append(body)
+		const unbind = more.bindBody(body)
+		window.dispatchEvent(new Event('scroll'))
+		expect(asked).toEqual([])
+		// Less than one screen above the top: a fast scroll past the end still asks.
+		bottom = -window.innerHeight / 2
+		window.dispatchEvent(new Event('scroll'))
+		expect(asked).toHaveLength(1)
+		unbind()
+	})
+
 	test('a body without a box is near nothing: a hidden table loads no rows', () => {
 		const asked: LoadedEnd[] = []
 		const more = createLoadMore(
