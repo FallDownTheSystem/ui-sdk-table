@@ -1626,11 +1626,13 @@ function createTableApi(context: TableContext) {
 	const entry = () => options().entry ?? false
 	const editableByDefault = () => options().editable ?? (sheet() || entry())
 
-	let seenOptions = options()
+	// A copy: a caller can change its object and pass the same object again.
+	let seenOptions = { ...options() }
 	nowContext.onOptions((next) => {
 		const seen = seenOptions
-		seenOptions = next
-		const structure = REVISION_KEYS.some((key) => next[key] !== seen[key])
+		seenOptions = { ...next }
+		// `Object.is`: a count of `NaN` is the same count again.
+		const structure = REVISION_KEYS.some((key) => !Object.is(next[key], seen[key]))
 		// UI SDK tells a part of a change of state only. An option that a part
 		// reads in `attrs` would leave the parts on screen as they were. The
 		// count is no key of `sync`: a key of `sync` reaches a part of Solid

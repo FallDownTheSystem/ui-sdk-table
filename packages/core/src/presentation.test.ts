@@ -114,6 +114,40 @@ test('every option that is no state, no callback and not the rows is counted', (
 	}
 })
 
+test('a count that is no number is the same count again: three passes tell nothing', () => {
+	const { instance, set } = people({ manualPage: true, rowCount: Number.NaN })
+	const before = instance.get()
+	let told = 0
+	const stop = instance.api.subscribe(() => told++)
+	let stored = 0
+	const leave = instance.subscribe(() => stored++)
+	set({})
+	set({ rowCount: Number.NaN })
+	set({ rowCount: Number.NaN })
+	expect(instance.get().revision).toBe(before.revision)
+	expect(instance.get().presentation).toBe(before.presentation)
+	expect(told).toBe(0)
+	expect(stored).toBe(0)
+	stop()
+	leave()
+	instance.destroy()
+})
+
+test('an options object that the caller changes and passes again is seen', () => {
+	const first: TableOptions & { id: string } = { id: 'people', rows, columns }
+	const instance = table(first)
+	const ids = () => instance.api.rows().map((row) => row.id)
+	expect(ids()).toEqual(['ada', 'kofi'])
+	first.rows = [...rows, { id: 'leo', name: 'Leo' }]
+	instance.setOptions(first)
+	expect(instance.get().revision).toBe(1)
+	expect(ids()).toEqual(['ada', 'kofi', 'leo'])
+	first.stickyHeader = true
+	instance.setOptions(first)
+	expect(instance.get().presentation).toBe(1)
+	instance.destroy()
+})
+
 test('a listener of `subscribe` hears no new option, so an owner that renders on each change and passes a new function stops', () => {
 	const { instance, set } = people()
 	const heard: (readonly string[])[] = []
