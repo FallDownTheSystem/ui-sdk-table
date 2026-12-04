@@ -23,6 +23,8 @@ A change is breaking when code or styles written for the previous version can fa
 
 Each adapter names the exact UI SDK beta it needs in its `peerDependencies`. A release can move to a newer beta. Its changelog lists the move under Dependencies, and your app then needs that same version of UI SDK. See [Peer dependencies](./installation.md#peer-dependencies).
 
+The move is a breaking change, and so a minor version, when an API of UI SDK that the table uses changed in the new beta. Otherwise it comes in a patch.
+
 ## After 1.0
 
 When UI SDK reaches 1.0, the API of the table freezes and the packages follow [semantic versioning](https://semver.org): a breaking change needs a major version, a new feature a minor version and a fix a patch.
