@@ -56,7 +56,7 @@ pnpm build        # build the packages
 
 A commit subject starts with a [Conventional Commits](https://www.conventionalcommits.org) type. `feat`, `fix`, `perf`, `refactor`, `docs`, `deps` and `chore` go into the changelog; `test`, `ci` and `build` do not. A commit that changes only `apps`, `docs` or `.github` releases nothing.
 
-Mark a breaking change with `!` after the type (`feat!: ...`) or a `BREAKING CHANGE:` footer in the body. A move to a newer UI SDK beta is a breaking change (`deps!: ...`) when an API of UI SDK that the table uses changed in that beta, and a plain `deps:` commit otherwise. Before 1.0 a breaking change raises the minor version and every other release is a patch; [Versions and stability](https://ui-sdk-table.fdts.dev/?page=versioning) explains the policy.
+Mark a breaking change with `!` after the type (`feat!: ...`) or a `BREAKING CHANGE:` footer in the body. A move to a newer UI SDK beta is a breaking change (`deps!: ...`) when an API of UI SDK that the table uses changed in that beta, and a plain `deps:` commit otherwise. [Versions and stability](https://ui-sdk-table.fdts.dev/?page=versioning) explains what each kind of release holds.
 
 release-please makes every release from the commits on `master`. Do not change a `version`, `.release-please-manifest.json` or `CHANGELOG.md` by hand, and do not make a tag.
 
