@@ -114,6 +114,9 @@ export function createLoadMore(
 				source.addEventListener('scroll', scrolled, { passive: true })
 			}
 			view?.addEventListener('resize', scrolled, { passive: true })
+			// A frame that grows, by a splitter or a panel, can bring the end near
+			// without a scroll, and a frame that does not scroll gets no scroll.
+			for (const parent of parents) sized?.observe(parent)
 			leave = () => {
 				for (const source of sources) source.removeEventListener('scroll', scrolled)
 				view?.removeEventListener('resize', scrolled)
@@ -121,6 +124,7 @@ export function createLoadMore(
 			refresh()
 		}
 		// The body grows when the renderer adds rows: that is the moment to look again.
+		// The observer follows the frames too, once the body is in the page.
 		const sized =
 			typeof ResizeObserver === 'undefined'
 				? undefined

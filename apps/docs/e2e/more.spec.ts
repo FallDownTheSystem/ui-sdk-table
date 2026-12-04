@@ -73,6 +73,16 @@ test('a short first answer is followed by more asks until the frame is full, one
 	expect(box[0]).toBeGreaterThan((box[1] ?? 0) * 1.5)
 })
 
+test('a frame that grows without a scroll asks when the end comes near', async ({ page }) => {
+	await open(page)
+	expect(await count(page, 'requests')).toBe(1)
+	// 50 rows of 36 pixels: the end is more than one frame below a frame of 630 pixels.
+	await scroller(page).evaluate((el) => (el.style.maxBlockSize = el.style.blockSize = '1500px'))
+	await quiet(page)
+	expect(await count(page, 'requests')).toBe(2)
+	expect(await count(page, 'loaded')).toBe(100)
+})
+
 test('Control with End and ArrowDown reach the new rows, and focus stays on its row', async ({
 	page,
 }) => {

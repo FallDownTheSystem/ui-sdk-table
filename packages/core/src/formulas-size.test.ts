@@ -32,8 +32,9 @@ type Node = {
  * 71 bytes of the tab stop that the column window keeps before the first focus (`tabStop`), which are no glue.
  * 12 bytes of the lower limit of an end of the rows that asks for more, which are no glue.
  * 291 bytes of the refusal of `hasMore` with a `page` of the table, which are no glue.
+ * 29 bytes of the frames that the ask for more rows follows when they grow, which are no glue.
  */
-const BEFORE = 168_530
+const BEFORE = 168_559
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 
