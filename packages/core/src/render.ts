@@ -165,14 +165,14 @@ export function callerAttrs(attrs: PartAttrs | undefined): PartAttrs | undefined
 
 /** What the children of a part get: the state of the row part or of the cell part. */
 export type PartState = {
-	selected?: boolean
-	expanded?: boolean
-	editing?: boolean
-	checking?: boolean
-	error?: string
-	fillHandle?: boolean
-	format?: CellFormat
-	formula?: string
+	selected?: boolean | undefined
+	expanded?: boolean | undefined
+	editing?: boolean | undefined
+	checking?: boolean | undefined
+	error?: string | undefined
+	fillHandle?: boolean | undefined
+	format?: CellFormat | undefined
+	formula?: string | undefined
 }
 
 // ---------------------------------------------------------------------------

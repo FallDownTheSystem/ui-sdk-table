@@ -878,56 +878,56 @@ export type TableOptions<Row = unknown> = {
 	totals?: TableTotalsSource
 
 	/** The sort: the columns in the order in which they sort. Pass it to control the sort. */
-	sort?: readonly SortRule[]
-	defaultSort?: readonly SortRule[]
+	sort?: readonly SortRule[] | undefined
+	defaultSort?: readonly SortRule[] | undefined
 	onSortChange?: (value: readonly SortRule[], details: TableChangeDetails) => void
 
 	/** The search and the filter of each column. Pass it to control the filter. */
-	filter?: FilterState
-	defaultFilter?: FilterState
+	filter?: FilterState | undefined
+	defaultFilter?: FilterState | undefined
 	onFilterChange?: (value: FilterState, details: TableChangeDetails) => void
 
 	/** The ids of the columns that group the rows, outermost first. Pass it to control the groups. */
-	groupBy?: readonly string[]
-	defaultGroupBy?: readonly string[]
+	groupBy?: readonly string[] | undefined
+	defaultGroupBy?: readonly string[] | undefined
 	onGroupByChange?: (value: readonly string[], details: TableChangeDetails) => void
 
 	/** With a page, the table shows one page of rows. Without it, all rows. */
-	page?: PageState
-	defaultPage?: PageState
+	page?: PageState | undefined
+	defaultPage?: PageState | undefined
 	onPageChange?: (value: PageState | undefined, details: TableChangeDetails) => void
 
 	/** The ids of the expanded tree rows and groups. */
-	expanded?: readonly string[]
-	defaultExpanded?: readonly string[]
+	expanded?: readonly string[] | undefined
+	defaultExpanded?: readonly string[] | undefined
 	onExpandedChange?: (value: readonly string[], details: TableChangeDetails) => void
 
 	/** The ids of the selected rows. */
-	selected?: string[]
-	defaultSelected?: string[]
+	selected?: string[] | undefined
+	defaultSelected?: string[] | undefined
 	onSelectedChange?: (value: string[], details: TableChangeDetails) => void
 
 	/** Columns with `false` are hidden. The id of a header group hides all its columns. */
-	columnVisibility?: ColumnVisibility
-	defaultColumnVisibility?: ColumnVisibility
+	columnVisibility?: ColumnVisibility | undefined
+	defaultColumnVisibility?: ColumnVisibility | undefined
 	onColumnVisibilityChange?: (value: ColumnVisibility, details: TableChangeDetails) => void
 
 	/** Column ids in display order. Columns that are not listed come after, in definition order. */
-	columnOrder?: readonly string[]
-	defaultColumnOrder?: readonly string[]
+	columnOrder?: readonly string[] | undefined
+	defaultColumnOrder?: readonly string[] | undefined
 	onColumnOrderChange?: (value: readonly string[], details: TableChangeDetails) => void
 
 	/** Column widths in pixels, by column id. A column without an entry has the width of its definition. */
-	columnWidths?: ColumnWidths
-	defaultColumnWidths?: ColumnWidths
+	columnWidths?: ColumnWidths | undefined
+	defaultColumnWidths?: ColumnWidths | undefined
 	/** Runs for each step of a resize. */
 	onColumnWidthsChange?: (value: ColumnWidths, details: TableChangeDetails) => void
 	/** Runs once when a resize ends: on release of the handle, and after each key. */
 	onColumnWidthsCommit?: (value: ColumnWidths, details: TableCommitDetails) => void
 
 	/** The columns that stay at the start or the end edge while the rest scrolls. */
-	columnPinning?: ColumnPinning
-	defaultColumnPinning?: ColumnPinning
+	columnPinning?: ColumnPinning | undefined
+	defaultColumnPinning?: ColumnPinning | undefined
 	onColumnPinningChange?: (value: ColumnPinning, details: TableChangeDetails) => void
 
 	/**
@@ -962,8 +962,8 @@ export type TableOptions<Row = unknown> = {
 	 * pinned row that the filter refuses is in view and not in the totals. A
 	 * row with child rows cannot be pinned.
 	 */
-	rowPinning?: RowPinning
-	defaultRowPinning?: RowPinning
+	rowPinning?: RowPinning | undefined
+	defaultRowPinning?: RowPinning | undefined
 	onRowPinningChange?: (value: RowPinning, details: TableChangeDetails) => void
 
 	/**
@@ -974,8 +974,8 @@ export type TableOptions<Row = unknown> = {
 	 * `getTotals` and an export all follow it. With `totals` of the owner, the
 	 * owner hears the change and gives the number of the chosen function.
 	 */
-	columnAggregates?: ColumnAggregates
-	defaultColumnAggregates?: ColumnAggregates
+	columnAggregates?: ColumnAggregates | undefined
+	defaultColumnAggregates?: ColumnAggregates | undefined
 	onColumnAggregatesChange?: (value: ColumnAggregates, details: TableChangeDetails) => void
 
 	/**
@@ -988,8 +988,8 @@ export type TableOptions<Row = unknown> = {
 	 * what did not change, so an owner saves it as it is. Colour alone must
 	 * not carry a meaning: a screen reader says the text of a cell, not its looks.
 	 */
-	cellFormats?: CellFormats
-	defaultCellFormats?: CellFormats
+	cellFormats?: CellFormats | undefined
+	defaultCellFormats?: CellFormats | undefined
 	onCellFormatsChange?: (value: CellFormats, details: TableChangeDetails) => void
 
 	/**
@@ -1005,8 +1005,8 @@ export type TableOptions<Row = unknown> = {
 	 * A formula that cannot be read, or column formulas that read each other
 	 * in a circle, show an error in every row. Read only with `formulas`.
 	 */
-	cellFormulas?: CellFormulas
-	defaultCellFormulas?: CellFormulas
+	cellFormulas?: CellFormulas | undefined
+	defaultCellFormulas?: CellFormulas | undefined
 	/** A formula that a person entered changes with the reason of the edit (`enter-key`, `paste`). */
 	onCellFormulasChange?: (
 		value: CellFormulas,
@@ -1079,8 +1079,8 @@ export type TableOptions<Row = unknown> = {
 	 * The cells of the last pick, as places in the grid like `cellRange`, or
 	 * `null`. It goes back to `null` when `pickCells` goes off.
 	 */
-	pickedCells?: CellPick | null
-	defaultPickedCells?: CellPick | null
+	pickedCells?: CellPick | null | undefined
+	defaultPickedCells?: CellPick | null | undefined
 	/** Runs for the press of a pick and for each step of its drag. */
 	onPickedCellsChange?: (value: CellPick | null, details: TableChangeDetails) => void
 	/** Runs once when a drag that changed the pick ends. */
@@ -1118,8 +1118,8 @@ export type TableOptions<Row = unknown> = {
 	 * header rows first, as `aria-rowindex` does, from 0. A range holds body
 	 * rows only. It goes away when other rows or columns come to its places.
 	 */
-	cellRange?: CellRange | null
-	defaultCellRange?: CellRange | null
+	cellRange?: CellRange | null | undefined
+	defaultCellRange?: CellRange | null | undefined
 	/** Runs for each step of a drag, and for each other change of the range. */
 	onCellRangeChange?: (value: CellRange | null, details: TableChangeDetails) => void
 	/** Runs once when a drag that changed the range ends. */
@@ -1158,7 +1158,7 @@ export type TableOptions<Row = unknown> = {
 	 * keep the rows of the page before, or set `loading`, while a page loads.
 	 * `lastPage` needs the count.
 	 */
-	rowCount?: number
+	rowCount?: number | undefined
 	/** Whether new rows are on their way. The table says so to assistive technology and keeps its rows. */
 	loading?: boolean
 }

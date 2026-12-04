@@ -124,11 +124,13 @@ export type CellAttrsContext<Row> =
  */
 export type TableAttrsProps<Row> = {
 	/** Attributes of a `tr` element. */
-	rowAttrs?: (context: RowAttrsContext<Row>) => PartAttrs | undefined
+	rowAttrs?: ((context: RowAttrsContext<Row>) => PartAttrs | undefined) | undefined
 	/** Attributes of a `th` or `td` element. */
-	cellAttrs?: (context: CellAttrsContext<Row>) => PartAttrs | undefined
+	cellAttrs?: ((context: CellAttrsContext<Row>) => PartAttrs | undefined) | undefined
 	/** Attributes of the `thead`, `tbody` and `tfoot` elements. */
-	sectionAttrs?: { head?: PartAttrs; body?: PartAttrs; foot?: PartAttrs }
+	sectionAttrs?:
+		| { head?: PartAttrs | undefined; body?: PartAttrs | undefined; foot?: PartAttrs | undefined }
+		| undefined
 }
 
 export type ReferenceSlots<Row, T> = {

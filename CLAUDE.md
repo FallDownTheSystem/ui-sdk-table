@@ -27,7 +27,7 @@ Follow the `ui-sdk` skill. Read `node_modules/@ui-sdk/vue/docs/llms.txt`; search
 
 - One `definePrimitive` per component: `options` schema, `state`, `sync`, `controlled`, `api`, `slots`, `agent`.
 - A behavior is `create<Thing>(context, options)`. Its rules are function options. It hands results back through `set` / `onMove` / return values. Behaviors do not know each other; they meet only in `api`.
-- State contract: `<key>`, `default<Key>`, `on<Key>Change(value, details)`. Every change a person can see goes through `createChange` with a reason from `ReasonVocabulary` when one fits. Drags report steps as changes and the end through `createCommit`.
+- State contract: `<key>`, `default<Key>`, `on<Key>Change(value, details)`. `<key>` and `default<Key>` are typed `?: T | undefined`, so an app with `exactOptionalPropertyTypes` passes the state as it holds it; a new key gets a line in `scripts/exact-optional.test.ts`. Every change a person can see goes through `createChange` with a reason from `ReasonVocabulary` when one fits. Drags report steps as changes and the end through `createCommit`.
 - Roles go on slots, never in `attrs`. State shows as ARIA and `data-*` attributes and CSS variables, never as classes or inline styles for state.
 - Use `selects` / `live` / `direct` (`byCell`, `byCellRange`) so a change reaches only the parts it affects.
 - Agent-first: every primitive ends with `agent: { actions: [...] }`; action methods check their arguments and throw a message that lists the valid values; the root has an accessible name.
