@@ -5,7 +5,7 @@ import DocIcon from './DocIcon.vue'
 import type { DocView } from 'virtual:docs'
 import { defineAsyncComponent, onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { setupFramework } from './setup-framework'
-import { menuOf, pageHref, sectionOf } from '../page'
+import { menuFor, pageHref } from '../page'
 
 const DocReferenceSource = defineAsyncComponent(() => import('./DocReferenceSource.vue'))
 import DocExample from './DocExample.vue'
@@ -16,7 +16,7 @@ import DocPageList from './DocPageList.vue'
 const props = defineProps<{ doc: DocView }>()
 const sections = props.doc.headings.filter((heading) => heading.level === 2)
 // Previous and Next stay in the section of the page, as its sidebar does.
-const order = menuOf(sectionOf(props.doc.id)).flatMap((group) => group.pages)
+const order = menuFor(props.doc.id).flatMap((group) => group.pages)
 const at = order.findIndex((page) => page.id === props.doc.id)
 const previous = order[at - 1]
 const next = order[at + 1]

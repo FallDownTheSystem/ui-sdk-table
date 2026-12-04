@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue'
-import { menuOf, pageHref, sectionOf, sections } from '../page'
+import { menuFor, pageHref, sectionOf } from '../page'
+import { sections } from './nav'
 
 const props = defineProps<{
 	current: string
 	headings?: readonly { id: string; text: string; level: number }[]
 	active?: string
 }>()
-const section = sectionOf(props.current)
 // Each section has its own sidebar: Components lists the components only.
-const menu = menuOf(section)
-const label = sections.find((item) => item.id === section)?.title ?? 'Docs'
+const menu = menuFor(props.current)
+const label = sections.find((item) => item.id === sectionOf(props.current))?.title ?? 'Docs'
 const list = useTemplateRef('list')
 
 onMounted(() => {

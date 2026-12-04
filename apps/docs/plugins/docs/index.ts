@@ -90,7 +90,7 @@ export function docs(): Plugin {
 						const fields = JSON.stringify({ id, title, description, topic }).slice(1, -1)
 						return `{ ${fields}, load: () => import(${JSON.stringify(PAGE + id)}) }`
 					})
-					return `{ title: ${JSON.stringify(group.title)}, pages: [${pages.join(', ')}] }`
+					return `{ title: ${JSON.stringify(group.title)}, section: ${JSON.stringify(group.section)}, pages: [${pages.join(', ')}] }`
 				})
 				const loaders = frameworkChoices.map(
 					({ id }) => `${JSON.stringify(id)}: () => import(${JSON.stringify(SEARCH + id)})`,

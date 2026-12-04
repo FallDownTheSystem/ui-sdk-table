@@ -31,7 +31,8 @@ import {
 	NavigationMenuList,
 } from '@ui-sdk/vue/navigation-menu'
 import { markdownAddress } from '../address'
-import { menuOf, pageHref, sectionOf, sections as navSections, siteHref } from '../page'
+import { menuOf, pageHref, sectionOf, siteHref } from '../page'
+import { sections } from './nav'
 import { setupFramework } from './setup-framework'
 import DocPageList from './DocPageList.vue'
 
@@ -41,8 +42,8 @@ const props = defineProps<{ doc?: DocView; desktop: boolean }>()
 const all = groups.flatMap((group) => group.pages)
 const current = props.doc ? sectionOf(props.doc.id) : undefined
 // A section opens at its first page. The reference opens at the API of the framework in use.
-const sections = computed(() => [
-	...navSections.map((section) => ({
+const sectionLinks = computed(() => [
+	...sections.map((section) => ({
 		id: section.id,
 		title: section.title,
 		href: pageHref(
@@ -133,7 +134,7 @@ const openGuide = (value: unknown) => {
 			<DocBrand />
 			<NavigationMenu v-if="desktop" class="header-sections" aria-label="Sections">
 				<NavigationMenuList>
-					<template v-for="section in sections" :key="section.id">
+					<template v-for="section in sectionLinks" :key="section.id">
 						<NavigationMenuItem>
 							<NavigationMenuLink :href="section.href" :current="section.current">{{
 								section.title
@@ -214,7 +215,7 @@ const openGuide = (value: unknown) => {
 							<nav class="mobile-sections" aria-label="Sections">
 								<p class="group-title">Menu</p>
 								<ul>
-									<li v-for="section in sections" :key="section.id">
+									<li v-for="section in sectionLinks" :key="section.id">
 										<a :href="section.href" :aria-current="section.current ? 'page' : undefined">{{
 											section.title
 										}}</a>

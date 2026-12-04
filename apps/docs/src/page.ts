@@ -2,7 +2,7 @@ import { groups, type DocView } from 'virtual:docs'
 import { h, type Component } from 'vue'
 import { addressOf, oldPageAddress, pageAt, testPages, titleOf } from './address'
 import { renderFrameworkIds } from './benchmark/render/ids'
-import { sections, groups as navGroups, type SectionId } from './docs/nav'
+import type { SectionId } from './docs/nav'
 
 type Page = {
 	title: string
@@ -144,15 +144,13 @@ export const currentPage = opened.id
 
 /** The section of a page of the docs, which picks the sidebar and the link of the header that is current. */
 export function sectionOf(id: string): SectionId | undefined {
-	return navGroups.find((group) => group.pages.includes(id))?.section
+	return groups.find((group) => group.pages.some((page) => page.id === id))?.section
 }
 
 /** The groups of the docs by section, as the sidebar of a section lists them. */
 export function menuOf(section: SectionId | undefined) {
-	const titles = new Set(
-		navGroups.filter((group) => group.section === section).map((group) => group.title),
-	)
-	return groups.filter((group) => titles.has(group.title))
+	return groups.filter((group) => group.section === section)
 }
 
-export { sections }
+/** The groups of the section of a page of the docs: its sidebar, and its Previous and Next. */
+export const menuFor = (id: string) => menuOf(sectionOf(id))
