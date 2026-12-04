@@ -36,8 +36,9 @@ type Node = {
  * 180 bytes of the rows of an old list that ask nothing after a sort or a filter that the owner answers (`seen`, `stale`), which are no glue.
  * 482 bytes of the gaps of the column window that split where a header group ends (`splitGap`), which are no glue.
  * 409 bytes of `loadMore`, the method and the agent action that ask for more rows, which are no glue.
+ * 384 bytes of the count of the options that the parts read (`presentation`), which `subscribe` leaves out, which are no glue.
  */
-const BEFORE = 169_630
+const BEFORE = 170_014
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

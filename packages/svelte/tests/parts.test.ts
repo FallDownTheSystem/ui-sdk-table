@@ -90,3 +90,16 @@ test('bind:selected follows accepted changes in both directions and honors cance
 		'Ben (selected)',
 	)
 })
+
+test('an option that the parts read reaches the parts on screen, whose props stay the same', async () => {
+	const fixture = render()
+	await tick()
+	const head = () => target.querySelector('thead tr')
+	const cell = () => target.querySelector('tbody td')
+	expect(head()?.hasAttribute('data-sticky')).toBe(false)
+	expect(cell()?.hasAttribute('data-editable')).toBe(false)
+	fixture.stickAndEdit()
+	await tick()
+	expect(head()?.getAttribute('data-sticky')).toBe('top')
+	expect(cell()?.hasAttribute('data-editable')).toBe(true)
+})

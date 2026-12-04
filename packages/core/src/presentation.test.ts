@@ -1,0 +1,86 @@
+import { attrs, subscribe } from '@ui-sdk/core/renderer'
+import { expect, test } from 'vite-plus/test'
+import { PRESENTATION_KEYS, table, type TableOptions } from './table'
+import type { ColumnDef } from './rows'
+
+type Person = { id: string; name: string }
+const rows: Person[] = [
+	{ id: 'ada', name: 'Ada' },
+	{ id: 'kofi', name: 'Kofi' },
+]
+const columns: ColumnDef[] = [{ id: 'name' }]
+
+function people(options: Partial<TableOptions> = {}) {
+	const first: TableOptions & { id: string } = { id: 'people', rows, columns, ...options }
+	const instance = table(first)
+	let current = first
+	const set = (next: Partial<TableOptions>) =>
+		instance.setOptions((current = { ...current, ...next }))
+	return { instance, set }
+}
+
+test('a part whose props stay the same hears an option that it reads', () => {
+	const { instance, set } = people()
+	const head = instance.part('header-row', { value: 'head', index: 0 })
+	const cell = instance.part('cell', { value: 'ada|name', row: 1, col: 0 })
+	let heard = 0
+	const leave = [subscribe(head, () => heard++), subscribe(cell, () => heard++)]
+	expect(attrs(head)['data-sticky']).toBeUndefined()
+	expect(attrs(cell)['data-editable']).toBeUndefined()
+	set({ stickyHeader: true, editable: true })
+	expect(heard).toBe(2)
+	expect(attrs(head)['data-sticky']).toBe('top')
+	expect(attrs(cell)['data-editable']).toBe('')
+	leave.forEach((stop) => stop())
+	instance.destroy()
+})
+
+test('new rows, a new callback and the same options again count no change of the options', () => {
+	const { instance, set } = people()
+	const count = () => instance.get().presentation
+	set({})
+	set({ rows: [...rows], onSortChange: () => {} })
+	set({ sort: [{ id: 'name', desc: true }] })
+	expect(count()).toBe(0)
+	set({ messages: { noRows: () => 'Nobody' } })
+	expect(count()).toBe(1)
+	instance.destroy()
+})
+
+test('every option that is no state, no callback and not the rows is counted', () => {
+	expect(PRESENTATION_KEYS).toEqual(
+		expect.arrayContaining([
+			'stickyHeader',
+			'stickyFooter',
+			'editable',
+			'messages',
+			'columnLetters',
+			'columns',
+			'locale',
+		]),
+	)
+	for (const key of [
+		'rows',
+		'sort',
+		'defaultSort',
+		'onSortChange',
+		'selected',
+		'cellFormats',
+		'cellRange',
+	] as const) {
+		expect(PRESENTATION_KEYS).not.toContain(key)
+	}
+})
+
+test('a listener of `subscribe` hears no new option, so an owner that renders on each change and passes a new function stops', () => {
+	const { instance, set } = people()
+	const heard: (readonly string[])[] = []
+	const stop = instance.api.subscribe((changed) => heard.push(changed))
+	set({ getRowId: (person) => (person as Person).id, stickyHeader: true })
+	expect(instance.get().presentation).toBe(1)
+	expect(heard).toEqual([])
+	set({ rows: [...rows], stickyHeader: false })
+	expect(heard).toEqual([['revision']])
+	stop()
+	instance.destroy()
+})

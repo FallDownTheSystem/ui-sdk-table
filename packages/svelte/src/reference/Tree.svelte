@@ -8,7 +8,7 @@
 	} from '../index.js'
 	import type { ViewContent, ViewNode } from './types.js'
 
-	let { content, presentation }: { content: ViewContent; presentation: number } = $props()
+	let { content }: { content: ViewContent } = $props()
 
 	type SlotState = ReferenceState & { totalFormats?: unknown }
 	type PartNode = Exclude<ViewNode, { kind: 'snippet' }>
@@ -41,16 +41,14 @@
 	// A new plan gives every part a new object of the same attributes. The part
 	// reads its props as a whole (its rest goes on the element), so a new object
 	// would run the attributes of every part again on each scroll step. A part
-	// keeps the object it had while each attribute holds the same value and no
-	// option that the parts read changed (`presentation`, from `Content`).
+	// keeps the object it had while each attribute holds the same value: a new
+	// option reaches the part through the state of the table.
 	function keepAttrs() {
 		let last: PartNode['props'] | undefined
-		let lastPresentation: number | undefined
-		return (node: ViewContent, presentation: number) => {
+		return (node: ViewContent) => {
 			if (!node || typeof node !== 'object' || !('props' in node)) return undefined
 			const { key, ...next } = node.props
-			if (last && presentation === lastPresentation && sameAttrs(last, next)) return last
-			lastPresentation = presentation
+			if (last && sameAttrs(last, next)) return last
 			return (last = next)
 		}
 	}
@@ -79,7 +77,7 @@ an item holds its kind, so the branch of a kept item never changes.
 -->
 {#snippet tree(node: ViewContent)}
 	{@const keep = keepAttrs()}
-	{@const attrs = keep(node, presentation)}
+	{@const attrs = keep(node)}
 	{#snippet inner(state: SlotState)}
 		{@render tree(partContent(node as PartNode, state))}
 	{/snippet}

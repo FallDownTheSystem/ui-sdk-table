@@ -1,5 +1,5 @@
 import { createAgent } from '@ui-sdk/react/agent'
-import { act, useState } from 'react'
+import { act, memo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { expect, test } from 'vite-plus/test'
@@ -115,4 +115,59 @@ test('a named table routes agent selection through the controlled prop and unreg
 	expect(
 		agent.snapshot().filter((component) => component.label === 'People' && !component.offPage),
 	).toHaveLength(0)
+})
+
+// The markup of an app, in a component that renders again only for new props.
+const Markup = memo(function Markup() {
+	return (
+		<>
+			<TableHead>
+				<TableHeaderRow value="head" index={0}>
+					<TableHeaderCell header row={0} col={0} value="h|name">
+						Name
+					</TableHeaderCell>
+				</TableHeaderRow>
+			</TableHead>
+			<TableBody>
+				{() =>
+					people.map(({ id, name }, i) => (
+						<TableRow key={id} value={id} index={i + 1}>
+							<TableCell row={i + 1} col={0} value={`r|${id}|name`}>
+								{name}
+							</TableCell>
+						</TableRow>
+					))
+				}
+			</TableBody>
+		</>
+	)
+})
+
+test('an option that the parts read reaches the parts on screen, whose props stay the same', () => {
+	Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+	const host = document.body.appendChild(document.createElement('div'))
+	const root = createRoot(host)
+	let stick = () => {}
+	function Sticky() {
+		const [on, setOn] = useState(false)
+		stick = () => setOn(true)
+		return (
+			<Table rows={people} columns={columns} aria-label="People" stickyHeader={on} editable={on}>
+				<Markup />
+			</Table>
+		)
+	}
+	try {
+		act(() => root.render(<Sticky />))
+		const head = () => host.querySelector('thead tr')
+		const cell = () => host.querySelector('tbody td')
+		expect(head()?.hasAttribute('data-sticky')).toBe(false)
+		expect(cell()?.hasAttribute('data-editable')).toBe(false)
+		act(() => stick())
+		expect(head()?.getAttribute('data-sticky')).toBe('top')
+		expect(cell()?.hasAttribute('data-editable')).toBe(true)
+	} finally {
+		act(() => root.unmount())
+		host.remove()
+	}
 })

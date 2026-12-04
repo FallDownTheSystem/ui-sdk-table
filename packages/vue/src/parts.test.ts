@@ -545,3 +545,46 @@ test('a table built by hand from the parts has the roles, the row and column num
 	expect(cell(1, 1).attributes('tabindex')).toBe('-1')
 	wrapper.unmount()
 })
+
+test('an option that the parts read reaches the parts on screen, whose props stay the same', async () => {
+	const few = people.slice(0, 2)
+	const shown: ColumnDef[] = [{ id: 'name', header: 'Name' }]
+	// A component of the app without props: a new option of the root renders it not again.
+	const Markup = defineComponent(() => () => [
+		h(TableHead, null, () =>
+			h(TableHeaderRow, { value: 'header', index: 0 }, () =>
+				h(TableHeaderCell, { value: 'h|name', row: 0, col: 0, header: true }, () => 'Name'),
+			),
+		),
+		h(TableBody, null, () =>
+			few.map((person, index) =>
+				h(TableRow, { key: person.id, value: person.id, index: index + 1 }, () =>
+					h(TableCell, { value: `${person.id}|name`, row: index + 1, col: 0 }, () => person.name),
+				),
+			),
+		),
+	])
+	const stickyHeader = ref(false)
+	const editable = ref(false)
+	const wrapper = mount(() =>
+		h(
+			TableRoot,
+			{
+				rows: few,
+				columns: shown,
+				'aria-label': 'People',
+				stickyHeader: stickyHeader.value,
+				editable: editable.value,
+			},
+			() => h(Markup),
+		),
+	)
+	expect(wrapper.get('thead tr').attributes('data-sticky')).toBeUndefined()
+	expect(wrapper.get('tbody td').attributes('data-editable')).toBeUndefined()
+	stickyHeader.value = true
+	editable.value = true
+	await nextTick()
+	expect(wrapper.get('thead tr').attributes('data-sticky')).toBe('top')
+	expect(wrapper.get('tbody td').attributes('data-editable')).toBe('')
+	wrapper.unmount()
+})
