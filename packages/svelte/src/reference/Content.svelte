@@ -2,7 +2,7 @@
 	import { getContext, onDestroy, type Snippet } from 'svelte'
 	import type { PrimitiveHandle } from '@ui-sdk/svelte/primitive'
 	import { structureSnapshot, table } from 'ui-sdk-table-core'
-	import { renderReference, type ReferenceOptions } from 'ui-sdk-table-core/reference'
+	import { referencePresentationKeys, renderReference, type ReferenceOptions } from 'ui-sdk-table-core/reference'
 	import Tree from './Tree.svelte'
 	import type { ReferenceProps, ViewNode } from './types.js'
 
@@ -13,6 +13,21 @@
 	onDestroy(handle.instance.subscribe(() => {
 		version = snapshot()
 	}))
+
+	// A part reads options like `stickyHeader` and `editable` through the api,
+	// and the core delivers them as no state, so a part whose props hold the same
+	// values does not hear them. A change of one of them gives every part its
+	// attributes again (`Tree`). New `rows` come with every edit, and the core
+	// tells the parts of them through its `revision`.
+	const presentationKeys = referencePresentationKeys.filter((key) => key !== 'rows')
+	let seen: readonly unknown[] = []
+	let changes = 0
+	const presentation = $derived.by(() => {
+		const next = presentationKeys.map((key) => source[key])
+		if (next.some((value, i) => !Object.is(value, seen[i]))) changes++
+		seen = next
+		return changes
+	})
 
 	const content = $derived.by(() => {
 		void version
@@ -31,4 +46,4 @@
 	})
 </script>
 
-<Tree {content} />
+<Tree {content} {presentation} />

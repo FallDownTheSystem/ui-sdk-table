@@ -52,6 +52,21 @@ test('updates column letters and empty messages on the mounted table', async () 
 	expect(root?.querySelector('tbody td')?.textContent?.trim()).toBe('No people to display')
 })
 
+test('an option that the parts read reaches the parts that stay', async () => {
+	document.body.append(target)
+	const roster = mount(ReferenceRoster, { target })
+	view = roster
+	await tick()
+	const head = () => target.querySelector('[data-slot="table-header-row"]')
+	const cell = () => target.querySelector('tbody td')
+	expect(head()?.hasAttribute('data-sticky')).toBe(false)
+	expect(cell()?.hasAttribute('data-editable')).toBe(false)
+	roster.stickAndEdit()
+	await tick()
+	expect(head()?.getAttribute('data-sticky')).toBe('top')
+	expect(cell()?.hasAttribute('data-editable')).toBe(true)
+})
+
 test('accepts cell format changes from both the controller and the owner', async () => {
 	document.body.append(target)
 	const roster = mount(ReferenceRoster, { target })
