@@ -228,9 +228,9 @@ Run `vp check`, `vp run type-check` and `vp test` before you call work done; add
 
 ## Size budgets (`scripts/sizes.ts`, `scripts/size-budgets.json`)
 
-- `pnpm size` bundles each entry of `publishConfig.exports` from the built `dist`, minified, with every bare import external except the packages of this repository: an adapter counts the core code that it uses, UI SDK and the framework count for nothing. A `/browser` entry counts as the file ships. It writes the section "Size" of the Installation page (the whole section, to the next heading) and runs the docs writer.
-- A budget is gzip bytes by package folder and entry, not by npm name. CI runs `pnpm size --check` after the build: an entry over its budget, an entry without a budget or a budget without an entry fails. Raise a budget by hand, with the reason in the commit, only for growth that a feature needs.
-- Run `pnpm build` and `pnpm size` after a change of a package that changes what it ships, and commit the table.
+- `pnpm size` bundles each entry of `publishConfig.exports` from the built `dist`, minified, with every bare import external except the packages of this repository: an adapter counts the core code that it uses, UI SDK and the framework count for nothing. A prebuilt entry (one without `types`, like the standalone modules of the Web package) counts as the file ships, with no bundle and no minify. It writes only the table of the section "Size" of the Installation page (the totals; the text around it is the page's) and runs the docs writer.
+- A budget is gzip bytes by package folder and entry, not by npm name, and holds the bytes of the package itself: an adapter is measured again with the core external, so a change of the core moves only the budgets of the core. A new budget is the measured size + 5 %, rounded up to 100 bytes, at least 500. CI runs `pnpm size --check` after the build: an entry over its budget, an entry without a budget, a budget without an entry or a table on the page that differs from the sizes fails. Raise a budget by hand, with the reason in the commit, only for growth that a feature needs.
+- Run `pnpm build` and `pnpm size` after a change of a package that changes what it ships, and commit the table: CI fails while it is stale.
 
 ## CI and dependency updates (`.github`)
 

@@ -2,11 +2,17 @@
 // `dist` of the packages (run `pnpm build` first), minified, with every bare
 // import external except the packages of this repository. So an adapter
 // counts the code of the core that it uses, and UI SDK and the framework,
-// which the app has anyway, count for nothing.
+// which the app has anyway, count for nothing. A prebuilt file (an entry
+// without `types`, like a standalone module) counts as it ships.
+//
+// A budget holds the bytes of the package itself: an adapter is measured
+// again with the core external, so a change of the core moves the budget of
+// the core and of no adapter. The Installation page shows the totals.
 //
 // `pnpm size` measures, checks the budgets of `scripts/size-budgets.json`,
-// writes the section "Size" of the Installation page and the docs of the
-// packages. `pnpm size --check` only measures and checks: CI runs it.
+// writes the table of the section "Size" of the Installation page and the
+// docs of the packages. `pnpm size --check` only measures and checks, and
+// fails when the table of the page differs from the sizes: CI runs it.
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -16,13 +22,14 @@ import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { rolldown, type Plugin } from 'vite/rolldown'
 
-type Target = string | { default?: string; svelte?: string }
+type Target = string | { default?: string; svelte?: string; types?: string }
 type Manifest = {
 	name: string
 	publishConfig?: { exports?: Record<string, Target> }
 }
-type Entry = { dir: string; name: string; subpath: string; file: string }
-type Size = Entry & { minified: number; gzip: number }
+type Entry = { dir: string; name: string; subpath: string; file: string; prebuilt: boolean }
+type Bytes = { minified: number; gzip: number }
+type Size = Entry & { total: Bytes; own: Bytes }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const budgetsFile = join(root, 'scripts/size-budgets.json')
@@ -56,6 +63,7 @@ const entries: Entry[] = packages.flatMap(({ dir, name, exports }) =>
 		name,
 		subpath,
 		file: fileOf(dir, target),
+		prebuilt: typeof target === 'string',
 	})),
 )
 
@@ -72,10 +80,12 @@ const { compile } = createRequire(join(root, 'packages/svelte/package.json'))(
 	'svelte/compiler',
 ) as SvelteCompiler
 
-// A package of this repository resolves to its built file, as an app that
-// installed it gets it; any other bare import is a peer or a dependency of
-// the app.
-function resolveBuilt(externals: Set<string>): Plugin {
+/**
+ * A package of this repository resolves to its built file, as an app that
+ * installed it gets it, unless it is `external`; any other bare import is a
+ * peer or a dependency of the app.
+ */
+function resolveBuilt(external: (name: string) => boolean): Plugin {
 	return {
 		name: 'resolve-built',
 		resolveId(source) {
@@ -83,10 +93,7 @@ function resolveBuilt(externals: Set<string>): Plugin {
 			if (/^[a-z]:[\\/]/i.test(source)) return null
 			const match = /^((?:@[^/]+\/)?[^/]+)(\/.*)?$/.exec(source)
 			const own = match?.[1] ? byName.get(match[1]) : undefined
-			if (!own) {
-				externals.add(source)
-				return { id: source, external: true }
-			}
+			if (!own || external(own.name)) return { id: source, external: true }
 			const subpath = `.${match?.[2] ?? ''}`
 			const target = own.exports[subpath]
 			if (!target) throw new Error(`${own.name} has no entry ${subpath}.`)
@@ -107,20 +114,14 @@ const compileSvelte: Plugin = {
 const label = (entry: Entry) =>
 	entry.subpath === '.' ? entry.name : `${entry.name}${entry.subpath.slice(1)}`
 
-// A `/browser` entry holds everything, UI SDK too, and a page without a
-// bundler loads the file as it ships.
-const standalone = (entry: Entry) => entry.subpath.split('/').at(-1) === 'browser'
-
-const sizeOf = (code: string | Uint8Array) => {
+const sizeOf = (code: string | Uint8Array): Bytes => {
 	const bytes = Buffer.from(code)
 	return { minified: bytes.length, gzip: gzipSync(bytes).length }
 }
 
-async function measure(entry: Entry): Promise<Size> {
-	if (!existsSync(entry.file))
-		throw new Error(`${entry.file} is missing: run \`pnpm build\` first.`)
+/** The entry whole, bundled and minified, with the packages of this repository that `external` names left out. */
+async function bundled(entry: Entry, external: (name: string) => boolean): Promise<Bytes> {
 	const input = '\0entry'
-	const externals = new Set<string>()
 	const bundle = await rolldown({
 		input,
 		platform: 'browser',
@@ -132,35 +133,40 @@ async function measure(entry: Entry): Promise<Size> {
 				load: (id) =>
 					id === input ? `export * from ${JSON.stringify(entry.file.replaceAll('\\', '/'))}` : null,
 			},
-			resolveBuilt(externals),
+			resolveBuilt(external),
 			compileSvelte,
 		],
 	})
 	try {
 		const { output } = await bundle.generate({ format: 'esm', minify: true })
-		if (standalone(entry)) {
-			if (externals.size > 0)
-				throw new Error(
-					`${label(entry)} is for a page without a bundler and imports ${[...externals].join(', ')}.`,
-				)
-			return { ...entry, ...sizeOf(readFileSync(entry.file)) }
-		}
-		let minified = 0
-		let gzip = 0
+		const total = { minified: 0, gzip: 0 }
 		for (const chunk of output) {
 			if (chunk.type !== 'chunk') continue
 			const size = sizeOf(chunk.code)
-			minified += size.minified
-			gzip += size.gzip
+			total.minified += size.minified
+			total.gzip += size.gzip
 		}
-		return { ...entry, minified, gzip }
+		return total
 	} finally {
 		await bundle.close()
 	}
 }
 
-const sizes: Size[] = []
-for (const entry of entries) sizes.push(await measure(entry))
+async function measure(entry: Entry): Promise<Size> {
+	if (!existsSync(entry.file))
+		throw new Error(`${entry.file} is missing: run \`pnpm build\` first.`)
+	if (entry.prebuilt) {
+		const shipped = sizeOf(readFileSync(entry.file))
+		return { ...entry, total: shipped, own: shipped }
+	}
+	const [total, own] = await Promise.all([
+		bundled(entry, () => false),
+		bundled(entry, (name) => name !== entry.name),
+	])
+	return { ...entry, total, own }
+}
+
+const sizes = await Promise.all(entries.map(measure))
 
 const kB = (bytes: number) => `${(bytes / 1000).toFixed(1)} kB`
 
@@ -173,11 +179,12 @@ const budgets = JSON.parse(readFileSync(budgetsFile, 'utf8')) as Record<
 const problems: string[] = []
 for (const size of sizes) {
 	const budget = budgets[size.dir]?.[size.subpath]
-	const line = `${label(size)}: ${kB(size.minified)} minified, ${size.gzip} bytes gzip`
+	const own = size.own.gzip === size.total.gzip ? '' : `, ${size.own.gzip} bytes gzip of its own`
+	const line = `${label(size)}: ${kB(size.total.minified)} minified, ${size.total.gzip} bytes gzip${own}`
 	if (budget === undefined) problems.push(`${line}, and no budget in scripts/size-budgets.json.`)
-	else if (size.gzip > budget)
+	else if (size.own.gzip > budget)
 		problems.push(
-			`${line}, over its budget of ${kB(budget)} gzip (${size.gzip} > ${budget} bytes).`,
+			`${line}, over its budget of ${kB(budget)} gzip (${size.own.gzip} > ${budget} bytes).`,
 		)
 	console.log(`${line}${budget === undefined ? '' : `, budget ${kB(budget)}`}`)
 }
@@ -188,29 +195,32 @@ for (const [dir, list] of Object.entries(budgets))
 				`scripts/size-budgets.json has a budget for ${dir} ${subpath}, which is no entry.`,
 			)
 
-if (!check) {
-	const core = packages.find((item) => item.dir === 'core')?.name
-	const rows = sizes.map(
-		(size) => `| \`${label(size)}\` | ${kB(size.minified)} | ${kB(size.gzip)} |`,
-	)
-	const section = [
-		'## Size',
-		'',
-		`Each entry whole, minified and compressed with gzip, as a bundler adds it to your app. An adapter counts the code of \`${core}\` that it uses. UI SDK and your framework do not count: your app has them already. A bundler that drops unused exports adds less than the whole entry. The \`/browser\` entries of the Web package hold UI SDK too, for a page without a bundler, and count as the file ships.`,
-		'',
-		'| Entry | Minified | Gzip |',
-		'| --- | --- | --- |',
-		...rows,
-		'',
-		'',
-	].join('\n')
-	const text = readFileSync(page, 'utf8').replaceAll('\r\n', '\n')
-	const start = text.indexOf('## Size\n')
-	if (start < 0) throw new Error('The Installation page has no section "## Size".')
-	const next = text.indexOf('\n## ', start + 1)
-	const updated = text.slice(0, start) + section + (next < 0 ? '' : text.slice(next + 1))
-	if (updated !== text) {
-		writeFileSync(page, updated)
+// Only the table is written: the text of the section around it is the page's.
+const table = [
+	'| Entry | Minified | Gzip |',
+	'| --- | --- | --- |',
+	...sizes.map(
+		(size) => `| \`${label(size)}\` | ${kB(size.total.minified)} | ${kB(size.total.gzip)} |`,
+	),
+].join('\n')
+const original = readFileSync(page, 'utf8')
+const eol = original.includes('\r\n') ? '\r\n' : '\n'
+const text = original.replaceAll('\r\n', '\n')
+const section = text.indexOf('\n## Size\n')
+if (section < 0) throw new Error('The Installation page has no section "## Size".')
+const end = text.indexOf('\n## ', section + 1)
+const start = text.indexOf('\n| Entry |', section)
+if (start < 0 || (end >= 0 && start > end))
+	throw new Error('The section "## Size" of the Installation page has no table.')
+const stop = text.indexOf('\n\n', start + 1)
+const updated = text.slice(0, start + 1) + table + (stop < 0 ? '\n' : text.slice(stop))
+if (updated !== text) {
+	if (check)
+		problems.push(
+			'The table of the section "Size" on the Installation page differs from these sizes: run `pnpm size` and commit it.',
+		)
+	else {
+		writeFileSync(page, updated.replaceAll('\n', eol))
 		execFileSync(process.execPath, [join(root, 'apps/docs/plugins/docs/write.ts')], {
 			cwd: root,
 			stdio: 'inherit',

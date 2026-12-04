@@ -48,7 +48,7 @@ jobs:
       - name: Build, pack and check the packages
         run: pnpm packs
 
-      # Measures the built entries against `scripts/size-budgets.json`.
+      # Measures the built entries against `scripts/size-budgets.json` and the table of the Installation page.
       - name: Size budgets
         run: pnpm size --check
 
