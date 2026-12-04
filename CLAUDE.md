@@ -38,6 +38,7 @@ Follow the `ui-sdk` skill. Read `node_modules/@ui-sdk/vue/docs/llms.txt`; search
 - A renderer can call the `bind` of a slot before the element is in the page. A behavior that needs the parents or the size of an element waits for that (see `bindOrigin` in `behaviors/window.ts`).
 - The grid gives focus back to a cell only when a change of the table took it away. It looks one frame after the change, and a Tab key or a press in between cancels the look: the person put focus where it is, also when that is the page itself (`behaviors/grid.ts`).
 - The props that `bind` gets are the props at that moment. A rule that must follow a prop goes in `attrs`, not in a closure of `bind`.
+- An option reaches the parts on screen through the state key `presentation`: the `onOptions` listener of `table.ts` counts a change of a key of `PRESENTATION_KEYS` (each option that is no state and no callback, by identity, without `rows`, `getRowId` and `canGroup`), and `tableStructureKeys` holds it, so the reference tables plan again. It is no key of `sync`: a key of `sync` reaches a part of Solid before `setOptions`, and the part reads the options before (`packages/solid/src/parts.test.tsx`). A store key that follows the options stays out of what the `subscribe` of the api tells, or an owner that renders on each change and passes an inline function never stops (`tree-rows/expand-all.vue`).
 - UI SDK has no helper for derived data. The row pipeline keeps its own per-stage cache inside `api`.
 - Never copy or mutate a caller's row objects. Rows need a stable id.
 

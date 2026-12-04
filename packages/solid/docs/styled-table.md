@@ -188,7 +188,7 @@ Type an author into the search field, take Year out of the table with its box, a
 - **What the app writes:** the options, change notifications and custom content it forwards, and its own lead columns, such as a checkbox column (`lead: true`).
 - An option that a page does not set must reach the table as not set, so the table keeps its own default.
 - Keep `rowAttrs` and `cellAttrs` the same functions for the life of the table, and read the props inside them. A new function is a new option, and the table renders again.
-- Keep arrays and objects stable while their contents are unchanged.
+- Keep functions, arrays and objects stable while they say the same: a constant, or `useCallback` and `useMemo` in React. An option that is no state, such as `canSelect`, `hasDetail` or `messages`, counts as changed when it is another value or another object, and every part on screen then reads its attributes again. `getRowId` and `canGroup` must give the same answer for the same row, so a new function of either is no change.
 - If your design system also exports a table, give the imported table a local alias. On the web, wrap `ui-reference-table` in your own element.
 
 ## Looks

@@ -22,9 +22,15 @@ import {
 	type TableApi,
 } from './table'
 
-/** The keys of the state that decide which rows and columns the table has. */
+/**
+ * The keys of the state after which the plan is made again: those that
+ * decide which rows and columns the table has, and `presentation`, since an
+ * option that is no state, such as `columnLetters` or `messages`, can add a
+ * row or change a text.
+ */
 export const tableStructureKeys = [
 	'revision',
+	'presentation',
 	'sort',
 	'filter',
 	'groupBy',

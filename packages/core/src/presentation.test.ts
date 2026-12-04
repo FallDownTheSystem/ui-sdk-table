@@ -1,5 +1,6 @@
 import { attrs, subscribe } from '@ui-sdk/core/renderer'
 import { expect, test } from 'vite-plus/test'
+import { structureSnapshot } from './render'
 import { PRESENTATION_KEYS, table, type TableOptions } from './table'
 import type { ColumnDef } from './rows'
 
@@ -47,6 +48,43 @@ test('new rows, a new callback and the same options again count no change of the
 	instance.destroy()
 })
 
+test('a new getRowId or canGroup with the same answers is no change: the rows keep their ids and groups', () => {
+	const teams = [
+		{ id: 'ada', name: 'Ada', team: 'Blue' },
+		{ id: 'kofi', name: 'Kofi', team: 'Blue' },
+	]
+	const { instance, set } = people({
+		rows: teams,
+		columns: [{ id: 'name' }, { id: 'team' }],
+		groupBy: ['team'],
+		expanded: ['group/team=Blue'],
+		getRowId: (row) => (row as Person).id,
+		canGroup: () => true,
+	})
+	const count = () => instance.get().presentation
+	const shape = () => instance.api.rows().map((row) => row.id)
+	const before = shape()
+	expect(before).toEqual(['group/team=Blue', 'ada', 'kofi'])
+	set({ getRowId: (row) => (row as Person).id, canGroup: () => true })
+	expect(count()).toBe(0)
+	expect(shape()).toEqual(before)
+	instance.destroy()
+})
+
+test('a renderer that follows `structureSnapshot` plans again for an option that is no state, and for new rows', () => {
+	const { instance, set } = people()
+	const snapshot = structureSnapshot(instance)
+	const first = snapshot()
+	set({ onSortChange: () => {} })
+	expect(snapshot()).toBe(first)
+	set({ columnLetters: true })
+	const lettered = snapshot()
+	expect(lettered).not.toBe(first)
+	set({ rows: [...rows] })
+	expect(snapshot()).not.toBe(lettered)
+	instance.destroy()
+})
+
 test('every option that is no state, no callback and not the rows is counted', () => {
 	expect(PRESENTATION_KEYS).toEqual(
 		expect.arrayContaining([
@@ -57,6 +95,8 @@ test('every option that is no state, no callback and not the rows is counted', (
 			'columnLetters',
 			'columns',
 			'locale',
+			'resizable',
+			'hasDetail',
 		]),
 	)
 	for (const key of [
@@ -64,8 +104,10 @@ test('every option that is no state, no callback and not the rows is counted', (
 		'sort',
 		'defaultSort',
 		'onSortChange',
+		'onCellEdit',
 		'selected',
 		'cellFormats',
+		'cellFormulas',
 		'cellRange',
 	] as const) {
 		expect(PRESENTATION_KEYS).not.toContain(key)
@@ -76,10 +118,10 @@ test('a listener of `subscribe` hears no new option, so an owner that renders on
 	const { instance, set } = people()
 	const heard: (readonly string[])[] = []
 	const stop = instance.api.subscribe((changed) => heard.push(changed))
-	set({ getRowId: (person) => (person as Person).id, stickyHeader: true })
+	set({ canSelect: (person) => (person as Person).id !== 'kofi' })
 	expect(instance.get().presentation).toBe(1)
 	expect(heard).toEqual([])
-	set({ rows: [...rows], stickyHeader: false })
+	set({ rows: [...rows], stickyHeader: true })
 	expect(heard).toEqual([['revision']])
 	stop()
 	instance.destroy()

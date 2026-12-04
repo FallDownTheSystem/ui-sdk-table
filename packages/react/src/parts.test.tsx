@@ -3,6 +3,7 @@ import { act, memo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { expect, test } from 'vite-plus/test'
+import { table } from 'ui-sdk-table-core'
 import {
 	createTableController,
 	Table,
@@ -167,6 +168,68 @@ test('an option that the parts read reaches the parts on screen, whose props sta
 		expect(head()?.getAttribute('data-sticky')).toBe('top')
 		expect(cell()?.hasAttribute('data-editable')).toBe(true)
 	} finally {
+		act(() => root.unmount())
+		host.remove()
+	}
+})
+
+test('an owner that renders again with an inline getRowId and messages costs the parts a bounded number of attrs calls', () => {
+	Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+	const host = document.body.appendChild(document.createElement('div'))
+	const root = createRoot(host)
+	const slots = table.slots as unknown as Record<
+		string,
+		{ attrs?: (...args: unknown[]) => unknown }
+	>
+	const plain = new Map<string, (...args: unknown[]) => unknown>()
+	let calls = 0
+	for (const [name, slot] of Object.entries(slots)) {
+		const read = slot.attrs
+		if (typeof read !== 'function') continue
+		plain.set(name, read)
+		slot.attrs = (...args) => {
+			calls++
+			return read(...args)
+		}
+	}
+	const stableId = (person: { id: string }) => person.id
+	const stableMessages = { noRows: () => 'Nobody' }
+	type Inline = 'none' | 'getRowId' | 'both'
+	let again = () => {}
+	function Owner({ inline }: { inline: Inline }) {
+		const [, setCount] = useState(0)
+		again = () => setCount((n) => n + 1)
+		return (
+			<Table
+				rows={people}
+				columns={columns}
+				aria-label="People"
+				getRowId={inline === 'none' ? stableId : (person) => person.id}
+				messages={inline === 'both' ? { noRows: () => 'Nobody' } : stableMessages}
+			>
+				<Markup />
+			</Table>
+		)
+	}
+	// The calls of one owner render, over five renders.
+	const perRender = (inline: Inline) => {
+		act(() => root.render(<Owner key={inline} inline={inline} />))
+		calls = 0
+		for (let i = 0; i < 5; i++) act(() => again())
+		return calls / 5
+	}
+	try {
+		// The root renders with its owner. A new `getRowId` is no change, as it
+		// must give the same ids; a new `messages` object makes the nine parts
+		// below the root read their attributes again.
+		expect(perRender('none')).toBe(1)
+		expect(perRender('getRowId')).toBe(1)
+		expect(perRender('both')).toBe(10)
+	} finally {
+		for (const [name, read] of plain) {
+			const slot = slots[name]
+			if (slot) slot.attrs = read
+		}
 		act(() => root.unmount())
 		host.remove()
 	}

@@ -38,8 +38,10 @@ type Node = {
  * 409 bytes of `loadMore`, the method and the agent action that ask for more rows, which are no glue.
  * 384 bytes of the count of the options that the parts read (`presentation`), which `subscribe` leaves out, which are no glue.
  * 165 bytes of the cache of the columns and the rows for one state (`perState`), which are no glue.
+ * Less 69 bytes: new options are compared with one set of options seen last (`REVISION_KEYS`),
+ * and `presentation` leaves out `getRowId` and `canGroup`, which are no glue.
  */
-const BEFORE = 170_179
+const BEFORE = 170_110
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

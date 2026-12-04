@@ -40,7 +40,6 @@ import {
 	type VNodeChild,
 } from 'vue'
 import {
-	referencePresentationKeys,
 	renderReference,
 	type ReferenceFactory,
 	type ReferenceKind,
@@ -377,8 +376,6 @@ const TableImpl = defineComponent(
 		const structure = shallowRef(snapshot())
 		onBeforeUnmount(handle.instance.subscribe(() => (structure.value = snapshot())))
 		return () => {
-			// Messages and other options can change what a part shows without a state change.
-			for (const name of referencePresentationKeys) void props[name]
 			const { rowAttrs, cellAttrs, sectionAttrs } = props
 			void structure.value
 			// A new function at each render: the root part then renders its content again.
