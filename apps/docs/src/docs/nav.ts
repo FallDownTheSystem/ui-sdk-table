@@ -101,6 +101,7 @@ export const groups: readonly {
 			'groups-and-totals',
 			'pages-and-server-mode',
 			'export',
+			'versioning',
 		],
 	},
 	{

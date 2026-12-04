@@ -1,0 +1,80 @@
+name: Bug report
+description: The table, an adapter or the docs do something wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. If the same failure happens in a UI SDK component without the table, report it to [UI SDK](https://github.com/vercel-labs/ui/issues) instead.
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Adapter
+      description: Which package does your app use?
+      options:
+        - React
+        - Vue
+        - Svelte
+        - Solid
+        - Web Components
+        - Web Components without a bundler (standalone module)
+        - The core alone
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the table
+      description: The version of the adapter in your lockfile.
+      placeholder: 0.2.12
+    validations:
+      required: true
+  - type: input
+    id: ui-sdk-version
+    attributes:
+      label: Version of UI SDK
+      placeholder: 0.1.0-beta.23
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: Firefox 140 on Windows 11
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The keys, presses or calls, one per line.
+      placeholder: |
+        1. Focus the first cell of the body.
+        2. Press Shift+ArrowDown twice.
+        3. Press Control+C.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Paste the message of an error with its stack, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest code that shows it
+      description: The columns, a few sample rows and the options of the table, or a link to a project. No private data.
+      render: ts
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the open and closed issues for this problem.
+          required: true

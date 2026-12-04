@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Docs
+    url: https://ui-sdk-table.fdts.dev/
+    about: Guides, examples and the reference of every option.
+  - name: A bug in UI SDK itself
+    url: https://github.com/vercel-labs/ui/issues
+    about: A failure that happens in a UI SDK component without the table.

@@ -54,6 +54,10 @@ To add a tile:
 2. Add its copy to `apps/docs/src/sink/tiles/<group>.ts`: the id (`edit-price` for `edit/EditPrice.vue`), a title of one to four words with a period, a blurb of one sentence, a size and a tone.
 3. Run `vp test`. The names under the tile are read from its code, and the test holds them against the library.
 
+## Versions and contributing
+
+Until UI SDK reaches 1.0, a breaking change raises the minor version and every other release is a patch. [Versions and stability](https://ui-sdk-table.fdts.dev/?page=versioning) explains the policy. [CONTRIBUTING.md](./CONTRIBUTING.md) explains how to report a problem and send a change.
+
 ## Commands
 
 ```bash

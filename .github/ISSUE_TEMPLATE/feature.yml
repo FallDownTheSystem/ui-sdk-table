@@ -1,0 +1,45 @@
+name: Feature request
+description: Ask for something the table cannot do yet.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The table is headless: it gives state, keys, attributes and data for controls, and your app gives the looks and the controls around it. A request for a style or a toolbar control fits the app better than the library.
+  - type: textarea
+    id: need
+    attributes:
+      label: What a person or an agent needs to do
+      description: The task in your app, and why the table stands in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: An option, a method, a slot prop, an attribute or a key, with a small example of its use.
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What you do today
+      description: The workaround, if you have one.
+  - type: dropdown
+    id: adapters
+    attributes:
+      label: Adapters
+      description: Which adapters does it concern?
+      multiple: true
+      options:
+        - All
+        - React
+        - Vue
+        - Svelte
+        - Solid
+        - Web Components
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the open and closed issues and the docs for this feature.
+          required: true
