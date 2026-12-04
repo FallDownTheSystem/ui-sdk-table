@@ -33,11 +33,11 @@ type Node = {
  * 12 bytes of the lower limit of an end of the rows that asks for more, which are no glue.
  * 291 bytes of the refusal of `hasMore` with a `page` of the table, which are no glue.
  * 29 bytes of the frames that the ask for more rows follows when they grow, which are no glue.
- * 86 bytes of the rows of an old list that ask nothing after a restart (`seen`, `stale`), which are no glue.
+ * 180 bytes of the rows of an old list that ask nothing after a sort or a filter that the owner answers (`seen`, `stale`), which are no glue.
  * 482 bytes of the gaps of the column window that split where a header group ends (`splitGap`), which are no glue.
  * 409 bytes of `loadMore`, the method and the agent action that ask for more rows, which are no glue.
  */
-const BEFORE = 169_536
+const BEFORE = 169_630
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

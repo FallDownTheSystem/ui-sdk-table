@@ -14,11 +14,12 @@ export type LoadMore = {
 	/** Asks now, wherever the end is, and remembers the end, so a scroll in the same moment asks nothing more. */
 	ask: () => void
 	/**
-	 * Starts the list again: scrolls up to the top of the table, and asks for
-	 * nothing until other rows come. The rows of the old list stay until the
-	 * owner replaces them, and their end is no end of the new list.
+	 * Starts the list again: forgets the end it asked at, and scrolls up to
+	 * the top of the table. With `held`, the owner replaces the rows for the
+	 * new list: the table asks for nothing until other rows come, since the
+	 * end of the old rows is no end of the new list.
 	 */
-	restart: () => void
+	restart: (held: boolean) => void
 }
 
 /**
@@ -214,9 +215,9 @@ export function createLoadMore(
 			asked = undefined
 			stale = undefined
 		},
-		restart() {
+		restart(held) {
 			asked = undefined
-			stale = seen
+			stale = held ? seen : undefined
 			const el = body
 			const table = el?.parentElement
 			const view = el?.ownerDocument.defaultView

@@ -172,7 +172,7 @@ describe('the ask for more rows', () => {
 		const { now, asked, more, scroll, done } = setup()
 		try {
 			scroll()
-			more.restart()
+			more.restart(true)
 			// The rows of the old list are still there, and more of them than at the ask.
 			now.end = { count: 40, first: 'r0', last: 'r39' }
 			now.height = 1200

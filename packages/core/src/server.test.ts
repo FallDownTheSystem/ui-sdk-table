@@ -354,6 +354,25 @@ describe('rows that load while the person scrolls', () => {
 		}
 	})
 
+	test('a sort or a filter of the table itself asks again: the owner has no other rows to give', () => {
+		for (const act of [
+			(view: ReturnType<typeof setup>['view']) => view.api.sortBy('name'),
+			(view: ReturnType<typeof setup>['view']) => view.api.setSearch('a'),
+			(view: ReturnType<typeof setup>['view']) => view.api.setGroupBy(['team']),
+		]) {
+			const { view, asked, scroll } = setup({ manualSort: false, manualFilter: false })
+			try {
+				scroll()
+				act(view)
+				view.api.flushSearch()
+				scroll()
+				expect(asked).toHaveLength(2)
+			} finally {
+				view.unmount()
+			}
+		}
+	})
+
 	test('`loadMore` asks now, with the details of a scroll, also for an end that was asked', () => {
 		const { view, asked, scroll } = setup()
 		try {

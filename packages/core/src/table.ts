@@ -3728,17 +3728,25 @@ function createTableApi(context: TableContext) {
 		nowContext.store.subscribe((liveOnly, _delivered, changed) => {
 			if (liveOnly) return
 			const next = list()
+			const before = seen
 			const newList =
-				next.sort !== seen.sort || next.filter !== seen.filter || next.groupBy !== seen.groupBy
+				next.sort !== before.sort ||
+				next.filter !== before.filter ||
+				next.groupBy !== before.groupBy
 			seen = next
 			// With pages from a server, another page, sort or filter brings other
 			// rows. The rows of the steps are no longer in the table, and the owner
 			// saved them or dropped them when it left the page.
 			const newPage = (options().manualPage ?? false) && changed.includes('page')
 			if (partialRows() && (newList || newPage)) history.clear()
-			// The owner replaces the rows of a list that loads as the person scrolls,
-			// and the new list starts at its first row.
-			if (newList && options().hasMore !== undefined) more.restart()
+			// The new list starts at its first row. The owner replaces the rows for a
+			// sort or a filter that it does itself; for one of the table, the rows stay.
+			if (newList && options().hasMore !== undefined) {
+				more.restart(
+					(next.sort !== before.sort && (options().manualSort ?? false)) ||
+						(next.filter !== before.filter && (options().manualFilter ?? false)),
+				)
+			}
 			// After `seen`: this can move the active cell, which runs this function
 			// again inside itself, and that run must not see a new list a second time.
 			followColumns()
