@@ -15,23 +15,23 @@ BENCH=1 vp test run packages/core/src/rows/rows.perf --silent=false
 
 Each value is the median of 9 runs, in milliseconds. Rows have 5 columns.
 
-| Operation | 2026-11-20 | 2026-11-20 cloud, with the omit stage and detail rows | 2026-11-21 cloud, with manual stages | 2026-11-21 cloud, with day bounds in the time zone of the column | 2026-11-21 cloud under load, the code of the column before | 2026-11-21 cloud under load, with facet stages and group parents | 2026-11-21 cloud, with the function of a total chosen at run time / the code of `6bd796c` in the same minute |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Build row nodes | 2.9 | 6.9 | 6.4 | 6.3 | 9.9 | 9.5 | 8.0 / 8.6 |
-| Search, one keystroke | 8.3 | 18.0 | 14.0 | 15.2 | 21.6 | 20.8 | 20.6 / 26.3 |
-| Search on sorted rows, one keystroke | 8.8 | 21.7 | 19.7 | 18.5 | 48.8 | 45.5 | 28.8 / 46.8 |
-| Number range filter | 1.6 | 2.4 | 1.9 | 1.8 | 3.1 | 2.8 | 2.5 / 3.3 |
-| Sort by text | 123.5 | 228.9 | 190.2 | 186.4 | 328.3 | 323.1 | 297.5 / 306.3 |
-| Sort by number | 23.9 | 48.1 | 37.8 | 38.9 | 86.6 | 79.6 | 60.4 / 73.6 |
-| Group by two columns, with totals | 4.8 | 10.4 | 8.7 | 9.0 | 17.7 | 18.6 | 12.6 / 13.4 |
-| Page change on sorted rows | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 / 0.0 |
-| Pin one row, all rows listed | not measured | 2.5 | 2.4 | 2.2 | 3.8 | 4.2 | 3.0 / 3.3 |
-| Open a detail row, all rows listed | not measured | 1.6 | 5.3 | 4.8 | 8.8 | 8.5 | 6.9 / 7.6 |
-| Facet values of a column, all rows | not measured | not measured | not measured | not measured | not measured | 3.0 | 3.1 / 2.9 |
-| Search keystroke, then facet values of a column | not measured | not measured | not measured | not measured | not measured | 23.4 | 20.9 / 23.5 |
-| Facet range after a filter on another column | not measured | not measured | not measured | not measured | not measured | 4.4 | 3.6 / 4.3 |
-| Search keystroke, then facet values of a column that filters | not measured | not measured | not measured | not measured | not measured | 31.5 | 27.3 / 29.8 |
-| Facet rows after a new filter of the column itself | not measured | not measured | not measured | not measured | not measured | 0.0 | 0.0 / 0.0 |
+| Operation | 2026-11-20 | 2026-11-20 cloud, with the omit stage and detail rows | 2026-11-21 cloud, with manual stages | 2026-11-21 cloud, with day bounds in the time zone of the column | 2026-11-21 cloud under load, the code of the column before | 2026-11-21 cloud under load, with facet stages and group parents | 2026-11-21 cloud, with the function of a total chosen at run time / the code of `6bd796c` in the same minute | 2026-12-05, the source stage keyed on `getChildren` too / the code before in the same minute |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Build row nodes | 2.9 | 6.9 | 6.4 | 6.3 | 9.9 | 9.5 | 8.0 / 8.6 | 2.6 / 2.8 |
+| Search, one keystroke | 8.3 | 18.0 | 14.0 | 15.2 | 21.6 | 20.8 | 20.6 / 26.3 | 8.8 / 9.5 |
+| Search on sorted rows, one keystroke | 8.8 | 21.7 | 19.7 | 18.5 | 48.8 | 45.5 | 28.8 / 46.8 | 13.5 / 12.2 |
+| Number range filter | 1.6 | 2.4 | 1.9 | 1.8 | 3.1 | 2.8 | 2.5 / 3.3 | 1.2 / 1.2 |
+| Sort by text | 123.5 | 228.9 | 190.2 | 186.4 | 328.3 | 323.1 | 297.5 / 306.3 | 132.8 / 131.8 |
+| Sort by number | 23.9 | 48.1 | 37.8 | 38.9 | 86.6 | 79.6 | 60.4 / 73.6 | 23.5 / 26.2 |
+| Group by two columns, with totals | 4.8 | 10.4 | 8.7 | 9.0 | 17.7 | 18.6 | 12.6 / 13.4 | 6.3 / 6.2 |
+| Page change on sorted rows | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 / 0.0 | 0.0 / 0.0 |
+| Pin one row, all rows listed | not measured | 2.5 | 2.4 | 2.2 | 3.8 | 4.2 | 3.0 / 3.3 | 1.1 / 1.1 |
+| Open a detail row, all rows listed | not measured | 1.6 | 5.3 | 4.8 | 8.8 | 8.5 | 6.9 / 7.6 | 2.8 / 2.9 |
+| Facet values of a column, all rows | not measured | not measured | not measured | not measured | not measured | 3.0 | 3.1 / 2.9 | 1.3 / 1.4 |
+| Search keystroke, then facet values of a column | not measured | not measured | not measured | not measured | not measured | 23.4 | 20.9 / 23.5 | 9.3 / 10.5 |
+| Facet range after a filter on another column | not measured | not measured | not measured | not measured | not measured | 4.4 | 3.6 / 4.3 | 1.9 / 1.8 |
+| Search keystroke, then facet values of a column that filters | not measured | not measured | not measured | not measured | not measured | 31.5 | 27.3 / 29.8 | 12.7 / 12.2 |
+| Facet rows after a new filter of the column itself | not measured | not measured | not measured | not measured | not measured | 0.0 | 0.0 / 0.0 | 0.0 / 0.0 |
 
 What the numbers show:
 
@@ -44,6 +44,7 @@ What the numbers show:
 - The last two columns are from one minute on the cloud machine while another job used it, so both are slower than the columns before them. They are the pair to compare: the code of the commit `c6709bc`, and the code with a stage for the facets of each column, with the group above each group, and with one function for the totals of the footer, of a group and of an export. No stage that existed before is slower.
 - The facets of a column are counted when a control asks for them. A column without a filter of its own counts the rows that the table shows, so a keystroke in the search filters one time, for the table, and the count adds about 3 ms. A column that filters leaves its own filter out, which is one more pass over the rows: about 10 ms more for one keystroke. A new value of the filter of the column itself keeps the rows of its facets, and costs nothing.
 - The last column holds two runs of one minute: the code with a total whose function a person chooses at run time (`columnAggregates`), and the code before it. The aggregate stage asks one more question for each column, which function it has now, and not for each row: "Group by two columns, with totals" is 12.6 against 13.4, inside the spread of the runs. No other stage changed.
+- The last column holds two runs of one minute on the development computer: the code whose source stage builds the rows again for another `getChildren`, and the code before it. The stage keeps one more argument, and no number moved outside the spread of the runs.
 - A text sort is the most expensive operation. Its time goes to `Intl.Collator`, which gives the correct order for the locale and for numbers inside text.
 
 ## Sheet, 50,000 rows

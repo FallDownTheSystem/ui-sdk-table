@@ -92,6 +92,8 @@ Call `getView()` for the current state. To keep a control in sync, read once whe
 
 The listener receives the keys that changed when state, rows or columns change. Use it to refresh other reads too, such as `getFacets(id)` for a filter control.
 
+An option that changes which rows show reaches the listener as `revision` (the list is in [Follow changes](./table-layout.md#follow-changes)). Another option does not: the owner changed it and knows. Some of those change what the reads give: `selection` and `canSelect` the `selectable` of the view, `totals` what `getTotals` gives, `facets` what `getFacets` gives, and `history`, `sheet` and `cellSelection` the `canUndo`, `canRedo` and `cellSelection` of the view. After you change one of these, read again yourself.
+
 ## Names
 
 - **Types:** `PageUnit`.

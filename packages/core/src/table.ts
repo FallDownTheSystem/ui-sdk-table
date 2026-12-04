@@ -607,6 +607,8 @@ export type TableController = {
 	 * Runs the listener after each change of the state, of the rows or of the
 	 * columns, with the keys of the state that changed. Returns the function
 	 * that stops it. A table that is destroyed stops every listener itself.
+	 * An option that changes no rows, such as `selection` or `totals`, is no
+	 * change here: the owner that changes it reads again itself.
 	 */
 	subscribe(listener: (changed: readonly string[]) => void): () => void
 }
@@ -834,11 +836,13 @@ type OtherActions = 'pinRow' | 'scrollToRow' | 'loadMore' | CellActions | ReadAc
 
 /**
  * The options of a table. An option that is no state counts as changed when
- * it is another value or another object, and every part on screen then reads
- * its attributes again: pass functions and objects that stay the same while
- * they say the same (a constant, or `useCallback` and `useMemo` in React).
- * `getRowId` and `canGroup` must give the same answer for the same row, so a
- * new function of either is no change.
+ * it is another value or another object: one that a part reads makes every
+ * part on screen read its attributes again, and one that changes the rows
+ * (`getChildren`, the search and sort rules) builds the rows again, as new
+ * `rows` do. Pass functions and objects that stay the same while they say the
+ * same (a constant, or `useCallback` and `useMemo` in React). `getRowId` and
+ * `canGroup` must give the same answer for the same row, so a new function of
+ * either is no change.
  */
 export type TableOptions<Row = unknown> = {
 	/** The rows of the table. Each row needs a stable id (see `getRowId`). The table never changes or copies a row. */
@@ -847,7 +851,7 @@ export type TableOptions<Row = unknown> = {
 	columns?: readonly ColumnDef<Row>[]
 	/** A stable id for a row. Without it, the `id` property of the row is used. It must give the same id for the same row: the table reads it with new rows only. */
 	getRowId?: (row: Row, index: number, parent: DataRow<Row> | null) => string | number
-	/** The child rows of a row. With it, the table is a tree. */
+	/** The child rows of a row. With it, the table is a tree. Pass the same function while the tree is the same: a new function builds every row again, as new `rows` do. */
 	getChildren?: (row: Row) => readonly Row[] | undefined
 	/** The locale of the texts that the table writes: numbers, dates, the search without case, and the signs of a formula that a person types. Without it, the formats use `en-US`. A format whose `formatOptions` has a `locale` keeps its own. */
 	locale?: string
@@ -1440,37 +1444,62 @@ const OPTION_KINDS = {
 	onLoadMore: 'callback',
 } satisfies PropSchema<TableOptions>
 
+/** The options that change the rows only: `revision` tells of them, and no part reads them in `attrs`. */
+const ROW_KEYS = [
+	'rows',
+	'searchMode',
+	'fuzzyThreshold',
+	'sortChildren',
+	'manualSort',
+	'manualFilter',
+] as const satisfies readonly (keyof TableOptions)[]
+
+/** The options that are no state and that no part reads in `attrs`, so a change of one tells no part. */
+const UNSEEN: readonly (keyof TableOptions)[] = [
+	...ROW_KEYS,
+	// They must give the same answer for the same row (`RowModelOptions`), and
+	// only the row model reads them, when its rows or its grouping change.
+	'getRowId',
+	'canGroup',
+	// Only an action, a timer or UI SDK itself reads them.
+	'controller',
+	'multiSort',
+	'alwaysSorted',
+	'searchDebounce',
+	// Only a read for a control beside the table: `getView` and `getFacets`.
+	'history',
+	'facets',
+]
+
 /**
- * The options that are no state and no callback. A part reads them through
- * the api, so `presentation` counts their changes, each by its identity: a
- * new function or object is a change. A key of the state contract has a
- * `default` option and reaches the parts as state. New `rows` come with
- * every edit, and `revision` tells of them. `getRowId` and `canGroup` must
- * give the same answer for the same row (`RowModelOptions`), and only the
- * row model reads them, when its rows or its grouping change: a new
- * function of either changes nothing on screen.
+ * The options that are no state, no callback and not `UNSEEN`. A part reads
+ * them through the api, so `presentation` counts their changes, each by its
+ * identity: a new function or object is a change. A key of the state
+ * contract has a `default` option and reaches the parts as state. A new
+ * option counts here until it is shown that no part reads it.
  */
 export const PRESENTATION_KEYS = (
 	Object.keys(OPTION_KINDS) as (keyof typeof OPTION_KINDS)[]
 ).filter(
 	(key) =>
-		key !== 'rows' &&
-		key !== 'getRowId' &&
-		key !== 'canGroup' &&
+		!UNSEEN.includes(key) &&
 		OPTION_KINDS[key] !== 'callback' &&
 		!key.startsWith('default') &&
 		!Object.hasOwn(OPTION_KINDS, `default${key.charAt(0).toUpperCase()}${key.slice(1)}`),
 )
 
 /**
- * The options whose change counts as new rows (`revision`). The count and the
- * end of a load can come after the rows, and each can change the last page
- * as new rows can. A locale and an engine change the texts of the view, so a
- * listener of `subscribe` reads again.
+ * The options whose change counts as new rows (`revision`), each by its
+ * identity: a reference table plans again, and a listener of `subscribe`
+ * reads the view again. They change which rows show, in what order and how
+ * many: the count and the end of a load can come after the rows, and each
+ * can change the last page as new rows can. A locale and an engine change
+ * the texts of the view.
  */
 const REVISION_KEYS = [
-	'rows',
+	...ROW_KEYS,
 	'columns',
+	'getChildren',
 	'formulas',
 	'manualPage',
 	'rowCount',
@@ -1626,11 +1655,13 @@ function createTableApi(context: TableContext) {
 	const entry = () => options().entry ?? false
 	const editableByDefault = () => options().editable ?? (sheet() || entry())
 
-	let seenOptions = options()
+	// A copy: a caller can change its object and pass the same object again.
+	let seenOptions = { ...options() }
 	nowContext.onOptions((next) => {
 		const seen = seenOptions
-		seenOptions = next
-		const structure = REVISION_KEYS.some((key) => next[key] !== seen[key])
+		seenOptions = { ...next }
+		// `Object.is`: a count of `NaN` is the same count again.
+		const structure = REVISION_KEYS.some((key) => !Object.is(next[key], seen[key]))
 		// UI SDK tells a part of a change of state only. An option that a part
 		// reads in `attrs` would leave the parts on screen as they were. The
 		// count is no key of `sync`: a key of `sync` reaches a part of Solid

@@ -29,6 +29,8 @@ const files: Entry[] = [
 		children: [{ id: 'docs/benchmarks.md', name: 'benchmarks.md', size: 6.7 }],
 	},
 ]
+const getChildren = (entry: Entry) => entry.children
+
 const columns: ColumnDef<Entry>[] = [
 	{ id: 'name', header: 'Name', sortable: true },
 	{
@@ -47,7 +49,7 @@ const columns: ColumnDef<Entry>[] = [
 			<Table
 				:rows="files"
 				:columns="columns"
-				:get-children="(entry: Entry) => entry.children"
+				:get-children="getChildren"
 				:default-expanded="['src']"
 				sticky-header
 				aria-label="Files of a project"

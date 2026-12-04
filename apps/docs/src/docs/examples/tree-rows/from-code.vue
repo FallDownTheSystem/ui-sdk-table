@@ -30,6 +30,8 @@ const places: Place[] = [
 	},
 ]
 
+const getChildren = (place: Place) => place.children
+
 const columns: ColumnDef<Place>[] = [
 	{ id: 'name', header: 'Office' },
 	{ id: 'people', header: 'People', format: 'integer' },
@@ -55,7 +57,7 @@ const showGermany = () => {
 		:rows="places"
 		:columns="columns"
 		:controller="controller"
-		:get-children="(place: Place) => place.children"
+		:get-children="getChildren"
 		aria-label="Offices by region"
 	>
 		<template #col-name="{ text, expandable, expanded, level, toggleExpanded }">

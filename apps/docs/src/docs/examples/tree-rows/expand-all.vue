@@ -29,6 +29,8 @@ const tasks: Task[] = [
 	},
 ]
 
+const getChildren = (task: Task) => task.children
+
 const columns: ColumnDef<Task>[] = [
 	{ id: 'title', header: 'Task' },
 	{ id: 'owner', header: 'Owner' },
@@ -51,7 +53,7 @@ const view = useTableView(controller)
 		:rows="tasks"
 		:columns="columns"
 		:controller="controller"
-		:get-children="(task: Task) => task.children"
+		:get-children="getChildren"
 		aria-label="Tasks and their steps"
 	>
 		<template #col-title="{ text, expandable, expanded, level, toggleExpanded }">
