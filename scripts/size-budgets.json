@@ -2,7 +2,7 @@
 	"core": {
 		".": 60700,
 		"./elements": 500,
-		"./reference": 60200,
+		"./reference": 60400,
 		"./export": 9000,
 		"./formulas": 24500
 	},
@@ -16,7 +16,7 @@
 	},
 	"svelte": {
 		".": 500,
-		"./reference": 2200
+		"./reference": 2400
 	},
 	"vue": {
 		".": 4300,

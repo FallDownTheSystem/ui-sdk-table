@@ -34,25 +34,25 @@ Each entry whole, minified and compressed with gzip, as a bundler adds it to you
 
 | Entry | Minified | Gzip |
 | --- | --- | --- |
-| `ui-sdk-table-core` | 179.5 kB | 60.1 kB |
+| `ui-sdk-table-core` | 181.0 kB | 60.7 kB |
 | `ui-sdk-table-core/elements` | 0.3 kB | 0.2 kB |
-| `ui-sdk-table-core/reference` | 179.8 kB | 59.6 kB |
+| `ui-sdk-table-core/reference` | 181.3 kB | 60.2 kB |
 | `ui-sdk-table-core/export` | 22.3 kB | 8.5 kB |
 | `ui-sdk-table-core/formulas` | 69.4 kB | 23.2 kB |
-| `ui-sdk-table-react` | 168.6 kB | 56.4 kB |
-| `ui-sdk-table-react/reference` | 181.5 kB | 60.4 kB |
-| `ui-sdk-table-solid` | 168.6 kB | 56.4 kB |
-| `ui-sdk-table-solid/reference` | 181.8 kB | 60.5 kB |
-| `ui-sdk-table-svelte` | 168.6 kB | 56.4 kB |
-| `ui-sdk-table-svelte/reference` | 185.1 kB | 61.4 kB |
-| `ui-sdk-table-vue` | 192.1 kB | 64.0 kB |
-| `ui-sdk-table-vue/reference` | 184.1 kB | 61.2 kB |
+| `ui-sdk-table-react` | 169.9 kB | 56.9 kB |
+| `ui-sdk-table-react/reference` | 183.0 kB | 61.0 kB |
+| `ui-sdk-table-solid` | 169.9 kB | 56.9 kB |
+| `ui-sdk-table-solid/reference` | 183.4 kB | 61.1 kB |
+| `ui-sdk-table-svelte` | 170.0 kB | 56.9 kB |
+| `ui-sdk-table-svelte/reference` | 187.4 kB | 62.2 kB |
+| `ui-sdk-table-vue` | 193.6 kB | 64.6 kB |
+| `ui-sdk-table-vue/reference` | 185.6 kB | 61.8 kB |
 | `ui-sdk-table-vue/export` | 22.3 kB | 8.5 kB |
 | `ui-sdk-table-vue/formulas` | 70.3 kB | 23.6 kB |
-| `ui-sdk-table-web` | 168.8 kB | 56.5 kB |
-| `ui-sdk-table-web/browser` | 251.5 kB | 85.2 kB |
-| `ui-sdk-table-web/reference` | 183.4 kB | 61.1 kB |
-| `ui-sdk-table-web/reference/browser` | 266.1 kB | 89.9 kB |
+| `ui-sdk-table-web` | 170.2 kB | 57.0 kB |
+| `ui-sdk-table-web/browser` | 252.9 kB | 85.7 kB |
+| `ui-sdk-table-web/reference` | 184.9 kB | 61.7 kB |
+| `ui-sdk-table-web/reference/browser` | 267.6 kB | 90.5 kB |
 
 ## Package entries
 
