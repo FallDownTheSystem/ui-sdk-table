@@ -10,6 +10,8 @@ export const tableElements = {
 	'header-row': 'tr',
 	'plain-row': 'tr',
 	spacer: 'tr',
+	'col-spacer': 'col',
+	'cell-spacer': 'td',
 	row: 'tr',
 	cell: 'td',
 	editor: 'input',

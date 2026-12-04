@@ -101,6 +101,20 @@ export const pages: Record<string, Page> = {
 		load: () => import('./pages/ServerPage.vue'),
 		styles: plain,
 	},
+	more: {
+		kind: 'test',
+		title: 'Load more on scroll',
+		load: () => import('./pages/MorePage.vue'),
+		styles: plain,
+		hidden: true,
+	},
+	wide: {
+		kind: 'test',
+		title: 'Column window',
+		load: () => import('./pages/WidePage.vue'),
+		styles: plain,
+		hidden: true,
+	},
 	pick: {
 		kind: 'test',
 		title: 'Pick cells',

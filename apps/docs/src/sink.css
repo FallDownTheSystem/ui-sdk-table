@@ -1706,6 +1706,15 @@ input {
 	block-size: var(--table-row-height);
 }
 
+/* The column window: a spacer column and its cells stand in for the columns that are not rendered. */
+.tile [data-slot='table-col-spacer'] {
+	inline-size: var(--table-column-width);
+}
+
+.tile [data-slot='table'] [data-slot='table-cell-spacer'] {
+	padding: 0;
+}
+
 /* A header that moves, and the bar that resizes a column. */
 .tile [data-slot='table'] thead th[data-moving] {
 	--row-fill: var(--tile-selected);

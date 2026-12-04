@@ -86,6 +86,16 @@ The frame of the window needs a height of its own and `overflow: auto`, as on [R
 
 <Example name="table-layout/window" caption="Scroll the list of 500 orders: the line under it counts the rows in the plan, which stays at a few dozen of the 500, and shows the size of each spacer in pixels." />
 
+## The column window
+
+With `columnWindow`, render what each row has in `parts`, not in `cells`, and the `colgroup` from `cols`, not from `columns`. `cells` and `columns` always hold every column, so a renderer that does not know the column window renders the whole table.
+
+- **`cols`**: a `col` part for each column in the page, keyed and valued by the column id (`kind: 'column'`), and a `col-spacer` part with its `value` and `size` for each run of columns that is not rendered (`kind: 'spacer'`). Without the column window, a `col` part for each of `columns`.
+- **`parts`** of a row: its cells in the page and a cell of kind `spacer` in each gap: a `cell-spacer` part with its `key`, `value` and `size`. Without the column window, `parts` is the same array as `cells`.
+- **`span`**: a cell that spans into columns that are left out has `span`, the columns of the markup it covers. Pass it to the part with `colspan`: the part writes `span` as the `colspan` of the element, and `colspan` as `aria-colspan`.
+
+The first spacer of the last header row has the `value` `gap-0`: it marks where the columns that scroll start, as the first spacer row does for the rows. Keep it in the page, also when its `size` is 0.
+
 ## Follow changes
 
 `structureSnapshot(instance)` returns a function. Call it from the `subscribe` of the instance: it gives the same array while each key of `tableStructureKeys` holds the same value, and a new array after one changed. A new selection, an active cell or a step of a resize give the same array, so they render no row; the parts render their own state.
@@ -183,15 +193,15 @@ The same plan, rendered as a list of cards for each data row, with the table par
 
 | Function | What it does |
 | --- | --- |
-| `tableLayout(api)` | The plan of the table now: `{ columns, head, body, foot }` |
+| `tableLayout(api)` | The plan of the table now: `{ columns, cols, head, body, foot }` |
 | `structureSnapshot(instance)` | A function that gives a new array only after a key of `tableStructureKeys` changed |
 | `tableStructureKeys` | The keys of the state that decide which rows and columns the table has |
 
 ### Types
 
-- **Plan:** `TableLayout`, `TableApi` (the api that `tableLayout` takes), `TableStructureKey`.
+- **Plan:** `TableLayout`, `TableApi` (the api that `tableLayout` takes), `TableStructureKey`, `LayoutCol` for an entry of `cols`, `ColumnWindowPart` for a part of `api.columnParts()`.
 - **Rows:** `LettersLayoutRow`, `HeaderLayoutRow`, `DataLayoutRow`, `GroupLayoutRow`, `DetailLayoutRow`, `SpacerLayoutRow`, `EmptyLayoutRow`, `FootLayoutRow`, and `BodyLayoutRow` for any row of the body.
-- **Cells:** `LetterLayoutCell`, `HeaderLayoutCell`, `BodyLayoutCell`, `GroupLabelLayoutCell`, `GroupTotalLayoutCell`, `DetailLayoutCell`, `EmptyLayoutCell`, `FootLayoutCell`.
+- **Cells:** `LetterLayoutCell`, `HeaderLayoutCell`, `BodyLayoutCell`, `GroupLabelLayoutCell`, `GroupTotalLayoutCell`, `DetailLayoutCell`, `EmptyLayoutCell`, `FootLayoutCell`, and `SpacerLayoutCell` for a spacer of the column window.
 
 Every name is an export of `ui-sdk-table-core`. `referenceStructureKeys` stays an export of `ui-sdk-table-core/reference`, as an alias of `tableStructureKeys`.
 

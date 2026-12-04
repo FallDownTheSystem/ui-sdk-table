@@ -2,7 +2,12 @@ import { mount } from '@ui-sdk/core/testing'
 import { describe, expect, test } from 'vite-plus/test'
 import { createRowModel } from './rows'
 import type { PageState } from './rows'
-import { table, type TableChangeDetails, type TableOptions } from './table'
+import {
+	table,
+	type TableChangeDetails,
+	type TableLoadMoreDetails,
+	type TableOptions,
+} from './table'
 
 type Person = { id: string; name: string; team: string; score: number }
 
@@ -268,5 +273,87 @@ describe('pages of a server that gives no count', () => {
 		} finally {
 			view.unmount()
 		}
+	})
+})
+
+describe('rows that load while the person scrolls', () => {
+	function setup(options: Partial<TableOptions<Person>> = {}) {
+		const asked: TableLoadMoreDetails[] = []
+		const view = mount(
+			table,
+			{
+				rows: people,
+				columns,
+				manualSort: true,
+				manualFilter: true,
+				hasMore: true,
+				onLoadMore: (details: TableLoadMoreDetails) => asked.push(details),
+				...options,
+			} as TableOptions,
+			'<root aria-label="People"><body></body></root>',
+		)
+		// jsdom has no layout: give the body a box at the top of the screen, so its end is near.
+		const body = view.part('body')
+		if (body) {
+			body.getClientRects = () => [new DOMRect()] as unknown as DOMRectList
+			body.getBoundingClientRect = () => new DOMRect(0, 0, 400, 120)
+		}
+		const scroll = () => window.dispatchEvent(new Event('scroll'))
+		return { view, asked, scroll }
+	}
+
+	test('near the end the table asks once, with the count and the last row for a cursor', () => {
+		const { view, asked, scroll } = setup()
+		try {
+			scroll()
+			scroll()
+			expect(asked).toEqual([{ rowCount: 3, lastRowId: 'c' }])
+		} finally {
+			view.unmount()
+		}
+	})
+
+	test('while rows load, or when the server has no more, it asks nothing', () => {
+		for (const options of [{ loading: true }, { hasMore: false }]) {
+			const { view, asked, scroll } = setup(options)
+			try {
+				scroll()
+				expect(asked).toEqual([])
+			} finally {
+				view.unmount()
+			}
+		}
+	})
+
+	test('the count of rows is not known while the server has more', () => {
+		const more = setup()
+		const all = setup({ hasMore: false })
+		try {
+			expect(more.view.root.getAttribute('aria-rowcount')).toBe('-1')
+			// The header row, three rows and the footer with the total of the scores.
+			expect(all.view.root.getAttribute('aria-rowcount')).toBe('5')
+		} finally {
+			more.view.unmount()
+			all.view.unmount()
+		}
+	})
+
+	test('a new sort starts the list again: the history empties and the same end is asked again', async () => {
+		const { view, asked, scroll } = setup({ sheet: true, onCellEdit: () => {} })
+		try {
+			scroll()
+			await view.api.editCell('a', 'name', 'Ada')
+			expect(view.api.getHistory().entries).toHaveLength(1)
+			view.api.sortBy('name')
+			expect(view.api.getHistory().entries).toEqual([])
+			scroll()
+			expect(asked).toHaveLength(2)
+		} finally {
+			view.unmount()
+		}
+	})
+
+	test('pages and a list that grows are not both at once', () => {
+		expect(() => setup({ manualPage: true })).toThrow(/Pass `hasMore` or `manualPage`, not both/)
 	})
 })

@@ -26,7 +26,17 @@ const tags = {
 	button: 'button',
 	colgroup: 'colgroup',
 } as const
-const partProps = new Set(['value', 'row', 'col', 'index', 'size', 'header', 'colspan', 'rowspan'])
+const partProps = new Set([
+	'value',
+	'row',
+	'col',
+	'index',
+	'size',
+	'header',
+	'colspan',
+	'rowspan',
+	'span',
+])
 
 type Entry = {
 	node: Node

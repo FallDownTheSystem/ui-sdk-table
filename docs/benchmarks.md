@@ -280,3 +280,18 @@ What the numbers show:
 - Svelte does the most work in each frame of a scroll in every run, 1.6 to 2 times the work of Solid and Web Components. Solid and Web Components do the least; Vue and React are between them.
 - An edit paints in 12 to 22 ms on Vue, React, Solid and Web Components, and in 22 to 26 ms on Svelte. Web Components is the fastest in every run.
 - A sort paints in 35 to 66 ms. The sort itself is part of it on every adapter, so the adapters are closer together here than in a scroll. Solid or Web Components is the fastest and Svelte the slowest in each run.
+
+## Rendering, 2,000 rows and 202 columns
+
+The page `?page=wide` of `apps/docs` has 2,000 stations, 200 day columns, a name and a total, with `rowWindow`, in a frame of 1,440 by 900 pixels. Its box Column window turns `columnWindow` on and off, and `&off` starts with it off. Each time ends at the second animation frame after the change.
+
+| State of the table | 2026-12-04 |
+| --- | --- |
+| Cells in the body, column window off | 5,050 (202 in a row) |
+| Cells in the body, column window on | 350 (14 in a row, two of them spacers) |
+| A render of the whole table, column window off (the box turned off) | 402 to 634 ms |
+| A render of the whole table, column window on (the box turned on) | 97 to 156 ms |
+| The frame scrolls sideways by 900 pixels, column window off | 32 ms (median), 34 ms (slowest of 60) |
+| The frame scrolls sideways by 900 pixels, column window on | 36 ms (median), 59 ms (slowest of 60) |
+
+A scroll sideways costs the column window about one frame more than a table that has all its columns, because it renders the columns that come into view; a table without the window pays for every column at each render instead.

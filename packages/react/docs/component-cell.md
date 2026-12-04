@@ -14,7 +14,7 @@ Import `TableCell` and its surrounding parts from `ui-sdk-table-react`. See the 
 
 ## Inputs
 
-`value: string` is a stable part key. `row: number` and `col: number` are zero-based grid positions, including header rows. Optional numeric `colspan` and `rowspan` describe a rectangle from that first position and otherwise act as one. Leave `header` unset for a data cell. Cell part state includes `editing`, `checking`, `error` and `fillHandle`.
+`value: string` is a stable part key. `row: number` and `col: number` are zero-based grid positions, including header rows. Optional numeric `colspan` and `rowspan` describe a rectangle from that first position and otherwise act as one. With `columnWindow`, pass the `span` of the plan too: the element spans the columns of the markup, and `colspan` becomes `aria-colspan`. Leave `header` unset for a data cell. Cell part state includes `editing`, `checking`, `error` and `fillHandle`.
 
 ## Behavior and changes
 

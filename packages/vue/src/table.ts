@@ -19,6 +19,7 @@ import {
 	type TableCommitDetails,
 	type TableController,
 	type TableEditDetails,
+	type TableLoadMoreDetails,
 	type TableOptions,
 	structureSnapshot,
 } from 'ui-sdk-table-core'
@@ -94,6 +95,8 @@ import {
 	TableResizer,
 	TableRow,
 	TableSpacer,
+	TableColSpacer,
+	TableCellSpacer,
 } from './parts'
 
 type Handle = PrimitiveHandle<typeof tablePrimitive>
@@ -145,6 +148,7 @@ const OPTIONS = [
 	'rowHeight',
 	'estimatedRowHeight',
 	'overscan',
+	'columnWindow',
 	'stickyHeader',
 	'stickyFooter',
 	'hasDetail',
@@ -162,6 +166,7 @@ const OPTIONS = [
 	'manualPage',
 	'rowCount',
 	'loading',
+	'hasMore',
 	...MODELS,
 	'defaultSort',
 	'defaultFilter',
@@ -192,6 +197,7 @@ const BOOLEANS: readonly string[] = [
 	'resizable',
 	'reorderable',
 	'rowWindow',
+	'columnWindow',
 	'stickyHeader',
 	'stickyFooter',
 	'sheet',
@@ -204,6 +210,7 @@ const BOOLEANS: readonly string[] = [
 	'manualFilter',
 	'manualPage',
 	'loading',
+	'hasMore',
 ]
 
 const ATTRS = ['rowAttrs', 'cellAttrs', 'sectionAttrs'] as const
@@ -266,6 +273,7 @@ export type TableEmits = {
 	pickedCellsCommit: (value: CellPick, details: TableCommitDetails) => void
 	/** Cells got new values. Put them into the rows; `details.cancel()` refuses them. */
 	cellEdit: (edits: readonly CellEdit<any>[], details: TableEditDetails) => void
+	loadMore: (details: TableLoadMoreDetails) => void
 }
 
 export type TableSlots<Row> = ReferenceSlots<Row, VNodeChild>
@@ -279,6 +287,8 @@ const partComponents = {
 	'header-cell': TableHeaderCell,
 	'plain-row': TablePlainRow,
 	spacer: TableSpacer,
+	'col-spacer': TableColSpacer,
+	'cell-spacer': TableCellSpacer,
 	col: TableCol,
 	editor: TableEditor,
 	'edit-error': TableEditError,
@@ -341,6 +351,8 @@ const TableImpl = defineComponent(
 				(emit as (name: string, ...args: unknown[]) => void)('cellEdit', edits, details),
 			onColumnWidthsCommit: (value: ColumnWidths, details: TableCommitDetails) =>
 				(emit as (name: string, ...args: unknown[]) => void)('columnWidthsCommit', value, details),
+			onLoadMore: (details: TableLoadMoreDetails) =>
+				(emit as (name: string, ...args: unknown[]) => void)('loadMore', details),
 		}
 
 		const handle = usePrimitive(tablePrimitive, () => {

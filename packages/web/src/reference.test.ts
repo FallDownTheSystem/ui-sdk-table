@@ -70,6 +70,58 @@ test('column letters and empty messages follow mounted option changes', async ()
 	expect(el.querySelector('tbody')?.textContent).toBe('No people')
 })
 
+test('the column window renders spacer columns and spacer cells', async () => {
+	defineReferenceTable()
+	const el = document.createElement('ui-reference-table')
+	el.setAttribute('aria-label', 'Weeks')
+	el.rows = [{ id: 'a', name: 'Ada' }]
+	el.columns = [
+		{ id: 'name', width: 120 },
+		...Array.from({ length: 40 }, (_, index) => ({
+			id: `w${index + 1}`,
+			width: 100,
+			value: () => index,
+		})),
+	]
+	el.columnWindow = true
+	document.body.append(el)
+	await tick()
+	expect(el.getAttribute('aria-colcount')).toBe('41')
+	expect(el.hasAttribute('data-column-window')).toBe(true)
+	expect(el.querySelectorAll('thead th').length).toBeLessThan(41)
+	const spacer = el.querySelector('colgroup col[data-slot="table-col-spacer"]:last-child')
+	// Without layout the window starts at the first columns: the gap is w13 to w40, 28 columns.
+	expect(spacer?.getAttribute('style')).toBe('--table-column-width: 2800px;')
+	const cell = el.querySelector('tbody tr td[data-slot="table-cell-spacer"]:last-child')
+	expect(cell?.getAttribute('aria-hidden')).toBe('true')
+	expect(el.querySelector('td[data-column="w40"]')).toBeNull()
+})
+
+test('near the end of its rows the element fires `loadmore`', async () => {
+	defineReferenceTable()
+	const el = document.createElement('ui-reference-table')
+	el.setAttribute('aria-label', 'People')
+	el.rows = [
+		{ id: 'a', name: 'Ada' },
+		{ id: 'b', name: 'Kofi' },
+	]
+	el.columns = [{ id: 'name' }]
+	el.hasMore = true
+	const asked: unknown[] = []
+	el.addEventListener('loadmore', (event) => asked.push(event.detail))
+	document.body.append(el)
+	await tick()
+	expect(el.getAttribute('aria-rowcount')).toBe('-1')
+	// jsdom has no layout: give the body a box at the top of the screen, so its end is near.
+	const body = el.querySelector('tbody')
+	if (body) {
+		body.getClientRects = () => [new DOMRect()] as unknown as DOMRectList
+		body.getBoundingClientRect = () => new DOMRect(0, 0, 400, 80)
+	}
+	window.dispatchEvent(new Event('scroll'))
+	expect(asked).toEqual([{ value: { rowCount: 2, lastRowId: 'b' } }])
+})
+
 test('a renderer can replace a DOM element without replacing its grid cell', async () => {
 	defineReferenceTable()
 	const el = document.createElement('ui-reference-table')

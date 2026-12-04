@@ -363,6 +363,119 @@ onBeforeUnmount(() => observer?.disconnect())
 
 Choose 0, then 40 under Overscan: the count of rows in the page goes from about 8 to about 88. Press a cell and press Control with End: focus lands on trade 5,000.
 
+## A window over the columns
+
+A table with a hundred columns or more has the same problem sideways: a week of each store, a day of each sensor. `columnWindow` renders only the columns near the scroll frame, and two more on each side. It works alone or with `rowWindow`.
+
+```ts
+columnWindow: true,
+```
+
+- **Columns near the frame.** The frame is the nearest parent that scrolls sideways, or the page. Each row has a spacer cell where columns are left out, and the `colgroup` has a spacer column, so the columns after it stay in their places.
+- **Every column has a width.** The window must know where a column is without the column in the page, so a column without `width` is 150 pixels wide. The table then has `data-sized` and `--table-width`: give it `table-layout: fixed` and `inline-size: var(--table-width)`.
+- **Always rendered.** Pinned columns, columns that lead the table (a checkbox, the row numbers) and the column of the active cell stay in the page wherever the frame is, so the table keeps its tab stop.
+- **Keys.** An arrow key, Home, End or Control with End that moves the active cell to a column that is not rendered scrolls it into view, and so does Shift with an arrow that grows a range. A copy, a paste and a fill read the values of every cell of a range, in the page or not.
+- **Cells that span.** A header group, a group row, a detail row and the empty row cover the columns in the page and the spacers between them. Their `colspan` counts the columns of the markup, and `aria-colspan` the columns of the grid.
+- **Screen readers.** `aria-colcount` and `aria-colindex` count every column, rendered or not.
+
+Style the spacers so that they add no width of their own:
+
+```css
+[data-slot='table'][data-column-window] {
+	table-layout: fixed;
+	inline-size: var(--table-width);
+}
+:is([data-slot='table-col'], [data-slot='table-col-spacer']) {
+	inline-size: var(--table-column-width);
+}
+[data-slot='table-cell-spacer'] {
+	padding: 0;
+}
+```
+
+```vue title="columns.vue"
+<script setup lang="ts">
+import { Table, type ColumnDef } from 'ui-sdk-table-vue'
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
+
+type Store = { id: string; name: string; sales: number[] }
+
+const WEEKS = 104
+const stores: Store[] = ['Lisbon', 'Nairobi', 'Osaka', 'Quito', 'Tunis', 'Vienna'].map(
+	(name, index) => ({
+		id: name.toLowerCase(),
+		name,
+		sales: Array.from({ length: WEEKS }, (_, week) => 400 + ((week * 37 + index * 91) % 300)),
+	}),
+)
+
+const columns: ColumnDef<Store>[] = [
+	{ id: 'name', header: 'Store', width: 110 },
+	...Array.from({ length: WEEKS }, (_, week): ColumnDef<Store> => ({
+		id: `w${week + 1}`,
+		header: `Week ${week + 1}`,
+		width: 90,
+		value: (store) => store.sales[week],
+		format: 'integer',
+	})),
+]
+
+// Count the header cells in the page, to see what the window renders.
+const frame = useTemplateRef<HTMLElement>('frame')
+const rendered = shallowRef(0)
+const count = () => {
+	rendered.value = frame.value?.querySelectorAll('thead th').length ?? 0
+}
+let observer: MutationObserver | undefined
+onMounted(() => {
+	count()
+	observer = new MutationObserver(count)
+	if (frame.value) observer.observe(frame.value, { childList: true, subtree: true })
+})
+onBeforeUnmount(() => observer?.disconnect())
+</script>
+
+<template>
+	<p class="bar">
+		<span>Columns in the page: {{ rendered }} of {{ columns.length }}</span>
+	</p>
+	<div ref="frame" class="frame">
+		<Table
+			:rows="stores"
+			:columns="columns"
+			:default-column-pinning="{ start: ['name'] }"
+			column-window
+			aria-label="Sales of each week"
+		/>
+	</div>
+</template>
+
+<style scoped>
+.frame {
+	overflow: auto;
+	border: 1px solid light-dark(#e4e4e7, #3a3937);
+}
+/* Every column has a width, and the table is as wide as their sum. */
+.frame :deep([data-slot='table']) {
+	table-layout: fixed;
+	inline-size: var(--table-width);
+}
+.frame :deep(:is([data-slot='table-col'], [data-slot='table-col-spacer'])) {
+	inline-size: var(--table-column-width);
+}
+.frame :deep([data-slot='table-cell-spacer']) {
+	padding: 0;
+}
+.frame :deep([data-pinned]) {
+	position: sticky;
+	inset-inline-start: var(--table-pin-offset);
+	background: light-dark(#fff, #1a1a19);
+}
+</style>
+```
+
+Scroll the frame sideways: the count of columns in the page stays near twelve of the 105. Press a cell and press End: focus lands on week 104.
+
 ## Examples
 
 ### Server log
@@ -574,6 +687,7 @@ Press K: the frame jumps to the first contact whose name starts with K, at the t
 | `rowHeight` | One height for every row, in pixels. Without it, the window measures each row |
 | `estimatedRowHeight` | The height of a row that the window did not measure yet, in pixels. Defaults to 36 |
 | `overscan` | How many rows more than the frame shows it renders on each side. Defaults to 8 |
+| `columnWindow` | Renders only the columns near the scroll frame, with a spacer cell in each row for the rest. A column without a width is 150 pixels wide. Defaults to false |
 | `getRowId(row, index, parent)` | A stable id for a row. Without it, the `id` property of the row is used |
 
 ### Methods
@@ -587,6 +701,8 @@ Press K: the frame jumps to the first contact whose name starts with K, at the t
 - `data-row-window` on the table, and the CSS variable `--table-row-height` when it has `rowHeight`.
 - A spacer row is `[data-slot='table-spacer']`, with the CSS variable `--table-spacer-size`.
 - `aria-rowcount` on the table and `aria-rowindex` on each row count every row, rendered or not.
+- `data-column-window` on the table. A spacer column is `[data-slot='table-col-spacer']` with `--table-column-width`, and a spacer cell is `[data-slot='table-cell-spacer']` with `--table-spacer-size`, its width in pixels, and `aria-hidden`.
+- `aria-colcount` on the table and `aria-colindex` on each cell count every column. A cell that spans columns that are left out has `aria-colspan` with the columns of the grid that it covers.
 
 ### Names
 

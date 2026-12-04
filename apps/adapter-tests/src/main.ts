@@ -21,7 +21,10 @@ async function start() {
 		? await mountParts(name, host)
 		: adapter.mount(
 				host,
-				options((ids) => (selected.textContent = ids.join(', '))),
+				options(
+					(ids) => (selected.textContent = ids.join(', ')),
+					new URLSearchParams(location.search).has('wide'),
+				),
 			)
 	document.querySelector('#unmount')?.addEventListener('click', dispose, { once: true })
 	document.querySelector('#inspect')?.addEventListener('click', () => {

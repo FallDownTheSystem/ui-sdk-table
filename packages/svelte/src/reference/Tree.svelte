@@ -3,6 +3,7 @@
 	import type { ReferenceKind, ReferenceState } from 'ui-sdk-table-core/reference'
 	import {
 		TableHead, TableBody, TableFoot, TableCol, TableHeaderRow, TablePlainRow, TableSpacer,
+		TableColSpacer, TableCellSpacer,
 		TableRow, TableCell, TableHeaderCell, TableEditor, TableEditError, TableFillHandle, TableResizer,
 	} from '../index.js'
 	import type { ViewContent, ViewNode } from './types.js'
@@ -11,6 +12,7 @@
 	const parts = {
 		head: TableHead, body: TableBody, foot: TableFoot, col: TableCol,
 		'header-row': TableHeaderRow, 'plain-row': TablePlainRow, spacer: TableSpacer,
+		'col-spacer': TableColSpacer, 'cell-spacer': TableCellSpacer,
 		row: TableRow, cell: TableCell, 'header-cell': TableHeaderCell,
 		editor: TableEditor, 'edit-error': TableEditError, 'fill-handle': TableFillHandle, resizer: TableResizer,
 	} satisfies Record<Exclude<ReferenceKind, 'button' | 'colgroup'>, unknown>

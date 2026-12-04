@@ -82,7 +82,7 @@ history: { limit: 3 }
 
 ## Another document
 
-Call `controller.clearHistory()` when the rows become another document. With `manualPage`, another page, sort or filter empties the history.
+Call `controller.clearHistory()` when the rows become another document. With `manualPage`, another page, sort or filter empties the history, and with `hasMore` another sort, filter or grouping does.
 
 ## What's read out
 

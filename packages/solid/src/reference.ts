@@ -33,6 +33,8 @@ const elements = {
 	'header-row': parts.TableHeaderRow,
 	'plain-row': parts.TablePlainRow,
 	spacer: parts.TableSpacer,
+	'col-spacer': parts.TableColSpacer,
+	'cell-spacer': parts.TableCellSpacer,
 	row: parts.TableRow,
 	cell: parts.TableCell,
 	'header-cell': parts.TableHeaderCell,

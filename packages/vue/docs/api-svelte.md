@@ -19,10 +19,12 @@ Give the root an accessible name. Use stable row ids. Grid coordinates start at 
 - `TableCol` → `<col>`. Inputs: `value: string`.
 - `TableHeaderRow` → `<tr>`. Inputs: `value?: string | undefined; index: number`.
 - `TableSpacer` → `<tr>`. Inputs: `value: string; size: number`.
+- `TableColSpacer` → `<col>`. Inputs: `value: string; size: number`.
+- `TableCellSpacer` → `<td>`. Inputs: `value: string; size: number`.
 - `TablePlainRow` → `<tr>`. Inputs: `index: number; footer?: boolean | undefined`.
 - `TableRow` → `<tr>`. Inputs: `value: string; index: number`.
-- `TableCell` → `<td>`. Inputs: `value: string; row: number; col: number; header?: boolean | undefined; colspan?: number | undefined; rowspan?: number | undefined`.
-- `TableHeaderCell` → `<th>`. Inputs: `value: string; row: number; col: number; header?: boolean | undefined; colspan?: number | undefined; rowspan?: number | undefined`. Set `header` for a column header.
+- `TableCell` → `<td>`. Inputs: `value: string; row: number; col: number; header?: boolean | undefined; colspan?: number | undefined; rowspan?: number | undefined; span?: number | undefined`.
+- `TableHeaderCell` → `<th>`. Inputs: `value: string; row: number; col: number; header?: boolean | undefined; colspan?: number | undefined; rowspan?: number | undefined; span?: number | undefined`. Set `header` for a column header.
 - `TableEditor` → `<input>`. Inputs: `value: string`.
 - `TableFillHandle` → `<span>`.
 - `TableEditError` → `<span>`. Inputs: `value: string`.
@@ -78,6 +80,7 @@ The root accepts `TableOptions<Row>` and native table props. The reference also 
 - `rowHeight?` (`number`): One height for every row, in pixels. Without it, the row window measures each row. With `hasDetail` it measures too, because a detail row has a height of its own, and this height is what a row counts with before.
 - `estimatedRowHeight?` (`number`): The height of a row that the row window did not measure yet, in pixels. Defaults to 36.
 - `overscan?` (`number`): How many rows more than the frame shows the row window renders on each side. Defaults to 8.
+- `columnWindow?` (`boolean`): Render only the columns near the scroll frame, with a spacer cell in each row for the rest. Pinned columns and columns that lead the table are always rendered. Every column then has a width: a column without one is 150 pixels wide, so the style gives the table `table-layout: fixed` and `inline-size: var(--table-width)`. The frame is the nearest parent that scrolls sideways, or the page. Defaults to false.
 - `stickyHeader?` (`boolean`): Whether the header rows stay at the top of the scroll frame. Defaults to false.
 - `stickyFooter?` (`boolean`): Whether the footer row stays at the bottom of the scroll frame. Defaults to false.
 - `hasDetail?` (`(row: Row) => boolean`): Which rows have a detail row: one wide row under the row, which opens and closes as a tree row does. Pass the same function while its answers are the same: a new function makes the table list its rows again.
@@ -109,6 +112,7 @@ The root accepts `TableOptions<Row>` and native table props. The reference also 
 - `manualPage?` (`boolean`): The rows are one page from a server. The table shows them all, and the pages come from `rowCount`. Every other feature works on the rows that the table has: an export, the totals and "select all" are of this page. Give `totals` for the totals that the server knows.
 - `rowCount?` (`number`): How many rows the server has after its filter, for `manualPage`. Without it, a full page has a next page and a page that is not full is the last. An empty page after the first then sends the table one page back, so keep the rows of the page before, or set `loading`, while a page loads. `lastPage` needs the count.
 - `loading?` (`boolean`): Whether new rows are on their way. The table says so to assistive technology and keeps its rows.
+- `hasMore?` (`boolean`): Whether the server has more rows after the ones in `rows`. Give it to load rows while the person scrolls: when the end of the rows comes within one frame of the scroll frame, the table runs `onLoadMore`. Append the rows that come, and set `loading` while they load. A new sort, filter or grouping scrolls the frame up to the top of the table: replace the rows then. While it is true, `aria-rowcount` is -1, a count that is not known. As with `manualPage`, a formula cannot name a cell, and a new sort or filter empties the history. Not together with `manualPage`.
 
 ## Models and change notifications
 
@@ -136,6 +140,7 @@ Use the `default` form for initial state without owner updates. A commit reports
 - `onCellEdit?` (`(edits: readonly CellEdit<Row>[], details: TableEditDetails) => void`): Runs when cells got new values: one cell from the editor or from `editCell`, many cells from a paste. The table does not change the rows. Put the values into your rows and pass the new rows; `applyEdits` does that for plain rows. `details.cancel()` refuses the edit.
 - `onCellRangeChange?` (`(value: CellRange | null, details: TableChangeDetails) => void`): Runs for each step of a drag, and for each other change of the range.
 - `onCellRangeCommit?` (`(value: CellRange | null, details: TableCommitDetails) => void`): Runs once when a drag that changed the range ends.
+- `onLoadMore?` (`(details: TableLoadMoreDetails) => void`): Runs when the end of the rows comes near the scroll frame while `hasMore` is true and `loading` is not. Load the rows after the cursor that you hold and append them. It runs once for each end of the rows: after a load that failed or brought no rows, call your loader again yourself.
 
 ## Reference content
 
@@ -288,8 +293,10 @@ Each heading is an import path. Use `import type` for a type-only export.
 - `TableBody` (value)
 - `TableBodyState` (type)
 - `TableCell` (value)
+- `TableCellSpacer` (value)
 - `TableChangeDetails` (type)
 - `TableCol` (value)
+- `TableColSpacer` (value)
 - `TableEditError` (value)
 - `TableEditor` (value)
 - `TableFillHandle` (value)

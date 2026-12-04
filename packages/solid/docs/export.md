@@ -85,7 +85,7 @@ The text of a cell in a file is the text of the screen. An Excel cell is a numbe
 - `toXlsx(data, options)` returns the bytes of the file. Its options: `sheetName`, `freezeHeader` (true), `compress` (true), and `formula` for a table with formulas: see [An Excel file with formulas](./excel-formulas.md).
 - `downloadCsv(data, filename, options)` and `downloadXlsx(data, filename, options)` save a file in the browser.
 
-With `manualPage`, the table has one page of a server, so each set of rows is of that page.
+With `manualPage`, the table has one page of a server, so each set of rows is of that page. With `hasMore`, it is of the rows that came so far.
 
 ## Names
 

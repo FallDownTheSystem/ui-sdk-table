@@ -23,6 +23,8 @@ const TableCol: TableParts['Col'] = parts.Col
 const TableHeaderRow: TableParts['HeaderRow'] = parts.HeaderRow
 const TablePlainRow: TableParts['PlainRow'] = parts.PlainRow
 const TableSpacer: TableParts['Spacer'] = parts.Spacer
+const TableColSpacer: TableParts['ColSpacer'] = parts.ColSpacer
+const TableCellSpacer: TableParts['CellSpacer'] = parts.CellSpacer
 const TableRow: TableParts['Row'] = parts.Row
 const TableCell: TableParts['Cell'] = parts.Cell
 const TableEditor: TableParts['Editor'] = parts.Editor
@@ -55,6 +57,8 @@ export {
 	TableHeaderRow,
 	TablePlainRow,
 	TableSpacer,
+	TableColSpacer,
+	TableCellSpacer,
 	TableRow,
 	TableCell,
 	TableHeaderCell,

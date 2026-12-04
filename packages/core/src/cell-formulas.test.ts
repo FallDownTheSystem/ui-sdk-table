@@ -264,7 +264,20 @@ describe('a formula of a cell', () => {
 	test('a table with `manualPage` refuses a formula of a cell', () => {
 		const { view } = setup({ manualPage: true, rowCount: 4 })
 		try {
-			expect(() => view.api.editCell('a', 'total', '=1+1')).toThrow(/gets its rows page by page/)
+			expect(() => view.api.editCell('a', 'total', '=1+1')).toThrow(
+				/has a part of the rows of a server/,
+			)
+		} finally {
+			view.unmount()
+		}
+	})
+
+	test('a table that loads more rows on scroll refuses a formula of a cell', () => {
+		const { view } = setup({ hasMore: true })
+		try {
+			expect(() => view.api.editCell('a', 'total', '=1+1')).toThrow(
+				/has a part of the rows of a server/,
+			)
 		} finally {
 			view.unmount()
 		}

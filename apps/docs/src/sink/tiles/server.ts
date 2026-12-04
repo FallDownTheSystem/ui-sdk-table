@@ -9,6 +9,13 @@ export const tiles: TileCopy[] = [
 		tone: 'paper',
 	},
 	{
+		id: 'server-more',
+		title: 'Scroll for more.',
+		blurb: 'Near the end of its rows, the table asks the server for twenty more.',
+		size: 'tall',
+		tone: 'plum',
+	},
+	{
 		id: 'server-loading',
 		title: 'Loading rows.',
 		blurb: 'Before the first answer, the table shows what you give it for the wait.',

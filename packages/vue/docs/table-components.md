@@ -12,6 +12,7 @@ Compose a table from native parts. Start with the root, add the header and body,
 | Lay out columns or resize a column | [TableCol](./component-col.md), [TableResizer](./component-resizer.md) |
 | Show a footer or a structural row | [TableFoot](./component-foot.md), [TablePlainRow](./component-plain-row.md) |
 | Reserve space for rows outside the window | [TableSpacer](./component-spacer.md) |
+| Reserve space for columns outside the window | [TableColSpacer](./component-col-spacer.md), [TableCellSpacer](./component-cell-spacer.md) |
 | Edit a value and show a validation error | [TableEditor](./component-editor.md), [TableEditError](./component-edit-error.md) |
 | Fill cells from a selection | [TableFillHandle](./component-fill-handle.md) |
 

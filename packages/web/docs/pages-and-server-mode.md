@@ -208,9 +208,29 @@ A manual stage keeps the state: the sort, the filter and the page are requests t
 - Every other feature works on the rows that the table has: an export, the totals and "select all" are of the page. Give `totals` for the totals of the server, and `facets` for the choices of every row of a filter control.
 - With `manualPage`, a change of the page, the sort or the filter empties the history of a sheet.
 
+## Load more while the person scrolls
+
+A feed, a log or search results often have no pages: the server sends a first part of the rows, and more after the last one when the person scrolls down. Give the table `hasMore`, whether the server has more rows, and handle `onLoadMore`. The app holds the cursor: the count of its rows, or the id of the last one.
+
+
+
+```ts
+hasMore: true,
+manualSort: true,
+onLoadMore: ({ rowCount, lastRowId }) => loadAfter(lastRowId),
+```
+
+- **When it asks.** When the end of the rows comes within one frame of the scroll frame: the frame of `rowWindow`, or the page. A first answer that does not fill the frame is followed by more asks until it does.
+- **Once for each end.** The table asks once, and again only when other rows came. It asks nothing while `loading` is true, so set it while rows load. After a load that failed or brought no rows, call your loader again yourself, for example from a Retry button.
+- **A new list.** A new sort, filter or grouping scrolls the frame up to the top of the table. Replace the rows then, and drop an answer that a newer request overtook, as with pages.
+- **Focus and place.** Rows that you append come after the rows in view, so nothing moves, and the active cell stays on its row. With `rowWindow`, the window renders only the rows near the frame.
+- **The count.** While `hasMore` is true, `aria-rowcount` is -1: the count is not known. After the last rows it counts the rows again.
+- **What the table has.** As with `manualPage`, the rows are a part of the rows of the server: a formula cannot name a cell, a new sort or filter empties the history of a sheet, and an export, the totals and "select all" are of the rows that came. Closed groups or a filter of the table itself keep the body short, so the table asks for rows until `hasMore` is false: let the server filter and group.
+- `hasMore` and `manualPage` are two answers to one question, and the table throws for both together.
+
 ## Names
 
-- **Types:** `PageUnit`, `ColumnFacetsSource`, `TableTotalsSource`.
+- **Types:** `PageUnit`, `ColumnFacetsSource`, `TableTotalsSource`, `TableLoadMoreDetails` (`rowCount`, the count of `rows`, and `lastRowId`, the id of the last one, for a cursor).
 
 For shared methods and result types, see [Controller](./reference-controller.md) and [View](./reference-view.md).
 

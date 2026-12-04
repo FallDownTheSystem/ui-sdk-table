@@ -24,6 +24,13 @@ export const tiles: TileCopy[] = [
 		tone: 'mist',
 	},
 	{
+		id: 'columns-window',
+		title: 'Scroll 365 days.',
+		blurb: 'Each day is a column, and the page holds only the days in view.',
+		size: 'wide',
+		tone: 'moss',
+	},
+	{
 		id: 'columns-hide',
 		title: 'Hide all, then reset.',
 		blurb: 'The customer cannot be hidden, and the reset knows where the table started.',

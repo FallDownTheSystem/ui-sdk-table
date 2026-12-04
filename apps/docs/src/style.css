@@ -132,6 +132,16 @@ body {
 	block-size: var(--table-spacer-size);
 }
 
+/* A spacer column and its cells stand in for the columns that the column window does not render. */
+[data-slot='table-col-spacer'] {
+	inline-size: var(--table-column-width);
+}
+
+[data-slot='table'] [data-slot='table-cell-spacer'] {
+	padding: 0;
+	border: 0;
+}
+
 /* With one height for every row, each row has exactly that height. */
 [data-slot='table'][data-row-window] tbody tr:not([data-slot='table-spacer']) {
 	block-size: var(--table-row-height);

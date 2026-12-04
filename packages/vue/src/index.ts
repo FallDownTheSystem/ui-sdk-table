@@ -14,6 +14,8 @@ export {
 	TableRoot,
 	TableRow,
 	TableSpacer,
+	TableColSpacer,
+	TableCellSpacer,
 } from './parts'
 export {
 	Table,
@@ -79,6 +81,7 @@ export type {
 	CellRef,
 	StandardSchemaV1,
 	TableEditDetails,
+	TableLoadMoreDetails,
 	ColumnDef,
 	ColumnFacets,
 	ColumnFacetsSource,
