@@ -203,9 +203,9 @@ The first spacer of the last header row has the `value` `gap-0`: it marks where 
 
 `structureSnapshot(instance)` returns a function. Call it from the `subscribe` of the instance: it gives the same array while each key of `tableStructureKeys` holds the same value, and a new array after one changed. A new selection, an active cell or a step of a resize give the same array, so they render no row; the parts render their own state.
 
-`tableStructureKeys` are `revision`, `sort`, `filter`, `groupBy`, `page`, `expanded`, `columnVisibility`, `columnOrder`, `columnPinning`, `columnDrag`, `rowPinning`, `rowWindow` and `columnAggregates`. `referenceStructureKeys` of `ui-sdk-table-core/reference` is the same array under its old name.
+`tableStructureKeys` are `revision`, `presentation`, `sort`, `filter`, `groupBy`, `page`, `expanded`, `columnVisibility`, `columnOrder`, `columnPinning`, `columnDrag`, `rowPinning`, `rowWindow`, `columnWindow` and `columnAggregates`. `referenceStructureKeys` of `ui-sdk-table-core/reference` is the same array under its old name.
 
-Read the plan again after an option changed too: new rows, columns or messages change the plan without a change of these keys.
+An option changes the snapshot too: new rows or columns change `revision`, and any other option that is no state and no callback, such as `columnLetters` or `messages`, changes `presentation`. So the snapshot is the one signal to plan again. An option counts as changed when it is another value or another object: pass functions and objects that stay the same from render to render.
 
 Keep the snapshot in a signal, which compares by identity, and read it in a memo:
 
