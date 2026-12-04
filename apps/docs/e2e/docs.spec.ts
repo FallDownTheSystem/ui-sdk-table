@@ -85,6 +85,19 @@ test('fill previews paint the target and its edge before pointer release in both
 		await frame.scrollIntoViewIfNeeded()
 		const table = frame.locator('table')
 		await table.scrollIntoViewIfNeeded()
+		// The demos beside this one mount as they come near, and their row grows: measure after that.
+		let seen = ''
+		await expect
+			.poll(
+				async () => {
+					const box = JSON.stringify(await table.boundingBox())
+					const still = box === seen
+					seen = box
+					return still
+				},
+				{ intervals: [300] },
+			)
+			.toBe(true)
 		const cells = table.locator('tbody tr[data-kind="row"]')
 		const first = cells.first().locator('td[data-column]:not([data-row-header])').first()
 		await first.click()
