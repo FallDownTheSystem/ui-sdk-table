@@ -2003,6 +2003,7 @@ function createTableApi(context: TableContext) {
 			const rows = model.source().rows
 			return { count: rows.length, first: rows[0]?.id, last: rows[rows.length - 1]?.id }
 		},
+		rows: () => model.source().rows,
 		ask: (end) => options().onLoadMore?.({ rowCount: end.count, lastRowId: end.last }),
 	})
 	// Pages and a list that grows are two answers to one question: which rows the table has.

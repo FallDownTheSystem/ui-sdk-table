@@ -11,7 +11,11 @@ export type LoadMore = {
 	refresh: () => void
 	/** Forgets the end it asked at, so the same rows can ask again. */
 	forget: () => void
-	/** Starts the list again: forgets the end it asked at, and scrolls up to the top of the table. */
+	/**
+	 * Starts the list again: scrolls up to the top of the table, and asks for
+	 * nothing until other rows come. The rows of the old list stay until the
+	 * owner replaces them, and their end is no end of the new list.
+	 */
 	restart: () => void
 }
 
@@ -38,6 +42,8 @@ export function createLoadMore(
 		/** Whether the table may ask now: the owner has more rows and loads none. */
 		ready: () => boolean
 		end: () => LoadedEnd
+		/** The rows that the owner gave. Rows that replace them are a new array. */
+		rows: () => object
 		/** Whether the place of the body in the page can tell the table anything. */
 		near?: (body: HTMLElement) => boolean
 		ask: (end: LoadedEnd) => void
@@ -46,6 +52,14 @@ export function createLoadMore(
 	let body: HTMLElement | undefined
 	let candidates: HTMLElement[] = []
 	let asked: { end: LoadedEnd; height: number } | undefined
+	/**
+	 * The rows at the last check, which runs two frames after each change.
+	 * A restart can come together with the rows of the new list, so the rows
+	 * of the old list are the ones that the table saw before.
+	 */
+	let seen: object | undefined
+	/** The rows of a list that a restart ended, while they are still the rows of the table. */
+	let stale: object | undefined
 	/** The body that the listeners follow, and how to stop. */
 	let watching: { el: HTMLElement; stop: () => void } | undefined
 	let later = 0
@@ -74,8 +88,16 @@ export function createLoadMore(
 	}
 
 	function check(settled = false): void {
-		if (destroyed || !body || !options.ready()) return
+		if (destroyed || !body) return
+		seen = options.rows()
+		if (!options.ready()) return
 		if (!(options.near ?? nearEnd)(body)) return
+		// Compared by the array and not by its end: the rows of the new list can
+		// have the count and the last row of the old.
+		if (stale) {
+			if (seen === stale) return
+			stale = undefined
+		}
 		const end = options.end()
 		const height = body.getBoundingClientRect().height
 		if (asked) {
@@ -183,9 +205,11 @@ export function createLoadMore(
 		refresh,
 		forget() {
 			asked = undefined
+			stale = undefined
 		},
 		restart() {
 			asked = undefined
+			stale = seen
 			const el = body
 			const table = el?.parentElement
 			const view = el?.ownerDocument.defaultView

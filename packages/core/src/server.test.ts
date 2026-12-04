@@ -338,7 +338,7 @@ describe('rows that load while the person scrolls', () => {
 		}
 	})
 
-	test('a new sort starts the list again: the history empties and the same end is asked again', async () => {
+	test('a new sort starts the list again: the history empties, and the old rows ask nothing', async () => {
 		const { view, asked, scroll } = setup({ sheet: true, onCellEdit: () => {} })
 		try {
 			scroll()
@@ -346,8 +346,9 @@ describe('rows that load while the person scrolls', () => {
 			expect(view.api.getHistory().entries).toHaveLength(1)
 			view.api.sortBy('name')
 			expect(view.api.getHistory().entries).toEqual([])
+			// The owner did not replace the rows yet: their end is no end of the new list.
 			scroll()
-			expect(asked).toHaveLength(2)
+			expect(asked).toHaveLength(1)
 		} finally {
 			view.unmount()
 		}
