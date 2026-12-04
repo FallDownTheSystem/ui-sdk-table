@@ -40,22 +40,24 @@ export function fixedMetrics(rows: readonly { id: string }[], rowHeight: number)
 
 /**
  * Rows have their own heights. A row that was never on the screen counts
- * with `estimate`. Heights are kept by row id in `known`, which the caller
- * owns: after a sort or a filter, a row that was measured keeps its height.
+ * with `estimate`: one height for every row, or a function that gives the
+ * height of a row by its id. Heights are kept by row id in `known`, which the
+ * caller owns: after a sort or a filter, a row that was measured keeps its height.
  */
 export function measuredMetrics(
 	rows: readonly { id: string }[],
-	estimate: number,
+	estimate: number | ((id: string) => number),
 	known: Map<string, number>,
 ): RowMetrics {
 	const count = rows.length
-	const fallback = Math.max(1, estimate)
+	const fallback = typeof estimate === 'number' ? Math.max(1, estimate) : 1
+	const guess = typeof estimate === 'number' ? () => fallback : estimate
 	const index = new Map<string, number>()
 	const sizes = new Float64Array(count)
 	for (let position = 0; position < count; position++) {
 		const id = (rows[position] as { id: string }).id
 		index.set(id, position)
-		sizes[position] = known.get(id) ?? fallback
+		sizes[position] = known.get(id) ?? Math.max(0, guess(id))
 	}
 
 	// `starts[n]` is the top of row `n`, and it is correct for every `n` up to `valid`.
