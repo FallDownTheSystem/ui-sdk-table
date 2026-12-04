@@ -607,6 +607,8 @@ export type TableController = {
 	 * Runs the listener after each change of the state, of the rows or of the
 	 * columns, with the keys of the state that changed. Returns the function
 	 * that stops it. A table that is destroyed stops every listener itself.
+	 * An option that changes no rows, such as `selection` or `totals`, is no
+	 * change here: the owner that changes it reads again itself.
 	 */
 	subscribe(listener: (changed: readonly string[]) => void): () => void
 }

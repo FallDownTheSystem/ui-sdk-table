@@ -102,7 +102,13 @@ The first spacer of the last header row has the `value` `gap-0`: it marks where 
 
 `tableStructureKeys` are `revision`, `presentation`, `sort`, `filter`, `groupBy`, `page`, `expanded`, `columnVisibility`, `columnOrder`, `columnPinning`, `columnDrag`, `rowPinning`, `rowWindow`, `columnWindow` and `columnAggregates`. `referenceStructureKeys` of `ui-sdk-table-core/reference` is the same array under its old name.
 
-An option changes the snapshot too: new rows or columns change `revision`, and any other option that is no state and no callback, such as `columnLetters` or `messages`, changes `presentation`. So the snapshot is the one signal to plan again. An option counts as changed when it is another value or another object: pass functions and objects that stay the same from render to render.
+An option changes the snapshot too. So the snapshot is the one signal to plan again.
+
+- `revision` changes with an option that changes which rows show, in what order or how many: `rows`, `columns`, `getChildren`, `searchMode`, `fuzzyThreshold`, `sortChildren`, `manualSort`, `manualFilter`, `formulas`, `manualPage`, `rowCount`, `loading`, `hasMore` and `locale`.
+- `presentation` changes with any other option that is no state and no callback, such as `columnLetters`, `stickyHeader` or `messages`, and with those of the list above that a part reads too: `columns`, `getChildren`, `formulas`, `manualPage`, `rowCount`, `loading`, `hasMore` and `locale`.
+- `getRowId` and `canGroup` change neither: each must give the same answer for the same row. `controller`, `multiSort`, `alwaysSorted`, `searchDebounce`, `history` and `facets` change neither too: only an action, a timer or a read of the view uses them, and each reads the option of the moment.
+
+An option counts as changed when it is another value or another object, and a new function is a change: a new `getChildren` builds every row again. Pass functions and objects that stay the same from render to render.
 
 <!-- framework:react -->
 The snapshot fits `useSyncExternalStore` as it is. This is what the reference `Table` does:
