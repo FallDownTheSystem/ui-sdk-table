@@ -602,7 +602,7 @@ test('a new function of an option is a new rule, and the parts on screen follow 
 				),
 			),
 	)
-	const canSelect = shallowRef<(person: Person) => boolean>(() => true)
+	const canSelect = shallowRef<(row: unknown) => boolean>(() => true)
 	const wrapper = mount(() =>
 		h(
 			TableRoot,
@@ -618,7 +618,7 @@ test('a new function of an option is a new rule, and the parts on screen follow 
 	)
 	const selectable = () => wrapper.findAll('tbody tr').map((row) => row.attributes('aria-selected'))
 	expect(selectable()).toEqual(['false', 'false'])
-	canSelect.value = (person) => person.id !== 'a'
+	canSelect.value = (row) => (row as Person).id !== 'a'
 	await nextTick()
 	expect(selectable()).toEqual([undefined, 'false'])
 	wrapper.unmount()

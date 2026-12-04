@@ -57,13 +57,14 @@ test('a new getRowId or canGroup with the same answers is no change: the rows ke
 		rows: teams,
 		columns: [{ id: 'name' }, { id: 'team' }],
 		groupBy: ['team'],
+		expanded: ['group/team=Blue'],
 		getRowId: (row) => (row as Person).id,
 		canGroup: () => true,
 	})
 	const count = () => instance.get().presentation
-	const shape = () =>
-		instance.api.rows().map((row) => (row.kind === 'group' ? `group ${row.value}` : row.id))
+	const shape = () => instance.api.rows().map((row) => row.id)
 	const before = shape()
+	expect(before).toEqual(['group/team=Blue', 'ada', 'kofi'])
 	set({ getRowId: (row) => (row as Person).id, canGroup: () => true })
 	expect(count()).toBe(0)
 	expect(shape()).toEqual(before)
