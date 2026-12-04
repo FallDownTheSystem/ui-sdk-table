@@ -99,10 +99,12 @@ jobs:
             echo "release_created=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # The tag that this run made, so a push to master after the tag cannot
+      # reach the version it names. `publish_current` publishes master as it is.
       - uses: actions/checkout@v7
         if: steps.gate.outputs.release_created == 'true'
         with:
-          ref: master
+          ref: ${{ steps.release2.outputs.tag_name || steps.release1.outputs.tag_name || 'master' }}
 
       # Node 24 has npm 11, which Trusted Publishing needs. No cache: a cache
       # in a workflow that publishes is a way in for another workflow.
@@ -150,15 +152,38 @@ jobs:
         run: npm install -g npm@11
 
       # Every adapter needs the matching core version. Skip versions already
-      # on npm so a retry can finish an interrupted release.
+      # on npm so a retry can finish an interrupted release. Only an answer of
+      # npm counts: a lookup that fails for another reason than E404 stops the
+      # run, so a retry never publishes a version twice. A trusted publisher can
+      # only be added to a package that exists, so a new name is published once
+      # by hand (CLAUDE.md, Releases).
       - name: Publish to npm (Trusted Publishing through OIDC)
         if: steps.gate.outputs.release_created == 'true'
         run: |
           set -euo pipefail
+          lookup() {
+            local out
+            if out=$(npm view "$1" version 2>"$RUNNER_TEMP/view.err"); then
+              printf '%s' "$out"
+            elif grep -q E404 "$RUNNER_TEMP/view.err"; then
+              printf ''
+            else
+              cat "$RUNNER_TEMP/view.err" >&2
+              echo "::error::npm did not answer for $1; nothing more is published." >&2
+              return 1
+            fi
+          }
           for dir in $PACKAGES; do
             name=$(node -p "require('./packages/$dir/package.json').name")
             version=$(node -p "require('./packages/$dir/package.json').version")
-            if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
+            # Assignments, so a failed lookup ends the run under `set -e`.
+            latest=$(lookup "$name")
+            if [ -z "$latest" ]; then
+              echo "::error::$name is not on npm yet. Publish it once by hand and add its trusted publisher (CLAUDE.md, Releases), then run this workflow with publish_current."
+              exit 1
+            fi
+            published=$(lookup "$name@$version")
+            if [ -n "$published" ]; then
               echo "$name@$version is on npm already."
               continue
             fi
