@@ -274,7 +274,7 @@ For shared behavior, read the local [column types](./reference-columns.md), [con
 
 Read the [${page.title} examples by topic](./examples.md) for complete native source files, from a first table to a formula writer.
 
-To study a complete composition, follow the \`./reference\` export in the installed \`@ui-sdk-table/${adapter}\` package.json to its source. The [reference implementation](./reference-implementation.md) is a working example, not the default renderer.
+To study a complete composition, read the source of the \`./reference\` export of the installed \`@ui-sdk-table/${adapter}\` package: ${adapter === 'svelte' ? 'the `.svelte` files in `dist/reference`' : '`dist/reference.js` and the files it imports, whose source maps (`.js.map`) hold the source in `sourcesContent`'}, or the framework source on [reference implementation](./reference-implementation.md). The reference implementation is a working example, not the default renderer.
 
 To have a coding agent build the table, see [Skills](./skills.md). For controls around the grid, use the ui-sdk skill and the docs/llms.txt in the installed @ui-sdk/${adapter} package.
 `,
