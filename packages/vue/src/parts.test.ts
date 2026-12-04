@@ -592,14 +592,15 @@ test('an option that the parts read reaches the parts on screen, whose props sta
 test('a new function of an option is a new rule, and the parts on screen follow it', async () => {
 	const few = people.slice(0, 2)
 	const shown: ColumnDef[] = [{ id: 'name', header: 'Name' }]
-	const Markup = defineComponent(() => () =>
-		h(TableBody, null, () =>
-			few.map((person, index) =>
-				h(TableRow, { key: person.id, value: person.id, index }, () =>
-					h(TableCell, { value: `${person.id}|name`, row: index, col: 0 }, () => person.name),
+	const Markup = defineComponent(
+		() => () =>
+			h(TableBody, null, () =>
+				few.map((person, index) =>
+					h(TableRow, { key: person.id, value: person.id, index }, () =>
+						h(TableCell, { value: `${person.id}|name`, row: index, col: 0 }, () => person.name),
+					),
 				),
 			),
-		),
 	)
 	const canSelect = shallowRef<(person: Person) => boolean>(() => true)
 	const wrapper = mount(() =>
