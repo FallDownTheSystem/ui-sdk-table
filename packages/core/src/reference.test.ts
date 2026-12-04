@@ -1,11 +1,6 @@
 import { mount } from '@ui-sdk/core/testing'
 import { expect, test, vi } from 'vite-plus/test'
-import {
-	buildReference,
-	referencePresentationKeys,
-	type ReferenceChild,
-	type ReferenceNode,
-} from './reference'
+import { buildReference, type ReferenceChild, type ReferenceNode } from './reference'
 import { table } from './table'
 
 function node(child: ReferenceChild, kind: ReferenceNode['kind']): ReferenceNode {
@@ -18,15 +13,6 @@ function node(child: ReferenceChild, kind: ReferenceNode['kind']): ReferenceNode
 function first(child: ReferenceChild): ReferenceChild {
 	return Array.isArray(child) ? child[0] : child
 }
-
-test('presentation options exclude controlled models and their callbacks', () => {
-	expect(referencePresentationKeys).toEqual(
-		expect.arrayContaining(['columnLetters', 'messages', 'resizable', 'hasDetail']),
-	)
-	for (const key of ['selected', 'cellFormulas', 'cellRange', 'onCellEdit', 'defaultSort']) {
-		expect(referencePresentationKeys).not.toContain(key)
-	}
-})
 
 test('only the cell part renders its slot, editor and fill handle', () => {
 	const view = mount(

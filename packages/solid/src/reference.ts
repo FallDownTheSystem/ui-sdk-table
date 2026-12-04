@@ -1,7 +1,6 @@
 import { createComponent, Dynamic, type JSX } from '@solidjs/web'
 import { usePart, usePrimitive } from '@ui-sdk/solid/primitive'
 import {
-	createEffect,
 	createSignal,
 	For,
 	merge,
@@ -13,7 +12,6 @@ import {
 } from 'solid-js'
 import { structureSnapshot, table, type TableOptions } from 'ui-sdk-table-core'
 import {
-	referencePresentationKeys,
 	renderReference,
 	type ReferenceContent,
 	type ReferenceFactory,
@@ -136,13 +134,6 @@ export function Table<Row>(props: TableProps<Row>) {
 		...(optionNames as (keyof TableProps<Row>)[]),
 	)
 	const [revision, setRevision] = createSignal(0)
-	// The SDK commits new options in an effect. Read the layout after that commit.
-	createEffect(
-		() => referencePresentationKeys.map((key) => props[key]),
-		() => {
-			setRevision((n) => n + 1)
-		},
-	)
 	const snapshot = structureSnapshot(handle.instance)
 	let previous = snapshot()
 	onCleanup(

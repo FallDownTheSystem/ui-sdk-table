@@ -1,5 +1,4 @@
 import { cellValue } from './rows/columns'
-import { table, type TableOptions } from './table'
 import type { ColumnDef, DataRow, GroupRow } from './rows/types'
 import type { GroupPathEntry, TableApi } from './table'
 import type { tableElements } from './elements'
@@ -51,19 +50,7 @@ export type {
 	RowHeaderSlotProps,
 } from './render'
 
-type PresentationKey = Exclude<keyof TableOptions, `on${string}` | `default${string}`>
-const schema = table.options ?? {}
-
-// Each model has a default and its own subscription. The other options can change
-// the layout or text without changing primitive state, so read them after option updates.
-export const referencePresentationKeys: readonly PresentationKey[] = Object.keys(schema).filter(
-	(key): key is PresentationKey =>
-		!key.startsWith('on') &&
-		!key.startsWith('default') &&
-		!Object.hasOwn(schema, `default${key.charAt(0).toUpperCase()}${key.slice(1)}`),
-)
-
-/** The keys of the state that decide which rows and columns the table has. Same as `tableStructureKeys`. */
+/** The keys of the state after which the plan is made again. Same as `tableStructureKeys`. */
 export const referenceStructureKeys = tableStructureKeys
 /** What `rowAttrs` gets: which row of the table asks for its attributes. */
 export type RowAttrsContext<Row> =

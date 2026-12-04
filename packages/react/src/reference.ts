@@ -3,10 +3,7 @@
 import { usePart, usePrimitive } from '@ui-sdk/react/primitive'
 import {
 	createElement,
-	useLayoutEffect,
 	useMemo,
-	useReducer,
-	useRef,
 	useSyncExternalStore,
 	type ComponentType,
 	type MouseEvent,
@@ -14,7 +11,6 @@ import {
 } from 'react'
 import { structureSnapshot, table, type TableOptions } from 'ui-sdk-table-core'
 import {
-	referencePresentationKeys,
 	renderReference,
 	type ReferenceFactory,
 	type ReferenceOptions,
@@ -86,13 +82,6 @@ export function Table<Row>({ rowAttrs, cellAttrs, sectionAttrs, slots, ...root }
 		else attrs[name] = value
 	}
 	const handle = usePrimitive(table, options as TableOptions)
-	const [, refresh] = useReducer((n: number) => n + 1, 0)
-	const previous = useRef(options)
-	useLayoutEffect(() => {
-		// Some option changes do not touch primitive state. Render their layout after the SDK commit.
-		if (referencePresentationKeys.some((key) => options[key] !== previous.current[key])) refresh()
-		previous.current = options
-	})
 	const structure = useMemo(() => structureSnapshot(handle.instance), [handle.instance])
 	useSyncExternalStore(handle.instance.subscribe, structure, structure)
 	const view = { rowAttrs, cellAttrs, sectionAttrs, slots } as ReferenceOptions<ReactNode>

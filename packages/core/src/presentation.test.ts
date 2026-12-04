@@ -1,5 +1,6 @@
 import { attrs, subscribe } from '@ui-sdk/core/renderer'
 import { expect, test } from 'vite-plus/test'
+import { structureSnapshot } from './render'
 import { PRESENTATION_KEYS, table, type TableOptions } from './table'
 import type { ColumnDef } from './rows'
 
@@ -47,6 +48,20 @@ test('new rows, a new callback and the same options again count no change of the
 	instance.destroy()
 })
 
+test('a renderer that follows `structureSnapshot` plans again for an option that is no state, and for new rows', () => {
+	const { instance, set } = people()
+	const snapshot = structureSnapshot(instance)
+	const first = snapshot()
+	set({ onSortChange: () => {} })
+	expect(snapshot()).toBe(first)
+	set({ columnLetters: true })
+	const lettered = snapshot()
+	expect(lettered).not.toBe(first)
+	set({ rows: [...rows] })
+	expect(snapshot()).not.toBe(lettered)
+	instance.destroy()
+})
+
 test('every option that is no state, no callback and not the rows is counted', () => {
 	expect(PRESENTATION_KEYS).toEqual(
 		expect.arrayContaining([
@@ -57,6 +72,8 @@ test('every option that is no state, no callback and not the rows is counted', (
 			'columnLetters',
 			'columns',
 			'locale',
+			'resizable',
+			'hasDetail',
 		]),
 	)
 	for (const key of [
@@ -64,8 +81,10 @@ test('every option that is no state, no callback and not the rows is counted', (
 		'sort',
 		'defaultSort',
 		'onSortChange',
+		'onCellEdit',
 		'selected',
 		'cellFormats',
+		'cellFormulas',
 		'cellRange',
 	] as const) {
 		expect(PRESENTATION_KEYS).not.toContain(key)
