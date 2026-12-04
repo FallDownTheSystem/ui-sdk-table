@@ -21,10 +21,11 @@ function entries(adapter: Adapter) {
 	const directory = join(packages, adapter)
 	const manifest = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8')) as {
 		name: string
-		exports: Record<string, string | { types: string }>
+		exports: Record<string, string | { types: string; default?: string }>
 	}
 	return Object.entries(manifest.exports).map(([path, target]) => {
-		const source = typeof target === 'string' ? target : target.types
+		// A standalone module names its built file and a declaration that exports nothing.
+		const source = typeof target === 'string' ? target : (target.default ?? target.types)
 		// The web browser bundles have side effects. Read their TS inputs even before the first build.
 		const file =
 			source.endsWith('.js') && adapter === 'web'

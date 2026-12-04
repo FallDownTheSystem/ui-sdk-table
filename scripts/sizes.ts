@@ -2,8 +2,9 @@
 // `dist` of the packages (run `pnpm build` first), minified, with every bare
 // import external except the packages of this repository. So an adapter
 // counts the code of the core that it uses, and UI SDK and the framework,
-// which the app has anyway, count for nothing. A prebuilt file (an entry
-// without `types`, like a standalone module) counts as it ships.
+// which the app has anyway, count for nothing. A prebuilt file (a standalone
+// module, whose declaration is not the one that the build writes beside it)
+// counts as it ships.
 //
 // A budget holds the bytes of the package itself: an adapter is measured
 // again with the core external, so a change of the core moves the budget of
@@ -63,7 +64,8 @@ const entries: Entry[] = packages.flatMap(({ dir, name, exports }) =>
 		name,
 		subpath,
 		file: fileOf(dir, target),
-		prebuilt: typeof target === 'string',
+		prebuilt:
+			typeof target === 'string' || target.types !== target.default?.replace(/\.js$/, '.d.ts'),
 	})),
 )
 

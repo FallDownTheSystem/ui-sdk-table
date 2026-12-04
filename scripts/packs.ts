@@ -19,7 +19,6 @@ import { formatMessage } from 'publint/utils'
 type Manifest = {
 	name: string
 	version: string
-	publishConfig?: { exports?: Record<string, string | Record<string, string>> }
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -84,14 +83,7 @@ for (const dir of dirs) {
 		else problems.push(text)
 	}
 
-	// An entry without `types`, like a standalone module for a page without a
-	// bundler, has no types on purpose.
-	const untyped = Object.entries(manifest.publishConfig?.exports ?? {})
-		.filter(([, target]) => typeof target === 'string')
-		.map(([subpath]) => subpath)
-	const result = await checkPackage(createPackageFromTarballData(new Uint8Array(data)), {
-		excludeEntrypoints: untyped,
-	})
+	const result = await checkPackage(createPackageFromTarballData(new Uint8Array(data)))
 	if (!result.types) problems.push('attw: the package has no types.')
 	else {
 		const visible = new Set<number>()
