@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 
 const runtimes = {
+	vue: () => import('./vue'),
 	react: () => import('./react'),
 	svelte: () => import('./svelte'),
 	solid: () => import('./solid'),

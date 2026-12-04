@@ -1,17 +1,15 @@
 import { applyEdits } from 'ui-sdk-table-core'
 import { defineReferenceTable, type ReferenceTableElement } from 'ui-sdk-table-web/reference'
-import { columns, LABEL, people, ROW_HEIGHT, type Person } from '../scenario'
+import { people, sceneProps, type Person } from '../scenario'
 
 export default function mount(host: HTMLElement) {
 	defineReferenceTable()
 	const table = document.createElement('ui-reference-table') as ReferenceTableElement<Person>
-	table.setAttribute('aria-label', LABEL)
-	table.rows = people
-	table.columns = columns
-	table.rowHeight = ROW_HEIGHT
-	table.rowWindow = true
-	table.stickyHeader = true
-	table.editable = true
+	// The name is an attribute of the element; the rest of the scene are its properties.
+	const { 'aria-label': label, ...properties } = sceneProps
+	const typed: Partial<ReferenceTableElement<Person>> = { ...properties, rows: people }
+	table.setAttribute('aria-label', label)
+	Object.assign(table, typed)
 	table.addEventListener('celledit', ({ detail }) => {
 		table.rows = applyEdits(table.rows ?? [], detail.value)
 	})
