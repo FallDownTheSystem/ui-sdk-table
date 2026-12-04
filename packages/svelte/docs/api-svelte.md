@@ -140,7 +140,7 @@ Use the `default` form for initial state without owner updates. A commit reports
 - `onCellEdit?` (`(edits: readonly CellEdit<Row>[], details: TableEditDetails) => void`): Runs when cells got new values: one cell from the editor or from `editCell`, many cells from a paste. The table does not change the rows. Put the values into your rows and pass the new rows; `applyEdits` does that for plain rows. `details.cancel()` refuses the edit.
 - `onCellRangeChange?` (`(value: CellRange | null, details: TableChangeDetails) => void`): Runs for each step of a drag, and for each other change of the range.
 - `onCellRangeCommit?` (`(value: CellRange | null, details: TableCommitDetails) => void`): Runs once when a drag that changed the range ends.
-- `onLoadMore?` (`(details: TableLoadMoreDetails) => void`): Runs when the end of the rows comes near the scroll frame while `hasMore` is true and `loading` is not. Load the rows after the cursor that you hold and append them. It runs once for each end of the rows: after a load that failed or brought no rows, call your loader again yourself.
+- `onLoadMore?` (`(details: TableLoadMoreDetails) => void`): Runs when the end of the rows comes near the scroll frame while `hasMore` is true and `loading` is not. Load the rows after the cursor that you hold and append them. It runs once for each end of the rows: after a load that failed or brought no rows, `loadMore()` asks again.
 
 ## Reference content
 

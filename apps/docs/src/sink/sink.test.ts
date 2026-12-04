@@ -77,6 +77,8 @@ const NOT_SHOWN: Record<string, string> = {
 	previousPage: 'As `nextPage`.',
 	firstPage: 'As `nextPage`.',
 	lastPage: 'As `nextPage`.',
+	loadMore:
+		'The load tile asks by the scroll, and its server never fails: `loadMore` is for a Retry button or an agent.',
 	expand:
 		'The tiles open a row with `toggleExpanded` of the cell slot, or all rows with `expandAll`.',
 	collapse: 'As `expand`.',

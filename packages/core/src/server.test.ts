@@ -354,6 +354,41 @@ describe('rows that load while the person scrolls', () => {
 		}
 	})
 
+	test('`loadMore` asks now, with the details of a scroll, also for an end that was asked', () => {
+		const { view, asked, scroll } = setup()
+		try {
+			scroll()
+			// A load that failed: the owner, a button or an agent asks again.
+			view.api.loadMore()
+			expect(asked).toEqual([
+				{ rowCount: 3, lastRowId: 'c' },
+				{ rowCount: 3, lastRowId: 'c' },
+			])
+			// The end is asked for: a scroll in the same moment asks nothing more.
+			scroll()
+			expect(asked).toHaveLength(2)
+		} finally {
+			view.unmount()
+		}
+	})
+
+	test('`loadMore` says why it cannot ask', () => {
+		const cases = [
+			[{ hasMore: undefined }, /This table loads no more rows: pass `hasMore`/],
+			[{ hasMore: false }, /The server has no more rows: `hasMore` is false/],
+			[{ loading: true }, /Rows load now: `loading` is true/],
+		] as const
+		for (const [options, message] of cases) {
+			const { view, asked } = setup(options)
+			try {
+				expect(() => view.api.loadMore()).toThrow(message)
+				expect(asked).toEqual([])
+			} finally {
+				view.unmount()
+			}
+		}
+	})
+
 	test('pages and a list that grows are not both at once', () => {
 		expect(() => setup({ manualPage: true })).toThrow(/Pass `hasMore` or `manualPage`, not both/)
 	})

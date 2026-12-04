@@ -11,6 +11,8 @@ export type LoadMore = {
 	refresh: () => void
 	/** Forgets the end it asked at, so the same rows can ask again. */
 	forget: () => void
+	/** Asks now, wherever the end is, and remembers the end, so a scroll in the same moment asks nothing more. */
+	ask: () => void
 	/**
 	 * Starts the list again: scrolls up to the top of the table, and asks for
 	 * nothing until other rows come. The rows of the old list stay until the
@@ -203,6 +205,11 @@ export function createLoadMore(
 			}
 		},
 		refresh,
+		ask() {
+			const end = options.end()
+			asked = { end, height: body?.getBoundingClientRect().height ?? 0 }
+			options.ask(end)
+		},
 		forget() {
 			asked = undefined
 			stale = undefined

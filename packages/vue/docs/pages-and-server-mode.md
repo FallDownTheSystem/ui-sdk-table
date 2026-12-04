@@ -299,7 +299,8 @@ onLoadMore: ({ rowCount, lastRowId }) => loadAfter(lastRowId),
 ```
 
 - **When it asks.** When the end of the rows comes within one frame of the scroll frame: the frame of `rowWindow`, or the page. A first answer that does not fill the frame is followed by more asks until it does. An end more than one frame above the top of the frame, a page scrolled on past the table, asks nothing.
-- **Once for each end.** The table asks once, and again only when other rows came. It asks nothing while `loading` is true, so set it while rows load. After a load that failed or brought no rows, call your loader again yourself, for example from a Retry button.
+- **Once for each end.** The table asks once, and again only when other rows came. It asks nothing while `loading` is true, so set it while rows load. After a load that failed or brought no rows, call `loadMore()` of the controller, for example from a Retry button.
+- **Ask from code.** `loadMore()` asks now, through `onLoadMore` with the same details, also for an end that the table asked for already. An agent has it as an action. It throws when `hasMore` is not true or `loading` is true, with the reason.
 - **A new list.** A new sort, filter or grouping scrolls the frame up to the top of the table. Replace the rows then, and drop an answer that a newer request overtook, as with pages. Until other rows come, the table asks for nothing: the end of the old rows is no end of the new list.
 - **Focus and place.** Rows that you append come after the rows in view, so nothing moves, and the active cell stays on its row. With `rowWindow`, the window renders only the rows near the frame.
 - **The count.** While `hasMore` is true, `aria-rowcount` is -1: the count is not known. After the last rows it counts the rows again.

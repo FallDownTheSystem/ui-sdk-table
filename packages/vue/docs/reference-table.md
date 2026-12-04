@@ -131,7 +131,7 @@ Props are written in camel case here; a template takes them in kebab case (`defa
 - `pickedCellsChange` (`(value: CellPick | null, details: TableChangeDetails) => void`): Runs for the press of a pick and for each step of its drag.
 - `pickedCellsCommit` (`(value: CellPick, details: TableCommitDetails) => void`): Runs once when a drag that changed the pick ends.
 - `cellEdit` (`(edits: readonly CellEdit<any>[], details: TableEditDetails) => void`): Cells got new values. Put them into the rows; `details.cancel()` refuses them.
-- `loadMore` (`(details: TableLoadMoreDetails) => void`): Runs when the end of the rows comes near the scroll frame while `hasMore` is true and `loading` is not. Load the rows after the cursor that you hold and append them. It runs once for each end of the rows: after a load that failed or brought no rows, call your loader again yourself.
+- `loadMore` (`(details: TableLoadMoreDetails) => void`): Runs when the end of the rows comes near the scroll frame while `hasMore` is true and `loading` is not. Load the rows after the cursor that you hold and append them. It runs once for each end of the rows: after a load that failed or brought no rows, `loadMore()` asks again.
 
 ## Slots
 

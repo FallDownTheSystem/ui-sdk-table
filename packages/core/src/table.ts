@@ -364,6 +364,13 @@ export type TableController = {
 	/** Scrolls a row into view, in one step, also when the row is not rendered yet. */
 	scrollToRow(rowId: string, align?: RowAlign): void
 	/**
+	 * Asks for more rows now, through `onLoadMore` with the details that a
+	 * scroll to the end gives: for an agent, a button, or a load that failed.
+	 * It asks also for an end that the table asked for already. It throws
+	 * when `hasMore` is not true or `loading` is true.
+	 */
+	loadMore(): void
+	/**
 	 * Gives a cell a new value, with the check of its column, and reports it
 	 * through `onCellEdit`. A text is read as the editor reads it. It throws
 	 * with the reason when the value is refused; when the schema of the column
@@ -822,7 +829,7 @@ type CellActions =
 	| 'exportData'
 
 /** The methods that are written apart from the main list, each group beside the state it reads. */
-type OtherActions = 'pinRow' | 'scrollToRow' | CellActions | ReadActions
+type OtherActions = 'pinRow' | 'scrollToRow' | 'loadMore' | CellActions | ReadActions
 
 export type TableOptions<Row = unknown> = {
 	/** The rows of the table. Each row needs a stable id (see `getRowId`). The table never changes or copies a row. */
@@ -1207,7 +1214,7 @@ export type TableOptions<Row = unknown> = {
 	 * Runs when the end of the rows comes near the scroll frame while `hasMore`
 	 * is true and `loading` is not. Load the rows after the cursor that you hold
 	 * and append them. It runs once for each end of the rows: after a load that
-	 * failed or brought no rows, call your loader again yourself.
+	 * failed or brought no rows, `loadMore()` asks again.
 	 */
 	onLoadMore?: (details: TableLoadMoreDetails) => void
 }
@@ -5059,7 +5066,7 @@ function createTableApi(context: TableContext) {
 		},
 	}
 
-	const rowActions: Pick<TableController, 'pinRow' | 'scrollToRow'> = {
+	const rowActions: Pick<TableController, 'pinRow' | 'scrollToRow' | 'loadMore'> = {
 		pinRow(rowId, edge) {
 			const node = requireRow(rowId, 'pin')
 			if (edge !== null && edge !== 'top' && edge !== 'bottom') {
@@ -5102,6 +5109,19 @@ function createTableApi(context: TableContext) {
 			// A pinned row is in view at all times.
 			if (bodyRows()[index]?.pinned) return
 			rowWindow.scrollTo(rowId, align)
+		},
+		loadMore() {
+			const { hasMore, loading } = options()
+			if (hasMore === undefined) {
+				throw new Error(
+					'This table loads no more rows: pass `hasMore`, and load the rows in `onLoadMore`.',
+				)
+			}
+			if (!hasMore) throw new Error('The server has no more rows: `hasMore` is false.')
+			if (loading ?? false) {
+				throw new Error('Rows load now: `loading` is true. Ask again after they came.')
+			}
+			more.ask()
 		},
 	}
 
@@ -7247,6 +7267,7 @@ export const table = definePrimitive({
 			'getFormulaReferences',
 			'pinRow',
 			'scrollToRow',
+			'loadMore',
 			'editCell',
 			'selectCells',
 			'clearCellSelection',
