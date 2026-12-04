@@ -193,7 +193,7 @@ The frame of the window needs a height of its own and `overflow: auto`, as on [R
 
 With `columnWindow`, render what each row has in `parts`, not in `cells`, and the `colgroup` from `cols`, not from `columns`. `cells` and `columns` always hold every column, so a renderer that does not know the column window renders the whole table.
 
-- **`cols`**: a `col` part for each column in the page, keyed and valued by the column id (`kind: 'column'`), and a `col-spacer` part with its `value` and `size` for each run of columns that is not rendered (`kind: 'spacer'`). Without the column window, a `col` part for each of `columns`.
+- **`cols`**: a `col` part for each column in the page, keyed and valued by the column id (`kind: 'column'`), and a `col-spacer` part with its `value` and `size` for each run of columns that is not rendered (`kind: 'spacer'`). A run that a header group crosses into is two spacers, split where the group ends, so the header of the group covers no column of another group. Without the column window, a `col` part for each of `columns`.
 - **`parts`** of a row: its cells in the page and a cell of kind `spacer` in each gap: a `cell-spacer` part with its `key`, `value` and `size`. Without the column window, `parts` is the same array as `cells`.
 - **`span`**: a cell that spans into columns that are left out has `span`, the columns of the markup it covers. Pass it to the part with `colspan`: the part writes `span` as the `colspan` of the element, and `colspan` as `aria-colspan`.
 

@@ -27,6 +27,8 @@ const months = query.has('months')
 const group = query.has('group')
 // With `rtl`, the page runs from right to left.
 const rtl = query.has('rtl')
+// With `early`, the first three days stand under one header group, which a checkbox hides.
+const early = query.has('early')
 
 // With `off`, the page starts with every column rendered, to compare.
 const windowed = shallowRef(!query.has('off'))
@@ -40,6 +42,12 @@ const day = (number: number): ColumnDef<Station> => ({
 })
 
 const days = Array.from({ length: DAYS }, (_item, index) => day(index + 1))
+const firstDays = days.slice(0, 3).map((column) => column.id)
+const columnVisibility = shallowRef<Record<string, boolean>>({})
+function showEarly(event: Event) {
+	const shown = (event.target as HTMLInputElement).checked
+	columnVisibility.value = Object.fromEntries(firstDays.map((id) => [id, shown]))
+}
 const columns: ColumnDef<Station>[] = [
 	{ id: 'name', header: 'Station', width: 160 },
 	...(group ? [{ id: 'region', header: 'Region', width: 100 }] : []),
@@ -49,7 +57,9 @@ const columns: ColumnDef<Station>[] = [
 				header: `Month ${month + 1}`,
 				columns: days.slice(month * 30, month * 30 + 30),
 			}))
-		: days),
+		: early
+			? [{ id: 'early', header: 'Early days', columns: days.slice(0, 3) }, ...days.slice(3)]
+			: days),
 	{
 		id: 'total',
 		header: 'Total',
@@ -72,6 +82,7 @@ const groupBy = computed(() => (group ? ['region'] : []))
 		</p>
 		<div class="toolbar">
 			<label><input v-model="windowed" type="checkbox" /> Column window</label>
+			<label v-if="early"><input type="checkbox" checked @change="showEarly" /> Early days</label>
 		</div>
 		<div class="scroller tall" data-testid="scroller">
 			<Table
@@ -79,6 +90,7 @@ const groupBy = computed(() => (group ? ['region'] : []))
 				:columns="columns"
 				:column-window="windowed"
 				:default-column-pinning="columnPinning"
+				:column-visibility="columnVisibility"
 				:default-group-by="groupBy"
 				row-window
 				:row-height="36"

@@ -7,7 +7,7 @@
 // `pnpm packs --out <folder> [<package folder>...]` keeps the tarballs there:
 // the release publishes them.
 
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -19,7 +19,6 @@ import { formatMessage } from 'publint/utils'
 type Manifest = {
 	name: string
 	version: string
-	publishConfig?: { exports?: Record<string, string | Record<string, string>> }
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -55,11 +54,20 @@ function describe(problem: Problem): string {
 	return `${problem.kind}${where.length ? ` (${where.join(', ')})` : ''}`
 }
 
+// The folder goes to pnpm as an argument and never through a shell, which
+// would expand a `$` or a `%` in it. Under `pnpm packs`, `npm_execpath` is the
+// script of pnpm, which Node runs as it is: Windows runs a `.cmd` file only
+// through a shell.
+const script = process.env.npm_execpath
+const viaNode = !!script && /\.[cm]?js$/.test(script)
+const pnpm = viaNode ? process.execPath : 'pnpm'
+const pnpmArgs = viaNode && script ? [script] : []
+
 const failures: string[] = []
 for (const dir of dirs) {
 	const folder = join(root, 'packages', dir)
 	const manifest = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')) as Manifest
-	execSync(`pnpm pack --pack-destination "${out.replaceAll('\\', '/')}"`, {
+	execFileSync(pnpm, [...pnpmArgs, 'pack', '--pack-destination', out], {
 		cwd: folder,
 		stdio: ['ignore', 'ignore', 'inherit'],
 	})
@@ -75,14 +83,7 @@ for (const dir of dirs) {
 		else problems.push(text)
 	}
 
-	// An entry without `types`, like a standalone module for a page without a
-	// bundler, has no types on purpose.
-	const untyped = Object.entries(manifest.publishConfig?.exports ?? {})
-		.filter(([, target]) => typeof target === 'string')
-		.map(([subpath]) => subpath)
-	const result = await checkPackage(createPackageFromTarballData(new Uint8Array(data)), {
-		excludeEntrypoints: untyped,
-	})
+	const result = await checkPackage(createPackageFromTarballData(new Uint8Array(data)))
 	if (!result.types) problems.push('attw: the package has no types.')
 	else {
 		const visible = new Set<number>()

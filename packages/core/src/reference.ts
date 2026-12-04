@@ -224,7 +224,9 @@ export function renderReference<T>(
 	const slots = props.slots ?? {}
 	const shown = props.shown ?? ((value: T | undefined) => value)
 	const rowAttrs = (context: RowAttrsContext<unknown>) => callerAttrs(props.rowAttrs?.(context))
-	const cellAttrs = (context: CellAttrsContext<unknown>) => callerAttrs(props.cellAttrs?.(context))
+	/** `span` is the columns of the markup that a cell covers when the column window cuts it. */
+	const cellAttrs = (context: CellAttrsContext<unknown>, span?: number) =>
+		callerAttrs(props.cellAttrs?.(context), span !== undefined)
 	const sectionAttrs = (section: 'head' | 'body' | 'foot') =>
 		callerAttrs(props.sectionAttrs?.[section]) ?? {}
 	const layout = tableLayout(api)
@@ -277,7 +279,7 @@ export function renderReference<T>(
 					return h(
 						'header-cell',
 						{
-							...cellAttrs({ kind: 'header', column, leaf: cell.leaf }),
+							...cellAttrs({ kind: 'header', column, leaf: cell.leaf }, cell.span),
 							key: cell.key,
 							value: cell.value,
 							row: cell.row,
@@ -320,7 +322,7 @@ export function renderReference<T>(
 					return h(
 						'cell',
 						{
-							...cellAttrs({ kind: 'group', group, path }),
+							...cellAttrs({ kind: 'group', group, path }, cell.span),
 							key: cell.key,
 							value: cell.value,
 							row: cell.row,
@@ -475,7 +477,7 @@ export function renderReference<T>(
 					h(
 						'cell',
 						{
-							...cellAttrs({ kind: 'detail', row: row.node.row, node: row.node }),
+							...cellAttrs({ kind: 'detail', row: row.node.row, node: row.node }, cell.span),
 							value: cell.value,
 							row: cell.row,
 							col: cell.col,
@@ -495,7 +497,7 @@ export function renderReference<T>(
 						h(
 							'cell',
 							{
-								...cellAttrs({ kind: 'empty' }),
+								...cellAttrs({ kind: 'empty' }, cell.span),
 								value: cell.value,
 								row: cell.row,
 								col: cell.col,

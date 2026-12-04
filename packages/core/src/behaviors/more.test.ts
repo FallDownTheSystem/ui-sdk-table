@@ -11,6 +11,7 @@ function setup(enabled = true) {
 		ready: true,
 		near: true,
 		end: { count: 20, first: 'r0', last: 'r19' } as LoadedEnd,
+		rows: {} as object,
 		height: 600,
 	}
 	const more = createLoadMore(
@@ -19,6 +20,7 @@ function setup(enabled = true) {
 			enabled: () => now.enabled,
 			ready: () => now.ready,
 			end: () => now.end,
+			rows: () => now.rows,
 			near: () => now.near,
 			ask: (end) => asked.push(end),
 		},
@@ -166,16 +168,50 @@ describe('the ask for more rows', () => {
 		}
 	})
 
-	test('a restart forgets the end, so the same rows are asked again', () => {
-		const { asked, more, scroll, done } = setup()
+	test('after a restart, only rows that come ask, also with the end of the old rows', () => {
+		const { now, asked, more, scroll, done } = setup()
 		try {
 			scroll()
-			more.restart()
+			more.restart(true)
+			// The rows of the old list are still there, and more of them than at the ask.
+			now.end = { count: 40, first: 'r0', last: 'r39' }
+			now.height = 1200
+			scroll()
+			expect(asked).toHaveLength(1)
+			// The rows of the new list: the same count and the same last row as the old.
+			now.rows = {}
 			scroll()
 			expect(asked).toHaveLength(2)
 		} finally {
 			done()
 		}
+	})
+
+	test('an end far above the screen is near nothing: the page went on past the table', () => {
+		const asked: LoadedEnd[] = []
+		let bottom = -3 * window.innerHeight
+		const more = createLoadMore(
+			{ onDestroy: () => {} },
+			{
+				enabled: () => true,
+				ready: () => true,
+				end: () => ({ count: 20, first: 'r0', last: 'r19' }),
+				rows: () => [],
+				ask: (end) => asked.push(end),
+			},
+		)
+		const body = document.createElement('tbody')
+		body.getClientRects = () => [new DOMRect()] as unknown as DOMRectList
+		body.getBoundingClientRect = () => new DOMRect(0, bottom - 600, 400, 600)
+		document.body.append(body)
+		const unbind = more.bindBody(body)
+		window.dispatchEvent(new Event('scroll'))
+		expect(asked).toEqual([])
+		// Less than one screen above the top: a fast scroll past the end still asks.
+		bottom = -window.innerHeight / 2
+		window.dispatchEvent(new Event('scroll'))
+		expect(asked).toHaveLength(1)
+		unbind()
 	})
 
 	test('a body without a box is near nothing: a hidden table loads no rows', () => {
@@ -186,6 +222,7 @@ describe('the ask for more rows', () => {
 				enabled: () => true,
 				ready: () => true,
 				end: () => ({ count: 0, first: undefined, last: undefined }),
+				rows: () => [],
 				ask: (end) => asked.push(end),
 			},
 		)

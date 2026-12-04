@@ -26,9 +26,13 @@ const dirs = readdirSync(join(root, 'packages'), { withFileTypes: true })
 const read = (dir: string) =>
 	JSON.parse(readFileSync(join(root, 'packages', dir, 'package.json'), 'utf8')) as Manifest
 
-/** The one file of a source target: every condition of it names the same file. */
+/**
+ * The one file of a source target: every condition of it names the same file.
+ * A standalone module names its own declaration beside the file.
+ */
 function sourceOf(target: Target): string {
 	if (typeof target === 'string') return target
+	if (target.default && !isSource(target.default)) return target.default
 	const files = new Set(Object.values(target))
 	if (files.size !== 1)
 		throw new Error(`The conditions name different files: ${[...files].join(', ')}`)
@@ -44,9 +48,10 @@ const built = (source: string, extension: string) =>
  * What `publishConfig.exports` must hold for an entry: the build of a source
  * file, with the conditions of the source and `types` for the declarations,
  * and a file that the build writes and the workspace reads too (a standalone
- * module) as it is.
+ * module, with a declaration of its own) as it is.
  */
 function publishedOf(target: Target): Target {
+	if (typeof target !== 'string' && target.default && !isSource(target.default)) return target
 	const source = sourceOf(target)
 	if (!isSource(source)) return source
 	const conditions = typeof target === 'string' ? ['types', 'default'] : Object.keys(target)

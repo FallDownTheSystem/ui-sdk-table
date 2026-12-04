@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { expect, test } from 'vite-plus/test'
+import { afterEach, beforeEach, describe, expect, test } from 'vite-plus/test'
 import { Comment, h, nextTick, ref, shallowRef } from 'vue'
 import { Table, type ColumnDef, type FilterState, type PageState, type SortRule } from './index'
 
@@ -242,4 +242,76 @@ test('without a count, an empty page sends the table one page back, after the lo
 	expect(page.value?.page).toBe(2)
 	expect(asked).toEqual([2, 3, 2])
 	wrapper.unmount()
+})
+
+describe('a new sort of rows that load while the person scrolls', () => {
+	// jsdom has no layout: every body has a box at the top of the screen, so its end is near.
+	// The section gets its own methods, over those that it has from `Element`, and loses them after.
+	const section = HTMLTableSectionElement.prototype
+	beforeEach(() => {
+		section.getClientRects = () => [new DOMRect()] as unknown as DOMRectList
+		section.getBoundingClientRect = () => new DOMRect(0, 0, 400, 120)
+	})
+	afterEach(() => {
+		Reflect.deleteProperty(section, 'getClientRects')
+		Reflect.deleteProperty(section, 'getBoundingClientRect')
+	})
+
+	/** A table whose owner answers a sort with the rows of `answer` at once, or later for `null`. */
+	function sorted(answer: (sort: readonly SortRule[]) => Person[] | null) {
+		const rows = shallowRef(people)
+		const sort = ref<readonly SortRule[]>([])
+		const asked: number[] = []
+		const wrapper = mount(
+			() =>
+				h(Table<Person>, {
+					rows: rows.value,
+					columns,
+					manualSort: true,
+					hasMore: true,
+					sort: sort.value,
+					'onUpdate:sort': (value: readonly SortRule[]) => {
+						sort.value = value
+						rows.value = answer(value) ?? rows.value
+					},
+					onLoadMore: (details: { rowCount: number }) => asked.push(details.rowCount),
+				}),
+			{ attachTo: document.body },
+		)
+		const scroll = async () => {
+			// The table follows the scroll from the turn after its mount.
+			await nextTick()
+			window.dispatchEvent(new Event('scroll'))
+			await nextTick()
+		}
+		return { wrapper, rows, asked, scroll }
+	}
+
+	test('the rows of the old sort, still in the table, are not asked for again', async () => {
+		const { wrapper, rows, asked, scroll } = sorted(() => null)
+		await scroll()
+		expect(asked).toEqual([3])
+		await wrapper.get('thead th button').trigger('click')
+		await scroll()
+		await new Promise((resolve) => setTimeout(resolve, 100))
+		expect(asked).toEqual([3])
+		// The rows of the new sort come: their end is a new end.
+		rows.value = [...people].reverse()
+		await nextTick()
+		await scroll()
+		expect(asked).toEqual([3, 3])
+		wrapper.unmount()
+	})
+
+	test('rows of the new sort that come with it ask, also with the count and the last row of the old', async () => {
+		// The same count and the same last row as the rows of the old sort.
+		const { wrapper, asked, scroll } = sorted(() => [people[1], people[0], people[2]] as Person[])
+		await scroll()
+		expect(asked).toEqual([3])
+		await wrapper.get('thead th button').trigger('click')
+		await scroll()
+		await new Promise((resolve) => setTimeout(resolve, 100))
+		expect(asked).toEqual([3, 3])
+		wrapper.unmount()
+	})
 })

@@ -32,7 +32,8 @@ const sources = import.meta.glob(
 )
 
 // They name a cell and say nothing of its state, so a caller can set them.
-const CALLER_NAMES = new Set(['aria-label', 'aria-hidden'])
+// `aria-colspan` is the table's only on a cell that the column window cuts.
+const CALLER_NAMES = new Set(['aria-label', 'aria-hidden', 'aria-colspan'])
 
 test('every aria and data attribute that the table writes is guarded from the attributes of a caller', () => {
 	const written = new Set<string>()
@@ -58,6 +59,8 @@ test('callerAttrs drops what the table owns, in any case, and keeps the rest as 
 		class: 'x',
 		'aria-label': 'Z',
 	})
+	expect(callerAttrs({ 'aria-colspan': '2' })).toEqual({ 'aria-colspan': '2' })
+	expect(callerAttrs({ class: 'x', 'aria-colspan': '2' }, true)).toEqual({ class: 'x' })
 })
 
 type Row = { id: string; team: string; score: number }

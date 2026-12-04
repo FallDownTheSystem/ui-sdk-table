@@ -338,7 +338,7 @@ describe('rows that load while the person scrolls', () => {
 		}
 	})
 
-	test('a new sort starts the list again: the history empties and the same end is asked again', async () => {
+	test('a new sort starts the list again: the history empties, and the old rows ask nothing', async () => {
 		const { view, asked, scroll } = setup({ sheet: true, onCellEdit: () => {} })
 		try {
 			scroll()
@@ -346,6 +346,44 @@ describe('rows that load while the person scrolls', () => {
 			expect(view.api.getHistory().entries).toHaveLength(1)
 			view.api.sortBy('name')
 			expect(view.api.getHistory().entries).toEqual([])
+			// The owner did not replace the rows yet: their end is no end of the new list.
+			scroll()
+			expect(asked).toHaveLength(1)
+		} finally {
+			view.unmount()
+		}
+	})
+
+	test('a sort or a filter of the table itself asks again: the owner has no other rows to give', () => {
+		for (const act of [
+			(view: ReturnType<typeof setup>['view']) => view.api.sortBy('name'),
+			(view: ReturnType<typeof setup>['view']) => view.api.setSearch('a'),
+			(view: ReturnType<typeof setup>['view']) => view.api.setGroupBy(['team']),
+		]) {
+			const { view, asked, scroll } = setup({ manualSort: false, manualFilter: false })
+			try {
+				scroll()
+				act(view)
+				view.api.flushSearch()
+				scroll()
+				expect(asked).toHaveLength(2)
+			} finally {
+				view.unmount()
+			}
+		}
+	})
+
+	test('`loadMore` asks now, with the details of a scroll, also for an end that was asked', () => {
+		const { view, asked, scroll } = setup()
+		try {
+			scroll()
+			// A load that failed: the owner, a button or an agent asks again.
+			view.api.loadMore()
+			expect(asked).toEqual([
+				{ rowCount: 3, lastRowId: 'c' },
+				{ rowCount: 3, lastRowId: 'c' },
+			])
+			// The end is asked for: a scroll in the same moment asks nothing more.
 			scroll()
 			expect(asked).toHaveLength(2)
 		} finally {
@@ -353,7 +391,40 @@ describe('rows that load while the person scrolls', () => {
 		}
 	})
 
+	test('`loadMore` says why it cannot ask', () => {
+		const cases = [
+			[{ hasMore: undefined }, /This table loads no more rows: pass `hasMore`/],
+			[{ hasMore: false }, /The server has no more rows: `hasMore` is false/],
+			[{ loading: true }, /Rows load now: `loading` is true/],
+		] as const
+		for (const [options, message] of cases) {
+			const { view, asked } = setup(options)
+			try {
+				expect(() => view.api.loadMore()).toThrow(message)
+				expect(asked).toEqual([])
+			} finally {
+				view.unmount()
+			}
+		}
+	})
+
 	test('pages and a list that grows are not both at once', () => {
 		expect(() => setup({ manualPage: true })).toThrow(/Pass `hasMore` or `manualPage`, not both/)
+	})
+
+	test('a page of the table and a list that grows are not both at once', () => {
+		// A page shows a part of the rows that came, so its end is always near.
+		const pages = /Pass `hasMore` or a `page`, not both/
+		expect(() => setup({ page: { page: 1, pageSize: 2 } })).toThrow(pages)
+		expect(() => setup({ defaultPage: { page: 1, pageSize: 2 } })).toThrow(pages)
+		const { view, asked } = setup()
+		try {
+			expect(() => view.api.setPageSize(2)).toThrow(pages)
+			expect(view.api.getView().pageSize).toBeUndefined()
+			view.api.setPageSize(null)
+			expect(asked).toEqual([])
+		} finally {
+			view.unmount()
+		}
 	})
 })

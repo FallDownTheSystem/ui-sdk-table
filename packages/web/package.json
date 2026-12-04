@@ -9,6 +9,7 @@
 		"directory": "packages/web"
 	},
 	"files": [
+		"browser.d.ts",
 		"dist",
 		"docs"
 	],
@@ -19,9 +20,15 @@
 	],
 	"exports": {
 		".": "./src/index.ts",
-		"./browser": "./dist/table.js",
+		"./browser": {
+			"types": "./browser.d.ts",
+			"default": "./dist/table.js"
+		},
 		"./reference": "./src/reference.ts",
-		"./reference/browser": "./dist/table-reference.js"
+		"./reference/browser": {
+			"types": "./browser.d.ts",
+			"default": "./dist/table-reference.js"
+		}
 	},
 	"publishConfig": {
 		"exports": {
@@ -29,12 +36,18 @@
 				"types": "./dist/index.d.ts",
 				"default": "./dist/index.js"
 			},
-			"./browser": "./dist/table.js",
+			"./browser": {
+				"types": "./browser.d.ts",
+				"default": "./dist/table.js"
+			},
 			"./reference": {
 				"types": "./dist/reference.d.ts",
 				"default": "./dist/reference.js"
 			},
-			"./reference/browser": "./dist/table-reference.js"
+			"./reference/browser": {
+				"types": "./browser.d.ts",
+				"default": "./dist/table-reference.js"
+			}
 		},
 		"access": "public"
 	},

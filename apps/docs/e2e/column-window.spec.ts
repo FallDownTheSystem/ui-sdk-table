@@ -110,6 +110,22 @@ test('the column of the active cell stays in the page, so Tab comes back to it a
 	expect(await inFrame(page, cell(table, 3, 5))).toBe(true)
 })
 
+test('before the first focus, a scroll sideways keeps the tab stop of the table', async ({
+	page,
+}) => {
+	const table = await open(page)
+	await scroller(page).evaluate((el) => (el.scrollLeft = 12000))
+	await expect.poll(() => columnsOf(table, 2)).toContain(82)
+	// No cell was active yet: the tab stop is the first cell, whose column is far out of the frame.
+	await expect(cell(table, 1, 1)).toHaveAttribute('tabindex', '0')
+	await page.getByRole('checkbox', { name: 'Column window' }).focus()
+	await page.keyboard.press('Tab')
+	await expect(cell(table, 1, 1)).toBeFocused()
+	await page.keyboard.press('ArrowRight')
+	await expect(cell(table, 1, 2)).toBeFocused()
+	expect(await inFrame(page, cell(table, 1, 2))).toBe(true)
+})
+
 test('a range that grows past the rendered columns copies every value', async ({ page }) => {
 	const table = await open(page)
 	await cell(table, 2, 2).click()
@@ -199,6 +215,46 @@ test('header groups and pinned columns keep the columns of every row in line', a
 	const span = Number(await month.getAttribute('colspan'))
 	expect(span).toBeGreaterThan(2)
 	expect(span).toBeLessThan(30)
+})
+
+test('a header group that the window cuts stands over its own columns, and over no others', async ({
+	page,
+}) => {
+	const table = await open(page, '&months')
+	/** The box of a month header, from the start of the table, at a scroll of the frame. */
+	const box = async (month: string, left: number) => {
+		await scroller(page).evaluate((el, to) => (el.scrollLeft = to), left)
+		const header = table.getByRole('columnheader', { name: month })
+		await expect(header).toBeVisible()
+		await expect
+			.poll(async () => {
+				const { cols, rows } = await widths(table)
+				return rows.every((width) => width === cols)
+			})
+			.toBe(true)
+		const start = await table.evaluate((el) => el.getBoundingClientRect().x)
+		const found = await header.boundingBox()
+		return { x: Math.round((found?.x ?? 0) - start), width: Math.round(found?.width ?? 0) }
+	}
+	// Each day is 150 pixels wide after the station of 160. At the start, the
+	// window cuts Month 1 at its end, and in the middle of Month 3 at both ends.
+	expect(await box('Month 1', 0)).toEqual({ x: 160, width: 30 * 150 })
+	expect(await box('Month 3', 160 + 75 * 150)).toEqual({ x: 160 + 60 * 150, width: 30 * 150 })
+})
+
+test('after the header rows of a group go, a scroll sideways still renders the columns in view', async ({
+	page,
+}) => {
+	const table = await open(page, '&early')
+	await expect(table.locator('thead tr')).toHaveCount(2)
+	await page.getByRole('checkbox', { name: 'Early days' }).uncheck()
+	await expect(table.locator('thead tr')).toHaveCount(1)
+	await expect(table).toHaveAttribute('aria-colcount', '199')
+	// Day 100 is column 98 now, and starts 160 + 96 × 150 pixels from the start.
+	await scroller(page).evaluate((el) => (el.scrollLeft = 160 + 96 * 150))
+	await expect.poll(() => columnsOf(table, 2)).toContain(98)
+	await expect(cell(table, 2, 98)).toHaveText('10.00')
+	expect(await inFrame(page, cell(table, 2, 98))).toBe(true)
 })
 
 test('group rows keep their label and the totals of the days in view', async ({ page }) => {

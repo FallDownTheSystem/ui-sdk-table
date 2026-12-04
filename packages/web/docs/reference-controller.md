@@ -44,6 +44,7 @@ Get the controller through your adapter, then call its methods. An agent calls t
 - `pinColumn` (`(columnId: string, side: ColumnPin | null) => void`): Pins a column to the start or the end of the table. `null` frees it.
 - `pinRow` (`(rowId: string, edge: RowPin | null) => void`): Pins a row to the top or the bottom of the rows. `null` frees it.
 - `scrollToRow` (`(rowId: string, align?: RowAlign) => void`): Scrolls a row into view, in one step, also when the row is not rendered yet.
+- `loadMore` (`() => void`): Asks for more rows now, through `onLoadMore` with the details that a scroll to the end gives: for an agent, a button, or a load that failed. It asks also for an end that the table asked for already. It throws when `hasMore` is not true or `loading` is true.
 - `editCell` (`(rowId: string, columnId: string, value: unknown) => void | Promise<void>`): Gives a cell a new value, with the check of its column, and reports it through `onCellEdit`. A text is read as the editor reads it. It throws with the reason when the value is refused; when the schema of the column answers with a promise, the result is a promise that rejects.
 - `startEdit` (`(rowId: string, columnId: string) => void`): Opens the editor of a cell that is in view.
 - `cancelEdit` (`() => void`): Closes the editor without a save.

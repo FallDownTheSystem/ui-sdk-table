@@ -27,8 +27,17 @@ type Node = {
  * 4,773 bytes of the column window (`columnWindow`, its spacer slots and the plan of its parts), which are no glue.
  * 2,656 bytes of the rows that load while the person scrolls (`hasMore`, `onLoadMore`), which are no glue.
  * 19 bytes of the named factory of the api (`createTableApi`), which the type `TableApi` needs and which is no glue.
+ * 26 bytes of an `aria-colspan` that stays the caller's where the column window cuts no cell (`callerAttrs` with `cut`), which are no glue.
+ * 90 bytes of spacer keys that no column id meets (`spacerPrefix`), which are no glue.
+ * 71 bytes of the tab stop that the column window keeps before the first focus (`tabStop`), which are no glue.
+ * 12 bytes of the lower limit of an end of the rows that asks for more, which are no glue.
+ * 291 bytes of the refusal of `hasMore` with a `page` of the table, which are no glue.
+ * 29 bytes of the frames that the ask for more rows follows when they grow, which are no glue.
+ * 180 bytes of the rows of an old list that ask nothing after a sort or a filter that the owner answers (`seen`, `stale`), which are no glue.
+ * 482 bytes of the gaps of the column window that split where a header group ends (`splitGap`), which are no glue.
+ * 409 bytes of `loadMore`, the method and the agent action that ask for more rows, which are no glue.
  */
-const BEFORE = 168_040
+const BEFORE = 169_630
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

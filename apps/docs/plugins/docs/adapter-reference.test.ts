@@ -58,7 +58,7 @@ test.each(adapters)(
 		const folder = join(packages, adapter)
 		const manifest = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')) as {
 			name: string
-			exports: Record<string, string | { types: string }>
+			exports: Record<string, string | { types: string; default?: string }>
 		}
 		const inventory = page.split('## Public entries and exports')[1] ?? ''
 		const sections = Array.from(
@@ -70,7 +70,7 @@ test.each(adapters)(
 		)
 		for (const [entry, target] of Object.entries(manifest.exports)) {
 			const body = sections.find(([title]) => title === manifest.name + entry.slice(1))?.[1] ?? ''
-			const src = typeof target === 'string' ? target : target.types
+			const src = typeof target === 'string' ? target : (target.default ?? target.types)
 			const expected = src.endsWith('.js') ? [] : barrel(join(folder, src))
 			const actual = Array.from(body.matchAll(/^- `([^`]+)` \((?:value|type)\)$/gm), (m) => m[1])
 			expect(actual.toSorted()).toEqual(expected.toSorted())

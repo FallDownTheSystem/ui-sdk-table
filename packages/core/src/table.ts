@@ -252,7 +252,11 @@ export type ColumnWidths = Readonly<Record<string, number>>
 /** A part of what a row renders of the columns with the column window. `from` and `to` count the columns in view, from 0. */
 export type ColumnWindowPart =
 	| { kind: 'columns'; from: number; to: number }
-	/** A spacer for the columns that are not rendered. `size` is their width in pixels. */
+	/**
+	 * A spacer for the columns that are not rendered. `size` is their width in
+	 * pixels. A run that a header group crosses into is two gaps, split where
+	 * the group ends, so the header of the group covers no column of another.
+	 */
 	| { kind: 'gap'; key: string; from: number; to: number; size: number }
 
 export type SortDirection = 'asc' | 'desc'
@@ -359,6 +363,13 @@ export type TableController = {
 	pinRow(rowId: string, edge: RowPin | null): void
 	/** Scrolls a row into view, in one step, also when the row is not rendered yet. */
 	scrollToRow(rowId: string, align?: RowAlign): void
+	/**
+	 * Asks for more rows now, through `onLoadMore` with the details that a
+	 * scroll to the end gives: for an agent, a button, or a load that failed.
+	 * It asks also for an end that the table asked for already. It throws
+	 * when `hasMore` is not true or `loading` is true.
+	 */
+	loadMore(): void
 	/**
 	 * Gives a cell a new value, with the check of its column, and reports it
 	 * through `onCellEdit`. A text is read as the editor reads it. It throws
@@ -818,7 +829,7 @@ type CellActions =
 	| 'exportData'
 
 /** The methods that are written apart from the main list, each group beside the state it reads. */
-type OtherActions = 'pinRow' | 'scrollToRow' | CellActions | ReadActions
+type OtherActions = 'pinRow' | 'scrollToRow' | 'loadMore' | CellActions | ReadActions
 
 export type TableOptions<Row = unknown> = {
 	/** The rows of the table. Each row needs a stable id (see `getRowId`). The table never changes or copies a row. */
@@ -1195,14 +1206,15 @@ export type TableOptions<Row = unknown> = {
 	 * grouping scrolls the frame up to the top of the table: replace the rows
 	 * then. While it is true, `aria-rowcount` is -1, a count that is not known.
 	 * As with `manualPage`, a formula cannot name a cell, and a new sort or
-	 * filter empties the history. Not together with `manualPage`.
+	 * filter empties the history. Not together with `manualPage` or a `page`:
+	 * a page shows a part of the rows that came, so its end is always near.
 	 */
 	hasMore?: boolean
 	/**
 	 * Runs when the end of the rows comes near the scroll frame while `hasMore`
 	 * is true and `loading` is not. Load the rows after the cursor that you hold
 	 * and append them. It runs once for each end of the rows: after a load that
-	 * failed or brought no rows, call your loader again yourself.
+	 * failed or brought no rows, `loadMore()` asks again.
 	 */
 	onLoadMore?: (details: TableLoadMoreDetails) => void
 }
@@ -1991,6 +2003,8 @@ function createTableApi(context: TableContext) {
 		cover: () => sticky.cover(),
 	})
 
+	const pagesAndMore =
+		'Pass `hasMore` or a `page`, not both: a page shows a part of the rows that came, so its end is always near and the table would ask for every row of the server. For pages of a server, pass `manualPage`.'
 	/** Whether the table has a part of the rows of a server, so that no row has a place in the whole list. */
 	const partialRows = () => (options().manualPage ?? false) || options().hasMore !== undefined
 	const more = createLoadMore(context, {
@@ -2000,14 +2014,19 @@ function createTableApi(context: TableContext) {
 			const rows = model.source().rows
 			return { count: rows.length, first: rows[0]?.id, last: rows[rows.length - 1]?.id }
 		},
+		rows: () => model.source().rows,
 		ask: (end) => options().onLoadMore?.({ rowCount: end.count, lastRowId: end.last }),
 	})
 	// Pages and a list that grows are two answers to one question: which rows the table has.
 	const oneServerMode = (next: TableOptions) => {
-		if (next.hasMore === undefined || !(next.manualPage ?? false)) return
-		throw new Error(
-			'Pass `hasMore` or `manualPage`, not both: `hasMore` loads more rows while the person scrolls, `manualPage` shows one page at a time.',
-		)
+		if (next.hasMore === undefined) return
+		if (next.manualPage ?? false) {
+			throw new Error(
+				'Pass `hasMore` or `manualPage`, not both: `hasMore` loads more rows while the person scrolls, `manualPage` shows one page at a time.',
+			)
+		}
+		// A controlled page comes with the options, any other page is in the state.
+		if ((next.page ?? state().page) !== undefined) throw new Error(pagesAndMore)
 	}
 	oneServerMode(options())
 	nowContext.onOptions(oneServerMode)
@@ -2126,17 +2145,18 @@ function createTableApi(context: TableContext) {
 			widths[columnId] ?? columns.byId.get(columnId)?.width ?? DEFAULT_COLUMN_WIDTH,
 	)
 	/**
-	 * The columns that stay rendered: the column of the active cell, so the
-	 * table keeps its tab stop, and a column that moves. A column that leads
-	 * the table inside a header group is among the columns that scroll, and
-	 * it stays too.
+	 * The columns that stay rendered: the column of the cell that holds the tab
+	 * stop, so Tab reaches the table, and a column that moves. Before the first
+	 * focus no cell is active, and the first cell holds the tab stop. A column
+	 * that leads the table inside a header group is among the columns that
+	 * scroll, and it stays too.
 	 */
 	const keptColumns = (): readonly string[] => {
-		const active = state().active
+		const stop = grid.tabStop()
 		const kept = windowColumns(layout())
 			.filter(isLead)
 			.map((column) => column.id)
-		const column = active ? layout().leaves[active.col] : undefined
+		const column = stop ? layout().leaves[stop.col] : undefined
 		if (column) kept.push(column.id)
 		const drag = state().columnDrag
 		if (drag) kept.push(drag.key)
@@ -2174,6 +2194,46 @@ function createTableApi(context: TableContext) {
 		revealColumn(cell.col)
 	}
 
+	/**
+	 * A gap at the places of the grid, split where a header group that crosses
+	 * one of its edges ends inside it. In the markup a gap is one column, and
+	 * a header cell covers whole columns: a group that took the whole gap
+	 * would cover the columns of the groups after it. The groups that lie
+	 * whole inside a gap share a piece, for which their header rows have one
+	 * spacer. The first piece keeps the key of the gap, which names the origin.
+	 */
+	function splitGap(gap: Extract<ColumnWindowPart, { kind: 'gap' }>): ColumnWindowPart[] {
+		const { from, to } = gap
+		const borders = new Set<number>()
+		for (const row of layout().headerRows) {
+			for (const cell of row) {
+				if (cell.colSpan < 2) continue
+				const end = cell.col + cell.colSpan
+				if (cell.col < from && end > from && end < to) borders.add(end)
+				if (cell.col > from && cell.col < to && end > to) borders.add(cell.col)
+			}
+		}
+		if (!borders.size) return [gap]
+		const leaves = layout().leaves
+		const width = columnSizes(layout(), state().columnWidths)
+		const ends = [...borders].sort((a, b) => a - b)
+		ends.push(to)
+		let start = from
+		return ends.map((end, index): ColumnWindowPart => {
+			let size = 0
+			for (let col = start; col < end; col++) size += width(leaves[col]?.id ?? '')
+			const piece: ColumnWindowPart = {
+				kind: 'gap',
+				key: index ? `${gap.key}:${start}` : gap.key,
+				from: start,
+				to: end,
+				size,
+			}
+			start = end
+			return piece
+		})
+	}
+
 	/** What each row renders of the columns in view, by their places among them, or `undefined` when it renders every column. */
 	function columnParts(): ColumnWindowPart[] | undefined {
 		const parts = columnWindow.parts()
@@ -2182,10 +2242,10 @@ function createTableApi(context: TableContext) {
 		const scrolling = windowColumns(layout())
 		const first = scrolling[0]
 		const offset = first ? leaves.indexOf(first) : leaves.length
-		const shifted = parts.map((part): ColumnWindowPart =>
+		const shifted = parts.flatMap((part): ColumnWindowPart[] =>
 			part.kind === 'gap'
-				? { ...part, from: part.from + offset, to: part.to + offset }
-				: { kind: 'columns', from: part.from + offset, to: part.to + offset },
+				? splitGap({ ...part, from: part.from + offset, to: part.to + offset })
+				: [{ kind: 'columns', from: part.from + offset, to: part.to + offset }],
 		)
 		const before: ColumnWindowPart = { kind: 'columns', from: 0, to: offset }
 		const after: ColumnWindowPart = {
@@ -3668,17 +3728,25 @@ function createTableApi(context: TableContext) {
 		nowContext.store.subscribe((liveOnly, _delivered, changed) => {
 			if (liveOnly) return
 			const next = list()
+			const before = seen
 			const newList =
-				next.sort !== seen.sort || next.filter !== seen.filter || next.groupBy !== seen.groupBy
+				next.sort !== before.sort ||
+				next.filter !== before.filter ||
+				next.groupBy !== before.groupBy
 			seen = next
 			// With pages from a server, another page, sort or filter brings other
 			// rows. The rows of the steps are no longer in the table, and the owner
 			// saved them or dropped them when it left the page.
 			const newPage = (options().manualPage ?? false) && changed.includes('page')
 			if (partialRows() && (newList || newPage)) history.clear()
-			// The owner replaces the rows of a list that loads as the person scrolls,
-			// and the new list starts at its first row.
-			if (newList && options().hasMore !== undefined) more.restart()
+			// The new list starts at its first row. The owner replaces the rows for a
+			// sort or a filter that it does itself; for one of the table, the rows stay.
+			if (newList && options().hasMore !== undefined) {
+				more.restart(
+					(next.sort !== before.sort && (options().manualSort ?? false)) ||
+						(next.filter !== before.filter && (options().manualFilter ?? false)),
+				)
+			}
 			// After `seen`: this can move the active cell, which runs this function
 			// again inside itself, and that run must not see a new list a second time.
 			followColumns()
@@ -4346,6 +4414,7 @@ function createTableApi(context: TableContext) {
 					'A page size must be a whole number above 0, or null for a table without pages.',
 				)
 			}
+			if (options().hasMore !== undefined) throw new Error(pagesAndMore)
 			// The size that the table has, on its first page: a listener that loads rows must not load them again.
 			if (current?.page === 1 && current.pageSize === pageSize) return
 			change('page', { page: 1, pageSize }, { reason: 'imperative' })
@@ -5005,7 +5074,7 @@ function createTableApi(context: TableContext) {
 		},
 	}
 
-	const rowActions: Pick<TableController, 'pinRow' | 'scrollToRow'> = {
+	const rowActions: Pick<TableController, 'pinRow' | 'scrollToRow' | 'loadMore'> = {
 		pinRow(rowId, edge) {
 			const node = requireRow(rowId, 'pin')
 			if (edge !== null && edge !== 'top' && edge !== 'bottom') {
@@ -5048,6 +5117,19 @@ function createTableApi(context: TableContext) {
 			// A pinned row is in view at all times.
 			if (bodyRows()[index]?.pinned) return
 			rowWindow.scrollTo(rowId, align)
+		},
+		loadMore() {
+			const { hasMore, loading } = options()
+			if (hasMore === undefined) {
+				throw new Error(
+					'This table loads no more rows: pass `hasMore`, and load the rows in `onLoadMore`.',
+				)
+			}
+			if (!hasMore) throw new Error('The server has no more rows: `hasMore` is false.')
+			if (loading ?? false) {
+				throw new Error('Rows load now: `loading` is true. Ask again after they came.')
+			}
+			more.ask()
 		},
 	}
 
@@ -6468,6 +6550,9 @@ export const table = definePrimitive({
 				'data-empty': props.size > 0 ? undefined : '',
 				style: `--table-spacer-size:${props.size}px`,
 			}),
+			// The key is the value, which names the part: a spacer that becomes the
+			// origin, when the header rows below it go, is a new part, and every
+			// renderer binds its element again.
 			bind: (el, { key, api }) => (key === 'gap-0' ? api.columnWindow.bindOrigin(el) : () => {}),
 		}),
 		/**
@@ -7190,6 +7275,7 @@ export const table = definePrimitive({
 			'getFormulaReferences',
 			'pinRow',
 			'scrollToRow',
+			'loadMore',
 			'editCell',
 			'selectCells',
 			'clearCellSelection',

@@ -68,7 +68,9 @@ export type PartAttrs = Record<string, unknown>
  * of the parts, and the attributes that carry its roles and its state. A
  * caller that could set them could show a row as selected that is not, or
  * give two rows one place. `aria-label` and `aria-hidden` stay the caller's:
- * they name a cell, and say nothing of its state.
+ * they name a cell, and say nothing of its state. `aria-colspan` is the
+ * table's only on a cell that the column window cuts (`callerAttrs` with
+ * `cut`): elsewhere the table writes none.
  */
 export const tableOwnedAttrs: ReadonlySet<string> = new Set([
 	'key',
@@ -85,7 +87,6 @@ export const tableOwnedAttrs: ReadonlySet<string> = new Set([
 	'aria-busy',
 	'aria-colcount',
 	'aria-colindex',
-	'aria-colspan',
 	'aria-description',
 	'aria-errormessage',
 	'aria-expanded',
@@ -153,12 +154,17 @@ export const tableOwnedAttrs: ReadonlySet<string> = new Set([
 	'data-sticky',
 ])
 
-/** The attributes of a caller without the names that belong to the table. */
-export function callerAttrs(attrs: PartAttrs | undefined): PartAttrs | undefined {
+/**
+ * The attributes of a caller without the names that belong to the table.
+ * `cut` is true for a cell that spans columns that the column window leaves
+ * out: the table writes its `aria-colspan` there, so the caller's goes too.
+ */
+export function callerAttrs(attrs: PartAttrs | undefined, cut = false): PartAttrs | undefined {
 	if (!attrs) return undefined
 	let kept: PartAttrs | undefined
 	for (const name in attrs) {
-		if (!tableOwnedAttrs.has(name.toLowerCase())) continue
+		const lower = name.toLowerCase()
+		if (!tableOwnedAttrs.has(lower) && !(cut && lower === 'aria-colspan')) continue
 		// Most answers hold a class and nothing of the table's: they pass as they are.
 		kept ??= { ...attrs }
 		delete kept[name]
@@ -388,21 +394,40 @@ function lazyCells<T extends object, C>(
 	}) as T & { readonly cells: C[]; readonly parts: (C | SpacerLayoutCell)[] }
 }
 
-type Unit = { kind: 'column'; col: number } | { kind: 'gap'; key: string; size: number }
+type Unit =
+	| { kind: 'column'; col: number }
+	/** `key` is the key of the gap, `id` the key of its parts, which no column id meets. */
+	| { kind: 'gap'; key: string; id: string; size: number }
+
+/**
+ * The start of the keys of the spacers. A cell of a column has the column id
+ * as its key, beside the spacers in one list, and a column id can be any
+ * text. So the start grows until no column in view has an id that starts
+ * with it.
+ */
+function spacerPrefix(columns: readonly ColumnDef[]): string {
+	let prefix = 'spacer|'
+	while (columns.some((column) => column.id.startsWith(prefix))) prefix = `~${prefix}`
+	return prefix
+}
 
 /**
  * The columns of the rendered table with the column window: each column that
  * is rendered, and one spacer for each run of columns that is not.
  */
-function columnUnits(api: TableApi): { units: Unit[]; unitOf: number[] } | undefined {
+function columnUnits(
+	api: TableApi,
+	columns: readonly ColumnDef[],
+): { units: Unit[]; unitOf: number[] } | undefined {
 	const parts = api.columnParts()
 	if (!parts) return undefined
+	const prefix = spacerPrefix(columns)
 	const units: Unit[] = []
 	const unitOf: number[] = []
 	for (const part of parts) {
 		if (part.kind === 'gap') {
 			for (let col = part.from; col < part.to; col++) unitOf[col] = units.length
-			units.push({ kind: 'gap', key: part.key, size: part.size })
+			units.push({ kind: 'gap', key: part.key, id: `${prefix}${part.key}`, size: part.size })
 			continue
 		}
 		for (let col = part.from; col < part.to; col++) {
@@ -436,7 +461,7 @@ function placeCells<Cell extends CellPlace & RenderedSpan & { colspan?: number }
 			if (unit?.kind !== 'gap') continue
 			placed.push({
 				kind: 'spacer',
-				key: `spacer|${unit.key}`,
+				key: unit.id,
 				// The first gap of the last header row is where the columns that scroll start.
 				value: origin && unit.key === 'gap-0' ? 'gap-0' : `s|${prefix}|${unit.key}`,
 				size: unit.size,
@@ -469,7 +494,7 @@ export function tableLayout(api: TableApi): TableLayout {
 	const head = api.headerRowCount()
 	// The header rows come after the row of letters in the grid.
 	const above = api.letterRowCount()
-	const window = columnUnits(api)
+	const window = columnUnits(api, columns)
 	const headers = api.headerRows()
 	const place = <Cell extends CellPlace & RenderedSpan & { colspan?: number }>(
 		cells: Cell[],
@@ -485,7 +510,7 @@ export function tableLayout(api: TableApi): TableLayout {
 	const cols: LayoutCol[] = window
 		? window.units.map((unit) => {
 				if (unit.kind === 'gap') {
-					return { kind: 'spacer', key: `spacer|${unit.key}`, value: unit.key, size: unit.size }
+					return { kind: 'spacer', key: unit.id, value: unit.key, size: unit.size }
 				}
 				const column = columns[unit.col] as ColumnDef
 				return { kind: 'column', key: column.id, value: column.id, column }

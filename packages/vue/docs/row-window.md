@@ -375,7 +375,7 @@ columnWindow: true,
 - **Every column has a width.** The window must know where a column is without the column in the page, so a column without `width` is 150 pixels wide. The table then has `data-sized` and `--table-width`: give it `table-layout: fixed` and `inline-size: var(--table-width)`.
 - **Always rendered.** Pinned columns, columns that lead the table (a checkbox, the row numbers) and the column of the active cell stay in the page wherever the frame is, so the table keeps its tab stop.
 - **Keys.** An arrow key, Home, End or Control with End that moves the active cell to a column that is not rendered scrolls it into view, and so does Shift with an arrow that grows a range. A copy, a paste and a fill read the values of every cell of a range, in the page or not.
-- **Cells that span.** A header group, a group row, a detail row and the empty row cover the columns in the page and the spacers between them. Their `colspan` counts the columns of the markup, and `aria-colspan` the columns of the grid.
+- **Cells that span.** A header group, a group row, a detail row and the empty row cover the columns in the page and the spacers between them. Their `colspan` counts the columns of the markup, and `aria-colspan` the columns of the grid. Where a header group ends among the columns that are left out, the spacer splits, so each group stands over its own columns.
 - **Screen readers.** `aria-colcount` and `aria-colindex` count every column, rendered or not.
 
 Style the spacers so that they add no width of their own:
