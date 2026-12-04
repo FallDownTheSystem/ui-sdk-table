@@ -1,6 +1,6 @@
 # ui-sdk-table for Svelte
 
-Build the app’s table from [Svelte parts](./svelte.md). Read [Table components](./table-components.md) to choose a part and look up its inputs, events and behaviors. For peer dependencies and TypeScript setup see [Installation](./installation.md).
+Build the app’s table from [Svelte parts](./svelte.md). Read [Table components](./table-components.md) to choose a part and look up its inputs, events and behaviors. For peer dependencies and TypeScript setup see [Installation](./installation.md). Before an upgrade, read [Versions and stability](./versioning.md).
 
 Look up imports, parts and types in the [Svelte API reference](./api-svelte.md).
 

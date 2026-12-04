@@ -183,6 +183,7 @@ export function installedDocs(docs: Docs): Map<string, Map<string, string>> {
 			`api-${id}`,
 			'installation',
 			'skills',
+			'versioning',
 			'reference-implementation',
 			...commonReferences,
 		].map((slug) => `${slug}.md`)
@@ -210,7 +211,7 @@ export function installedDocs(docs: Docs): Map<string, Map<string, string>> {
 			'llms.txt',
 			`# ui-sdk-table for ${page.title}
 
-Build the app’s table from [${page.title} parts](./${id}.md). Read [Table components](./${architectureGuide}.md) to choose a part and look up its inputs, events and behaviors. For peer dependencies and TypeScript setup see [Installation](./installation.md).
+Build the app’s table from [${page.title} parts](./${id}.md). Read [Table components](./${architectureGuide}.md) to choose a part and look up its inputs, events and behaviors. For peer dependencies and TypeScript setup see [Installation](./installation.md). Before an upgrade, read [Versions and stability](./versioning.md).
 
 Look up imports, parts and types in the [${page.title} API reference](./api-${id}.md).
 

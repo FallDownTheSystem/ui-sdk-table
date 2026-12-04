@@ -8,7 +8,7 @@ Open [an issue](https://github.com/FallDownTheSystem/ui-sdk-table/issues/new/cho
 
 ## Set up
 
-You need Node.js 20.19 or 22.12 or newer, and pnpm (the version is in `packageManager` of `package.json`). The scripts run Vite+ (`vp`) from the dev dependencies.
+You need Node.js 22.18 or newer, which runs a TypeScript file itself (`pnpm docs:write` does that), and pnpm (the version is in `packageManager` of `package.json`). The scripts run Vite+ (`vp`) from the dev dependencies.
 
 ```bash
 pnpm install
