@@ -118,10 +118,10 @@ test('a listener of `subscribe` hears no new option, so an owner that renders on
 	const { instance, set } = people()
 	const heard: (readonly string[])[] = []
 	const stop = instance.api.subscribe((changed) => heard.push(changed))
-	set({ getRowId: (person) => (person as Person).id, stickyHeader: true })
+	set({ canSelect: (person) => (person as Person).id !== 'kofi' })
 	expect(instance.get().presentation).toBe(1)
 	expect(heard).toEqual([])
-	set({ rows: [...rows], stickyHeader: false })
+	set({ rows: [...rows], stickyHeader: true })
 	expect(heard).toEqual([['revision']])
 	stop()
 	instance.destroy()
