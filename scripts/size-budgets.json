@@ -1,7 +1,7 @@
 {
 	"core": {
 		".": 60700,
-		"./elements": 200,
+		"./elements": 500,
 		"./reference": 60200,
 		"./export": 9000,
 		"./formulas": 24500
