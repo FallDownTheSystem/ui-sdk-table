@@ -40,8 +40,10 @@ type Node = {
  * 165 bytes of the cache of the columns and the rows for one state (`perState`), which are no glue.
  * Less 69 bytes: new options are compared with one set of options seen last (`REVISION_KEYS`),
  * and `presentation` leaves out `getRowId` and `canGroup`, which are no glue.
+ * 214 bytes of the options that count as new rows or for nothing (`ROW_KEYS`, `UNSEEN`), of the copy of
+ * the options seen last, and of the rows built again for a new `getChildren`, which are no glue.
  */
-const BEFORE = 170_110
+const BEFORE = 170_324
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 
