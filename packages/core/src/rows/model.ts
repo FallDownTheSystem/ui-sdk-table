@@ -129,7 +129,12 @@ export type RowModel<Row> = {
  * other way round, each keystroke would sort the matches again.
  */
 export function createRowModel<Row>(options: RowModelOptions<Row>): RowModel<Row> {
-	const source = memo((rows: readonly Row[]) => createRowNodes(rows, options))
+	// Keyed on `getChildren` too: another function is another tree. `getRowId`
+	// must give the same id for the same row, so it is read with new rows only.
+	const nodes = memo((rows: readonly Row[], getChildren: RowNodeOptions<Row>['getChildren']) =>
+		createRowNodes(rows, { getRowId: options.getRowId, getChildren }),
+	)
+	const source = () => nodes(options.rows(), options.getChildren)
 
 	const predicateStage = () =>
 		memo(
@@ -218,7 +223,7 @@ export function createRowModel<Row>(options: RowModelOptions<Row>): RowModel<Row
 		// Without a count, a full page says that a next page can exist. The rows
 		// that count are the rows that the server sent: a group, a pinned row or
 		// a filter of this side makes the list shorter and the page no less full.
-		const here = source(options.rows()).rows.length
+		const here = source().rows.length
 		const current = Number.isFinite(page.page) ? Math.max(1, Math.trunc(page.page)) : 1
 		const before = (current - 1) * page.pageSize
 		// An empty page after the first: the server has no such page.
@@ -232,13 +237,13 @@ export function createRowModel<Row>(options: RowModelOptions<Row>): RowModel<Row
 	const sorted = () =>
 		options.sort && !manual('sort')
 			? sortStage(
-					source(options.rows()).rows,
+					source().rows,
 					options.sort(),
 					options.columns(),
 					options.locale?.(),
 					options.sortChildren?.(),
 				)
-			: source(options.rows()).rows
+			: source().rows
 
 	const filtered = () =>
 		options.filter && !manual('filter')
@@ -275,7 +280,7 @@ export function createRowModel<Row>(options: RowModelOptions<Row>): RowModel<Row
 	const facetStages = new Map<string, FacetStage>()
 
 	const facetRows = (columnId: string): readonly DataRow<Row>[] => {
-		const all = source(options.rows()).rows
+		const all = source().rows
 		const state = options.filter?.()
 		if (!state || manual('filter')) return all
 		if (isEmptyFilter(state.columns?.[columnId])) {
@@ -322,14 +327,14 @@ export function createRowModel<Row>(options: RowModelOptions<Row>): RowModel<Row
 	}
 
 	return {
-		source: () => source(options.rows()),
+		source,
 		sorted,
 		filtered,
 		listed,
 		grouped,
 		paged,
 		flat: () => flatStage(paged(), options.expansion?.(), options.hasDetail?.()),
-		rowById: (id) => source(options.rows()).byId.get(id),
+		rowById: (id) => source().byId.get(id),
 		rowCount: () => total(options.page?.()).rows,
 		pageCount: () => total(options.page?.()).pages,
 		page: () => {

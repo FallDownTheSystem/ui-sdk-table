@@ -27,6 +27,8 @@ const files: Entry[] = [
 	{ id: 'package.json', name: 'package.json', size: 0.9 },
 ]
 
+const getChildren = (entry: Entry) => entry.children
+
 const columns: ColumnDef<Entry>[] = [
 	{ id: 'name', header: 'Name', sortable: true },
 	{
@@ -43,7 +45,7 @@ export default function RowsTree() {
 		<Table
 			rows={files}
 			columns={columns}
-			getChildren={(entry: Entry) => entry.children}
+			getChildren={getChildren}
 			defaultExpanded={['src']}
 			aria-label="Files of a project"
 			slots={{
@@ -88,6 +90,8 @@ Each row needs a stable id: its `id` property, or what `getRowId(row, index, par
 getChildren: (entry) => entry.children,
 getRowId: (part, index, parent) => (parent ? `${parent.id}/${part.code}` : part.code),
 ```
+
+Define `getChildren` once, beside the data, and pass that function at each render. A new function builds every row again, as new `rows` do, and a listener of `subscribe` hears new rows: an owner that renders the view and passes a new function each time never stops.
 
 ### Keep the open rows, if you need them
 

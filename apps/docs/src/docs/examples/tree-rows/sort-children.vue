@@ -28,6 +28,8 @@ const course: Part[] = [
 	{ id: 'm3', title: 'Wrap up', minutes: 5 },
 ]
 
+const getChildren = (part: Part) => part.children
+
 const columns: ColumnDef<Part>[] = [
 	{ id: 'title', header: 'Lesson', sortable: true },
 	{ id: 'minutes', header: 'Minutes', sortable: true, format: 'integer' },
@@ -44,7 +46,7 @@ const sortChildren = shallowRef(false)
 	<Table
 		:rows="course"
 		:columns="columns"
-		:get-children="(part: Part) => part.children"
+		:get-children="getChildren"
 		:sort-children="sortChildren"
 		:default-expanded="['m1', 'm2']"
 		aria-label="Lessons of a course"

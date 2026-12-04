@@ -29,6 +29,8 @@ const company: Person[] = [
 	},
 ]
 
+const getChildren = (person: Person) => person.reports
+
 const columns: ColumnDef<Person>[] = [
 	{ id: 'name', header: 'Name' },
 	{ id: 'role', header: 'Role' },
@@ -43,7 +45,7 @@ const controller = createTableController()
 		:rows="company"
 		:columns="columns"
 		:controller="controller"
-		:get-children="(person: Person) => person.reports"
+		:get-children="getChildren"
 		:default-expanded="['nora']"
 		aria-label="Who reports to whom"
 	>

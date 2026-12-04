@@ -352,6 +352,43 @@ describe('useTableView', () => {
 		wrapper.unmount()
 	})
 
+	test('a getChildren that comes after the mount shows the tree, in the table and in the view', async () => {
+		type Task = { id: string; name: string; children?: Task[] }
+		const tasks: Task[] = [
+			{ id: 'plan', name: 'Plan', children: [{ id: 'draft', name: 'Draft' }] },
+			{ id: 'ship', name: 'Ship' },
+		]
+		const childrenOf = (task: Task) => task.children
+		const taskColumns: ColumnDef<Task>[] = [{ id: 'name', header: 'Name' }]
+		const controller = createTableController()
+		const tree = ref<typeof childrenOf>()
+		const Page = defineComponent({
+			setup() {
+				const view = useTableView(controller)
+				return () => [
+					h('output', `${view.value?.hasExpandable ?? 'no table'}`),
+					h(Table<Task>, {
+						rows: tasks,
+						columns: taskColumns,
+						controller,
+						getChildren: tree.value,
+						'aria-label': 'Tasks',
+					}),
+				]
+			},
+		})
+		const wrapper = mount(Page)
+		await nextTick()
+		expect(wrapper.get('output').text()).toBe('false')
+		expect(wrapper.findAll('tbody tr[aria-expanded]')).toHaveLength(0)
+		tree.value = childrenOf
+		await nextTick()
+		await nextTick()
+		expect(wrapper.get('output').text()).toBe('true')
+		expect(wrapper.findAll('tbody tr[aria-expanded="false"]')).toHaveLength(1)
+		wrapper.unmount()
+	})
+
 	test('the view is there when the table is, follows each change, and stops with its scope', async () => {
 		const controller = createTableController()
 		let view: ReturnType<typeof useTableView> | undefined

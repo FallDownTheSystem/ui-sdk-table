@@ -31,6 +31,8 @@ const getRowId = (part: Part, _index: number, parent: DataRow<Part> | null) =>
 	parent ? `${parent.id}/${part.code}` : part.code
 
 const money = { currency: 'EUR', showUnit: true }
+const getChildren = (part: Part) => part.parts
+
 const columns: ColumnDef<Part>[] = [
 	{ id: 'name', header: 'Part', sortable: true },
 	{ id: 'code', header: 'Code' },
@@ -44,7 +46,7 @@ const columns: ColumnDef<Part>[] = [
 		:rows="bike"
 		:columns="columns"
 		:get-row-id="getRowId"
-		:get-children="(part: Part) => part.parts"
+		:get-children="getChildren"
 		:default-expanded="['F-1', 'W-2']"
 		aria-label="Parts of a bike"
 	>

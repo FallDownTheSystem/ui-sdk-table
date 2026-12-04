@@ -20,6 +20,8 @@ const files: Entry[] = [
 	{ id: 'package.json', name: 'package.json', size: 0.9 },
 ]
 
+const getChildren = (entry: Entry) => entry.children
+
 const columns: ColumnDef<Entry>[] = [
 	{ id: 'name', header: 'Name', sortable: true },
 	{
@@ -36,7 +38,7 @@ export default function RowsTree() {
 		<Table
 			rows={files}
 			columns={columns}
-			getChildren={(entry: Entry) => entry.children}
+			getChildren={getChildren}
 			defaultExpanded={['src']}
 			aria-label="Files of a project"
 			slots={{

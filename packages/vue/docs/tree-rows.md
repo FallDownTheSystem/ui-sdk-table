@@ -27,6 +27,8 @@ const files: Entry[] = [
 	{ id: 'package.json', name: 'package.json', size: 0.9 },
 ]
 
+const getChildren = (entry: Entry) => entry.children
+
 const columns: ColumnDef<Entry>[] = [
 	{ id: 'name', header: 'Name', sortable: true },
 	{
@@ -43,7 +45,7 @@ const columns: ColumnDef<Entry>[] = [
 	<Table
 		:rows="files"
 		:columns="columns"
-		:get-children="(entry: Entry) => entry.children"
+		:get-children="getChildren"
 		:default-expanded="['src']"
 		aria-label="Files of a project"
 	>
@@ -83,6 +85,8 @@ Each row needs a stable id: its `id` property, or what `getRowId(row, index, par
 getChildren: (entry) => entry.children,
 getRowId: (part, index, parent) => (parent ? `${parent.id}/${part.code}` : part.code),
 ```
+
+Define `getChildren` once, beside the data, and pass that function at each render. A new function builds every row again, as new `rows` do, and a listener of `subscribe` hears new rows: an owner that renders the view and passes a new function each time never stops.
 
 ### Keep the open rows, if you need them
 
@@ -127,6 +131,8 @@ const course: Part[] = [
 	{ id: 'm3', title: 'Wrap up', minutes: 5 },
 ]
 
+const getChildren = (part: Part) => part.children
+
 const columns: ColumnDef<Part>[] = [
 	{ id: 'title', header: 'Lesson', sortable: true },
 	{ id: 'minutes', header: 'Minutes', sortable: true, format: 'integer' },
@@ -143,7 +149,7 @@ const sortChildren = shallowRef(false)
 	<Table
 		:rows="course"
 		:columns="columns"
-		:get-children="(part: Part) => part.children"
+		:get-children="getChildren"
 		:sort-children="sortChildren"
 		:default-expanded="['m1', 'm2']"
 		aria-label="Lessons of a course"
@@ -217,6 +223,8 @@ const places: Place[] = [
 	},
 ]
 
+const getChildren = (place: Place) => place.children
+
 const columns: ColumnDef<Place>[] = [
 	{ id: 'name', header: 'Office' },
 	{ id: 'people', header: 'People', format: 'integer' },
@@ -242,7 +250,7 @@ const showGermany = () => {
 		:rows="places"
 		:columns="columns"
 		:controller="controller"
-		:get-children="(place: Place) => place.children"
+		:get-children="getChildren"
 		aria-label="Offices by region"
 	>
 		<template #col-name="{ text, expandable, expanded, level, toggleExpanded }">
@@ -310,6 +318,8 @@ const tasks: Task[] = [
 	},
 ]
 
+const getChildren = (task: Task) => task.children
+
 const columns: ColumnDef<Task>[] = [
 	{ id: 'title', header: 'Task' },
 	{ id: 'owner', header: 'Owner' },
@@ -332,7 +342,7 @@ const view = useTableView(controller)
 		:rows="tasks"
 		:columns="columns"
 		:controller="controller"
-		:get-children="(task: Task) => task.children"
+		:get-children="getChildren"
 		aria-label="Tasks and their steps"
 	>
 		<template #col-title="{ text, expandable, expanded, level, toggleExpanded }">
@@ -402,6 +412,8 @@ const getRowId = (part: Part, _index: number, parent: DataRow<Part> | null) =>
 	parent ? `${parent.id}/${part.code}` : part.code
 
 const money = { currency: 'EUR', showUnit: true }
+const getChildren = (part: Part) => part.parts
+
 const columns: ColumnDef<Part>[] = [
 	{ id: 'name', header: 'Part', sortable: true },
 	{ id: 'code', header: 'Code' },
@@ -415,7 +427,7 @@ const columns: ColumnDef<Part>[] = [
 		:rows="bike"
 		:columns="columns"
 		:get-row-id="getRowId"
-		:get-children="(part: Part) => part.parts"
+		:get-children="getChildren"
 		:default-expanded="['F-1', 'W-2']"
 		aria-label="Parts of a bike"
 	>
@@ -480,6 +492,8 @@ const company: Person[] = [
 	},
 ]
 
+const getChildren = (person: Person) => person.reports
+
 const columns: ColumnDef<Person>[] = [
 	{ id: 'name', header: 'Name' },
 	{ id: 'role', header: 'Role' },
@@ -494,7 +508,7 @@ const controller = createTableController()
 		:rows="company"
 		:columns="columns"
 		:controller="controller"
-		:get-children="(person: Person) => person.reports"
+		:get-children="getChildren"
 		:default-expanded="['nora']"
 		aria-label="Who reports to whom"
 	>

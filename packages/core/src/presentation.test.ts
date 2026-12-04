@@ -148,6 +148,32 @@ test('an options object that the caller changes and passes again is seen', () =>
 	instance.destroy()
 })
 
+type Task = { id: string; name: string; children?: Task[] }
+const tasks: Task[] = [
+	{ id: 'plan', name: 'Plan', children: [{ id: 'draft', name: 'Draft' }] },
+	{ id: 'ship', name: 'Ship' },
+]
+const childrenOf = (task: unknown) => (task as Task).children
+
+test('a getChildren that comes after the mount makes the rows a tree, and a listener of `subscribe` hears it', () => {
+	const { instance, set } = people({ rows: tasks })
+	const heard: (readonly string[])[] = []
+	const stop = instance.api.subscribe((changed) => heard.push(changed))
+	expect(instance.api.getView().hasExpandable).toBe(false)
+	set({ getChildren: childrenOf })
+	expect(heard).toEqual([['revision']])
+	expect(instance.api.getView().hasExpandable).toBe(true)
+	expect(instance.api.rows().find((row) => row.id === 'plan')?.expandable).toBe(true)
+	instance.api.expand('plan')
+	expect(instance.api.rows().map((row) => row.id)).toEqual(['plan', 'draft', 'ship'])
+	// Another function is another tree: the rows are built again with it.
+	set({ getChildren: () => undefined })
+	expect(instance.api.rows().map((row) => row.id)).toEqual(['plan', 'ship'])
+	expect(heard.at(-1)).toEqual(['revision'])
+	stop()
+	instance.destroy()
+})
+
 test('a listener of `subscribe` hears no new option, so an owner that renders on each change and passes a new function stops', () => {
 	const { instance, set } = people()
 	const heard: (readonly string[])[] = []

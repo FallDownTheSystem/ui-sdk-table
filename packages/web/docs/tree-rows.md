@@ -90,6 +90,8 @@ getChildren: (entry) => entry.children,
 getRowId: (part, index, parent) => (parent ? `${parent.id}/${part.code}` : part.code),
 ```
 
+Define `getChildren` once, beside the data, and pass that function at each render. A new function builds every row again, as new `rows` do, and a listener of `subscribe` hears new rows: an owner that renders the view and passes a new function each time never stops.
+
 ### Keep the open rows, if you need them
 
 `expanded` holds the ids of the open rows. Start with `defaultExpanded`, or hold it yourself with `expanded` and `onExpandedChange`, as every state of the table works ([State and events](./state-and-events.md)).

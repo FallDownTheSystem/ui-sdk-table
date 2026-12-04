@@ -22,6 +22,8 @@
 		{ id: 'package.json', name: 'package.json', size: 0.9 },
 	]
 
+	const getChildren = (entry: Entry) => entry.children
+
 	const columns: ColumnDef<Entry>[] = [
 		{ id: 'name', header: 'Name', sortable: true },
 		{
@@ -43,7 +45,7 @@
 <Table
 	rows={files}
 	{columns}
-	getChildren={(entry: Entry) => entry.children}
+	{getChildren}
 	defaultExpanded={['src']}
 	aria-label="Files of a project"
 	snippets={{ 'col-name': cell }}

@@ -834,11 +834,13 @@ type OtherActions = 'pinRow' | 'scrollToRow' | 'loadMore' | CellActions | ReadAc
 
 /**
  * The options of a table. An option that is no state counts as changed when
- * it is another value or another object, and every part on screen then reads
- * its attributes again: pass functions and objects that stay the same while
- * they say the same (a constant, or `useCallback` and `useMemo` in React).
- * `getRowId` and `canGroup` must give the same answer for the same row, so a
- * new function of either is no change.
+ * it is another value or another object: one that a part reads makes every
+ * part on screen read its attributes again, and one that changes the rows
+ * (`getChildren`, the search and sort rules) builds the rows again, as new
+ * `rows` do. Pass functions and objects that stay the same while they say the
+ * same (a constant, or `useCallback` and `useMemo` in React). `getRowId` and
+ * `canGroup` must give the same answer for the same row, so a new function of
+ * either is no change.
  */
 export type TableOptions<Row = unknown> = {
 	/** The rows of the table. Each row needs a stable id (see `getRowId`). The table never changes or copies a row. */
@@ -847,7 +849,7 @@ export type TableOptions<Row = unknown> = {
 	columns?: readonly ColumnDef<Row>[]
 	/** A stable id for a row. Without it, the `id` property of the row is used. It must give the same id for the same row: the table reads it with new rows only. */
 	getRowId?: (row: Row, index: number, parent: DataRow<Row> | null) => string | number
-	/** The child rows of a row. With it, the table is a tree. */
+	/** The child rows of a row. With it, the table is a tree. Pass the same function while the tree is the same: a new function builds every row again, as new `rows` do. */
 	getChildren?: (row: Row) => readonly Row[] | undefined
 	/** The locale of the texts that the table writes: numbers, dates, the search without case, and the signs of a formula that a person types. Without it, the formats use `en-US`. A format whose `formatOptions` has a `locale` keeps its own. */
 	locale?: string
@@ -1471,6 +1473,7 @@ export const PRESENTATION_KEYS = (
 const REVISION_KEYS = [
 	'rows',
 	'columns',
+	'getChildren',
 	'formulas',
 	'manualPage',
 	'rowCount',
