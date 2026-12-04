@@ -199,6 +199,27 @@ describe('column window', () => {
 		}
 	})
 
+	test('no spacer has the key of a column, whatever the ids of the columns', () => {
+		// A column in view whose id is the key that a spacer had.
+		const columns = wide().map((column) =>
+			column.id === 'c3' ? { ...column, id: 'spacer|gap-1' } : column,
+		)
+		const view = setup({ columns })
+		try {
+			const layout = tableLayout(view.api)
+			const keys = [
+				layout.cols.map((col) => col.key),
+				...[...layout.head, ...layout.body].map((row) =>
+					row.kind === 'spacer' ? [] : row.parts.map((part) => part.key),
+				),
+			]
+			expect(layout.cols.some((col) => col.kind === 'spacer')).toBe(true)
+			for (const list of keys) expect(new Set(list).size).toBe(list.length)
+		} finally {
+			view.unmount()
+		}
+	})
+
 	test('a group row keeps its label and gives the totals in view their own cells', () => {
 		const columns: ColumnDef<Row>[] = [
 			{ id: 'team', header: 'Team' },
