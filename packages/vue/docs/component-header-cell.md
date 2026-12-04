@@ -14,7 +14,7 @@ Import `TableHeaderCell` and its surrounding parts from `ui-sdk-table-vue`. See 
 
 ## Inputs
 
-`value: string` identifies the part; key a heading by column id, never by visual position. `row: number` and `col: number` locate its first grid position (both start at zero). Set `header` to give the cell the `columnheader` role: choosing a `th` alone does not set that role. Optional numeric `colspan` and `rowspan` default to one. For a row-header column in the body, omit `header`.
+`value: string` identifies the part; key a heading by column id, never by visual position. `row: number` and `col: number` locate its first grid position (both start at zero). Set `header` to give the cell the `columnheader` role: choosing a `th` alone does not set that role. Optional numeric `colspan` and `rowspan` default to one. With `columnWindow`, pass the `span` of the plan too: the columns of the markup that a header group covers. For a row-header column in the body, omit `header`.
 
 ## Behavior and changes
 

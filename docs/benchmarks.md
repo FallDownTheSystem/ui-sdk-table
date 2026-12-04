@@ -244,3 +244,18 @@ The benchmark page of `apps/docs` (`vp run dev`, then the "50,000 rows" button) 
 | Row window, the frame scrolls by 900 pixels, until the second frame | not measured | 33 ms (median), 39 ms (slowest of 60) |
 
 The row window page of `apps/docs` (`?page=window`) gives the two row window numbers. Each measurement ends at the second animation frame after the change, so 33 ms is the lowest value that it can give at 60 frames in one second. With a row window, the number of rows in the page does not depend on the number of rows in the data: 22 to 31 `tr` elements for 10,000 rows and for 50,000 rows.
+
+## Rendering, 2,000 rows and 202 columns
+
+The page `?page=wide` of `apps/docs` has 2,000 stations, 200 day columns, a name and a total, with `rowWindow`, in a frame of 1,440 by 900 pixels. Its box Column window turns `columnWindow` on and off, and `&off` starts with it off. Each time ends at the second animation frame after the change.
+
+| State of the table | 2026-12-04 |
+| --- | --- |
+| Cells in the body, column window off | 5,050 (202 in a row) |
+| Cells in the body, column window on | 350 (14 in a row, two of them spacers) |
+| A render of the whole table, column window off (the box turned off) | 402 to 634 ms |
+| A render of the whole table, column window on (the box turned on) | 97 to 156 ms |
+| The frame scrolls sideways by 900 pixels, column window off | 32 ms (median), 34 ms (slowest of 60) |
+| The frame scrolls sideways by 900 pixels, column window on | 36 ms (median), 59 ms (slowest of 60) |
+
+A scroll sideways costs the column window about one frame more than a table that has all its columns, because it renders the columns that come into view; a table without the window pays for every column at each render instead.

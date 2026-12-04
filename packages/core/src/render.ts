@@ -40,6 +40,7 @@ export const tableStructureKeys = [
 	'columnDrag',
 	'rowPinning',
 	'rowWindow',
+	'columnWindow',
 	'columnAggregates',
 ] as const
 export type TableStructureKey = (typeof tableStructureKeys)[number]
@@ -88,6 +89,7 @@ export const tableOwnedAttrs: ReadonlySet<string> = new Set([
 	'aria-busy',
 	'aria-colcount',
 	'aria-colindex',
+	'aria-colspan',
 	'aria-description',
 	'aria-errormessage',
 	'aria-expanded',
@@ -114,6 +116,7 @@ export const tableOwnedAttrs: ReadonlySet<string> = new Set([
 	'data-checking',
 	'data-color',
 	'data-column',
+	'data-column-window',
 	'data-corner',
 	'data-dragging',
 	'data-editable',
@@ -191,6 +194,19 @@ export type PartState = {
  */
 type CellPlace = { key: string; value: string; row: number; col: number }
 
+/**
+ * How many columns of the rendered table a cell that spans covers, when the
+ * column window leaves some of its columns out: the `span` prop of its part.
+ * `undefined` while it is the same as `colspan`.
+ */
+type RenderedSpan = { span?: number }
+
+/**
+ * A cell that stands in for the cells of a row in a run of columns that the
+ * column window does not render: a `cell-spacer` part, `size` pixels wide.
+ */
+export type SpacerLayoutCell = { kind: 'spacer'; key: string; value: string; size: number }
+
 /** A cell of the row of letters: a `header-cell` part. */
 export type LetterLayoutCell<Row = unknown> = CellPlace & {
 	kind: 'letter'
@@ -201,15 +217,16 @@ export type LetterLayoutCell<Row = unknown> = CellPlace & {
 	corner: boolean
 }
 /** A header cell: a `header-cell` part with `header`. */
-export type HeaderLayoutCell<Row = unknown> = CellPlace & {
-	kind: 'header'
-	column: ColumnDef<Row>
-	/** False for a header group, which holds columns and no cells. */
-	leaf: boolean
-	colspan: number
-	rowspan: number
-	pin: 'start' | 'end' | undefined
-}
+export type HeaderLayoutCell<Row = unknown> = CellPlace &
+	RenderedSpan & {
+		kind: 'header'
+		column: ColumnDef<Row>
+		/** False for a header group, which holds columns and no cells. */
+		leaf: boolean
+		colspan: number
+		rowspan: number
+		pin: 'start' | 'end' | undefined
+	}
 /**
  * A cell of a data row: a `cell` part, or a `header-cell` part for a column
  * with `rowHeader`, whose cell holds the number of the row.
@@ -220,28 +237,38 @@ export type BodyLayoutCell<Row = unknown> = CellPlace & {
 	rowHeader: boolean
 }
 /** The label cell of a group row: a `cell` part. */
-export type GroupLabelLayoutCell<Row = unknown> = CellPlace & {
-	kind: 'group-label'
-	colspan: number
-	/** The columns that the label covers. */
-	covered: readonly ColumnDef<Row>[]
-	/**
-	 * Whether the totals of the group sit under their columns. Then a total
-	 * of a covered column has no cell of its own, and the label says it.
-	 */
-	totalsInColumns: boolean
-}
+export type GroupLabelLayoutCell<Row = unknown> = CellPlace &
+	RenderedSpan & {
+		kind: 'group-label'
+		colspan: number
+		/** The columns that the label covers. */
+		covered: readonly ColumnDef<Row>[]
+		/**
+		 * Whether the totals of the group sit under their columns. Then a total
+		 * of a covered column has no cell of its own, and the label says it.
+		 */
+		totalsInColumns: boolean
+	}
 /** The cell of a group row under one column, which holds its total: a `cell` part. */
 export type GroupTotalLayoutCell<Row = unknown> = CellPlace & {
 	kind: 'group-total'
 	column: ColumnDef<Row>
 }
 /** The one cell of a detail row: a `cell` part. */
-export type DetailLayoutCell = CellPlace & { kind: 'detail'; colspan: number }
+export type DetailLayoutCell = CellPlace & RenderedSpan & { kind: 'detail'; colspan: number }
 /** A total in the footer: a `cell` part. */
 export type FootLayoutCell<Row = unknown> = CellPlace & { kind: 'foot'; column: ColumnDef<Row> }
 /** The cell of the row that says there are no rows: a `cell` part. */
-export type EmptyLayoutCell = CellPlace & { kind: 'empty'; colspan: number }
+export type EmptyLayoutCell = CellPlace & RenderedSpan & { kind: 'empty'; colspan: number }
+
+/**
+ * One column of the `colgroup`: a `col` part for a column in view, or a
+ * `col-spacer` part for a run of columns that the column window does not
+ * render, `size` pixels wide.
+ */
+export type LayoutCol<Row = unknown> =
+	| { kind: 'column'; key: string; value: string; column: ColumnDef<Row> }
+	| { kind: 'spacer'; key: string; value: string; size: number }
 
 /**
  * The place of a row. `key` tells it apart from the other rows of its
@@ -250,19 +277,30 @@ export type EmptyLayoutCell = CellPlace & { kind: 'empty'; colspan: number }
 type RowPlace = { key: string; index: number }
 
 /** The row of letters, with the `columnLetters` option: a `header-row` part. */
-export type LettersLayoutRow<Row = unknown> = RowPlace & {
-	kind: 'letters'
-	value: string
-	cells: LetterLayoutCell<Row>[]
-}
+/**
+ * What a row renders, in order. Without the column window, the same array as
+ * `cells`. With it, the cells of the columns near the scroll frame and of the
+ * columns that are always rendered, with `span` on a cell that spans into
+ * columns that are left out, and a spacer cell for each run of columns that
+ * is not rendered.
+ */
+type RowParts<Cell> = { readonly parts: (Cell | SpacerLayoutCell)[] }
+
+export type LettersLayoutRow<Row = unknown> = RowPlace &
+	RowParts<LetterLayoutCell<Row>> & {
+		kind: 'letters'
+		value: string
+		cells: LetterLayoutCell<Row>[]
+	}
 /** A header row: a `header-row` part. */
-export type HeaderLayoutRow<Row = unknown> = RowPlace & {
-	kind: 'header'
-	value: string
-	/** The place of the row among the header rows, from 0. */
-	position: number
-	cells: HeaderLayoutCell<Row>[]
-}
+export type HeaderLayoutRow<Row = unknown> = RowPlace &
+	RowParts<HeaderLayoutCell<Row>> & {
+		kind: 'header'
+		value: string
+		/** The place of the row among the header rows, from 0. */
+		position: number
+		cells: HeaderLayoutCell<Row>[]
+	}
 type BodyPlace<Row> = RowPlace & {
 	value: string
 	/** The place of the row among the rows of the body, from 0. */
@@ -270,34 +308,44 @@ type BodyPlace<Row> = RowPlace & {
 	flat: FlatRow<Row>
 }
 /** A data row: a `row` part. Its cells are made when they are first read. */
-export type DataLayoutRow<Row = unknown> = BodyPlace<Row> & {
-	kind: 'row'
-	node: DataRow<Row>
-	readonly cells: BodyLayoutCell<Row>[]
-}
+export type DataLayoutRow<Row = unknown> = BodyPlace<Row> &
+	RowParts<BodyLayoutCell<Row>> & {
+		kind: 'row'
+		node: DataRow<Row>
+		readonly cells: BodyLayoutCell<Row>[]
+	}
 /** A group row: a `row` part. Its cells are made when they are first read. */
-export type GroupLayoutRow<Row = unknown> = BodyPlace<Row> & {
-	kind: 'group'
-	group: GroupRow<Row>
-	/** The groups from the outermost one down to this group. */
-	path: readonly GroupPathEntry<Row>[]
-	readonly cells: (GroupLabelLayoutCell<Row> | GroupTotalLayoutCell<Row>)[]
-}
+export type GroupLayoutRow<Row = unknown> = BodyPlace<Row> &
+	RowParts<GroupLabelLayoutCell<Row> | GroupTotalLayoutCell<Row>> & {
+		kind: 'group'
+		group: GroupRow<Row>
+		/** The groups from the outermost one down to this group. */
+		path: readonly GroupPathEntry<Row>[]
+		readonly cells: (GroupLabelLayoutCell<Row> | GroupTotalLayoutCell<Row>)[]
+	}
 /** The detail row of a data row: a `row` part. */
 export type DetailLayoutRow<Row = unknown> = BodyPlace<Row> & {
 	kind: 'detail'
 	node: DataRow<Row>
 	cells: [DetailLayoutCell]
+	/** The one cell, with `span` when the column window leaves columns out. */
+	parts: [DetailLayoutCell]
 }
 /** The rows that the row window does not render: a `spacer` part, `size` pixels high. */
 export type SpacerLayoutRow = { kind: 'spacer'; key: string; value: string; size: number }
 /** The row that says there are no rows, or that they load: a `plain-row` part. */
-export type EmptyLayoutRow = RowPlace & { kind: 'empty'; cells: [EmptyLayoutCell] }
-/** The row of column totals: a `plain-row` part with `footer`. */
-export type FootLayoutRow<Row = unknown> = RowPlace & {
-	kind: 'foot'
-	cells: FootLayoutCell<Row>[]
+export type EmptyLayoutRow = RowPlace & {
+	kind: 'empty'
+	cells: [EmptyLayoutCell]
+	/** The one cell, with `span` when the column window leaves columns out. */
+	parts: [EmptyLayoutCell]
 }
+/** The row of column totals: a `plain-row` part with `footer`. */
+export type FootLayoutRow<Row = unknown> = RowPlace &
+	RowParts<FootLayoutCell<Row>> & {
+		kind: 'foot'
+		cells: FootLayoutCell<Row>[]
+	}
 
 export type BodyLayoutRow<Row = unknown> =
 	| DataLayoutRow<Row>
@@ -309,6 +357,13 @@ export type BodyLayoutRow<Row = unknown> =
 export type TableLayout<Row = unknown> = {
 	/** The columns in view, in order: one `col` part each, keyed and valued by the column id. */
 	columns: readonly ColumnDef<Row>[]
+	/**
+	 * What the `colgroup` renders, in order. Without the column window, a `col`
+	 * part for each of `columns`. With it, a `col-spacer` part stands in for
+	 * each run of columns that is not rendered, as a spacer cell does in the
+	 * `parts` of each row.
+	 */
+	cols: readonly LayoutCol<Row>[]
 	/** The row of letters, when there is one, and the header rows. */
 	head: (LettersLayoutRow<Row> | HeaderLayoutRow<Row>)[]
 	/**
@@ -321,13 +376,90 @@ export type TableLayout<Row = unknown> = {
 	foot: FootLayoutRow<Row> | undefined
 }
 
-/** Gives a row a `cells` property that is made when it is first read. */
-function lazyCells<T extends object, C>(row: T, make: () => C): T & { readonly cells: C } {
-	let cells: C | undefined
-	return Object.defineProperty(row, 'cells', {
+/** Gives a row `cells` and `parts` properties that are made when they are first read. */
+function lazyCells<T extends object, C>(
+	row: T,
+	make: () => C[],
+	place: (cells: C[]) => (C | SpacerLayoutCell)[],
+): T & { readonly cells: C[]; readonly parts: (C | SpacerLayoutCell)[] } {
+	let cells: C[] | undefined
+	let parts: (C | SpacerLayoutCell)[] | undefined
+	const made = () => (cells ??= make())
+	Object.defineProperty(row, 'cells', { enumerable: true, get: made })
+	return Object.defineProperty(row, 'parts', {
 		enumerable: true,
-		get: () => (cells ??= make()),
-	}) as T & { readonly cells: C }
+		get: () => (parts ??= place(made())),
+	}) as T & { readonly cells: C[]; readonly parts: (C | SpacerLayoutCell)[] }
+}
+
+type Unit = { kind: 'column'; col: number } | { kind: 'gap'; key: string; size: number }
+
+/**
+ * The columns of the rendered table with the column window: each column that
+ * is rendered, and one spacer for each run of columns that is not.
+ */
+function columnUnits(api: TableApi): { units: Unit[]; unitOf: number[] } | undefined {
+	const parts = api.columnParts()
+	if (!parts) return undefined
+	const units: Unit[] = []
+	const unitOf: number[] = []
+	for (const part of parts) {
+		if (part.kind === 'gap') {
+			for (let col = part.from; col < part.to; col++) unitOf[col] = units.length
+			units.push({ kind: 'gap', key: part.key, size: part.size })
+			continue
+		}
+		for (let col = part.from; col < part.to; col++) {
+			unitOf[col] = units.length
+			units.push({ kind: 'column', col })
+		}
+	}
+	return { units, unitOf }
+}
+
+/**
+ * The cells of one row over the column window: a cell whose columns are all
+ * left out is not there, a cell that spans gets the columns of the rendered
+ * table that it covers as `span`, and a spacer cell stands in each run of
+ * columns that no cell of the row covers. A column that is rendered and that
+ * no cell of the row holds is covered by a header cell of a row above it.
+ */
+function placeCells<Cell extends CellPlace & RenderedSpan & { colspan?: number }>(
+	window: { units: Unit[]; unitOf: number[] } | undefined,
+	cells: Cell[],
+	prefix: string,
+	origin = false,
+): (Cell | SpacerLayoutCell)[] {
+	if (!window) return cells
+	const { units, unitOf } = window
+	const placed: (Cell | SpacerLayoutCell)[] = []
+	let next = 0
+	const spacersUpTo = (end: number) => {
+		for (; next < end; next++) {
+			const unit = units[next]
+			if (unit?.kind !== 'gap') continue
+			placed.push({
+				kind: 'spacer',
+				key: `spacer|${unit.key}`,
+				// The first gap of the last header row is where the columns that scroll start.
+				value: origin && unit.key === 'gap-0' ? 'gap-0' : `s|${prefix}|${unit.key}`,
+				size: unit.size,
+			})
+		}
+	}
+	for (const cell of cells) {
+		const colspan = cell.colspan ?? 1
+		const first = unitOf[cell.col] ?? next
+		const last = unitOf[cell.col + colspan - 1] ?? first
+		if (first === last && units[first]?.kind === 'gap') continue
+		spacersUpTo(first)
+		// A gap at the start of a cell can belong to the cell before it, which spans into the same gap.
+		const span = last - Math.max(first, next) + 1
+		placed.push(span === colspan ? cell : { ...cell, span })
+		next = last + 1
+	}
+	spacersUpTo(units.length)
+	return placed
 }
 
 /**
@@ -341,135 +473,151 @@ export function tableLayout(api: TableApi): TableLayout {
 	const head = api.headerRowCount()
 	// The header rows come after the row of letters in the grid.
 	const above = api.letterRowCount()
+	const window = columnUnits(api)
+	const headers = api.headerRows()
+	const place = <Cell extends CellPlace & RenderedSpan & { colspan?: number }>(
+		cells: Cell[],
+		prefix: string,
+		origin = false,
+	) => placeCells(window, cells, prefix, origin)
+	/** A cell as wide as the table covers every column of the rendered table, spacers too. */
+	const whole = <Cell extends RenderedSpan & { colspan: number }>(cell: Cell): [Cell] => {
+		const width = window?.units.length ?? cell.colspan
+		return [width === cell.colspan ? cell : { ...cell, span: width }]
+	}
 
-	const headRows: TableLayout['head'] = api.headerRows().map((cells, position) => {
+	const cols: LayoutCol[] = window
+		? window.units.map((unit) => {
+				if (unit.kind === 'gap') {
+					return { kind: 'spacer', key: `spacer|${unit.key}`, value: unit.key, size: unit.size }
+				}
+				const column = columns[unit.col] as ColumnDef
+				return { kind: 'column', key: column.id, value: column.id, column }
+			})
+		: columns.map((column) => ({ kind: 'column', key: column.id, value: column.id, column }))
+
+	const headRows: TableLayout['head'] = headers.map((cells, position) => {
 		const index = position + above
+		const own = cells.map((cell): HeaderLayoutCell => ({
+			kind: 'header',
+			// The key is the column, so the element stays with its column when the order changes.
+			key: cell.key,
+			// The prefixes keep a header cell apart from the cell of a row that has the id "header".
+			value: `h|${cell.key}`,
+			row: cell.row + above,
+			col: cell.col,
+			colspan: cell.colSpan,
+			rowspan: cell.rowSpan,
+			column: cell.column,
+			leaf: cell.leaf,
+			pin: cell.pin,
+		}))
 		return {
 			kind: 'header',
 			key: `header-${position}`,
 			value: `header-${position}`,
 			index,
 			position,
-			cells: cells.map((cell) => ({
-				kind: 'header',
-				// The key is the column, so the element stays with its column when the order changes.
-				key: cell.key,
-				// The prefixes keep a header cell apart from the cell of a row that has the id "header".
-				value: `h|${cell.key}`,
-				row: cell.row + above,
-				col: cell.col,
-				colspan: cell.colSpan,
-				rowspan: cell.rowSpan,
-				column: cell.column,
-				leaf: cell.leaf,
-				pin: cell.pin,
-			})),
+			cells: own,
+			// The first gap of the last header row is where the columns that scroll start.
+			parts: place(own, `header-${position}`, position === headers.length - 1),
 		}
 	})
 	if (above) {
+		const letters = columns.map((column, col): LetterLayoutCell => ({
+			kind: 'letter',
+			key: column.id,
+			value: `l|${column.id}`,
+			row: 0,
+			col,
+			column,
+			letter: api.letterOf(column.id),
+			corner: api.isCorner(col),
+		}))
 		headRows.unshift({
 			kind: 'letters',
 			key: 'letters',
 			value: 'letters',
 			index: 0,
-			cells: columns.map((column, col) => ({
-				kind: 'letter',
-				key: column.id,
-				value: `l|${column.id}`,
-				row: 0,
-				col,
-				column,
-				letter: api.letterOf(column.id),
-				corner: api.isCorner(col),
-			})),
+			cells: letters,
+			parts: place(letters, 'letters'),
 		})
 	}
 
 	function bodyRow(flat: FlatRow<unknown>, index: number): BodyLayoutRow {
 		// The grid counts the header rows first. A caller counts the rows of the body.
-		const place = { key: flat.id, value: flat.id, index, position: index - head, flat }
+		const at = { key: flat.id, value: flat.id, index, position: index - head, flat }
 		if (flat.node.kind === 'group') {
 			const group = flat.node
 			return lazyCells(
-				{ ...place, kind: 'group' as const, group, path: api.groupPath(group) },
-				() => {
+				{ ...at, kind: 'group' as const, group, path: api.groupPath(group) },
+				(): (GroupLabelLayoutCell | GroupTotalLayoutCell)[] => {
 					// With totals under their columns, the label covers the first columns
 					// and each column after them has a cell. Else the label is the row.
 					const split = api.groupSpan()
 					const span = split ?? columns.length
-					return [
-						{
-							kind: 'group-label' as const,
-							key: 'label',
-							value: `g|${flat.id}`,
-							row: index,
-							col: 0,
-							colspan: span,
-							covered: columns.slice(0, span),
-							totalsInColumns: split !== undefined,
-						},
-						...columns.slice(span).map((column, offset) => ({
-							kind: 'group-total' as const,
-							key: column.id,
-							value: `t|${flat.id}|${column.id}`,
-							row: index,
-							col: span + offset,
-							column,
-						})),
-					]
+					const label: GroupLabelLayoutCell = {
+						kind: 'group-label',
+						key: 'label',
+						value: `g|${flat.id}`,
+						row: index,
+						col: 0,
+						colspan: span,
+						covered: columns.slice(0, span),
+						totalsInColumns: split !== undefined,
+					}
+					const totals = columns.slice(span).map((column, offset): GroupTotalLayoutCell => ({
+						kind: 'group-total',
+						key: column.id,
+						value: `t|${flat.id}|${column.id}`,
+						row: index,
+						col: span + offset,
+						column,
+					}))
+					return [label, ...totals]
 				},
+				(cells) => place(cells, `g|${flat.id}`),
 			)
 		}
 		const node = flat.node
 		if (flat.detail) {
-			return {
-				...place,
+			const cell: DetailLayoutCell = {
 				kind: 'detail',
-				node,
-				cells: [
-					{
-						kind: 'detail',
-						key: 'detail',
-						value: `d|${node.id}`,
-						row: index,
-						col: 0,
-						colspan: columns.length,
-					},
-				],
-			}
-		}
-		return lazyCells({ ...place, kind: 'row' as const, node }, () =>
-			columns.map((column, col) => ({
-				kind: 'cell' as const,
-				key: column.id,
-				value: `r|${flat.id}|${column.id}`,
+				key: 'detail',
+				value: `d|${node.id}`,
 				row: index,
-				col,
-				column,
-				rowHeader: !!column.rowHeader,
-			})),
+				col: 0,
+				colspan: columns.length,
+			}
+			return { ...at, kind: 'detail', node, cells: [cell], parts: whole(cell) }
+		}
+		return lazyCells(
+			{ ...at, kind: 'row' as const, node },
+			() =>
+				columns.map((column, col): BodyLayoutCell => ({
+					kind: 'cell',
+					key: column.id,
+					value: `r|${flat.id}|${column.id}`,
+					row: index,
+					col,
+					column,
+					rowHeader: !!column.rowHeader,
+				})),
+			(cells) => place(cells, `r|${flat.id}`),
 		)
 	}
 
 	function bodyRows(): BodyLayoutRow[] {
 		if (!rows.length) {
-			return [
-				{
-					kind: 'empty',
-					key: 'empty',
-					index: head,
-					cells: [
-						{
-							kind: 'empty',
-							key: 'empty',
-							value: 'empty',
-							row: head,
-							col: 0,
-							colspan: columns.length,
-						},
-					],
-				},
-			]
+			const cell: EmptyLayoutCell = {
+				kind: 'empty',
+				key: 'empty',
+				value: 'empty',
+				row: head,
+				col: 0,
+				colspan: columns.length,
+			}
+			return [{ kind: 'empty', key: 'empty', index: head, cells: [cell], parts: whole(cell) }]
 		}
 		const parts = api.windowParts()
 		if (!parts) return rows.map((flat, position) => bodyRow(flat, head + position))
@@ -494,24 +642,21 @@ export function tableLayout(api: TableApi): TableLayout {
 	}
 
 	const footIndex = head + Math.max(1, rows.length)
+	const totals = columns.map((column, col): FootLayoutCell => ({
+		kind: 'foot',
+		key: column.id,
+		value: `f|${column.id}`,
+		row: footIndex,
+		col,
+		column,
+	}))
 	return {
 		columns,
+		cols,
 		head: headRows,
 		body: bodyRows(),
 		foot: api.footerRowCount()
-			? {
-					kind: 'foot',
-					key: 'foot',
-					index: footIndex,
-					cells: columns.map((column, col) => ({
-						kind: 'foot',
-						key: column.id,
-						value: `f|${column.id}`,
-						row: footIndex,
-						col,
-						column,
-					})),
-				}
+			? { kind: 'foot', key: 'foot', index: footIndex, cells: totals, parts: place(totals, 'foot') }
 			: undefined,
 	}
 }

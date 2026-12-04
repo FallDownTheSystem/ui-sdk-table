@@ -94,6 +94,8 @@ import {
 	TableResizer,
 	TableRow,
 	TableSpacer,
+	TableColSpacer,
+	TableCellSpacer,
 } from './parts'
 
 type Handle = PrimitiveHandle<typeof tablePrimitive>
@@ -145,6 +147,7 @@ const OPTIONS = [
 	'rowHeight',
 	'estimatedRowHeight',
 	'overscan',
+	'columnWindow',
 	'stickyHeader',
 	'stickyFooter',
 	'hasDetail',
@@ -192,6 +195,7 @@ const BOOLEANS: readonly string[] = [
 	'resizable',
 	'reorderable',
 	'rowWindow',
+	'columnWindow',
 	'stickyHeader',
 	'stickyFooter',
 	'sheet',
@@ -279,6 +283,8 @@ const partComponents = {
 	'header-cell': TableHeaderCell,
 	'plain-row': TablePlainRow,
 	spacer: TableSpacer,
+	'col-spacer': TableColSpacer,
+	'cell-spacer': TableCellSpacer,
 	col: TableCol,
 	editor: TableEditor,
 	'edit-error': TableEditError,

@@ -512,20 +512,26 @@ function createListWindow<State extends object>(
 				candidates = parents
 				// Each of them can be the frame at some time, and so can the page.
 				const sources: (HTMLElement | Window)[] = view ? [...parents, view] : parents
+				// Listeners of this element alone: the origin can move to an element in
+				// another row, which joins before this one leaves.
+				const scrolled = () => onScroll()
+				const input = () => onInput()
 				for (const source of sources) {
-					source.addEventListener('scroll', onScroll, { passive: true })
+					source.addEventListener('scroll', scrolled, { passive: true })
 				}
-				view?.addEventListener('resize', onScroll, { passive: true })
+				view?.addEventListener('resize', scrolled, { passive: true })
 				for (const name of INPUTS) {
-					view?.addEventListener(name, onInput, { passive: true, capture: true })
+					view?.addEventListener(name, input, { passive: true, capture: true })
 				}
 				for (const parent of parents) frameObserver?.observe(parent)
 				leave = () => {
-					for (const source of sources) source.removeEventListener('scroll', onScroll)
-					view?.removeEventListener('resize', onScroll)
+					for (const source of sources) source.removeEventListener('scroll', scrolled)
+					view?.removeEventListener('resize', scrolled)
 					for (const name of INPUTS) {
-						view?.removeEventListener(name, onInput, { capture: true })
+						view?.removeEventListener(name, input, { capture: true })
 					}
+					// What the window shares stays with an origin that took over.
+					if (origin !== el) return
 					for (const parent of parents) frameObserver?.unobserve(parent)
 					releaseAnchor?.()
 					releaseAnchor = undefined

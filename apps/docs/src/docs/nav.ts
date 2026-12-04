@@ -20,6 +20,8 @@ export const componentIds = [
 	'component-col',
 	'component-plain-row',
 	'component-spacer',
+	'component-col-spacer',
+	'component-cell-spacer',
 	'component-editor',
 	'component-edit-error',
 	'component-fill-handle',

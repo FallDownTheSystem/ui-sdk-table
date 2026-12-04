@@ -58,4 +58,28 @@ for (const adapter of ['react', 'svelte', 'solid']) {
 		await page.keyboard.press('ArrowRight')
 		await expect(grid.getByRole('gridcell', { name: '2', exact: true })).toBeFocused()
 	})
+
+	test(`${adapter}: the column window renders spacers, and End reaches the last column`, async ({
+		page,
+	}) => {
+		const errors: string[] = []
+		page.on('pageerror', (error) => errors.push(error.message))
+		await page.goto(`/?adapter=${adapter}&wide`)
+		const grid = page.getByRole('grid', { name: 'People' })
+		await expect(grid).toHaveAttribute('data-column-window', '')
+		await expect(grid).toHaveAttribute('aria-colcount', '62')
+		await expect(grid.locator('th[data-column="c60"]')).toHaveCount(0)
+		expect(await grid.locator('thead th').count()).toBeLessThan(40)
+		await expect(grid.locator('col[data-slot="table-col-spacer"]')).not.toHaveCount(0)
+		await expect(
+			grid.locator('tbody tr').first().locator('[data-slot="table-cell-spacer"]'),
+		).not.toHaveCount(0)
+		await grid.getByRole('gridcell', { name: 'Lin' }).click()
+		await page.keyboard.press('End')
+		const last = grid.locator('td[data-column="c60"]').first()
+		await expect(last).toBeFocused()
+		await expect(last).toHaveText('180')
+		await expect(last).toHaveAttribute('aria-colindex', '62')
+		expect(errors).toEqual([])
+	})
 }

@@ -16,6 +16,8 @@ export const {
 	HeaderRow: TableHeaderRow,
 	PlainRow: TablePlainRow,
 	Spacer: TableSpacer,
+	ColSpacer: TableColSpacer,
+	CellSpacer: TableCellSpacer,
 	Row: TableRow,
 	Cell: TableCell,
 	Editor: TableEditor,

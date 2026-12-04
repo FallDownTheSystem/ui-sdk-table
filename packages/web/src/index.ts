@@ -67,6 +67,8 @@ export function defineTableElements() {
 		'header-row': { tag: 'ui-table-header-row', display: 'table-row' },
 		'plain-row': { tag: 'ui-table-plain-row', display: 'table-row' },
 		spacer: { tag: 'ui-table-spacer', display: 'table-row' },
+		'col-spacer': 'ui-table-col-spacer',
+		'cell-spacer': { tag: 'ui-table-cell-spacer', display: 'table-cell' },
 		row: { tag: 'ui-table-row', display: 'table-row' },
 		cell: { tag: 'ui-table-cell', display: 'table-cell' },
 		editor: { tag: 'ui-table-editor', target: wrappedChild('input'), display: 'contents' },

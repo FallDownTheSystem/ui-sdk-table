@@ -54,6 +54,7 @@ Props are written in camel case here; a template takes them in kebab case (`defa
 - `rowHeight?` (`number`): One height for every row, in pixels. Without it, the row window measures each row. With `hasDetail` it measures too, because a detail row has a height of its own, and this height is what a row counts with before.
 - `estimatedRowHeight?` (`number`): The height of a row that the row window did not measure yet, in pixels. Defaults to 36.
 - `overscan?` (`number`): How many rows more than the frame shows the row window renders on each side. Defaults to 8.
+- `columnWindow?` (`boolean`): Render only the columns near the scroll frame, with a spacer cell in each row for the rest. Pinned columns and columns that lead the table are always rendered. Every column then has a width: a column without one is 150 pixels wide, so the style gives the table `table-layout: fixed` and `inline-size: var(--table-width)`. The frame is the nearest parent that scrolls sideways, or the page. Defaults to false.
 - `stickyHeader?` (`boolean`): Whether the header rows stay at the top of the scroll frame. Defaults to false.
 - `stickyFooter?` (`boolean`): Whether the footer row stays at the bottom of the scroll frame. Defaults to false.
 - `hasDetail?` (`(row: Row) => boolean`): Which rows have a detail row: one wide row under the row, which opens and closes as a tree row does. Pass the same function while its answers are the same: a new function makes the table list its rows again.

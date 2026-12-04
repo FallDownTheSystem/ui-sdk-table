@@ -69,8 +69,10 @@ import type {
 import { createColumnResize, type ResizeDraft } from './behaviors/resize'
 import { createStickyRows } from './behaviors/sticky'
 import {
+	createColumnWindow,
 	createRowWindow,
 	firstRowWindow,
+	type ListWindowState,
 	type RowAlign,
 	type RowWindowState,
 } from './behaviors/window'
@@ -236,6 +238,12 @@ export type ColumnVisibility = Readonly<Record<string, boolean>>
  */
 export type ColumnAggregates = Readonly<Record<string, AggregateName | null>>
 export type ColumnWidths = Readonly<Record<string, number>>
+
+/** A part of what a row renders of the columns with the column window. `from` and `to` count the columns in view, from 0. */
+export type ColumnWindowPart =
+	| { kind: 'columns'; from: number; to: number }
+	/** A spacer for the columns that are not rendered. `size` is their width in pixels. */
+	| { kind: 'gap'; key: string; from: number; to: number; size: number }
 
 export type SortDirection = 'asc' | 'desc'
 
@@ -944,6 +952,15 @@ export type TableOptions<Row = unknown> = {
 	estimatedRowHeight?: number
 	/** How many rows more than the frame shows the row window renders on each side. Defaults to 8. */
 	overscan?: number
+	/**
+	 * Render only the columns near the scroll frame, with a spacer cell in each
+	 * row for the rest. Pinned columns and columns that lead the table are
+	 * always rendered. Every column then has a width: a column without one is
+	 * 150 pixels wide, so the style gives the table `table-layout: fixed` and
+	 * `inline-size: var(--table-width)`. The frame is the nearest parent that
+	 * scrolls sideways, or the page. Defaults to false.
+	 */
+	columnWindow?: boolean
 	/** Whether the header rows stay at the top of the scroll frame. Defaults to false. */
 	stickyHeader?: boolean
 	/** Whether the footer row stays at the bottom of the scroll frame. Defaults to false. */
@@ -1204,6 +1221,8 @@ type TableState = {
 	editErrors: Readonly<Record<string, string>>
 	/** The rows of the list that the row window renders. */
 	rowWindow: RowWindowState
+	/** The columns that scroll and that the column window renders, by their place among the columns that scroll. */
+	columnWindow: ListWindowState
 	/**
 	 * The ids of the columns that a person can move, in display order: the
 	 * visible columns that are not pinned. The reorder behavior moves this list.
@@ -1243,6 +1262,8 @@ const ROW_ALIGNS: readonly RowAlign[] = ['start', 'center', 'end', 'nearest']
 
 const DEFAULT_COLUMN_WIDTH = 150
 const DEFAULT_COLUMN_MIN_WIDTH = 48
+/** How many columns more than the frame shows the column window renders on each side. */
+const COLUMN_OVERSCAN = 2
 const RESIZE_STEP = 10
 const RESIZE_LARGE_STEP = 50
 const SORT_MODES: readonly MultiSortMode[] = ['none', 'modifier', 'always']
@@ -1264,6 +1285,7 @@ const QUIET = {
 	columnTrack: [],
 	columnResize: [],
 	rowWindow: [],
+	columnWindow: [],
 	cellRange: [],
 	pickedCells: [],
 	editing: [],
@@ -1392,6 +1414,7 @@ export const table = definePrimitive({
 		rowHeight: 'number',
 		estimatedRowHeight: 'number',
 		overscan: 'number',
+		columnWindow: 'boolean',
 		stickyHeader: 'boolean',
 		stickyFooter: 'boolean',
 		hasDetail: 'value',
@@ -1475,6 +1498,7 @@ export const table = definePrimitive({
 				options.rowHeight ?? options.estimatedRowHeight ?? DEFAULT_ROW_HEIGHT,
 				options.overscan ?? DEFAULT_OVERSCAN,
 			),
+			columnWindow: firstRowWindow(DEFAULT_COLUMN_WIDTH, COLUMN_OVERSCAN),
 			columnTrack: columnTrack(
 				layoutColumns(options.columns ?? NO_COLUMNS, {
 					visibility: columnVisibility,
@@ -2088,13 +2112,17 @@ export const table = definePrimitive({
 			cols: () => layout().leaves.length,
 			pageSize: () => state().page?.pageSize ?? 10,
 			area,
-			// A key can move focus to a row that the row window does not render.
-			// A row under the pointer is where the person looks, so a press on a
-			// row that an edge of the frame cuts must not move the rows.
+			// A key can move focus to a row that the row window does not render, or
+			// to a column that the column window does not render. A cell under the
+			// pointer is where the person looks, so a press on a cell that an edge
+			// of the frame cuts must not move the rows or the columns.
 			reveal: (cell, byKey) => {
 				const row = bodyRows()[cell.row - headerRowCount()]
-				if (!row || row.pinned || !(options().rowWindow ?? false)) return
-				if (byKey || !rowWindow.rendered(row.id)) rowWindow.scrollTo(row.id)
+				if (row && !row.pinned && (options().rowWindow ?? false)) {
+					if (byKey || !rowWindow.rendered(row.id)) rowWindow.scrollTo(row.id)
+				}
+				const column = layout().leaves[cell.col]
+				if (column && (byKey || !columnWindow.rendered(column.id))) revealColumn(cell.col)
 			},
 		})
 
@@ -2143,9 +2171,16 @@ export const table = definePrimitive({
 			message: (event) => message('columnMoved')(event),
 		})
 
-		/** The width that the table asks for a column: from a resize, else from its definition. */
+		const columnWindowed = () => options().columnWindow ?? false
+		/**
+		 * The width that the table asks for a column: from a resize, else from its
+		 * definition. With the column window every column has one, because the
+		 * window must know where each column is without a column in the page.
+		 */
 		const widthOf = (columnId: string): number | undefined =>
-			state().columnWidths[columnId] ?? layout().byId.get(columnId)?.width
+			state().columnWidths[columnId] ??
+			layout().byId.get(columnId)?.width ??
+			(columnWindowed() ? DEFAULT_COLUMN_WIDTH : undefined)
 		const minWidthOf = (columnId: string) =>
 			layout().byId.get(columnId)?.minWidth ?? options().columnMinWidth ?? DEFAULT_COLUMN_MIN_WIDTH
 		const maxWidthOf = (columnId: string) =>
@@ -2208,6 +2243,93 @@ export const table = definePrimitive({
 			pinned: () => pinnedColumns(layout()),
 			width: widthOf,
 		})
+
+		/**
+		 * The columns that the column window covers, in display order: the columns
+		 * that scroll. The columns that lead the table come first among the
+		 * columns that are not pinned, and stay out of it.
+		 */
+		const windowColumns = memo((columns: ColumnLayout): readonly ColumnDef[] => {
+			const free = columns.leaves.filter((column) => !columns.pins.has(column.id))
+			const first = free.findIndex((column) => !isLead(column))
+			return first < 0 ? NO_COLUMNS : free.slice(first)
+		})
+		const columnSizes = memo(
+			(columns: ColumnLayout, widths: ColumnWidths) => (columnId: string) =>
+				widths[columnId] ?? columns.byId.get(columnId)?.width ?? DEFAULT_COLUMN_WIDTH,
+		)
+		/**
+		 * The columns that stay rendered: the column of the active cell, so the
+		 * table keeps its tab stop, and a column that moves. A column that leads
+		 * the table inside a header group is among the columns that scroll, and
+		 * it stays too.
+		 */
+		const keptColumns = (): readonly string[] => {
+			const active = state().active
+			const kept = windowColumns(layout())
+				.filter(isLead)
+				.map((column) => column.id)
+			const column = active ? layout().leaves[active.col] : undefined
+			if (column) kept.push(column.id)
+			const drag = state().columnDrag
+			if (drag) kept.push(drag.key)
+			return kept
+		}
+		const columnWindow = createColumnWindow(context, {
+			key: 'columnWindow',
+			enabled: columnWindowed,
+			columns: () => windowColumns(layout()),
+			width: () => columnSizes(layout(), state().columnWidths),
+			overscan: () => COLUMN_OVERSCAN,
+			keep: keptColumns,
+			// The pinned columns stick over the edges of the frame, so a column that
+			// scrolls into view stops beside them.
+			cover: () => {
+				const shown = pins.widths()
+				const pinned = pinnedColumns(layout())
+				const side = (edge: ColumnPin) =>
+					pinned
+						.filter((column) => column.side === edge)
+						.reduce((sum, column) => sum + (shown.get(column.id) ?? widthOf(column.id) ?? 0), 0)
+				return { start: side('start'), end: side('end') }
+			},
+		})
+		/** Scrolls a column that scrolls into the frame, when the column window can leave it out of the page. */
+		function revealColumn(col: number): void {
+			const column = layout().leaves[col]
+			if (!column || !columnWindowed() || !windowColumns(layout()).includes(column)) return
+			columnWindow.scrollTo(column.id)
+		}
+		/** Scrolls a cell of the body into the frame, when a window can leave its row or its column out of the page. */
+		function revealCell(cell: GridCell): void {
+			const row = bodyRows()[cell.row - headerRowCount()]
+			if (row && !row.pinned && (options().rowWindow ?? false)) rowWindow.scrollTo(row.id)
+			revealColumn(cell.col)
+		}
+
+		/** What each row renders of the columns in view, by their places among them, or `undefined` when it renders every column. */
+		function columnParts(): ColumnWindowPart[] | undefined {
+			const parts = columnWindow.parts()
+			if (!parts) return undefined
+			const leaves = layout().leaves
+			const scrolling = windowColumns(layout())
+			const first = scrolling[0]
+			const offset = first ? leaves.indexOf(first) : leaves.length
+			const shifted = parts.map((part): ColumnWindowPart =>
+				part.kind === 'gap'
+					? { ...part, from: part.from + offset, to: part.to + offset }
+					: { kind: 'columns', from: part.from + offset, to: part.to + offset },
+			)
+			const before: ColumnWindowPart = { kind: 'columns', from: 0, to: offset }
+			const after: ColumnWindowPart = {
+				kind: 'columns',
+				from: offset + scrolling.length,
+				to: leaves.length,
+			}
+			return [before, ...shifted, after].filter(
+				(part) => part.kind === 'gap' || part.to > part.from,
+			)
+		}
 
 		const hasEditing = memo(
 			(columns: readonly ColumnDef[], all: boolean) =>
@@ -2641,6 +2763,7 @@ export const table = definePrimitive({
 			// where focus does not bring the row into view.
 			const row = bodyRows()[top - headerRowCount()]
 			if (row && !row.pinned) rowWindow.scrollTo(row.id)
+			revealColumn(left)
 			if (!cellSelection()) return
 			const block = (bottom - top + 1) * (right - left + 1) === places.length && places.length > 1
 			range.select(block ? { anchor: first, end: { row: bottom, col: right } } : null, {
@@ -3068,10 +3191,7 @@ export const table = definePrimitive({
 			columnsFrom: () => letteredFrom(),
 			set: (next, details) => change('cellRange', next, details),
 			commit: (next, details) => commit('cellRange', next, details),
-			reveal: (cell) => {
-				const row = bodyRows()[cell.row - headerRowCount()]
-				if (row && !row.pinned && (options().rowWindow ?? false)) rowWindow.scrollTo(row.id)
-			},
+			reveal: revealCell,
 			message: ({ top, left, bottom, right }) =>
 				message('cellsSelected')({ rows: bottom - top + 1, columns: right - left + 1 }),
 		})
@@ -3444,10 +3564,7 @@ export const table = definePrimitive({
 			columnsFrom: () => letteredFrom(),
 			set: (next, details) => change('pickedCells', next, details),
 			commit: (next, details) => commit('pickedCells', next, details),
-			reveal: (cell) => {
-				const row = bodyRows()[cell.row - headerRowCount()]
-				if (row && !row.pinned && (options().rowWindow ?? false)) rowWindow.scrollTo(row.id)
-			},
+			reveal: revealCell,
 		})
 		function movePick(key: unknown, moves: PickMoveOptions = {}, event?: Event): CellPick | null {
 			if (!pickCells()) throw new Error('The pick mode is off: pass `pickCells`, then move a pick.')
@@ -3821,6 +3938,7 @@ export const table = definePrimitive({
 			// Whether the header and the footer stick is an option, and so is the row window.
 			sticky.refresh()
 			queueMicrotask(() => rowWindow.refresh())
+			queueMicrotask(() => columnWindow.refresh())
 		})
 
 		function columnOrGroup(id: string, purpose: string): ColumnDef {
@@ -5936,6 +6054,9 @@ export const table = definePrimitive({
 			stickyFooter: () => options().stickyFooter ?? false,
 			rowHeight: () => options().rowHeight,
 			windowed: () => options().rowWindow ?? false,
+			columnWindow,
+			columnWindowed,
+			columnParts,
 			loading: () => options().loading ?? false,
 			model,
 			grid,
@@ -6140,6 +6261,7 @@ export const table = definePrimitive({
 				columnTrack: [],
 				columnResize: [],
 				rowWindow: [],
+				columnWindow: [],
 				cellRange: [],
 				pickedCells: [],
 				editing: [],
@@ -6178,6 +6300,7 @@ export const table = definePrimitive({
 					'data-formulas': api.hasFormulas() ? '' : undefined,
 					'data-sized': sized ? '' : undefined,
 					'data-row-window': api.windowed() ? '' : undefined,
+					'data-column-window': api.columnWindowed() ? '' : undefined,
 					'aria-busy': api.loading() ? 'true' : undefined,
 					'data-loading': api.loading() ? '' : undefined,
 					style: variables.length ? variables.join(';') : undefined,
@@ -6270,6 +6393,36 @@ export const table = definePrimitive({
 			bind: (el, { key, api }) => (key === 'gap-0' ? api.rowWindow.bindOrigin(el) : () => {}),
 		}),
 		/**
+		 * A `col` element that stands in for the columns that the column window
+		 * does not render. `size` is their width in pixels, which it gets as
+		 * `--table-column-width`, as a column does. `value` is the key of the gap.
+		 */
+		'col-spacer': slot<{ value: string; size: number }>({
+			props: { value: 'string', size: 'number' },
+			selects: selects(SILENT),
+			attrs: (_state, { props }) => ({
+				'data-empty': props.size > 0 ? undefined : '',
+				style: `--table-column-width:${props.size}px`,
+			}),
+		}),
+		/**
+		 * A cell that stands in for the cells of a row in the columns that the
+		 * column window does not render. `size` is their width in pixels, which
+		 * the cell gets as `--table-spacer-size`. The cell whose `value` is
+		 * `gap-0`, in the last header row, is the place where the columns that
+		 * scroll start.
+		 */
+		'cell-spacer': slot<{ value: string; size: number }>({
+			props: { value: 'string', size: 'number' },
+			selects: selects(SILENT),
+			attrs: (_state, { props }) => ({
+				'aria-hidden': 'true',
+				'data-empty': props.size > 0 ? undefined : '',
+				style: `--table-spacer-size:${props.size}px`,
+			}),
+			bind: (el, { key, api }) => (key === 'gap-0' ? api.columnWindow.bindOrigin(el) : () => {}),
+		}),
+		/**
 		 * A row that holds no data row: the footer row, or the row that says "no
 		 * rows". `footer` marks the footer row, which can stick to the bottom.
 		 */
@@ -6339,7 +6492,9 @@ export const table = definePrimitive({
 		/**
 		 * A cell of the header or of the body. `row` and `col` are its place in
 		 * the grid, from 0, with the header rows first. A cell that spans gives
-		 * its first row and column, and `rowspan` and `colspan`.
+		 * its first row and column, and `rowspan` and `colspan`. With the column
+		 * window, `span` is how many columns of the rendered table a cell that
+		 * spans covers: its columns that are rendered, and the spacers between.
 		 *
 		 * A person moves, resizes and pins a column by its header cell. So one
 		 * header cell element must stay with one column: key the cells of a
@@ -6352,6 +6507,7 @@ export const table = definePrimitive({
 			header?: boolean
 			colspan?: number
 			rowspan?: number
+			span?: number
 		}>({
 			props: {
 				value: 'string',
@@ -6360,6 +6516,7 @@ export const table = definePrimitive({
 				header: 'boolean',
 				colspan: 'number',
 				rowspan: 'number',
+				span: 'number',
 			},
 			role: (_state, { props, api }) =>
 				props.header ? 'columnheader' : api.isRowHeader(props) ? 'rowheader' : 'gridcell',
@@ -6558,7 +6715,11 @@ export const table = definePrimitive({
 					'data-editing': id !== undefined && state.editing === id ? '' : undefined,
 					'data-checking': id !== undefined && state.editChecking === id ? '' : undefined,
 					tabindex: api.grid.tabIndex(state, props),
-					colspan: wide ? String(props.colspan) : undefined,
+					colspan: (props.span ?? span) > 1 ? String(props.span ?? span) : undefined,
+					// The columns that the column window leaves out are not in the markup,
+					// so the element spans fewer columns than the cell covers in the grid.
+					'aria-colspan':
+						props.span !== undefined && props.span !== span ? String(span) : undefined,
 					rowspan: (props.rowspan ?? 1) > 1 ? String(props.rowspan) : undefined,
 					'aria-colindex': String(props.col + 1),
 					'aria-sort': sortable
@@ -6801,7 +6962,11 @@ export const table = definePrimitive({
 				const header = props.header ? api.headerAt(props.row, props.col) : undefined
 				if (header?.leaf) {
 					const columnId = header.column.id
-					cleanups.push(api.reorder.bind(el, columnId), api.pins.bind(el, columnId))
+					cleanups.push(
+						api.reorder.bind(el, columnId),
+						api.pins.bind(el, columnId),
+						api.columnWindow.bindColumn(el, columnId),
+					)
 				}
 				return () => cleanups.forEach((cleanup) => cleanup())
 			},

@@ -14,6 +14,8 @@ export {
 	TableRoot,
 	TableRow,
 	TableSpacer,
+	TableColSpacer,
+	TableCellSpacer,
 } from './parts'
 export {
 	Table,

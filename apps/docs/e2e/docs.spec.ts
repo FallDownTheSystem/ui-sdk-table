@@ -586,6 +586,22 @@ test('Rows: a folder opens, a detail row opens, a row pins, and the window jumps
 		readings.locator('td[data-column="number"]', { hasText: /^5,000$/ }),
 	).toBeInViewport()
 	expect(await readings.locator('tbody tr[data-kind="row"]').count()).toBeLessThan(60)
+
+	const weeks = page.locator('[data-example="row-window/columns"]')
+	const sales = grid(page, 'row-window/columns', 'Sales of each week')
+	await sales.evaluate((el) => el.parentElement?.scrollIntoView({ block: 'center' }))
+	const counted = async () =>
+		Number((await weeks.getByText(/^Columns in the page/).innerText()).match(/\d+/)?.[0])
+	expect(await counted()).toBeLessThan(16)
+	await sales.evaluate((el) => {
+		if (el.parentElement) el.parentElement.scrollLeft = 4000
+	})
+	await expect(sales.locator('th[data-column="w46"]')).toBeVisible()
+	expect(await counted()).toBeLessThan(16)
+	await sales.locator('td[data-column="w46"]').first().click()
+	await page.keyboard.press('End')
+	await expect(sales.locator('td[data-column="w104"]').first()).toBeFocused()
+	await expect(sales.locator('td[data-column="w104"]').first()).toBeInViewport()
 })
 
 test('Selection and keyboard: a box picks a row, the header picks all, a locked row stays out', async ({

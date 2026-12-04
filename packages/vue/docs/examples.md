@@ -120,6 +120,7 @@
 - [row-window/jump](./row-window.md)
 - [row-window/heights](./row-window.md)
 - [row-window/overscan](./row-window.md)
+- [row-window/columns](./row-window.md)
 - [row-window/log](./row-window.md)
 - [row-window/contacts](./row-window.md)
 

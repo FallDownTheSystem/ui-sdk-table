@@ -35,6 +35,7 @@ import {
 	type PartAttrs,
 	type PartState,
 	type RowHeaderSlotProps,
+	type SpacerLayoutCell,
 	type TableApi,
 } from './render'
 
@@ -227,29 +228,34 @@ export function renderReference<T>(
 		callerAttrs(props.sectionAttrs?.[section]) ?? {}
 	const layout = tableLayout(api)
 
+	const spacer = (cell: SpacerLayoutCell) =>
+		h('cell-spacer', { key: cell.key, value: cell.value, size: cell.size })
+
 	function letterRow(row: LettersLayoutRow) {
 		return h(
 			'header-row',
 			{ ...rowAttrs({ kind: 'letters' }), key: row.key, value: row.value, index: row.index },
 			() =>
-				row.cells.map((cell) =>
-					h(
-						'header-cell',
-						{
-							...cellAttrs({
-								kind: 'letter',
-								column: cell.column,
-								letter: cell.letter,
-								corner: cell.corner,
-							}),
-							key: cell.key,
-							value: cell.value,
-							row: cell.row,
-							col: cell.col,
-							header: true,
-						},
-						() => (slots.letter ? slots.letter(letterProps(api, cell)) : (cell.letter ?? '')),
-					),
+				row.parts.map((cell) =>
+					cell.kind === 'spacer'
+						? spacer(cell)
+						: h(
+								'header-cell',
+								{
+									...cellAttrs({
+										kind: 'letter',
+										column: cell.column,
+										letter: cell.letter,
+										corner: cell.corner,
+									}),
+									key: cell.key,
+									value: cell.value,
+									row: cell.row,
+									col: cell.col,
+									header: true,
+								},
+								() => (slots.letter ? slots.letter(letterProps(api, cell)) : (cell.letter ?? '')),
+							),
 				),
 		)
 	}
@@ -264,7 +270,8 @@ export function renderReference<T>(
 				index: row.index,
 			},
 			() =>
-				row.cells.map((cell) => {
+				row.parts.map((cell) => {
+					if (cell.kind === 'spacer') return spacer(cell)
 					const column = cell.column
 					return h(
 						'header-cell',
@@ -276,6 +283,7 @@ export function renderReference<T>(
 							col: cell.col,
 							colspan: cell.colspan,
 							rowspan: cell.rowspan,
+							span: cell.span,
 							header: true,
 						},
 						() => {
@@ -305,7 +313,8 @@ export function renderReference<T>(
 		const { flat, group, path } = row
 		const attrs = rowAttrs({ kind: 'group', group, index: row.position, level: flat.level, path })
 		return h('row', { ...attrs, key: row.key, value: row.value, index: row.index }, () =>
-			row.cells.map((cell) => {
+			row.parts.map((cell) => {
+				if (cell.kind === 'spacer') return spacer(cell)
 				if (cell.kind === 'group-label') {
 					return h(
 						'cell',
@@ -316,6 +325,7 @@ export function renderReference<T>(
 							row: cell.row,
 							col: cell.col,
 							colspan: cell.colspan,
+							span: cell.span,
 						},
 						() => {
 							if (slots.group) return slots.group(groupProps(api, row, cell))
@@ -428,7 +438,8 @@ export function renderReference<T>(
 				index: row.index,
 			},
 			(state) =>
-				row.cells.map((cell) => {
+				row.parts.map((cell) => {
+					if (cell.kind === 'spacer') return spacer(cell)
 					const place = { key: cell.key, value: cell.value, row: cell.row, col: cell.col }
 					// The number of the row is its header: a `th`, as the header of a column is.
 					if (cell.rowHeader) {
@@ -452,7 +463,7 @@ export function renderReference<T>(
 			case 'row':
 				return dataRow(row)
 			case 'detail': {
-				const [cell] = row.cells
+				const [cell] = row.parts
 				const attrs = rowAttrs({
 					kind: 'detail',
 					row: row.node.row,
@@ -468,13 +479,14 @@ export function renderReference<T>(
 							row: cell.row,
 							col: cell.col,
 							colspan: cell.colspan,
+							span: cell.span,
 						},
 						() => slots.detail?.(detailProps(api, row)),
 					),
 				)
 			}
 			case 'empty': {
-				const [cell] = row.cells
+				const [cell] = row.parts
 				return h(
 					'plain-row',
 					{ ...rowAttrs({ kind: 'empty' }), key: row.key, index: row.index, 'data-kind': 'empty' },
@@ -487,6 +499,7 @@ export function renderReference<T>(
 								row: cell.row,
 								col: cell.col,
 								colspan: cell.colspan,
+								span: cell.span,
 							},
 							() =>
 								api.loading()
@@ -503,7 +516,8 @@ export function renderReference<T>(
 		if (!foot) return null
 		return h('foot', sectionAttrs('foot'), () =>
 			h('plain-row', { ...rowAttrs({ kind: 'foot' }), index: foot.index, footer: true }, () =>
-				foot.cells.map((cell) => {
+				foot.parts.map((cell) => {
+					if (cell.kind === 'spacer') return spacer(cell)
 					const slot = slots[`foot-${cell.column.id}`] ?? slots.foot
 					return h(
 						'cell',
@@ -527,7 +541,11 @@ export function renderReference<T>(
 
 	return [
 		h('colgroup', {}, () =>
-			layout.columns.map((column) => h('col', { key: column.id, value: column.id })),
+			layout.cols.map((col) =>
+				col.kind === 'spacer'
+					? h('col-spacer', { key: col.key, value: col.value, size: col.size })
+					: h('col', { key: col.key, value: col.value }),
+			),
 		),
 		h('head', sectionAttrs('head'), () =>
 			layout.head.map((row) => (row.kind === 'letters' ? letterRow(row) : headerRow(row))),

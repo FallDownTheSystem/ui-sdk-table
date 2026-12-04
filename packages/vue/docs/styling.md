@@ -208,6 +208,7 @@ Scroll down to compare each station with the Extremes row: it shows the lowest l
 | A body row and a footer row | `table-row` | `tr` |
 | The row of an empty or a loading table | `table-plain-row` | `tr` |
 | The stand-in for rows of the row window | `table-spacer` | `tr` |
+| The stand-in for columns of the [column window](./row-window.md#a-window-over-the-columns) | `table-col-spacer` in the `colgroup`, `table-cell-spacer` in each row | `col`, `td` |
 | A cell | `table-cell` | `th` in the head and for a row number, else `td` |
 | The editor of a cell | `table-editor` | `input` |
 | Why an edit was refused | `table-edit-error` | `span` |
@@ -236,7 +237,7 @@ In the reference table, the default header of a sortable column contains a `butt
 | A cell that can be edited, or is | cell | `data-editable`, `data-editing`, `data-checking` while a check runs |
 | A refused text | editor | `aria-invalid="true"`, `data-invalid` |
 | Rows on their way | table | `aria-busy`, `data-loading` |
-| Options that change keys | table | `data-cell-selection`, `data-sheet`, `data-row-window` |
+| Options that change keys | table | `data-cell-selection`, `data-sheet`, `data-row-window`, `data-column-window` |
 
 The attributes of the data sheet and of formulas are on their own pages.
 
@@ -251,7 +252,7 @@ The attributes of the data sheet and of formulas are on their own pages.
 | `--table-sticky-offset` | sticky cell | How far it sticks from its edge |
 | `--table-sticky-top-size`, `--table-sticky-bottom-size` | head, body | The heights of what sticks at each edge |
 | `--table-row-height` | table | The height of a row in the row window |
-| `--table-spacer-size` | spacer row | The height of the rows that it stands in for |
+| `--table-spacer-size` | spacer row, spacer cell | The height of the rows, or the width of the columns, that it stands in for |
 
 A page with a fixed header or footer of its own sets `--table-sticky-top` and `--table-sticky-bottom` on the table or a parent, and the sticky rows stop there.
 

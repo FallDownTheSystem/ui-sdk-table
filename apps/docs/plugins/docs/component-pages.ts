@@ -23,6 +23,8 @@ const widthsExample =
 	'[Drag a header edge, then move or pin its column](./column-definitions.md#width-order-and-pins).'
 const stickyExample = '[Scroll a table with sticky headings and totals](./styling.md).'
 const windowExample = '[Jump to row 5,000 in the row window](./row-window.md).'
+const columnsExample =
+	'[Scroll 104 weeks of sales sideways](./row-window.md#a-window-over-the-columns).'
 const editExample = '[Edit a price and try a value the column refuses](./cell-editing.md).'
 const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 	Object.entries({
@@ -94,7 +96,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 			composition:
 				'Place a header cell inside a header row. It uses the same primitive slot as a [data cell](./component-cell.md). The component adapters render a `th`; the custom element uses the `header` property on the ordinary cell tag. Put the column label here, and a [resizer](./component-resizer.md) if this leaf column can resize.',
 			inputs:
-				'`value: string` identifies the part; key a heading by column id, never by visual position. `row: number` and `col: number` locate its first grid position (both start at zero). Set `header` to give the cell the `columnheader` role: choosing a `th` alone does not set that role. Optional numeric `colspan` and `rowspan` default to one. For a row-header column in the body, omit `header`.',
+				'`value: string` identifies the part; key a heading by column id, never by visual position. `row: number` and `col: number` locate its first grid position (both start at zero). Set `header` to give the cell the `columnheader` role: choosing a `th` alone does not set that role. Optional numeric `colspan` and `rowspan` default to one. With `columnWindow`, pass the `span` of the plan too: the columns of the markup that a header group covers. For a row-header column in the body, omit `header`.',
 			behavior:
 				'Focus a sortable leaf heading and press Enter: the root requests a sort change, and `aria-sort` reflects the applied sort. The cell binds column reordering and pinning for a leaf, and Alt with a horizontal arrow resizes a resizable column. For pointer sorting, supply a control that calls `toggleSort`; the cell does not turn every click into a sort.',
 			markup: markup(
@@ -148,7 +150,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 			composition:
 				'Put the cell in a row and supply its text or control as content. The coordinates connect it to the model; passing a number as `value` would not render that number. Render the [editor](./component-editor.md) in place of the value when the cell enters edit mode.',
 			inputs:
-				'`value: string` is a stable part key. `row: number` and `col: number` are zero-based grid positions, including header rows. Optional numeric `colspan` and `rowspan` describe a rectangle from that first position and otherwise act as one. Leave `header` unset for a data cell. Cell part state includes `editing`, `checking`, `error` and `fillHandle`.',
+				'`value: string` is a stable part key. `row: number` and `col: number` are zero-based grid positions, including header rows. Optional numeric `colspan` and `rowspan` describe a rectangle from that first position and otherwise act as one. With `columnWindow`, pass the `span` of the plan too: the element spans the columns of the markup, and `colspan` becomes `aria-colspan`. Leave `header` unset for a data cell. Cell part state includes `editing`, `checking`, `error` and `fillHandle`.',
 			behavior:
 				'The primitive gives the active cell `tabindex="0"` and handles focus, arrow keys and pointer presses. With the corresponding options on, it also handles range selection, clipboard events and starting an edit. Try F2 on an editable cell; an accepted save reports edits at the root rather than mutating the record. Native controls inside a cell keep their own input and clipboard behavior.',
 			markup: markup(
@@ -221,6 +223,38 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<ui-table-spacer value="gap-0" size="144"></ui-table-spacer>',
 			),
 			example: windowExample,
+		},
+		'col-spacer': {
+			name: 'TableColSpacer',
+			summary: 'Reserve the width of columns that the column window has not mounted.',
+			composition:
+				'With `columnWindow`, render the `colgroup` from the `cols` of the plan: a [column part](./component-col.md) for each column in the page, and this part for each run of columns that is not. Each row has a [cell spacer](./component-cell-spacer.md) at the same place.',
+			inputs:
+				'`value: string` identifies the gap, such as `gap-1`. `size: number` is the width of the columns it stands for, in pixels, not a count of columns.',
+			behavior:
+				'The part exposes `size` as `--table-column-width`, as a column part does, so `[data-slot="table-col-spacer"] { inline-size: var(--table-column-width); }` gives it its width. A gap of no width gets `data-empty`. It has no keyboard or pointer handlers. `columnWindow` is off by default on the root.',
+			markup: markup(
+				'<colgroup><TableColSpacer value="gap-1" size={gapWidth} /></colgroup>',
+				'<colgroup><TableColSpacer value="gap-1" :size="gapWidth" /></colgroup>',
+				'<ui-table-col-spacer value="gap-1" size="3300"></ui-table-col-spacer>',
+			),
+			example: columnsExample,
+		},
+		'cell-spacer': {
+			name: 'TableCellSpacer',
+			summary: 'Stand in for the cells of a row in columns that the column window has not mounted.',
+			composition:
+				'With `columnWindow`, render the `parts` of each row of the plan: its cells, and this part in each gap. Keep the first spacer of the last header row in place even when its size is zero: it marks where the columns that scroll start.',
+			inputs:
+				'`value: string` is unique in the table; the plan gives `gap-0` to the first spacer of the last header row, and the column window binds its origin to that value. `size: number` is the width of the columns it stands for, in pixels.',
+			behavior:
+				'The part is `aria-hidden="true"` and writes `size` as `--table-spacer-size`; a gap of no width gets `data-empty`. Give it no padding, so it adds no width to its column. It is not a grid cell, a focus target or a place for a drag: a press or a drag over it finds no cell.',
+			markup: markup(
+				'<TableCellSpacer value="gap-0" size={0} />',
+				'<TableCellSpacer value="gap-0" :size="0" />',
+				'<ui-table-cell-spacer value="gap-0" size="0"></ui-table-cell-spacer>',
+			),
+			example: columnsExample,
 		},
 		editor: {
 			name: 'TableEditor',

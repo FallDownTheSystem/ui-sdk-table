@@ -32,6 +32,8 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 - [TableCol](./component-col.md): Apply the model’s width to a column without rendering another header or data cell.
 - [TablePlainRow](./component-plain-row.md): Place an empty message or a footer in the grid without giving it a data-row id.
 - [TableSpacer](./component-spacer.md): Reserve the height of rows that a windowed body has not mounted.
+- [TableColSpacer](./component-col-spacer.md): Reserve the width of columns that the column window has not mounted.
+- [TableCellSpacer](./component-cell-spacer.md): Stand in for the cells of a row in columns that the column window has not mounted.
 - [TableEditor](./component-editor.md): Give the active edit a text field that participates in validation, save, cancel and grid focus.
 - [TableEditError](./component-edit-error.md): Show the validation message where the open editor can name it as its error.
 - [TableFillHandle](./component-fill-handle.md): Let a person drag from the corner of a selected range to fill neighbouring cells.
