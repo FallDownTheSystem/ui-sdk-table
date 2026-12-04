@@ -507,6 +507,7 @@ The rules of a scoped style reach the elements of the table through `:deep()`, b
 - [Groups and totals](./groups-and-totals.md): Group the rows by the values of a column, and show a total of a column under it, for each group and for the table.
 - [Pages and server mode](./pages-and-server-mode.md): Show the rows a page at a time, and take the rows, the pages, the sort and the filters from a server.
 - [Export](./export.md): Write the rows of the table to a CSV or an Excel file, with the text that the screen shows.
+- [Versions and stability](./versioning.md): Know what a new version of the table can change before you upgrade.
 
 ### Data sheet
 

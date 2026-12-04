@@ -4,7 +4,7 @@ Choose a guide by what you want someone to do with the table.
 
 ## Build a table
 
-[Install the adapter](./installation.md) and start with [the parts](./table-components.md). Define [columns](./column-definitions.md), customize [cell content](./cells-and-slots.md), then add [styles](./styling.md). For a complete composition, inspect the [reference implementation](./reference-implementation.md).
+[Install the adapter](./installation.md) and start with [the parts](./table-components.md). Define [columns](./column-definitions.md), customize [cell content](./cells-and-slots.md), then add [styles](./styling.md). For a complete composition, inspect the [reference implementation](./reference-implementation.md). Before an upgrade, read [Versions and stability](./versioning.md).
 
 ## Explore a dataset
 
