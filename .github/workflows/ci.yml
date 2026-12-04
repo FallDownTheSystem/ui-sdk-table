@@ -37,12 +37,6 @@ jobs:
       - name: Unit tests
         run: pnpm exec vp test run
 
-      - name: Install Chromium
-        run: pnpm --filter docs exec playwright install --with-deps chromium
-
-      - name: Browser tests
-        run: pnpm test:e2e
-
       # `pnpm pack` builds each package (`prepack`); the script checks each
       # tarball with publint and attw.
       - name: Build, pack and check the packages
@@ -51,6 +45,14 @@ jobs:
       # Measures the built entries against `scripts/size-budgets.json` and the table of the Installation page.
       - name: Size budgets
         run: pnpm size --check
+
+      - name: Install Chromium
+        run: pnpm --filter docs exec playwright install --with-deps chromium
+
+      # After the build: the Web package tests its standalone modules, and builds
+      # only those again (`build:browser`).
+      - name: Browser tests
+        run: pnpm test:e2e
 
   # The repository has no branch rule that waits for the checks, so the merge
   # of an update is a job that runs after them.

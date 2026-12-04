@@ -13,7 +13,7 @@
 		"docs:write": "node apps/docs/plugins/docs/write.ts",
 		"size": "node scripts/sizes.ts",
 		"packs": "node scripts/packs.ts",
-		"docs:build": "pnpm --filter docs exec vp build --base ./ && pnpm --filter ui-sdk-table-web build && node apps/docs/copy-web-modules.mjs"
+		"docs:build": "pnpm --filter docs exec vp build --base ./ && pnpm --filter ui-sdk-table-web build:browser && node apps/docs/copy-web-modules.mjs"
 	},
 	"devDependencies": {
 		"@arethetypeswrong/core": "^0.18.5",

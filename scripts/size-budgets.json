@@ -26,8 +26,8 @@
 	},
 	"web": {
 		".": 600,
-		"./browser": 99200,
+		"./browser": 87500,
 		"./reference": 1800,
-		"./reference/browser": 104400
+		"./reference/browser": 91900
 	}
 }

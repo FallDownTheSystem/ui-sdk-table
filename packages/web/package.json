@@ -39,9 +39,11 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vp pack src/index.ts src/reference.ts --platform neutral --dts && vp build && vp build --mode reference",
+		"build": "pnpm run build:lib && pnpm run build:browser",
+		"build:lib": "vp pack src/index.ts src/reference.ts --platform neutral --dts",
+		"build:browser": "vp build && vp build --mode reference",
 		"prepack": "pnpm run build",
-		"test:e2e": "pnpm run build && playwright test"
+		"test:e2e": "pnpm run build:browser && playwright test"
 	},
 	"dependencies": {
 		"ui-sdk-table-core": "workspace:*"
