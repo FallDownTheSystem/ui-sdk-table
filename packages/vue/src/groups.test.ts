@@ -317,6 +317,41 @@ describe('what a style reads from a cell', () => {
 })
 
 describe('useTableView', () => {
+	test('an owner that renders the view and passes a new function and a new object each time renders a bounded number of times', async () => {
+		const controller = createTableController()
+		let renders = 0
+		const Page = defineComponent({
+			setup() {
+				const view = useTableView(controller)
+				return () => {
+					renders++
+					return [
+						h('output', `${view.value?.dataRowCount ?? 'no table'}`),
+						h(Table<Person>, {
+							rows: people,
+							columns,
+							controller,
+							selection: 'multiple',
+							canSelect: (person: Person) => person.id !== 'b',
+							messages: { noRows: () => 'Nobody' },
+						}),
+					]
+				}
+			},
+		})
+		const wrapper = mount(Page)
+		await nextTick()
+		await nextTick()
+		expect(wrapper.get('output').text()).toBe('3')
+		const settled = renders
+		controller.setSearch('alice')
+		await nextTick()
+		await nextTick()
+		expect(wrapper.get('output').text()).toBe('1')
+		expect(renders - settled).toBeLessThanOrEqual(2)
+		wrapper.unmount()
+	})
+
 	test('the view is there when the table is, follows each change, and stops with its scope', async () => {
 		const controller = createTableController()
 		let view: ReturnType<typeof useTableView> | undefined
