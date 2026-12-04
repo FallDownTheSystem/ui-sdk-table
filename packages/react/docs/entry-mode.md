@@ -204,4 +204,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 For props, callbacks and render functions, see the [React API reference](./api-react.md).
 
-See the [Edit tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=edit).
+See the [Edit tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=edit).

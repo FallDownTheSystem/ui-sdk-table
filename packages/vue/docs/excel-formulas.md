@@ -105,7 +105,7 @@ A function that came after Excel 2007 (`CONCAT`, `IFS`, `SWITCH`, `IFNA`, `TEXTJ
 
 Else the cell holds its result, as without the option. A file without the option holds the same bytes as the file of a table without formulas.
 
-See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=formula) and the page [Export](./export.md).
+See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=formula) and the page [Export](./export.md).
 
 ## Names
 

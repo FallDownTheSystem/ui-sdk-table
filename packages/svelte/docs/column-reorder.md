@@ -170,4 +170,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 For props, bindings and snippets, see the [Svelte API reference](./api-svelte.md).
 
-See the [Columns tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=columns).
+See the [Columns tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=columns).

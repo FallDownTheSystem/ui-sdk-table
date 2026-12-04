@@ -140,7 +140,7 @@ The table keeps the format of a row that is gone, because the row can come back 
 
 Let the table hold the formats when the app only needs to save them. Use `defaultCellFormats` and listen for changes rather than passing a new `cellFormats` value back on every edit.
 
-See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=sheet).
+See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=sheet).
 
 ## Names
 

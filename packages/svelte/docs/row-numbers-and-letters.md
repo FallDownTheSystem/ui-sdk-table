@@ -99,7 +99,7 @@ const columns = [rowNumberColumn<Row>(), { id: 'name' }, { id: 'price' }]
 
 The row of letters needs no style to work. A styled table gives the letters a small centred text, a look for `[data-selected]`, and an opaque background where the row sticks (`tr[data-sticky]`) or a cell is pinned (`[data-pinned]`). Add `position: sticky; inset-inline-start: 0` on `[data-corner]` when the row numbers stick that way.
 
-See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=sheet).
+See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=sheet).
 
 ## Names
 

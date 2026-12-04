@@ -245,7 +245,7 @@ The benchmark page of `apps/docs` (`vp run dev`, then the "50,000 rows" button) 
 | Row window, 50,000 rows replace 10,000 rows, until the second frame | not measured | 55 to 74 ms |
 | Row window, the frame scrolls by 900 pixels, until the second frame | not measured | 33 ms (median), 39 ms (slowest of 60) |
 
-The row window page of `apps/docs` (`?page=window`) gives the two row window numbers. Each measurement ends at the second animation frame after the change, so 33 ms is the lowest value that it can give at 60 frames in one second. With a row window, the number of rows in the page does not depend on the number of rows in the data: 22 to 31 `tr` elements for 10,000 rows and for 50,000 rows.
+The row window page of `apps/docs` (`/test/window`) gives the two row window numbers. Each measurement ends at the second animation frame after the change, so 33 ms is the lowest value that it can give at 60 frames in one second. With a row window, the number of rows in the page does not depend on the number of rows in the data: 22 to 31 `tr` elements for 10,000 rows and for 50,000 rows.
 
 ## Rendering in a browser, each adapter, 50,000 rows
 
@@ -255,7 +255,7 @@ Run it with:
 BENCH=1 pnpm --filter docs bench:render
 ```
 
-The command builds the docs app for production (`vp build` into `apps/docs/dist/bench`, only when a source of the app or of a package is newer than that build, or with `BENCH_REBUILD=1`), serves the build (`vp preview`) and opens five hidden pages in headless Chromium at 1280 × 720 pixels and 60 frames in a second: `?page=render-vue`, `render-react`, `render-svelte`, `render-solid` and `render-web`. Each page mounts the same scene with the reference `Table` of its adapter (`apps/docs/src/benchmark/render`): 50,000 rows of 5 columns, the row window with rows of 36 pixels, a sticky header, a frame 540 pixels high (23 rows and 2 spacers in the body), and an owner that passes each edit back with `applyEdits`. The development builds of the frameworks check more than a person's browser runs, and not by the same amount, so the benchmark does not use the dev server. `e2e/render.spec.ts`, in the normal browser tests, checks that the five scenes show the same rows and scroll, edit and sort.
+The command builds the docs app for production (`vp build` into `apps/docs/dist/bench`, only when a source of the app or of a package is newer than that build, or with `BENCH_REBUILD=1`), serves the build (`vp preview`) and opens five hidden pages in headless Chromium at 1280 × 720 pixels and 60 frames in a second: `/test/render-vue`, `render-react`, `render-svelte`, `render-solid` and `render-web`. Each page mounts the same scene with the reference `Table` of its adapter (`apps/docs/src/benchmark/render`): 50,000 rows of 5 columns, the row window with rows of 36 pixels, a sticky header, a frame 540 pixels high (23 rows and 2 spacers in the body), and an owner that passes each edit back with `applyEdits`. The development builds of the frameworks check more than a person's browser runs, and not by the same amount, so the benchmark does not use the dev server. `e2e/render.spec.ts`, in the normal browser tests, checks that the five scenes show the same rows and scroll, edit and sort.
 
 Each value is the median of 9 runs, in milliseconds, after one run that is not counted, with a garbage collection before each run. The adapters take turns, one run of each operation at a time, each in a browser context of its own, so a moment when the computer is busy with something else falls on all of them.
 
@@ -283,7 +283,7 @@ What the numbers show:
 
 ## Rendering, 2,000 rows and 202 columns
 
-The page `?page=wide` of `apps/docs` has 2,000 stations, 200 day columns, a name and a total, with `rowWindow`, in a frame of 1,440 by 900 pixels. Its box Column window turns `columnWindow` on and off, and `&off` starts with it off. Each time ends at the second animation frame after the change.
+The page `/test/wide` of `apps/docs` has 2,000 stations, 200 day columns, a name and a total, with `rowWindow`, in a frame of 1,440 by 900 pixels. Its box Column window turns `columnWindow` on and off, and `?off` starts with it off. Each time ends at the second animation frame after the change.
 
 | State of the table | 2026-12-04 |
 | --- | --- |

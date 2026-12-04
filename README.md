@@ -2,7 +2,7 @@
 
 A library of composable table and data grid behaviors for React, Vue, Svelte, Solid and Web Components. People use the keyboard or pointer; agents can operate the same primitive through its actions.
 
-Start with the [UI SDK docs](https://ui-sdk.dev/docs) to learn about reusable interaction behaviors. UI SDK Table adds row and column logic, then connects it to those behaviors. It is an independent extension, not an official UI SDK or Vercel project. See [Installation](https://ui-sdk-table.fdts.dev/?page=installation) to choose an adapter.
+Start with the [UI SDK docs](https://ui-sdk.dev/docs) to learn about reusable interaction behaviors. UI SDK Table adds row and column logic, then connects it to those behaviors. It is an independent extension, not an official UI SDK or Vercel project. See [Installation](https://ui-sdk-table.fdts.dev/docs/installation) to choose an adapter.
 
 ## What it gives
 
@@ -12,7 +12,7 @@ The logic of a data table, and no looks:
 - Compose your app's table with the native parts. Each adapter also exposes a complete table through `/reference`. This is an example implementation to inspect or adapt, not a finished product or the recommended default.
 - Plain data for the controls around a table: `getView`, `getFacets`, `getTotals`, `subscribe`.
 
-The styled table is the work of the consumer. The library renders elements with `data-slot`, `data-*` and `aria-*` attributes and a few CSS variables, and a consumer gives them the looks and the controls of its own design system: a toolbar, a search field, filter controls, a column menu, the pages. The pages [Styling](https://ui-sdk-table.fdts.dev/?page=styling) and [A styled table for an app](https://ui-sdk-table.fdts.dev/?page=styled-table) of the docs say what a styled table builds on.
+The styled table is the work of the consumer. The library renders elements with `data-slot`, `data-*` and `aria-*` attributes and a few CSS variables, and a consumer gives them the looks and the controls of its own design system: a toolbar, a search field, filter controls, a column menu, the pages. The pages [Styling](https://ui-sdk-table.fdts.dev/docs/guides/styling) and [A styled table for an app](https://ui-sdk-table.fdts.dev/docs/guides/styled-table) of the docs say what a styled table builds on.
 
 ## Layout
 
@@ -44,7 +44,7 @@ To add a page:
 
 ## Sink page
 
-The sink page (`?page=sink`) shows many small tables in a grid of tiles. Each tile is one working table that shows one thing the library does, such as "Sort by two columns." or "Totals under their columns.", and under it stand the names of the library that its code uses. Press a name to see every tile that uses it; the address keeps the choice (`?uses=sort,multiSort&mode=all`), and `?only=edit` or `?only=edit-price` shows one group or one tile.
+The sink page (`/sink`) shows many small tables in a grid of tiles. Each tile is one working table that shows one thing the library does, such as "Sort by two columns." or "Totals under their columns.", and under it stand the names of the library that its code uses. Press a name to see every tile that uses it; the address keeps the choice (`?uses=sort,multiSort&mode=all`), and `?only=edit` or `?only=edit-price` shows one group or one tile.
 
 The page is also the proof that a consumer can style the table: its one table style in `apps/docs/src/sink.css` is written against `data-slot`, `data-*` and `aria-*` attributes only, and works on seven tones.
 
@@ -56,7 +56,7 @@ To add a tile:
 
 ## Versions and contributing
 
-[Versions and stability](https://ui-sdk-table.fdts.dev/?page=versioning) explains what a new version can change. [CONTRIBUTING.md](./CONTRIBUTING.md) explains how to report a problem and send a change.
+[Versions and stability](https://ui-sdk-table.fdts.dev/docs/guides/versioning) explains what a new version can change. [CONTRIBUTING.md](./CONTRIBUTING.md) explains how to report a problem and send a change.
 
 ## Commands
 

@@ -576,4 +576,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 For props, events and scoped slots, see the [Vue API reference](./api-vue.md).
 
-See the [Rows tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=rows).
+See the [Rows tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=rows).

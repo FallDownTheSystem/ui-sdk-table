@@ -219,4 +219,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 For props, bindings and snippets, see the [Svelte API reference](./api-svelte.md).
 
-See the [Rows tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=rows) and the [Server tiles](https://ui-sdk-table.fdts.dev/?page=sink&only=server) of the sink.
+See the [Rows tiles](https://ui-sdk-table.fdts.dev/sink?only=rows) and the [Server tiles](https://ui-sdk-table.fdts.dev/sink?only=server) of the sink.

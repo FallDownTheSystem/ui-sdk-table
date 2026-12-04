@@ -226,4 +226,4 @@ Vue reads an absent boolean prop as `false`. Give boolean props on the wrapper a
 - **What the library gives:** `defaultMessages` and the type `TableMessages`. Pass your own as `messages`. `describeFormulaIssue` of the formulas entry gives the English words of a formula issue.
 - **What the app writes:** the texts of its own controls in its language, and the texts of the table it wants other than English.
 
-See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/?page=sink&only=more): `more-app` is one table with many options in one scene.
+See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=more): `more-app` is one table with many options in one scene.
