@@ -832,12 +832,20 @@ type CellActions =
 /** The methods that are written apart from the main list, each group beside the state it reads. */
 type OtherActions = 'pinRow' | 'scrollToRow' | 'loadMore' | CellActions | ReadActions
 
+/**
+ * The options of a table. An option that is no state counts as changed when
+ * it is another value or another object, and every part on screen then reads
+ * its attributes again: pass functions and objects that stay the same while
+ * they say the same (a constant, or `useCallback` and `useMemo` in React).
+ * `getRowId` and `canGroup` must give the same answer for the same row, so a
+ * new function of either is no change.
+ */
 export type TableOptions<Row = unknown> = {
 	/** The rows of the table. Each row needs a stable id (see `getRowId`). The table never changes or copies a row. */
 	rows?: readonly Row[]
 	/** The columns, in the order of the definitions. A column with `columns` is a header group. */
 	columns?: readonly ColumnDef<Row>[]
-	/** A stable id for a row. Without it, the `id` property of the row is used. */
+	/** A stable id for a row. Without it, the `id` property of the row is used. It must give the same id for the same row: the table reads it with new rows only. */
 	getRowId?: (row: Row, index: number, parent: DataRow<Row> | null) => string | number
 	/** The child rows of a row. With it, the table is a tree. */
 	getChildren?: (row: Row) => readonly Row[] | undefined
@@ -1434,15 +1442,21 @@ const OPTION_KINDS = {
 
 /**
  * The options that are no state and no callback. A part reads them through
- * the api, so `presentation` counts their changes. A key of the state
- * contract has a `default` option and reaches the parts as state. New
- * `rows` come with every edit, and `revision` tells of them.
+ * the api, so `presentation` counts their changes, each by its identity: a
+ * new function or object is a change. A key of the state contract has a
+ * `default` option and reaches the parts as state. New `rows` come with
+ * every edit, and `revision` tells of them. `getRowId` and `canGroup` must
+ * give the same answer for the same row (`RowModelOptions`), and only the
+ * row model reads them, when its rows or its grouping change: a new
+ * function of either changes nothing on screen.
  */
 export const PRESENTATION_KEYS = (
 	Object.keys(OPTION_KINDS) as (keyof typeof OPTION_KINDS)[]
 ).filter(
 	(key) =>
 		key !== 'rows' &&
+		key !== 'getRowId' &&
+		key !== 'canGroup' &&
 		OPTION_KINDS[key] !== 'callback' &&
 		!key.startsWith('default') &&
 		!Object.hasOwn(OPTION_KINDS, `default${key.charAt(0).toUpperCase()}${key.slice(1)}`),

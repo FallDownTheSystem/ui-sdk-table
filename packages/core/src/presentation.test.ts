@@ -48,6 +48,28 @@ test('new rows, a new callback and the same options again count no change of the
 	instance.destroy()
 })
 
+test('a new getRowId or canGroup with the same answers is no change: the rows keep their ids and groups', () => {
+	const teams = [
+		{ id: 'ada', name: 'Ada', team: 'Blue' },
+		{ id: 'kofi', name: 'Kofi', team: 'Blue' },
+	]
+	const { instance, set } = people({
+		rows: teams,
+		columns: [{ id: 'name' }, { id: 'team' }],
+		groupBy: ['team'],
+		getRowId: (row) => (row as Person).id,
+		canGroup: () => true,
+	})
+	const count = () => instance.get().presentation
+	const shape = () =>
+		instance.api.rows().map((row) => (row.kind === 'group' ? `group ${row.value}` : row.id))
+	const before = shape()
+	set({ getRowId: (row) => (row as Person).id, canGroup: () => true })
+	expect(count()).toBe(0)
+	expect(shape()).toEqual(before)
+	instance.destroy()
+})
+
 test('a renderer that follows `structureSnapshot` plans again for an option that is no state, and for new rows', () => {
 	const { instance, set } = people()
 	const snapshot = structureSnapshot(instance)

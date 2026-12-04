@@ -588,3 +588,37 @@ test('an option that the parts read reaches the parts on screen, whose props sta
 	expect(wrapper.get('tbody td').attributes('data-editable')).toBe('')
 	wrapper.unmount()
 })
+
+test('a new function of an option is a new rule, and the parts on screen follow it', async () => {
+	const few = people.slice(0, 2)
+	const shown: ColumnDef[] = [{ id: 'name', header: 'Name' }]
+	const Markup = defineComponent(() => () =>
+		h(TableBody, null, () =>
+			few.map((person, index) =>
+				h(TableRow, { key: person.id, value: person.id, index }, () =>
+					h(TableCell, { value: `${person.id}|name`, row: index, col: 0 }, () => person.name),
+				),
+			),
+		),
+	)
+	const canSelect = shallowRef<(person: Person) => boolean>(() => true)
+	const wrapper = mount(() =>
+		h(
+			TableRoot,
+			{
+				rows: few,
+				columns: shown,
+				'aria-label': 'People',
+				selection: 'multiple',
+				canSelect: canSelect.value,
+			},
+			() => h(Markup),
+		),
+	)
+	const selectable = () => wrapper.findAll('tbody tr').map((row) => row.attributes('aria-selected'))
+	expect(selectable()).toEqual(['false', 'false'])
+	canSelect.value = (person) => person.id !== 'a'
+	await nextTick()
+	expect(selectable()).toEqual([undefined, 'false'])
+	wrapper.unmount()
+})
