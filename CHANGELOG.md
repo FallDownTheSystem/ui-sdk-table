@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.13](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.12...v0.2.13) (2026-12-04)
+
+
+### Bug Fixes
+
+* keep both changes when two actions change a held key in one turn ([d7ee952](https://github.com/FallDownTheSystem/ui-sdk-table/commit/d7ee952a3cfb6ad927da29d242907e4214ebd838))
+
 ## [0.2.12](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.11...v0.2.12) (2026-12-03)
 
 
