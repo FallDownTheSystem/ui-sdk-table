@@ -252,7 +252,11 @@ export type ColumnWidths = Readonly<Record<string, number>>
 /** A part of what a row renders of the columns with the column window. `from` and `to` count the columns in view, from 0. */
 export type ColumnWindowPart =
 	| { kind: 'columns'; from: number; to: number }
-	/** A spacer for the columns that are not rendered. `size` is their width in pixels. */
+	/**
+	 * A spacer for the columns that are not rendered. `size` is their width in
+	 * pixels. A run that a header group crosses into is two gaps, split where
+	 * the group ends, so the header of the group covers no column of another.
+	 */
 	| { kind: 'gap'; key: string; from: number; to: number; size: number }
 
 export type SortDirection = 'asc' | 'desc'
@@ -2183,6 +2187,46 @@ function createTableApi(context: TableContext) {
 		revealColumn(cell.col)
 	}
 
+	/**
+	 * A gap at the places of the grid, split where a header group that crosses
+	 * one of its edges ends inside it. In the markup a gap is one column, and
+	 * a header cell covers whole columns: a group that took the whole gap
+	 * would cover the columns of the groups after it. The groups that lie
+	 * whole inside a gap share a piece, for which their header rows have one
+	 * spacer. The first piece keeps the key of the gap, which names the origin.
+	 */
+	function splitGap(gap: Extract<ColumnWindowPart, { kind: 'gap' }>): ColumnWindowPart[] {
+		const { from, to } = gap
+		const borders = new Set<number>()
+		for (const row of layout().headerRows) {
+			for (const cell of row) {
+				if (cell.colSpan < 2) continue
+				const end = cell.col + cell.colSpan
+				if (cell.col < from && end > from && end < to) borders.add(end)
+				if (cell.col > from && cell.col < to && end > to) borders.add(cell.col)
+			}
+		}
+		if (!borders.size) return [gap]
+		const leaves = layout().leaves
+		const width = columnSizes(layout(), state().columnWidths)
+		const ends = [...borders].sort((a, b) => a - b)
+		ends.push(to)
+		let start = from
+		return ends.map((end, index): ColumnWindowPart => {
+			let size = 0
+			for (let col = start; col < end; col++) size += width(leaves[col]?.id ?? '')
+			const piece: ColumnWindowPart = {
+				kind: 'gap',
+				key: index ? `${gap.key}:${start}` : gap.key,
+				from: start,
+				to: end,
+				size,
+			}
+			start = end
+			return piece
+		})
+	}
+
 	/** What each row renders of the columns in view, by their places among them, or `undefined` when it renders every column. */
 	function columnParts(): ColumnWindowPart[] | undefined {
 		const parts = columnWindow.parts()
@@ -2191,10 +2235,10 @@ function createTableApi(context: TableContext) {
 		const scrolling = windowColumns(layout())
 		const first = scrolling[0]
 		const offset = first ? leaves.indexOf(first) : leaves.length
-		const shifted = parts.map((part): ColumnWindowPart =>
+		const shifted = parts.flatMap((part): ColumnWindowPart[] =>
 			part.kind === 'gap'
-				? { ...part, from: part.from + offset, to: part.to + offset }
-				: { kind: 'columns', from: part.from + offset, to: part.to + offset },
+				? splitGap({ ...part, from: part.from + offset, to: part.to + offset })
+				: [{ kind: 'columns', from: part.from + offset, to: part.to + offset }],
 		)
 		const before: ColumnWindowPart = { kind: 'columns', from: 0, to: offset }
 		const after: ColumnWindowPart = {

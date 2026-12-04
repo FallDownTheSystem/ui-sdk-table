@@ -217,6 +217,31 @@ test('header groups and pinned columns keep the columns of every row in line', a
 	expect(span).toBeLessThan(30)
 })
 
+test('a header group that the window cuts stands over its own columns, and over no others', async ({
+	page,
+}) => {
+	const table = await open(page, '&months')
+	/** The box of a month header, from the start of the table, at a scroll of the frame. */
+	const box = async (month: string, left: number) => {
+		await scroller(page).evaluate((el, to) => (el.scrollLeft = to), left)
+		const header = table.getByRole('columnheader', { name: month })
+		await expect(header).toBeVisible()
+		await expect
+			.poll(async () => {
+				const { cols, rows } = await widths(table)
+				return rows.every((width) => width === cols)
+			})
+			.toBe(true)
+		const start = await table.evaluate((el) => el.getBoundingClientRect().x)
+		const found = await header.boundingBox()
+		return { x: Math.round((found?.x ?? 0) - start), width: Math.round(found?.width ?? 0) }
+	}
+	// Each day is 150 pixels wide after the station of 160. At the start, the
+	// window cuts Month 1 at its end, and in the middle of Month 3 at both ends.
+	expect(await box('Month 1', 0)).toEqual({ x: 160, width: 30 * 150 })
+	expect(await box('Month 3', 160 + 75 * 150)).toEqual({ x: 160 + 60 * 150, width: 30 * 150 })
+})
+
 test('after the header rows of a group go, a scroll sideways still renders the columns in view', async ({
 	page,
 }) => {

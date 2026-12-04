@@ -199,6 +199,41 @@ describe('column window', () => {
 		}
 	})
 
+	test('a header group that a spacer cuts covers its own columns, and no columns of other groups', () => {
+		const days = wide()
+		const columns: ColumnDef<Row>[] = [
+			...days.slice(0, 6),
+			{ id: 'a', header: 'A', columns: days.slice(6, 12) },
+			{ id: 'b', header: 'B', columns: days.slice(12, 18) },
+			{ id: 'c', header: 'C', columns: days.slice(18, 24) },
+			{ id: 'd', header: 'D', columns: days.slice(24) },
+		]
+		const view = setup({ columns })
+		try {
+			// Column 20, in group C, stays rendered with the active cell: a gap ends in C and one starts in it.
+			view.api.grid.focus({ row: 2, col: 20 })
+			const layout = tableLayout(view.api)
+			const widths = layout.cols.map((col) => (col.kind === 'spacer' ? col.size : 150))
+			const [groups] = layout.head as HeaderLayoutRow[]
+			const covered: Record<string, { span: number; width: number }> = {}
+			let unit = 0
+			for (const part of groups?.parts ?? []) {
+				const span = part.kind === 'spacer' ? 1 : (part.span ?? part.colspan ?? 1)
+				const width = widths.slice(unit, unit + span).reduce((sum, size) => sum + size, 0)
+				if (part.kind === 'header' && !part.leaf) covered[part.column.id] = { span, width }
+				unit += span
+			}
+			expect(unit).toBe(layout.cols.length)
+			// A and C are rendered in part; B and D are not, and spacers stand in for them.
+			expect(covered).toEqual({ a: { span: 3, width: 900 }, c: { span: 3, width: 900 } })
+			expect(shape(groups?.parts ?? []).slice(-3)).toEqual(['~900', 'c', '~900'])
+			const data = layout.body[0] as DataLayoutRow
+			expect(shape(data.parts).slice(9)).toEqual(['~600', '~900', '~300', 'c20', '~450', '~900'])
+		} finally {
+			view.unmount()
+		}
+	})
+
 	test('no spacer has the key of a column, whatever the ids of the columns', () => {
 		// A column in view whose id is the key that a spacer had.
 		const columns = wide().map((column) =>

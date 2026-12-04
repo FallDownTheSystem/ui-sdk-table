@@ -34,8 +34,9 @@ type Node = {
  * 291 bytes of the refusal of `hasMore` with a `page` of the table, which are no glue.
  * 29 bytes of the frames that the ask for more rows follows when they grow, which are no glue.
  * 86 bytes of the rows of an old list that ask nothing after a restart (`seen`, `stale`), which are no glue.
+ * 482 bytes of the gaps of the column window that split where a header group ends (`splitGap`), which are no glue.
  */
-const BEFORE = 168_645
+const BEFORE = 169_127
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 
