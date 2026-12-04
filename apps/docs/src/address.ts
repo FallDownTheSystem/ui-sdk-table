@@ -135,20 +135,6 @@ export function redirectAddresses(): readonly { address: string; to: string; id:
 }
 
 /**
- * The folders that hold an address of the site (`docs`, `docs/guides`). A
- * folder that is an address too gets two files, because hosts differ in which
- * one they serve for it.
- */
-export function folderAddresses(): ReadonlySet<string> {
-	return new Set(
-		[...siteAddresses(), ...redirectAddresses()].flatMap(({ address }) => {
-			const parts = address.split('/')
-			return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'))
-		}),
-	)
-}
-
-/**
  * The page that a path of the site opens, the path without the root of the
  * site. `canonical` is the address that the page has: a trailing slash, an
  * `index.html` or a `.html` that a host shows is not part of it, the folder

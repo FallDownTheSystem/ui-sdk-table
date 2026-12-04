@@ -270,11 +270,9 @@ describe('the files of the site', () => {
 	test('every address has an HTML file at x.html and at x/index.html, and a path of the package docs one that opens the address', () => {
 		const names = [
 			'index.html',
-			...siteAddresses()
+			...[...siteAddresses(), ...redirectAddresses()]
 				.filter(({ address }) => address !== '')
 				.flatMap(({ address }) => [`${address}.html`, `${address}/index.html`]),
-			...redirectAddresses().map(({ address }) => `${address}.html`),
-			...['docs/frameworks', 'docs/reference'].map((folder) => `${folder}/index.html`),
 		]
 		expect(names.filter((name) => !html.has(name))).toEqual([])
 		expect(html.get('docs/guides/styling/index.html')).toContain(

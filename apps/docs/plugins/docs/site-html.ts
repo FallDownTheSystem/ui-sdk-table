@@ -1,6 +1,5 @@
 import MarkdownIt from 'markdown-it'
 import {
-	folderAddresses,
 	markdownAddress,
 	redirectAddresses,
 	siteAddresses,
@@ -26,13 +25,9 @@ const { escapeHtml } = new MarkdownIt().utils
 export function siteHtml(template: string, docs: Docs, base: string): Map<string, string> {
 	const relative = !base.startsWith('/')
 	const pages = new Map(docs.pages.map((page) => [page.id, page]))
-	const folders = folderAddresses()
-	const addresses = new Set(siteAddresses().map(({ address }) => address))
 	const files = new Map<string, string>()
 	for (const { address, id } of [...siteAddresses(), ...redirectAddresses()]) {
-		const names = address === '' ? ['index.html'] : [`${address}.html`]
-		if (address !== '' && (addresses.has(address) || folders.has(address)))
-			names.push(`${address}/index.html`)
+		const names = address === '' ? ['index.html'] : [`${address}.html`, `${address}/index.html`]
 		for (const name of names) {
 			const depth = name.split('/').length - 1
 			const root = relative ? '../'.repeat(depth) || './' : base

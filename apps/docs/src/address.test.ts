@@ -2,7 +2,6 @@ import { describe, expect, test } from 'vite-plus/test'
 import {
 	addressOf,
 	docAddresses,
-	folderAddresses,
 	markdownAddress,
 	oldPageAddress,
 	openAddress,
@@ -48,13 +47,6 @@ describe('addresses', () => {
 		expect(titleOf('sink')).toBe('Sink')
 		expect(titleOf('sheet')).toBe('Sheet')
 		expect(() => titleOf('styling')).toThrow(/has the title of its Markdown/)
-	})
-
-	test('a folder that holds an address', () => {
-		const folders = folderAddresses()
-		for (const folder of ['docs', 'docs/guides', 'docs/frameworks', 'test'])
-			expect(folders.has(folder)).toBe(true)
-		expect(folders.has('docs/guides/styling')).toBe(false)
 	})
 
 	test('every address is one page, and a path opens the page of its address', () => {

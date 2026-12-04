@@ -39,10 +39,14 @@ test('every address answers with its own HTML file, also at x/ and x/index.html'
 	// A redirect file has the title of the page it opens, not of the landing page.
 	const wrongRedirects = await Promise.all(
 		redirectAddresses().map(async ({ address, to }) => {
-			const [from, target] = await Promise.all([get(address), get(to)])
-			return from.status === 200 && from.title === target.title && from.title !== landing
-				? []
-				: [`${address}: ${from.status} ${from.title}`]
+			const [target, ...answers] = await Promise.all(
+				[to, address, `${address}/`, `${address}/index.html`].map(get),
+			)
+			return answers
+				.filter(
+					(from) => from.status !== 200 || from.title !== target?.title || from.title === landing,
+				)
+				.map((from) => `${from.path}: ${from.status} ${from.title}`)
 		}),
 	)
 	expect(wrongRedirects.flat()).toEqual([])
