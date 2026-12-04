@@ -1,5 +1,86 @@
 # Changelog
 
+## [0.3.0](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.13...v0.3.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* the packages are renamed. `ui-sdk-table-core` is now `@ui-sdk-table/core`, `ui-sdk-table-vue` is `@ui-sdk-table/vue`, `ui-sdk-table-react` is `@ui-sdk-table/react`, `ui-sdk-table-svelte` is `@ui-sdk-table/svelte`, `ui-sdk-table-solid` is `@ui-sdk-table/solid` and `ui-sdk-table-web` is `@ui-sdk-table/web`; the entries keep their subpaths (`@ui-sdk-table/core/formulas`, `@ui-sdk-table/vue/reference`, ...). The packages now ship compiled JavaScript and type declarations from `dist`, not the TypeScript source from `src`. `referencePresentationKeys` is gone from `@ui-sdk-table/core/reference`.
+
+### Features
+
+* column window renders only the columns near the scroll frame ([a86ac0a](https://github.com/FallDownTheSystem/ui-sdk-table/commit/a86ac0a359b1474a36016c515359cbe3d41311e0))
+* load more rows while the person scrolls ([7324d80](https://github.com/FallDownTheSystem/ui-sdk-table/commit/7324d809dca2e2356eeb0228047c87cd8b88ef07))
+* publish the packages under the scope `[@ui-sdk-table](https://github.com/ui-sdk-table)` ([4a30570](https://github.com/FallDownTheSystem/ui-sdk-table/commit/4a30570995b825ff65f5a71787df6aad126746b0))
+* ship built JavaScript and type declarations ([808fbb8](https://github.com/FallDownTheSystem/ui-sdk-table/commit/808fbb89c8e42acbba232c506227f39f116e4ae9))
+* ship source maps with the source, to read the reference offline ([9e26c81](https://github.com/FallDownTheSystem/ui-sdk-table/commit/9e26c811b0a888e89a9a06c931c800eb43790ca8))
+
+
+### Bug Fixes
+
+* a count of NaN and an options object passed again count as what they hold ([8937aa0](https://github.com/FallDownTheSystem/ui-sdk-table/commit/8937aa01c627c9f95a45d7d270711738d97c7506))
+* a getChildren that comes or changes after the mount builds the rows again ([e543ff6](https://github.com/FallDownTheSystem/ui-sdk-table/commit/e543ff6ba0bb3d02016d42f7f9e962a9bf5620fa))
+* a header group that the column window cuts covers no columns of other groups ([3db96d6](https://github.com/FallDownTheSystem/ui-sdk-table/commit/3db96d60c0585b7ed539a481b68f14774a1d5367))
+* a new option reaches the parts on screen in every adapter ([f3e3381](https://github.com/FallDownTheSystem/ui-sdk-table/commit/f3e3381b8b1f468ce60163f79e1852010f3f8ea4))
+* ask again after a sort, a filter or a grouping that the table does itself ([9d4159f](https://github.com/FallDownTheSystem/ui-sdk-table/commit/9d4159f620675a0fea85c8ef508b4d99c5a74251))
+* ask for more rows when the frame grows without a scroll ([2c59cdf](https://github.com/FallDownTheSystem/ui-sdk-table/commit/2c59cdf2e731a0f5fb95fe2f46b4c98cede6ce22))
+* ask for no rows at the end of the old list after a new sort ([9e453d7](https://github.com/FallDownTheSystem/ui-sdk-table/commit/9e453d7f80ecd5cb0ce55d545fe7c0f2edcb495d))
+* ask for no rows when the end of the table is far above the screen ([6a215fd](https://github.com/FallDownTheSystem/ui-sdk-table/commit/6a215fdc73bc96a6e45c4a991c45fbfb21febe74))
+* declare the standalone Web modules, so a strict app can import them ([aafeed7](https://github.com/FallDownTheSystem/ui-sdk-table/commit/aafeed725445b4f7f63985dcde8f4bb444c58e6d))
+* give the pack folder to pnpm as an argument, not through a shell ([3aad018](https://github.com/FallDownTheSystem/ui-sdk-table/commit/3aad018b1a0ccd987bb37a84a3693ef6f4e80013))
+* keep the aria-colspan of a caller where the table writes none ([1cc00f6](https://github.com/FallDownTheSystem/ui-sdk-table/commit/1cc00f6054e1a64e35293f11581259d2bc0090c8))
+* keep the tab stop of a column window that scrolls before the first focus ([19c9cb1](https://github.com/FallDownTheSystem/ui-sdk-table/commit/19c9cb1cf15ff14c840b3f0532abf89a64e7ba98))
+* let code and agents ask for more rows with loadMore ([8271310](https://github.com/FallDownTheSystem/ui-sdk-table/commit/827131093680ca4fed3565008475a9c725f4a18d))
+* no spacer of the column window has the key of a column ([0f312de](https://github.com/FallDownTheSystem/ui-sdk-table/commit/0f312ded78c6b81e2fcf43a81e0b5d06c5ede2fc))
+* refuse hasMore with a page of the table ([2a67510](https://github.com/FallDownTheSystem/ui-sdk-table/commit/2a675101822081465cb6c2166908da3999d293db))
+* take a controlled value that may be undefined under exactOptionalPropertyTypes ([2aca7c8](https://github.com/FallDownTheSystem/ui-sdk-table/commit/2aca7c82683a5f0b8744431f355bbb7a07b8d4a0))
+
+
+### Performance
+
+* a new getRowId or canGroup is no change of the options ([96cc6b4](https://github.com/FallDownTheSystem/ui-sdk-table/commit/96cc6b488805421fcd958806f057159889d5c18f))
+* an option that no part reads tells no part ([038862c](https://github.com/FallDownTheSystem/ui-sdk-table/commit/038862c568f01d7ff3a3aa1283256ce4d5842ffd))
+* fully minify the standalone Web modules and split the Web build ([87f772d](https://github.com/FallDownTheSystem/ui-sdk-table/commit/87f772dd6a5ac28771d773fc1f76113bc9b54f10))
+* keep the columns and the rows of one state for every part of a render ([618f012](https://github.com/FallDownTheSystem/ui-sdk-table/commit/618f012bab3ddbee92c5d37cd8c5f81d42d08dd8))
+* render the Svelte reference table without running every part again ([9121dc9](https://github.com/FallDownTheSystem/ui-sdk-table/commit/9121dc933f714418af0959c02c6e53d91cec5b68))
+
+
+### Refactor
+
+* compare new options with one set of options seen last ([9ef1b66](https://github.com/FallDownTheSystem/ui-sdk-table/commit/9ef1b660acd132fa411b2fd961193920598f07e0))
+* list the options that count as new rows ([5145a85](https://github.com/FallDownTheSystem/ui-sdk-table/commit/5145a855fbf028557524ea32837b8ed3628bbf85))
+* name the api of the table so a declaration file writes it once ([2859b11](https://github.com/FallDownTheSystem/ui-sdk-table/commit/2859b11ea9b920e9d92344332d96f8dc60252065))
+* one scroll window for rows and columns ([2508415](https://github.com/FallDownTheSystem/ui-sdk-table/commit/25084153cec7e2638377a7943793aa9c3022965d))
+* plan the reference tables again from one key of the structure ([c551a8a](https://github.com/FallDownTheSystem/ui-sdk-table/commit/c551a8a3ab71d9331382a572b4b8e7f667fbb0d5))
+
+
+### Documentation
+
+* a versions and stability page, a contributing guide and issue forms ([005062f](https://github.com/FallDownTheSystem/ui-sdk-table/commit/005062f0cb02d1576e47bb61a914d520a45edf25))
+* answer a path of the package docs at x/ and x/index.html too ([85c2e91](https://github.com/FallDownTheSystem/ui-sdk-table/commit/85c2e9159c82572a29f315591db566ff984fdc0a))
+* badges and links at the top of every README ([69ab794](https://github.com/FallDownTheSystem/ui-sdk-table/commit/69ab794846146861b984c2b355e974a4b6980837))
+* give each page of the docs site a path, in sections with their own sidebar ([38ce07e](https://github.com/FallDownTheSystem/ui-sdk-table/commit/38ce07e39cce1c747dcbd05f892220b8506be9d6))
+* give the size of every published entry, with a budget that CI checks ([1fffaf4](https://github.com/FallDownTheSystem/ui-sdk-table/commit/1fffaf44e41de898d045f58e2c607020bf95d128))
+* link the docs, the sink and the test pages by their paths ([cff4a7f](https://github.com/FallDownTheSystem/ui-sdk-table/commit/cff4a7f7ea8d06502787fe31e62e80cba3d04d92))
+* link the package READMEs to the docs site, and read the reference source from the source maps ([afac5cd](https://github.com/FallDownTheSystem/ui-sdk-table/commit/afac5cd3fc535997a0a4721bee07c3e22629d56b))
+* one answer for every path of the docs site, in dev, preview and on both hosts ([881e9d6](https://github.com/FallDownTheSystem/ui-sdk-table/commit/881e9d6685e0300bdcd65830ec6e019aba2f558b))
+* one home for the release policy ([110fd18](https://github.com/FallDownTheSystem/ui-sdk-table/commit/110fd18071577140b73db4096a0b71fb25528f5c))
+* say in the project guide how an option reaches the parts on screen ([5607a66](https://github.com/FallDownTheSystem/ui-sdk-table/commit/5607a6672af8cde737b2267a099c9dae6f16e3d8))
+* say when a move to a newer UI SDK beta raises the minor version ([ccfb129](https://github.com/FallDownTheSystem/ui-sdk-table/commit/ccfb1299245a8a44641771bfa23c016ae41d6139))
+* ship the versions page with every adapter ([9b380c3](https://github.com/FallDownTheSystem/ui-sdk-table/commit/9b380c34a3c178d834d9da198c13aceddcd03f4c))
+* sizes after the column window and the load-more mode ([c8fff9c](https://github.com/FallDownTheSystem/ui-sdk-table/commit/c8fff9c93dadc228bd214130bbb86cbb6400aa55))
+* sizes after the fixes of the column window and the load-more mode ([ee9b656](https://github.com/FallDownTheSystem/ui-sdk-table/commit/ee9b6563c13dc070de4945fafd215bf3fb378b35))
+* the options that count for both say so, without a claim that each is read ([a742618](https://github.com/FallDownTheSystem/ui-sdk-table/commit/a742618604f131e175bec60822bc5d98bbc1dc7f))
+* the pack and size checks read the types of every entry ([78b4064](https://github.com/FallDownTheSystem/ui-sdk-table/commit/78b40645a796ac7912d3d947f8f18aee89249805))
+* which options count as new rows, as looks or for nothing, and what the view does not hear ([ad7b9d0](https://github.com/FallDownTheSystem/ui-sdk-table/commit/ad7b9d0479051dfce580c55fc97f0c7fc7b608d0))
+* write the page Table layout of each package with presentation among the structure keys ([d2cd182](https://github.com/FallDownTheSystem/ui-sdk-table/commit/d2cd18275984e572d6943785bab3e8055d88f682))
+
+
+### Miscellaneous
+
+* give the elements entry a budget that one new slot does not break ([af1d0eb](https://github.com/FallDownTheSystem/ui-sdk-table/commit/af1d0eba59c62539b51fc021a5d4b807872a9a6f))
+* raise the minor version for an incompatible change before 1.0 ([2f4e7c2](https://github.com/FallDownTheSystem/ui-sdk-table/commit/2f4e7c23c0def54f2b2d53823b298b5930c36e02))
+
 ## [0.2.13](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.12...v0.2.13) (2026-12-04)
 
 
