@@ -28,4 +28,4 @@ Vue also retains its original `Table` export for existing applications. Its [fir
 
 **Shared composition** shows how `ui-sdk-table-core` builds the header, body, editor and footer from the same parts. Start there to see which decisions all five adapters share.
 
-To read the source offline, follow the `./reference` export in the installed adapter’s `package.json`. For the shared composition, open `node_modules/ui-sdk-table-core/src/reference.ts`.
+To read the source offline, follow the `./reference` export in the installed adapter’s `package.json`. For the shared composition, open `node_modules/ui-sdk-table-core/dist/reference.js`.

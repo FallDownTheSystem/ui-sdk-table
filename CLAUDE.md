@@ -208,6 +208,7 @@ vp run type-check # vue-tsc --build (authoritative for .vue files)
 vp test           # unit tests (packages/core, packages/vue, apps/docs)
 vp run test:e2e   # Playwright against apps/docs
 vp run build      # build the packages
+pnpm size         # after a build: sizes of the entries, budgets, the table of the Installation page
 ```
 
 Run `vp check`, `vp run type-check` and `vp test` before you call work done; add `vp run test:e2e` when a page or a part changed. Unset `NODE_PATH` first if `vp check` ignores the `fmt` block.
@@ -216,16 +217,22 @@ Run `vp check`, `vp run type-check` and `vp test` before you call work done; add
 
 - The core and all five adapters are released together at one version by release-please. Do not change a `version`, `.release-please-manifest.json` or `CHANGELOG.md` by hand, do not make a `vX.Y.Z` tag, and do not run `npm publish`.
 - A commit subject starts with a Conventional Commits type: `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `deps:` and `chore:` are in the changelog and release; `test:`, `ci:` and `build:` are hidden and release nothing. A commit that changes only `apps`, `docs`, `.github` or `.agents` is no part of a release.
-- A push to `master` that changes `packages/` starts the workflow. In one run, release-please opens the pull request `chore(master): release X.Y.Z`, the workflow merges it, release-please makes the tag and the GitHub release, and the workflow runs `check`, `type-check` and the unit tests, builds the standalone Web Components module, packs the packages with `pnpm pack` and publishes the core package before the adapters.
+- A push to `master` that changes `packages/` starts the workflow. In one run, release-please opens the pull request `chore(master): release X.Y.Z`, the workflow merges it, release-please makes the tag and the GitHub release, and the workflow runs `check`, `type-check` and the unit tests, builds every package (with the standalone Web Components module), packs the packages with `pnpm pack` and publishes the core package before the adapters.
 - Every release is a patch version (`always-bump-patch`). For a minor or major version, put a `Release-As: X.Y.Z` footer in the body of a commit.
 - The publish uses npm Trusted Publishing (OIDC), with no token: each package has the trusted publisher `FallDownTheSystem/ui-sdk-table`, workflow `release.yml`, on npmjs.com. It needs npm 11.5.1 or newer.
-- A package holds `src` without `*.test.ts`, `*.perf.ts` and `src/sheet/harness.ts` (`files` of its `package.json`). A new file that only tests use, with another name, gets a line there.
+- A package holds `dist` (and `docs` for an adapter), never `src` (`files` of its `package.json`). The release runs `pnpm build` before `pnpm pack`, so a tarball without a build cannot be published.
 - The CI run of the release pull request ends with `failure` and no job: the pull request is merged within seconds, before a job starts. That is no fault. The merge is made by the workflow, so no CI run follows it on `master`.
 - A release that has a tag and is not on npm: run the workflow by hand with `publish_current`. It skips a package whose version npm has already.
 
+## Size budgets (`scripts/sizes.ts`, `scripts/size-budgets.json`)
+
+- `pnpm size` bundles each entry of `publishConfig.exports` from the built `dist`, minified, with every bare import external except the packages of this repository: an adapter counts the core code that it uses, UI SDK and the framework count for nothing. A `/browser` entry counts as the file ships. It writes the section "Size" of the Installation page (the whole section, to the next heading) and runs the docs writer.
+- A budget is gzip bytes by package folder and entry, not by npm name. CI runs `pnpm size --check` after the build: an entry over its budget, an entry without a budget or a budget without an entry fails. Raise a budget by hand, with the reason in the commit, only for growth that a feature needs.
+- Run `pnpm build` and `pnpm size` after a change of a package that changes what it ships, and commit the table.
+
 ## CI and dependency updates (`.github`)
 
-- `ci.yml` runs the five checks (`check`, `type-check`, the unit tests, the browser tests, `build`) on every pull request and every push to `master`.
+- `ci.yml` runs the six checks (`check`, `type-check`, the unit tests, the browser tests, `build`, the size budgets) on every pull request and every push to `master`.
 - Dependabot opens its pull requests on Monday at 06:00 UTC: one for the minor and patch updates of npm, one for those of the actions, and one for each major update. The job `dependabot` of `ci.yml` merges a minor or patch update after the checks pass, and starts the deploy of the docs. A major update gets the label `needs-review` and waits for a person.
 - `dependabot.yml` ignores `@ui-sdk/*`, the minor and major updates of `typescript`, and `vite-plus` with its `vite` alias, for the reasons under "Tooling facts that cost time". The weekly maintenance takes a new beta of UI SDK after it read what changed: the catalog, the two `peerDependencies` of each package and the version on the Installation page move together. Change the list when a reason is gone.
 - Do not bump another dependency by hand unless it cannot wait for Monday.
@@ -238,7 +245,7 @@ Run `vp check`, `vp run type-check` and `vp test` before you call work done; add
 - **TypeScript stays on `~6.0.3`.** The `typescript` package of TS 7 exports no compiler API (only `unstable/*`), and `vue-tsc` and `plugins/docs/reference.ts` need it.
 - **`vite-plus` and the `vite` alias move together.** `vite-plus` needs one exact `@voidzero-dev/vite-plus-core`, and `vp pack` refuses another. Move the alias in both places of `pnpm-workspace.yaml` (catalog and overrides).
 - **One `vue-tsc` in the lockfile.** `vite-plus` takes `vue-tsc` as a peer, so a package that resolves another version gets a second `vite-plus`, and `vue-tsc --build` crashes with the same Debug Failure. The override `vue-tsc: $vue-tsc` follows the root.
-- **The packages build JavaScript only, no `.d.ts`.** Types come from the TypeScript source (`exports` points at `src`). `@ui-sdk/core` exports the types that `definePrimitive` names (`BaseSlotProps`, `Feature`, `Listener`, `SlotProps`), so declaration emit no longer fails with TS2883. A `.d.ts` build of the core needs a `rootDir` and an explicit type in `src/sheet/harness.ts` (TS7056), a file that only tests use.
+- **The packages ship JavaScript and `.d.ts` from `dist`; the workspace reads `src`.** `exports` points at `src`, so the docs app and the tests need no build; `publishConfig.exports` points at `dist`, and only `pnpm pack` and `pnpm publish` apply it (npm does not). `vp pack --dts` builds the core, Vue, React, Solid and Web packages; `svelte-package` builds Svelte, which needs relative imports with `.js` (or `.svelte`) in `src`. A part made by `createParts` carries the whole type of the api of `table`: give it the type `Parts<typeof table, …>` of its renderer, each export its own annotation, or the declaration build fails with TS7056 and TS2883. A type that the api of `table` names is exported from the core entry for the same reason. Check a change of the packaging by packing every package and installing the tarballs into a project outside the workspace, with `ui-sdk-table-core` overridden to its tarball: npm has older versions of it.
 - **The type-aware lint does not read `.vue` files.** `apps/docs/env.d.ts` declares `*.vue` for it.
 
 ## Conventions

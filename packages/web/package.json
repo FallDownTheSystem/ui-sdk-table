@@ -9,13 +9,8 @@
 		"directory": "packages/web"
 	},
 	"files": [
-		"docs",
-		"dist/table.js",
-		"dist/table-licenses.md",
-		"dist/table-reference.js",
-		"dist/table-reference-licenses.md",
-		"src",
-		"!src/**/*.test.ts"
+		"dist",
+		"docs"
 	],
 	"type": "module",
 	"sideEffects": [
@@ -29,10 +24,22 @@
 		"./reference/browser": "./dist/table-reference.js"
 	},
 	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"./browser": "./dist/table.js",
+			"./reference": {
+				"types": "./dist/reference.d.ts",
+				"default": "./dist/reference.js"
+			},
+			"./reference/browser": "./dist/table-reference.js"
+		},
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vp build && vp build --mode reference",
+		"build": "vp pack src/index.ts src/reference.ts --platform neutral --dts && vp build && vp build --mode reference",
 		"test:e2e": "pnpm run build && playwright test"
 	},
 	"dependencies": {

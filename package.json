@@ -11,6 +11,7 @@
 		"test": "vp test",
 		"test:e2e": "pnpm --filter docs test:e2e && pnpm --filter adapter-tests test:e2e && pnpm --filter ui-sdk-table-web test:e2e",
 		"docs:write": "node apps/docs/plugins/docs/write.ts",
+		"size": "node scripts/sizes.ts",
 		"docs:build": "pnpm --filter docs exec vp build --base ./ && pnpm --filter ui-sdk-table-web build && node apps/docs/copy-web-modules.mjs"
 	},
 	"devDependencies": {

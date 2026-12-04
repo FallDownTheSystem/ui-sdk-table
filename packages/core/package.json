@@ -20,10 +20,7 @@
 		"directory": "packages/core"
 	},
 	"files": [
-		"src",
-		"!src/**/*.test.ts",
-		"!src/**/*.perf.ts",
-		"!src/sheet/harness.ts"
+		"dist"
 	],
 	"type": "module",
 	"sideEffects": false,
@@ -35,10 +32,32 @@
 		"./formulas": "./src/formulas/index.ts"
 	},
 	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"./elements": {
+				"types": "./dist/elements.d.ts",
+				"default": "./dist/elements.js"
+			},
+			"./reference": {
+				"types": "./dist/reference.d.ts",
+				"default": "./dist/reference.js"
+			},
+			"./export": {
+				"types": "./dist/export/index.d.ts",
+				"default": "./dist/export/index.js"
+			},
+			"./formulas": {
+				"types": "./dist/formulas/index.d.ts",
+				"default": "./dist/formulas/index.js"
+			}
+		},
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vp pack src/index.ts src/reference.ts src/elements.ts src/export/index.ts src/formulas/index.ts --platform neutral"
+		"build": "vp pack src/index.ts src/reference.ts src/elements.ts src/export/index.ts src/formulas/index.ts --platform neutral --dts"
 	},
 	"devDependencies": {
 		"@types/jsdom": "catalog:",

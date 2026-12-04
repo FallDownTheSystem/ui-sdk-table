@@ -4,7 +4,7 @@
 	import { structureSnapshot, table } from 'ui-sdk-table-core'
 	import { renderReference, type ReferenceOptions } from 'ui-sdk-table-core/reference'
 	import Tree from './Tree.svelte'
-	import type { ReferenceProps, ViewNode } from './types'
+	import type { ReferenceProps, ViewNode } from './types.js'
 
 	let { source }: { source: ReferenceProps<Row> } = $props()
 	const handle = getContext<PrimitiveHandle<typeof table>>(table)

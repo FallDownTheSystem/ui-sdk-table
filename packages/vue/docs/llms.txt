@@ -251,19 +251,37 @@ With npm, use `npm install` instead of `pnpm add`. For a plain HTML page without
 
 The adapter and your app must share one compatible copy of UI SDK. npm and pnpm normally install missing peers automatically. If your project disables automatic peer installation, check the adapter’s `peerDependencies` and install the listed peers. Resolve any conflict before you continue.
 
-### TypeScript source
+### JavaScript and types
 
-The package entries expose TypeScript source. Use a bundler that compiles TypeScript, such as Vite. Follow your framework guide for its compiler setup.
+The packages ship JavaScript with type declarations (`.d.ts`). Any bundler can use them, and the compiler options of your app, strict or loose, do not reach into the library. TypeScript reads the declarations with `moduleResolution` set to `bundler`, as a Vite project has it. The Svelte package ships its components as `.svelte` files, which the Svelte plugin of your bundler compiles.
 
-The source uses ES2023 built-ins, such as `toSorted`. Set `lib` to ES2023 or newer:
+The code uses ES2023 built-ins, such as `toSorted`, so it runs in browsers that have them.
 
-```jsonc title="tsconfig.app.json"
-{
-	"compilerOptions": {
-		"lib": ["ES2023", "DOM", "DOM.Iterable"]
-	}
-}
-```
+### Size
+
+Each entry whole, minified and compressed with gzip, as a bundler adds it to your app. An adapter counts the code of `ui-sdk-table-core` that it uses. UI SDK and your framework do not count: your app has them already. A bundler that drops unused exports adds less than the whole entry. The `/browser` entries of the Web package hold UI SDK too, for a page without a bundler, and count as the file ships.
+
+| Entry | Minified | Gzip |
+| --- | --- | --- |
+| `ui-sdk-table-core` | 172.1 kB | 57.8 kB |
+| `ui-sdk-table-core/elements` | 0.2 kB | 0.2 kB |
+| `ui-sdk-table-core/reference` | 172.0 kB | 57.3 kB |
+| `ui-sdk-table-core/export` | 22.3 kB | 8.5 kB |
+| `ui-sdk-table-core/formulas` | 69.3 kB | 23.2 kB |
+| `ui-sdk-table-react` | 162.4 kB | 54.5 kB |
+| `ui-sdk-table-react/reference` | 173.6 kB | 58.0 kB |
+| `ui-sdk-table-solid` | 162.4 kB | 54.5 kB |
+| `ui-sdk-table-solid/reference` | 174.0 kB | 58.1 kB |
+| `ui-sdk-table-svelte` | 162.4 kB | 54.5 kB |
+| `ui-sdk-table-svelte/reference` | 177.2 kB | 59.0 kB |
+| `ui-sdk-table-vue` | 184.0 kB | 61.6 kB |
+| `ui-sdk-table-vue/reference` | 176.1 kB | 58.8 kB |
+| `ui-sdk-table-vue/export` | 22.3 kB | 8.5 kB |
+| `ui-sdk-table-vue/formulas` | 70.3 kB | 23.6 kB |
+| `ui-sdk-table-web` | 162.6 kB | 54.6 kB |
+| `ui-sdk-table-web/browser` | 329.3 kB | 94.8 kB |
+| `ui-sdk-table-web/reference` | 175.6 kB | 58.7 kB |
+| `ui-sdk-table-web/reference/browser` | 346.5 kB | 99.7 kB |
 
 ### Package entries
 

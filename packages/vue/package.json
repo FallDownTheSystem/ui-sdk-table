@@ -21,10 +21,8 @@
 		"directory": "packages/vue"
 	},
 	"files": [
-		"docs",
-		"src",
-		"!src/**/*.test.ts",
-		"!src/**/*.perf.ts"
+		"dist",
+		"docs"
 	],
 	"type": "module",
 	"sideEffects": false,
@@ -35,10 +33,28 @@
 		"./formulas": "./src/formulas.ts"
 	},
 	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"./reference": {
+				"types": "./dist/reference.d.ts",
+				"default": "./dist/reference.js"
+			},
+			"./export": {
+				"types": "./dist/export.d.ts",
+				"default": "./dist/export.js"
+			},
+			"./formulas": {
+				"types": "./dist/formulas.d.ts",
+				"default": "./dist/formulas.js"
+			}
+		},
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vp pack src/index.ts src/reference.ts src/export.ts src/formulas.ts --platform neutral"
+		"build": "vp pack src/index.ts src/reference.ts src/export.ts src/formulas.ts --platform neutral --dts"
 	},
 	"dependencies": {
 		"ui-sdk-table-core": "workspace:*"

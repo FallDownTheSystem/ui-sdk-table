@@ -9,11 +9,10 @@
 		"directory": "packages/svelte"
 	},
 	"files": [
-		"docs",
-		"src"
+		"dist",
+		"docs"
 	],
 	"type": "module",
-	"svelte": "./src/index.ts",
 	"exports": {
 		".": {
 			"types": "./src/index.ts",
@@ -27,15 +26,29 @@
 		}
 	},
 	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"svelte": "./dist/index.js",
+				"default": "./dist/index.js"
+			},
+			"./reference": {
+				"types": "./dist/reference/index.d.ts",
+				"svelte": "./dist/reference/index.js",
+				"default": "./dist/reference/index.js"
+			}
+		},
 		"access": "public"
 	},
 	"scripts": {
+		"build": "svelte-package --input src --output dist",
 		"type-check": "svelte-check --tsconfig ./tsconfig.json"
 	},
 	"dependencies": {
 		"ui-sdk-table-core": "workspace:*"
 	},
 	"devDependencies": {
+		"@sveltejs/package": "catalog:",
 		"@sveltejs/vite-plugin-svelte": "catalog:",
 		"@ui-sdk/core": "catalog:",
 		"@ui-sdk/svelte": "catalog:",

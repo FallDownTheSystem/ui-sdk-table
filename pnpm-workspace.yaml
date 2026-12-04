@@ -8,6 +8,7 @@ catalog:
   '@solidjs/compiler': 2.0.3
   '@solidjs/vite-plugin': 3.0.1
   '@solidjs/web': 2.0.4
+  '@sveltejs/package': ^3.0.3
   '@sveltejs/vite-plugin-svelte': ^7.3.2
   '@types/jsdom': ^30.0.0
   '@types/react': ^19.3.3

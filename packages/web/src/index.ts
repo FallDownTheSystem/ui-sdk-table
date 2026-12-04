@@ -1,5 +1,11 @@
 import type { PropsOf, SlotName, TypesOf } from '@ui-sdk/core'
-import { createParts, wrappedChild, type UiDetailedChangeEvent, type UiElement } from '@ui-sdk/web'
+import {
+	createParts,
+	wrappedChild,
+	type Parts,
+	type UiDetailedChangeEvent,
+	type UiElement,
+} from '@ui-sdk/web'
 import { table, type TableOptions } from 'ui-sdk-table-core'
 
 const methods = [
@@ -51,7 +57,9 @@ declare global {
 	}
 }
 
-export function defineTableElements() {
+// The type names its slots, so that a declaration file does not write out the
+// whole type of `table` that the options of the parts hold.
+export function defineTableElements(): Parts<Record<SlotName<typeof table>, unknown>> {
 	return createParts(table, {
 		root: {
 			tag: 'ui-table',
