@@ -1,49 +1,76 @@
 import { expect, test, type Page } from '@playwright/test'
-import {
-	docAddresses,
-	folderAddresses,
-	redirectAddresses,
-	siteAddresses,
-	titleOf,
-} from '../src/address'
+import { docAddresses, pageAt, redirectAddresses, siteAddresses, titleOf } from '../src/address'
+import { groups } from '../src/docs/nav'
 
 // Run by `playwright.static.config.ts` against the build, not the dev server,
 // once at the root of the host and once in a folder. Every path here is
 // relative to `baseURL`, the root of the site.
 
-/**
- * What only the HTML file of one address holds, and not the `index.html` that
- * a host answers for an address it does not know: the Markdown beside a page
- * of the docs, or the start of the title of the page.
- */
-function marker(id: string): string {
-	return docAddresses.has(id) ? `type="text/markdown" href="` : `<title>${titleOf(id)}`
-}
+/** The text of the title of an HTML file. */
+const titleIn = (html: string) => /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? ''
 
-test('every address of the site answers with its own HTML file', async ({ request }) => {
-	// `docs/guides` is a page and the folder of the guides: a host may answer it as either.
-	const folders = folderAddresses()
-	const pages = siteAddresses().flatMap(({ address, id }) =>
-		[address, ...(folders.has(address) ? [`${address}/`] : [])].map((path) => ({
-			path,
-			// The HTML of a page of the docs links the Markdown beside it; of another page, its title.
-			holds: [marker(id), docAddresses.has(id) ? `${address}.md" />` : ''],
-		})),
-	)
-	const redirects = redirectAddresses().map(({ address }) => ({
-		path: address,
-		holds: ['name="site-root"'],
-	}))
-	const wrong = await Promise.all(
-		[...pages, ...redirects].map(async ({ path, holds }) => {
-			const response = await request.get(path)
-			const html = await response.text()
-			return response.ok() && holds.every((text) => html.includes(text))
-				? undefined
-				: `${path}: ${response.status()}`
+test('every address answers with its own HTML file, also at x/ and x/index.html', async ({
+	request,
+}) => {
+	const get = async (path: string) => {
+		const response = await request.get(path)
+		const html = await response.text()
+		return { path, status: response.status(), html, title: titleIn(html) }
+	}
+	// A host that answers a path it does not know with the landing page shows its title.
+	const landing = (await get('')).title
+	expect(landing).toBe(titleOf('home'))
+	const pages = siteAddresses().filter(({ address }) => address !== '')
+	const wrongPages = await Promise.all(
+		pages.map(async ({ address, id }) => {
+			const answers = await Promise.all([address, `${address}/`, `${address}/index.html`].map(get))
+			const title = answers[0]?.title ?? ''
+			// The HTML of a page of the docs links the Markdown beside it; of another page, it has its title.
+			const own = docAddresses.has(id)
+				? (html: string) => html.includes(`${address}.md" />`)
+				: () => title.startsWith(`${titleOf(id)} · `)
+			return answers
+				.filter((answer) => answer.status !== 200 || answer.title !== title || !own(answer.html))
+				.map((answer) => `${answer.path}: ${answer.status} ${answer.title}`)
+				.concat(title === landing ? [`${address}: the title of the landing page`] : [])
 		}),
 	)
-	expect(wrong.filter(Boolean)).toEqual([])
+	expect(wrongPages.flat()).toEqual([])
+	// A redirect file has the title of the page it opens, not of the landing page.
+	const wrongRedirects = await Promise.all(
+		redirectAddresses().map(async ({ address, to }) => {
+			const [target, ...answers] = await Promise.all(
+				[to, address, `${address}/`, `${address}/index.html`].map(get),
+			)
+			return answers
+				.filter(
+					(from) => from.status !== 200 || from.title !== target?.title || from.title === landing,
+				)
+				.map((from) => `${from.path}: ${from.status} ${from.title}`)
+		}),
+	)
+	expect(wrongRedirects.flat()).toEqual([])
+})
+
+test('an address that the site does not have answers 404 with a page that leads back, at any depth', async ({
+	page,
+	request,
+	baseURL,
+}) => {
+	for (const path of ['nothing', 'docs/nothing', 'docs/guides/styling/nothing', 'test/a/b/c/']) {
+		const response = await request.get(path)
+		expect(response.status(), path).toBe(404)
+		expect(await response.text(), path).toContain('<title>Page not found · ui-sdk-table</title>')
+	}
+	await page.goto('docs/guides/nothing')
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
+	await expect(page.getByRole('link', { name: 'UI SDK Table home' })).toHaveAttribute(
+		'href',
+		new URL(at('', baseURL)).pathname,
+	)
+	await page.getByRole('link', { name: 'Read the docs' }).click()
+	await expect(page).toHaveURL(at('docs', baseURL))
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Introduction')
 })
 
 /** The responses of the page that failed, while it loads. */
@@ -82,22 +109,57 @@ test('a reload of a page in a folder loads every file and shows the page', async
 	expect(failed).toEqual([])
 })
 
-test('a folder address, an index.html and an old ?page= link open the canonical address', async ({
+test('a folder, a trailing slash, an index.html, a path of the package docs and an old ?page= link open the canonical address', async ({
 	page,
 	baseURL,
 }) => {
 	const failed = failures(page)
-	for (const [from, to] of [
-		['docs/guides/', 'docs/guides'],
-		['docs/guides/index.html', 'docs/guides'],
-		['docs/frameworks/', 'docs/frameworks/react'],
-		['?page=styling', 'docs/guides/styling'],
-		['?page=sink&only=edit', 'sink?only=edit'],
+	// The folder of every group, with and without its slash.
+	const folders = groups.flatMap(({ path }) => {
+		const to = pageAt(path)?.canonical ?? ''
+		return [[path, to] as const, [`${path}/`, to] as const]
+	})
+	for (const [from, to, title] of [
+		...folders.map(([from, to]) => [from, to, undefined] as const),
+		['docs/guides/index.html', 'docs/guides', undefined],
+		['docs/guides/styling/', 'docs/guides/styling', 'Styling · ui-sdk-table'],
+		['docs/guides/styling/index.html', 'docs/guides/styling', 'Styling · ui-sdk-table'],
+		['docs/styling?x=1#right-to-left', 'docs/guides/styling?x=1#right-to-left', undefined],
+		['?page=styling', 'docs/guides/styling', 'Styling · ui-sdk-table'],
+		['?page=sink&only=edit', 'sink?only=edit', 'Sink · ui-sdk-table'],
 	] as const) {
 		await page.goto(from)
 		await expect(page, from).toHaveURL(at(to, baseURL))
+		await expect(page.getByRole('heading', { level: 1 }).first(), from).toBeVisible()
+		if (title) await expect(page, from).toHaveTitle(title)
 	}
 	expect(failed).toEqual([])
+})
+
+test('the links of the head keep their files when the address changes', async ({
+	page,
+	baseURL,
+}) => {
+	for (const [from, markdown] of [
+		['docs/guides/index.html', 'docs/guides.md'],
+		['docs/guides/styling/', 'docs/guides/styling.md'],
+		['?page=styling', 'docs/guides/styling.md'],
+		['?page=sink', undefined],
+	] as const) {
+		await page.goto(from)
+		await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+		const links = await page.evaluate(() =>
+			Object.fromEntries(
+				[
+					...document.head.querySelectorAll<HTMLLinkElement>('link[rel=icon], link[rel=alternate]'),
+				].map((link) => [link.rel, link.href]),
+			),
+		)
+		expect(links, from).toEqual({
+			icon: at('favicon.svg', baseURL),
+			...(markdown ? { alternate: at(markdown, baseURL) } : {}),
+		})
+	}
 })
 
 test('the links of the sidebar, an article, the header and the brand open their pages', async ({

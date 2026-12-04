@@ -42,20 +42,59 @@ test('an old address ?page=<id> opens its page at the path of the page, with the
 		['/?page=rows', '/docs/behaviors#rows'],
 		['/?page=sink&only=edit', '/sink?only=edit'],
 		['/?page=window&frame=page&bars', '/test/window?frame=page&bars'],
-		['/?page=nothing', '/docs'],
+		['/?%70age=rows&q=a%20b', '/docs/behaviors?q=a%20b#rows'],
+		// A query that names no page is the query of the page at the path.
+		['/?page=nothing', '/?page=nothing'],
+		['/docs/guides/styling?page=2', '/docs/guides/styling?page=2'],
 		['/docs/guides/', '/docs/guides'],
+		['/docs/guides/styling/index.html', '/docs/guides/styling'],
+		['/docs/styling?x=1#right-to-left', '/docs/guides/styling?x=1#right-to-left'],
 		['/docs/frameworks', '/docs/frameworks/react'],
 	] as const) {
 		await page.goto(from)
 		await expect(page, from).toHaveURL(new URL(to, page.url()).href)
 	}
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('React')
+	await page.goto('/?page=sink&only=edit')
+	await expect(page).toHaveTitle('Sink · ui-sdk-table')
+	await page.goto('/?page=styling')
+	await expect(page).toHaveTitle('Styling · ui-sdk-table')
+	await expect(page.locator('link[rel=alternate]')).toHaveAttribute(
+		'href',
+		'/docs/guides/styling.md',
+	)
 	// The old address leaves no step in the history of the tab.
 	await page.goto('/docs/installation')
 	await page.goto('/?page=sheet')
 	await expect(page).toHaveURL(/\/test\/sheet$/)
 	await page.goBack()
 	await expect(page).toHaveURL(/\/docs\/installation$/)
+})
+
+test('an address that the site does not have answers 404 with the page of the build', async ({
+	page,
+	request,
+}) => {
+	for (const path of ['/nothing', '/docs/nothing', '/docs/guides/styling/nothing']) {
+		const response = await request.get(path, { headers: { accept: 'text/html' } })
+		expect(response.status(), path).toBe(404)
+		expect(await response.text(), path).toContain('<title>Page not found · ui-sdk-table</title>')
+	}
+	await page.goto('/docs/guides/nothing')
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
+	await page.getByRole('link', { name: 'Read the docs' }).click()
+	await expect(page).toHaveURL(/\/docs$/)
+})
+
+test('the folder of the frameworks and of the reference opens the page of the chosen framework', async ({
+	page,
+}) => {
+	await page.addInitScript(() => localStorage.setItem('ui-sdk-table:setup-framework', 'svelte'))
+	await page.goto('/docs/reference')
+	await expect(page).toHaveURL(/\/docs\/reference\/svelte$/)
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Svelte API reference')
+	await page.goto('/docs/frameworks/')
+	await expect(page).toHaveURL(/\/docs\/frameworks\/svelte$/)
 })
 
 test('each section has its own sidebar, and the header marks the section of the page', async ({
@@ -91,15 +130,18 @@ test('the keys move through the sections of the header and its framework choice'
 	page,
 }) => {
 	await page.goto('/docs/guides')
+	const site = page.getByRole('navigation', { name: 'Site', exact: true })
 	const header = page.getByRole('navigation', { name: 'Sections' })
+	const brand = site.getByRole('link', { name: 'UI SDK Table home' })
 	const docs = header.getByRole('link', { name: 'Docs', exact: true })
-	const framework = header.getByRole('combobox', { name: 'Framework' })
+	const framework = site.getByRole('combobox', { name: 'Framework' })
 	const components = header.getByRole('link', { name: 'Components', exact: true })
-	const behaviors = header.getByRole('link', { name: 'Behaviors', exact: true })
-	await docs.focus()
+	const sink = header.getByRole('link', { name: 'Sink', exact: true })
+	// The framework is no section: it stands beside the menu, between the brand and the sections.
+	await expect(header.getByRole('combobox')).toHaveCount(0)
+	await brand.focus()
 	await page.keyboard.press('Tab')
 	await expect(framework).toBeFocused()
-	// The menu of the frameworks opens and chooses from the keys, inside the list of the sections.
 	await page.keyboard.press('ArrowDown')
 	await expect(page.getByRole('option', { name: 'React', exact: true })).toBeVisible()
 	await page.keyboard.press('Home')
@@ -107,12 +149,20 @@ test('the keys move through the sections of the header and its framework choice'
 	await expect(framework).toHaveText('React')
 	await expect(framework).toBeFocused()
 	await page.keyboard.press('Tab')
-	await expect(components).toBeFocused()
-	// The arrow keys move between the sections, as in a Navigation Menu of UI SDK.
+	await expect(docs).toBeFocused()
+	// The arrow keys move between the sections, as in a Navigation Menu of UI SDK, and reach each one.
 	await page.keyboard.press('ArrowRight')
-	await expect(behaviors).toBeFocused()
-	await page.keyboard.press('ArrowLeft')
 	await expect(components).toBeFocused()
+	await page.keyboard.press('ArrowLeft')
+	await expect(docs).toBeFocused()
+	await page.keyboard.press('End')
+	await expect(sink).toBeFocused()
+	await page.keyboard.press('Home')
+	await expect(docs).toBeFocused()
+	await page.keyboard.press('Shift+Tab')
+	await expect(framework).toBeFocused()
+	await page.keyboard.press('Tab')
+	await page.keyboard.press('ArrowRight')
 	await page.keyboard.press('Enter')
 	await expect(page).toHaveURL(/\/docs\/components$/)
 })
@@ -401,6 +451,44 @@ test('the phone menu returns focus on Escape and opens a real guide on Enter', a
 	await expect(dialog).toBeHidden()
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('First table')
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('the sections of the phone menu are a vertical Navigation Menu that marks the current section', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 640 })
+	await page.goto('/docs/behaviors/fill-handle')
+	const menu = page.getByRole('button', { name: 'Menu', exact: true })
+	await menu.click()
+	const dialog = page.getByRole('dialog', { name: 'Documentation' })
+	const sections = dialog.getByRole('navigation', { name: 'Sections' })
+	await expect(sections).toHaveAttribute('data-orientation', 'vertical')
+	const link = (name: string) => sections.getByRole('link', { name, exact: true })
+	await expect(sections.locator('[data-current]')).toHaveText('Behaviors')
+	await expect(link('Behaviors')).toHaveAttribute('aria-current', 'page')
+	await link('Docs').focus()
+	await page.keyboard.press('ArrowDown')
+	await expect(link('Components')).toBeFocused()
+	await page.keyboard.press('ArrowUp')
+	await expect(link('Docs')).toBeFocused()
+	await page.keyboard.press('End')
+	await expect(link('GitHub repository')).toBeFocused()
+	await page.keyboard.press('Home')
+	await expect(link('Docs')).toBeFocused()
+	// Escape from a link of the menu closes the dialog, as from anywhere in it.
+	await page.keyboard.press('Escape')
+	await expect(dialog).toBeHidden()
+	await expect(menu).toBeFocused()
+	// On a wider phone, the links that the bar shows leave the menu, and the keys skip them.
+	await page.setViewportSize({ width: 480, height: 700 })
+	await menu.click()
+	await link('Docs').focus()
+	await page.keyboard.press('End')
+	await expect(link('Open as Markdown')).toBeFocused()
+	await page.keyboard.press('ArrowDown')
+	await expect(link('Open as Markdown')).toBeFocused()
+	await page.keyboard.press('Enter')
+	await expect(page).toHaveURL(/\/docs\/behaviors\/fill-handle\.md$/)
 })
 
 test('widening an open menu restores the desktop page list without moving the article', async ({

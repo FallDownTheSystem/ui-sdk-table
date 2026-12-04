@@ -57,7 +57,6 @@ onMounted(() => {
 	window.addEventListener('scroll', trackSection, { passive: true })
 	desktop.addEventListener('change', resize)
 	window.addEventListener('hashchange', followHash)
-	document.title = `${props.doc.title} · ui-sdk-table`
 	// The browser looked for the fragment before the Markdown was mounted.
 	if (fragment.value) document.getElementById(fragment.value)?.scrollIntoView()
 })

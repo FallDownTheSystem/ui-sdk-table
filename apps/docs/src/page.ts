@@ -1,8 +1,9 @@
 import { groups, type DocView } from 'virtual:docs'
 import { h, type Component } from 'vue'
-import { addressOf, oldPageAddress, pageAt, testPages, titleOf } from './address'
+import { addressOf, markdownAddress, openAddress, tabTitle, testPages, titleOf } from './address'
 import { renderFrameworkIds } from './benchmark/render/ids'
 import type { SectionId } from './docs/nav'
+import { storedFramework } from './docs/setup-framework'
 
 type Page = {
 	title: string
@@ -107,40 +108,55 @@ export function siteHref(address: string): string {
 /** The link of a page of the site by its id. */
 export const pageHref = (id: string) => siteHref(addressOf(id))
 
-function open(): { id: string; address: string; search: string; hash: string } {
-	const path = location.pathname.startsWith(siteRoot)
+const opened = openAddress(
+	location.pathname.startsWith(siteRoot)
 		? location.pathname.slice(siteRoot.length)
-		: location.pathname
-	const old = new URLSearchParams(location.search).get('page')
-	// The other parameters keep their text: a test page reads `&bars` as `bars`, not `bars=`.
-	const search = location.search
-		.slice(1)
-		.split('&')
-		.filter((part) => part && !part.startsWith('page='))
-		.join('&')
-	if (old !== null) {
-		// An address from before the site had paths: `?page=<id>`.
-		const target = oldPageAddress(old)
-		if (target) {
-			const hash = location.hash || (target.heading ? `#${target.heading}` : '')
-			return { id: target.id, address: target.address, search, hash }
-		}
-	} else {
-		const found = pageAt(path)
-		if (found) return { id: found.id, address: found.canonical, search, hash: location.hash }
+		: location.pathname,
+	location.search.slice(1),
+	location.hash,
+	storedFramework(),
+)
+
+// The links of the head are relative to the folder of the file that the host
+// served, and the address below can have another depth (`docs/guides/index.html`
+// becomes `docs/guides`). Each becomes whole first, so it keeps its file.
+for (const link of document.head.querySelectorAll<HTMLLinkElement>('link[href]')) {
+	link.setAttribute('href', link.href)
+}
+
+if (opened) {
+	const query = opened.search ? `?${opened.search}` : ''
+	const canonical = `${siteHref(opened.address)}${query}${opened.hash}`
+	if (canonical !== `${location.pathname}${location.search}${location.hash}`) {
+		history.replaceState(history.state, '', canonical)
 	}
-	// An unknown address opens the introduction.
-	return { id: 'introduction', address: addressOf('introduction'), search, hash: location.hash }
+} else {
+	// The dev server and the hosts answer a path that the site does not have with
+	// `404.html`, so the app sees one only from a host that serves its HTML for
+	// every path. It shows the same page.
+	location.replace(siteHref('404.html'))
 }
 
-const opened = open()
-const query = opened.search ? `?${opened.search}` : ''
-const canonical = `${siteHref(opened.address)}${query}${opened.hash}`
-if (canonical !== `${location.pathname}${location.search}${location.hash}`) {
-	history.replaceState(history.state, '', canonical)
-}
+/** The id of the page in view, `''` while the browser leaves for the page of an unknown address. */
+export const currentPage = opened?.id ?? ''
 
-export const currentPage = opened.id
+// The HTML file of an address has the title, the description and the Markdown
+// of its page. A link `?page=<id>` opens a page from the file of another, and
+// the dev server has one file for every page.
+const doc = groups.flatMap((group) => group.pages).find((page) => page.id === currentPage)
+const entry = pages[currentPage]
+if (entry) document.title = tabTitle(currentPage, entry.title)
+if (doc) {
+	document.querySelector('meta[name="description"]')?.setAttribute('content', doc.description)
+	const markdown =
+		document.querySelector<HTMLLinkElement>('link[rel="alternate"][type="text/markdown"]') ??
+		document.head.appendChild(
+			Object.assign(document.createElement('link'), { rel: 'alternate', type: 'text/markdown' }),
+		)
+	markdown.href = siteHref(markdownAddress(doc))
+} else {
+	document.querySelector('link[rel="alternate"][type="text/markdown"]')?.remove()
+}
 
 /** The section of a page of the docs, which picks the sidebar and the link of the header that is current. */
 export function sectionOf(id: string): SectionId | undefined {

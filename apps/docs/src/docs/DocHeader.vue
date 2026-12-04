@@ -71,8 +71,22 @@ const followScroll = () => {
 	if (y < 56 || (!movingDown && turnY - y > 120)) tucked.value = false
 	else if (movingDown && y - turnY > 8) tucked.value = true
 }
-onMounted(() => window.addEventListener('scroll', followScroll, { passive: true }))
-onBeforeUnmount(() => window.removeEventListener('scroll', followScroll))
+// Below this width the bar has no room for Quickstart and GitHub, and the menu
+// holds them. They leave the menu rather than hide in it, so the arrow keys of
+// the menu never land on a link that is not shown.
+const narrowWidth = matchMedia('(width < 25rem)')
+const narrow = shallowRef(narrowWidth.matches)
+const followWidth = () => {
+	narrow.value = narrowWidth.matches
+}
+onMounted(() => {
+	window.addEventListener('scroll', followScroll, { passive: true })
+	narrowWidth.addEventListener('change', followWidth)
+})
+onBeforeUnmount(() => {
+	window.removeEventListener('scroll', followScroll)
+	narrowWidth.removeEventListener('change', followWidth)
+})
 const query = shallowRef('')
 const header = useTemplateRef('header')
 const menuOpen = shallowRef(false)
@@ -132,16 +146,15 @@ const openGuide = (value: unknown) => {
 		<nav aria-label="Site" class="pages">
 			<a class="skip-link" href="#doc-content">Skip to content</a>
 			<DocBrand />
+			<!-- The framework is no section, so it stands beside the menu: the arrow keys of the menu move between its sections only. -->
+			<div v-if="desktop" class="header-framework"><FrameworkSelect /></div>
 			<NavigationMenu v-if="desktop" class="header-sections" aria-label="Sections">
 				<NavigationMenuList>
-					<template v-for="section in sectionLinks" :key="section.id">
-						<NavigationMenuItem>
-							<NavigationMenuLink :href="section.href" :current="section.current">{{
-								section.title
-							}}</NavigationMenuLink>
-						</NavigationMenuItem>
-						<li v-if="section.id === 'docs'"><FrameworkSelect /></li>
-					</template>
+					<NavigationMenuItem v-for="section in sectionLinks" :key="section.id">
+						<NavigationMenuLink :href="section.href" :current="section.current">{{
+							section.title
+						}}</NavigationMenuLink>
+					</NavigationMenuItem>
 				</NavigationMenuList>
 			</NavigationMenu>
 			<div class="header-actions">
@@ -212,27 +225,31 @@ const openGuide = (value: unknown) => {
 						<div class="mobile-menu-scroll">
 							<p id="framework-label" class="group-title">Framework</p>
 							<FrameworkSelect compact />
-							<nav class="mobile-sections" aria-label="Sections">
+							<NavigationMenu class="mobile-sections" aria-label="Sections" orientation="vertical">
 								<p class="group-title">Menu</p>
-								<ul>
-									<li v-for="section in sectionLinks" :key="section.id">
-										<a :href="section.href" :aria-current="section.current ? 'page' : undefined">{{
+								<NavigationMenuList>
+									<NavigationMenuItem v-for="section in sectionLinks" :key="section.id">
+										<NavigationMenuLink :href="section.href" :current="section.current">{{
 											section.title
-										}}</a>
-									</li>
-									<li v-if="doc">
-										<a :href="siteHref(markdownAddress(doc, setupFramework))">Open as Markdown</a>
-									</li>
-									<li class="small-repository">
-										<a :href="quickstart">Quickstart</a>
-									</li>
-									<li class="small-repository">
-										<a href="https://github.com/FallDownTheSystem/ui-sdk-table"
-											>GitHub repository</a
+										}}</NavigationMenuLink>
+									</NavigationMenuItem>
+									<NavigationMenuItem v-if="doc">
+										<NavigationMenuLink :href="siteHref(markdownAddress(doc, setupFramework))"
+											>Open as Markdown</NavigationMenuLink
 										>
-									</li>
-								</ul>
-							</nav>
+									</NavigationMenuItem>
+									<template v-if="narrow">
+										<NavigationMenuItem>
+											<NavigationMenuLink :href="quickstart">Quickstart</NavigationMenuLink>
+										</NavigationMenuItem>
+										<NavigationMenuItem>
+											<NavigationMenuLink href="https://github.com/FallDownTheSystem/ui-sdk-table"
+												>GitHub repository</NavigationMenuLink
+											>
+										</NavigationMenuItem>
+									</template>
+								</NavigationMenuList>
+							</NavigationMenu>
 							<DocPageList v-if="doc" :current="doc.id" />
 						</div>
 					</DialogContent>

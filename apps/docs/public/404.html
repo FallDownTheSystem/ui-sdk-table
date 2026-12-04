@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex" />
+		<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" data-to="favicon.svg" />
+		<title>Page not found · ui-sdk-table</title>
+		<style>
+			:root {
+				color-scheme: light dark;
+				--canvas: light-dark(oklch(0.98 0 0), oklch(0.175 0 0));
+				--foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+				--subtle: light-dark(oklch(0.48 0 0), oklch(0.72 0 0));
+				background: var(--canvas);
+				color: var(--foreground);
+				font:
+					1rem / 1.6 ui-sans-serif,
+					system-ui,
+					sans-serif;
+			}
+			body {
+				margin: 0;
+			}
+			main {
+				max-width: 36rem;
+				margin: 0 auto;
+				padding: 4rem 1.5rem;
+			}
+			a {
+				color: inherit;
+				text-underline-offset: 0.2em;
+			}
+			.brand {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 1.125rem;
+				font-weight: 600;
+				letter-spacing: -0.025em;
+				text-decoration: none;
+			}
+			.brand span {
+				opacity: 0.5;
+				font-weight: 400;
+			}
+			h1 {
+				margin: 3rem 0 1rem;
+				font-size: 2.25rem;
+				line-height: 2.5rem;
+				letter-spacing: -0.025em;
+			}
+			p {
+				color: var(--subtle);
+			}
+			code {
+				color: var(--foreground);
+				overflow-wrap: anywhere;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<a class="brand" href="/" data-to="" aria-label="UI SDK Table home">
+				<svg aria-hidden="true" width="24" height="24" viewBox="0 0 32 32" fill="currentColor">
+					<path
+						fill-rule="evenodd"
+						d="M4 6h24v20H4zm2 6v5h7v-5zm9 0v5h11v-5zm-9 7v5h7v-5zm9 0v5h11v-5z"
+					/>
+				</svg>
+				<span aria-hidden="true">/</span>UI SDK<span aria-hidden="true">|</span>Table
+			</a>
+			<h1>Page not found</h1>
+			<p>The site has no page at <code id="path"></code>.</p>
+			<p><a href="/docs" data-to="docs">Read the docs</a>, or search them from any page.</p>
+		</main>
+		<script>
+			// The hosts answer every path that the site does not have with this file,
+			// at any depth, so it loads no file by a relative link. The same build is
+			// served at the root of a domain and in the folder `/ui-sdk-table/` of
+			// GitHub Pages: the path says which, and the links start at that root.
+			const root = ['/ui-sdk-table/'].find((folder) => location.pathname.startsWith(folder)) ?? '/'
+			for (const link of document.querySelectorAll('[data-to]')) {
+				link.setAttribute('href', root + link.dataset.to)
+			}
+			document.getElementById('path').textContent = location.pathname
+		</script>
+	</body>
+</html>

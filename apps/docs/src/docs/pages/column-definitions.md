@@ -65,7 +65,7 @@ Enter sorts a column that is `sortable`, from its header cell. The keys that mov
 - `data-column` on every cell, with the column id. `data-format` on every cell of a column with a format.
 - The attributes of a pinned column, a moved column and a resized column are on their pages: [pinning](./column-pinning.md#attributes), [reorder](./column-reorder.md#attributes) and [resize](./column-resize.md#attributes).
 
-See the [Columns tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=columns).
+See the [Columns tiles of the sink](../sink?only=columns).
 
 ## Keep going
 

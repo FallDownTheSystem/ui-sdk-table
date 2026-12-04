@@ -73,6 +73,29 @@ export function rewritePageHref(href: string, to: (id: string) => string): strin
 	return id ? `${to(id)}${heading}` : href
 }
 
+/** The site of the docs, for a file that a package carries outside it. */
+export const SITE_URL = 'https://ui-sdk-table.fdts.dev/'
+
+/**
+ * A link of a page to a page of the site without Markdown, such as the sink,
+ * is written from where the docs of the package stand on the site (`docs/`):
+ * `](../sink?only=style)`. The address ends at a `?`, a `#` or the `)`.
+ */
+const SITE_TEXT_LINK = /\]\(\.\.\/([\w/-]*)(?=[?#)])/g
+/** A link to a page of the site without Markdown as markdown-it reads it: `../sink?only=style`. */
+const SITE_HREF_LINK = /^\.\.\/([\w/-]*)([?#].*)?$/
+
+/** The links of a Markdown text to a page of the site without Markdown, each to the path that `to` gives for its address. */
+export function rewriteSiteLinks(text: string, to: (address: string) => string): string {
+	return text.replace(SITE_TEXT_LINK, (_, address: string) => `](${to(address)}`)
+}
+
+/** One link to a page of the site without Markdown as markdown-it reads it, to the path that `to` gives for its address. */
+export function rewriteSiteHref(href: string, to: (address: string) => string): string {
+	const [, address, rest = ''] = SITE_HREF_LINK.exec(href) ?? []
+	return address === undefined ? href : `${to(address)}${rest}`
+}
+
 /** The id of a heading, as the site gives it and a link with `#` names it. */
 export const slug = (text: string) =>
 	text

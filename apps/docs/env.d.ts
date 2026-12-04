@@ -68,6 +68,10 @@ declare module 'virtual:docs' {
 		title: string
 		/** The section of the site whose sidebar lists the group. */
 		section: import('./src/docs/nav').SectionId
-		pages: readonly (DocLink & { load: () => Promise<{ default: DocView }> })[]
+		pages: readonly (DocLink & {
+			/** Whether the page has a Markdown file for each framework. */
+			frameworkMarkdown: boolean
+			load: () => Promise<{ default: DocView }>
+		})[]
 	}[]
 }

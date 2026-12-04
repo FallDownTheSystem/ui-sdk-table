@@ -224,10 +224,16 @@ function brokenLinks(texts: Map<string, string>, headings: Map<string, Set<strin
 	const broken: string[] = []
 	for (const [file, text] of texts) {
 		for (const [link, relative = '', anchor] of text.matchAll(
-			/\]\((\.{1,2}\/[^)#]+)(?:#([^)]+))?\)/g,
+			/\]\((\.{1,2}\/[^)#?]+)(?:\?[^)#]*)?(?:#([^)]+))?\)/g,
 		)) {
 			// A link of a file in a folder of the site, `../reference/vue.md`, from the folder of its file.
 			const target = new URL(relative, `file:///${file}`).pathname.slice(1)
+			// A link to a page of the site without Markdown, `../sink?only=style`, goes to an address.
+			if (!target.endsWith('.md') && !texts.has(target)) {
+				if (!siteAddresses().some(({ address }) => address === target))
+					broken.push(`${file}: ${link}`)
+				continue
+			}
 			const page = target.replace(/\.md$/, '')
 			if (!texts.has(target) || (anchor && !headings.get(page)?.has(anchor))) {
 				broken.push(`${file}: ${link}`)
@@ -261,16 +267,19 @@ describe('the files of the site', () => {
 	].join('\n')
 	const html = siteHtml(template, docs, './')
 
-	test('every address has an HTML file, and a folder that is an address has an index.html too', () => {
+	test('every address has an HTML file at x.html and at x/index.html, and a path of the package docs one that opens the address', () => {
 		const names = [
-			...siteAddresses().map(({ address }) => (address === '' ? 'index.html' : `${address}.html`)),
-			...redirectAddresses().map(({ address }) => `${address}.html`),
-			...['docs', 'docs/guides', 'docs/components', 'docs/frameworks'].map(
-				(folder) => `${folder}/index.html`,
-			),
+			'index.html',
+			...[...siteAddresses(), ...redirectAddresses()]
+				.filter(({ address }) => address !== '')
+				.flatMap(({ address }) => [`${address}.html`, `${address}/index.html`]),
 		]
 		expect(names.filter((name) => !html.has(name))).toEqual([])
-		expect(html.has('docs/guides/styling/index.html')).toBe(false)
+		expect(html.get('docs/guides/styling/index.html')).toContain(
+			'<meta name="site-root" content="../../../" />',
+		)
+		expect(html.get('docs/styling.html')).toContain('<title>Styling · ui-sdk-table</title>')
+		expect(html.get('docs/styling.html')).toContain('<meta name="site-root" content="../" />')
 	})
 
 	test('a file finds the assets and the root of the site from its own folder', () => {
@@ -315,6 +324,52 @@ describe('the files of the site', () => {
 		expect(site.get('docs.md')).toContain('](./docs/installation.md)')
 		// The Markdown beside `docs/installation` is the file of the package at that path.
 		expect(site.get('docs/installation.md')).toBe(files.get('installation.md'))
+	})
+})
+
+describe('the links to the site', () => {
+	// A link to the domain, in Markdown and in HTML. A page may still name a file of the site in code.
+	const domain = /(?:\]\(|href=")https?:\/\/ui-sdk-table\.fdts\.dev/
+	const sinkLinks = docs.pages.filter((page) => page.source.includes('](../sink?only='))
+	// A page that differs by framework, which the site and each package hold once for each framework.
+	const framework = sinkLinks.find((page) => page.frameworkMarkdown) ?? { id: '' }
+
+	test('no page links the domain of the site, and a link to a page of the site names an address', () => {
+		expect(docs.pages.filter((page) => domain.test(page.source)).map(({ id }) => id)).toEqual([])
+		const addresses = new Set(siteAddresses().map(({ address }) => address))
+		const wrong = docs.pages.flatMap((page) =>
+			[...page.source.matchAll(/\]\(\.\.\/([^)?#]*)/g)]
+				.map((match) => match[1] ?? '')
+				.filter((address) => !addresses.has(address))
+				.map((address) => `${page.id}: ../${address}`),
+		)
+		expect(wrong).toEqual([])
+		expect(sinkLinks.length).toBeGreaterThan(20)
+	})
+
+	test('the site links its own pages relative to the page, so the links work under any root', async () => {
+		// The docs of the package are the same files on the site and in a package, where only the domain reaches the site.
+		const packaged = new Set([...files.keys()].map((file) => `docs/${file}`))
+		expect(
+			[...site].filter(([path, text]) => !packaged.has(path) && domain.test(text)).map(([p]) => p),
+		).toEqual([])
+		expect(site.get('docs/guides/styling.md')).toContain('](../../sink?only=style)')
+		expect(site.get(`docs/${framework.id}.react.md`)).toContain('](../sink?only=')
+		const wrong: string[] = []
+		for (const page of sinkLinks) {
+			const { segments } = await renderPage(page)
+			const html = segments.map((segment) => ('html' in segment ? segment.html : '')).join('')
+			const relative = `href="${relativeAddress(addressOf(page.id), 'sink')}?only=`
+			if (domain.test(html) || !html.includes(relative)) wrong.push(page.id)
+		}
+		expect(wrong).toEqual([])
+	})
+
+	test('the docs of a package link a page of the site by its domain', () => {
+		expect(files.get('styling.md')).toContain('](https://ui-sdk-table.fdts.dev/sink?only=style)')
+		expect(installed.get('react')?.get(`${framework.id}.md`)).toContain(
+			'](https://ui-sdk-table.fdts.dev/sink?only=',
+		)
 	})
 })
 
