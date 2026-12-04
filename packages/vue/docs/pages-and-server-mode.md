@@ -304,7 +304,7 @@ onLoadMore: ({ rowCount, lastRowId }) => loadAfter(lastRowId),
 - **Focus and place.** Rows that you append come after the rows in view, so nothing moves, and the active cell stays on its row. With `rowWindow`, the window renders only the rows near the frame.
 - **The count.** While `hasMore` is true, `aria-rowcount` is -1: the count is not known. After the last rows it counts the rows again.
 - **What the table has.** As with `manualPage`, the rows are a part of the rows of the server: a formula cannot name a cell, a new sort or filter empties the history of a sheet, and an export, the totals and "select all" are of the rows that came. Closed groups or a filter of the table itself keep the body short, so the table asks for rows until `hasMore` is false: let the server filter and group.
-- `hasMore` and `manualPage` are two answers to one question, and the table throws for both together.
+- `hasMore` and `manualPage` are two answers to one question, and the table throws for both together. It throws for `hasMore` with a `page` of its own too (`page`, `defaultPage` or `setPageSize`): a page shows a part of the rows that came, so its end is always near, and the table would ask for every row of the server.
 
 ## Names
 

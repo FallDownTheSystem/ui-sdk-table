@@ -1195,7 +1195,8 @@ export type TableOptions<Row = unknown> = {
 	 * grouping scrolls the frame up to the top of the table: replace the rows
 	 * then. While it is true, `aria-rowcount` is -1, a count that is not known.
 	 * As with `manualPage`, a formula cannot name a cell, and a new sort or
-	 * filter empties the history. Not together with `manualPage`.
+	 * filter empties the history. Not together with `manualPage` or a `page`:
+	 * a page shows a part of the rows that came, so its end is always near.
 	 */
 	hasMore?: boolean
 	/**
@@ -1991,6 +1992,8 @@ function createTableApi(context: TableContext) {
 		cover: () => sticky.cover(),
 	})
 
+	const pagesAndMore =
+		'Pass `hasMore` or a `page`, not both: a page shows a part of the rows that came, so its end is always near and the table would ask for every row of the server. For pages of a server, pass `manualPage`.'
 	/** Whether the table has a part of the rows of a server, so that no row has a place in the whole list. */
 	const partialRows = () => (options().manualPage ?? false) || options().hasMore !== undefined
 	const more = createLoadMore(context, {
@@ -2004,10 +2007,14 @@ function createTableApi(context: TableContext) {
 	})
 	// Pages and a list that grows are two answers to one question: which rows the table has.
 	const oneServerMode = (next: TableOptions) => {
-		if (next.hasMore === undefined || !(next.manualPage ?? false)) return
-		throw new Error(
-			'Pass `hasMore` or `manualPage`, not both: `hasMore` loads more rows while the person scrolls, `manualPage` shows one page at a time.',
-		)
+		if (next.hasMore === undefined) return
+		if (next.manualPage ?? false) {
+			throw new Error(
+				'Pass `hasMore` or `manualPage`, not both: `hasMore` loads more rows while the person scrolls, `manualPage` shows one page at a time.',
+			)
+		}
+		// A controlled page comes with the options, any other page is in the state.
+		if ((next.page ?? state().page) !== undefined) throw new Error(pagesAndMore)
 	}
 	oneServerMode(options())
 	nowContext.onOptions(oneServerMode)
@@ -4347,6 +4354,7 @@ function createTableApi(context: TableContext) {
 					'A page size must be a whole number above 0, or null for a table without pages.',
 				)
 			}
+			if (options().hasMore !== undefined) throw new Error(pagesAndMore)
 			// The size that the table has, on its first page: a listener that loads rows must not load them again.
 			if (current?.page === 1 && current.pageSize === pageSize) return
 			change('page', { page: 1, pageSize }, { reason: 'imperative' })

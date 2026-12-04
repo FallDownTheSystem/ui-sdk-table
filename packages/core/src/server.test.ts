@@ -356,4 +356,20 @@ describe('rows that load while the person scrolls', () => {
 	test('pages and a list that grows are not both at once', () => {
 		expect(() => setup({ manualPage: true })).toThrow(/Pass `hasMore` or `manualPage`, not both/)
 	})
+
+	test('a page of the table and a list that grows are not both at once', () => {
+		// A page shows a part of the rows that came, so its end is always near.
+		const pages = /Pass `hasMore` or a `page`, not both/
+		expect(() => setup({ page: { page: 1, pageSize: 2 } })).toThrow(pages)
+		expect(() => setup({ defaultPage: { page: 1, pageSize: 2 } })).toThrow(pages)
+		const { view, asked } = setup()
+		try {
+			expect(() => view.api.setPageSize(2)).toThrow(pages)
+			expect(view.api.getView().pageSize).toBeUndefined()
+			view.api.setPageSize(null)
+			expect(asked).toEqual([])
+		} finally {
+			view.unmount()
+		}
+	})
 })
