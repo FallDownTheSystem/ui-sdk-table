@@ -7,27 +7,27 @@
 		"./formulas": 24500
 	},
 	"react": {
-		".": 57300,
-		"./reference": 61000
+		".": 500,
+		"./reference": 1000
 	},
 	"solid": {
-		".": 57300,
-		"./reference": 61100
+		".": 500,
+		"./reference": 1100
 	},
 	"svelte": {
-		".": 57300,
-		"./reference": 62000
+		".": 500,
+		"./reference": 2200
 	},
 	"vue": {
-		".": 64700,
-		"./reference": 61800,
-		"./export": 9000,
-		"./formulas": 24800
+		".": 4300,
+		"./reference": 2000,
+		"./export": 500,
+		"./formulas": 600
 	},
 	"web": {
-		".": 57300,
-		"./browser": 99600,
-		"./reference": 61700,
-		"./reference/browser": 104700
+		".": 600,
+		"./browser": 87500,
+		"./reference": 1800,
+		"./reference/browser": 91900
 	}
 }

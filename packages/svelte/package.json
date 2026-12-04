@@ -42,6 +42,7 @@
 	},
 	"scripts": {
 		"build": "svelte-package --input src --output dist",
+		"prepack": "pnpm run build",
 		"type-check": "svelte-check --tsconfig ./tsconfig.json"
 	},
 	"dependencies": {

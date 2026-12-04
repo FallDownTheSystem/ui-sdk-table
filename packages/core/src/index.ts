@@ -44,19 +44,6 @@ export type { RowAlign } from './behaviors/window'
 export type { CellBounds, CellRange } from './behaviors/range'
 export type { FillDirection, FillDraft } from './behaviors/fill'
 export type { CellPick } from './behaviors/pick'
-// The api of `table` holds the behaviors. A package that declares a type
-// built from `typeof table` names them through this entry.
-export type { CellEditor } from './behaviors/edit'
-export type { CellPicker } from './behaviors/pick'
-export type { ColumnPins } from './behaviors/pin'
-export type { ColumnReorder } from './behaviors/reorder'
-export type { ColumnResize } from './behaviors/resize'
-export type { FillHandle } from './behaviors/fill'
-export type { HistoryCounts } from './behaviors/history'
-export type { RowWindow, RowWindowPart, RowWindowState } from './behaviors/window'
-export type { StickyRows } from './behaviors/sticky'
-export type { TableGrid } from './behaviors/grid'
-export type { TableRange } from './behaviors/range'
 export {
 	aggregateName,
 	table,
@@ -92,6 +79,7 @@ export {
 	type TableReason,
 	type TableStepReason,
 	type FormatTarget,
+	type TableApi,
 	type TableView,
 } from './table'
 export {
@@ -141,7 +129,6 @@ export {
 	type RowHeaderSlotProps,
 	type SpacerLayoutCell,
 	type SpacerLayoutRow,
-	type TableApi,
 	type TableLayout,
 	type TableStructureKey,
 } from './render'

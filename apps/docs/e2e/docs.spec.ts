@@ -1206,7 +1206,7 @@ test('a reference page shows the members of its types, and no marker is left on 
 	await expect(props.first()).toContainText('rows?')
 	expect(await props.count()).toBeGreaterThan(50)
 	await expect(page.locator('h2#props + ul')).toContainText(
-		'defaultSort? (readonly SortRule[]): The sort at first',
+		'defaultSort? (readonly SortRule[] | undefined): The sort at first',
 	)
 	await expect(page.locator('main, body').first()).not.toContainText('<Members')
 	await page.goto('/?page=reference-columns')

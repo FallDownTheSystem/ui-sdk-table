@@ -3,7 +3,7 @@ import { table } from 'ui-sdk-table-core'
 import { tableElements } from 'ui-sdk-table-core/elements'
 
 // Named, so that a declaration file refers to `typeof table` and does not
-// write out the whole type of the api for each part.
+// write out the type of the primitive, its state and its slots, for each part.
 type TableParts = Parts<typeof table, typeof tableElements>
 type HeaderParts = Parts<typeof table, { cell: 'th' }>
 

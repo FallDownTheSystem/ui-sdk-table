@@ -56,26 +56,26 @@ The root accepts `TableOptions<Row>` and native table props. The reference also 
 - `searchDebounce?` (`number`): How long the typing in a search field must pause before the table filters, in milliseconds, for a text from `inputSearch`. Defaults to 200. With 0, each text filters at once.
 - `groupTotals?` (`boolean`): Whether a group row shows the total of each column in a cell under that column, as the footer does. The label of the group then covers the columns before the first total. It applies while a column in view has an `aggregate`; without one, and with `false`, a group row is one cell as wide as the table. Defaults to true.
 - `totals?` (`TableTotalsSource`): Totals as the owner of the rows knows them. The footer, the group rows, `getTotals` and the totals of an export show them in place of what the rows of the table give. For rows from a server: the table has one page of them, and its own totals are of that page.
-- `sort?` (`readonly SortRule[]`): The sort: the columns in the order in which they sort. Pass it to control the sort.
-- `defaultSort?` (`readonly SortRule[]`)
-- `filter?` (`FilterState`): The search and the filter of each column. Pass it to control the filter.
-- `defaultFilter?` (`FilterState`)
-- `groupBy?` (`readonly string[]`): The ids of the columns that group the rows, outermost first. Pass it to control the groups.
-- `defaultGroupBy?` (`readonly string[]`)
-- `page?` (`PageState`): With a page, the table shows one page of rows. Without it, all rows.
-- `defaultPage?` (`PageState`)
-- `expanded?` (`readonly string[]`): The ids of the expanded tree rows and groups.
-- `defaultExpanded?` (`readonly string[]`)
-- `selected?` (`string[]`): The ids of the selected rows.
-- `defaultSelected?` (`string[]`)
-- `columnVisibility?` (`ColumnVisibility`): Columns with `false` are hidden. The id of a header group hides all its columns.
-- `defaultColumnVisibility?` (`ColumnVisibility`)
-- `columnOrder?` (`readonly string[]`): Column ids in display order. Columns that are not listed come after, in definition order.
-- `defaultColumnOrder?` (`readonly string[]`)
-- `columnWidths?` (`ColumnWidths`): Column widths in pixels, by column id. A column without an entry has the width of its definition.
-- `defaultColumnWidths?` (`ColumnWidths`)
-- `columnPinning?` (`ColumnPinning`): The columns that stay at the start or the end edge while the rest scrolls.
-- `defaultColumnPinning?` (`ColumnPinning`)
+- `sort?` (`readonly SortRule[] | undefined`): The sort: the columns in the order in which they sort. Pass it to control the sort.
+- `defaultSort?` (`readonly SortRule[] | undefined`)
+- `filter?` (`FilterState | undefined`): The search and the filter of each column. Pass it to control the filter.
+- `defaultFilter?` (`FilterState | undefined`)
+- `groupBy?` (`readonly string[] | undefined`): The ids of the columns that group the rows, outermost first. Pass it to control the groups.
+- `defaultGroupBy?` (`readonly string[] | undefined`)
+- `page?` (`PageState | undefined`): With a page, the table shows one page of rows. Without it, all rows.
+- `defaultPage?` (`PageState | undefined`)
+- `expanded?` (`readonly string[] | undefined`): The ids of the expanded tree rows and groups.
+- `defaultExpanded?` (`readonly string[] | undefined`)
+- `selected?` (`string[] | undefined`): The ids of the selected rows.
+- `defaultSelected?` (`string[] | undefined`)
+- `columnVisibility?` (`ColumnVisibility | undefined`): Columns with `false` are hidden. The id of a header group hides all its columns.
+- `defaultColumnVisibility?` (`ColumnVisibility | undefined`)
+- `columnOrder?` (`readonly string[] | undefined`): Column ids in display order. Columns that are not listed come after, in definition order.
+- `defaultColumnOrder?` (`readonly string[] | undefined`)
+- `columnWidths?` (`ColumnWidths | undefined`): Column widths in pixels, by column id. A column without an entry has the width of its definition.
+- `defaultColumnWidths?` (`ColumnWidths | undefined`)
+- `columnPinning?` (`ColumnPinning | undefined`): The columns that stay at the start or the end edge while the rest scrolls.
+- `defaultColumnPinning?` (`ColumnPinning | undefined`)
 - `rowWindow?` (`boolean`): Render only the rows near the scroll frame, with a spacer for the rest. The frame is the nearest parent that scrolls, or the page. Defaults to false.
 - `rowHeight?` (`number`): One height for every row, in pixels. Without it, the row window measures each row. With `hasDetail` it measures too, because a detail row has a height of its own, and this height is what a row counts with before.
 - `estimatedRowHeight?` (`number`): The height of a row that the row window did not measure yet, in pixels. Defaults to 36.
@@ -84,15 +84,15 @@ The root accepts `TableOptions<Row>` and native table props. The reference also 
 - `stickyHeader?` (`boolean`): Whether the header rows stay at the top of the scroll frame. Defaults to false.
 - `stickyFooter?` (`boolean`): Whether the footer row stays at the bottom of the scroll frame. Defaults to false.
 - `hasDetail?` (`(row: Row) => boolean`): Which rows have a detail row: one wide row under the row, which opens and closes as a tree row does. Pass the same function while its answers are the same: a new function makes the table list its rows again.
-- `rowPinning?` (`RowPinning`): The rows that stay at the top or the bottom edge. A filter or a page does not hide them. The totals are of the rows that pass the filter, so a pinned row that the filter refuses is in view and not in the totals. A row with child rows cannot be pinned.
-- `defaultRowPinning?` (`RowPinning`)
-- `columnAggregates?` (`ColumnAggregates`): The function of the total of a column where a person chose one, by column id: `sum`, `mean`, `min`, `max`, `count`, `uniqueCount` or `first`. An entry wins over the `aggregate` of the column, and `null` takes the total of the column away. The footer, the group rows, `getTotals` and an export all follow it. With `totals` of the owner, the owner hears the change and gives the number of the chosen function.
-- `defaultColumnAggregates?` (`ColumnAggregates`)
-- `cellFormats?` (`CellFormats`): The formats of cells and of whole columns: how a value becomes text and how the cell looks, by row id and column id. A property of a cell wins over the same property of its column, and both win over the `format` of the column definition. The looks reach a cell as `data-align`, `data-bold`, `data-italic`, `data-color` and `data-fill`, and the style of the app gives them a meaning. The value is reported whole and shares what did not change, so an owner saves it as it is. Colour alone must not carry a meaning: a screen reader says the text of a cell, not its looks.
-- `defaultCellFormats?` (`CellFormats`)
+- `rowPinning?` (`RowPinning | undefined`): The rows that stay at the top or the bottom edge. A filter or a page does not hide them. The totals are of the rows that pass the filter, so a pinned row that the filter refuses is in view and not in the totals. A row with child rows cannot be pinned.
+- `defaultRowPinning?` (`RowPinning | undefined`)
+- `columnAggregates?` (`ColumnAggregates | undefined`): The function of the total of a column where a person chose one, by column id: `sum`, `mean`, `min`, `max`, `count`, `uniqueCount` or `first`. An entry wins over the `aggregate` of the column, and `null` takes the total of the column away. The footer, the group rows, `getTotals` and an export all follow it. With `totals` of the owner, the owner hears the change and gives the number of the chosen function.
+- `defaultColumnAggregates?` (`ColumnAggregates | undefined`)
+- `cellFormats?` (`CellFormats | undefined`): The formats of cells and of whole columns: how a value becomes text and how the cell looks, by row id and column id. A property of a cell wins over the same property of its column, and both win over the `format` of the column definition. The looks reach a cell as `data-align`, `data-bold`, `data-italic`, `data-color` and `data-fill`, and the style of the app gives them a meaning. The value is reported whole and shares what did not change, so an owner saves it as it is. Colour alone must not carry a meaning: a screen reader says the text of a cell, not its looks.
+- `defaultCellFormats?` (`CellFormats | undefined`)
 - `formulas?` (`FormulaEngine`): Turns formulas on: the value of `createFormulaEngine()` of the entry `ui-sdk-table-core/formulas`. Pass one engine for the life of the table; a new engine at each render computes every formula again.
-- `cellFormulas?` (`CellFormulas`): The formulas of the table, as data of the owner, in the stored form. `columns` makes a column computed: each row gets the value of the formula, also a row that comes later, and its cells cannot be edited. A formula that cannot be read, or column formulas that read each other in a circle, show an error in every row. Read only with `formulas`.
-- `defaultCellFormulas?` (`CellFormulas`)
+- `cellFormulas?` (`CellFormulas | undefined`): The formulas of the table, as data of the owner, in the stored form. `columns` makes a column computed: each row gets the value of the formula, also a row that comes later, and its cells cannot be edited. A formula that cannot be read, or column formulas that read each other in a circle, show an error in every row. Read only with `formulas`.
+- `defaultCellFormulas?` (`CellFormulas | undefined`)
 - `formatColors?` (`readonly string[]`): The names that `color` and `fill` of a cell format can have, such as `['red', 'amber', 'green']`. The table writes a name into `data-color` or `data-fill`, and the style of the app maps it to its own colours for light and dark. Without the option, a format can carry no colour.
 - `sheet?` (`boolean`): The rules of a data sheet. In the editor, Enter saves and moves down (with Shift up), and an arrow key saves and moves when a character opened the editor. Inside a selected range, Enter and Tab walk the range and Tab on a cell stays in it; without a range, Tab on a cell leaves the table as before. Delete and Backspace empty the selected cells, a cut empties them too, and a paste repeats a block that fits the range a whole number of times. It is also a preset: `editable`, `cellSelection` and `history` are on unless one of them is set to false. Defaults to false.
 - `history?` (`boolean | TableHistoryOptions`): Undo and redo for cell values: Control or Command with Z, and with Shift+Z or Y, on a cell, and `undo` and `redo` of the controller. A step is one report of `onCellEdit` that no listener refused. An undo reports the old values through `onCellEdit` with the reason `undo`, without `parse` and without the schema, and the owner of the rows puts them in. Rows need stable ids for it. With `manualPage`, a change of the page, the sort or the filter empties the history. Pass limits in place of `true` to change them. Defaults to the `sheet` option.
@@ -100,17 +100,17 @@ The root accepts `TableOptions<Row>` and native table props. The reference also 
 - `editable?` (`boolean`): Whether a person can edit cells. A column can say otherwise. Defaults to the `sheet` option, else to `entry`.
 - `entry?` (`boolean`): A mode for entering data, which an app can turn on and off, for example with an Edit button. While it is on, cells can be edited unless `editable` is false or a column says otherwise, one plain press on a cell opens its editor, and Tab and Shift+Tab on a cell and in the editor go to the next and the previous cell that can be edited, across the rows. From the last such cell Tab leaves the table, and from the first Shift+Tab. Inside a selected range of more than one cell, Tab keeps the rule of the range. Defaults to false.
 - `pickCells?` (`boolean`): The pick mode, for a field that writes a formula: while it is on, a press or a drag on cells of the body picks them, and a press on a letter of `columnLetters` picks its column. A pick changes nothing else: the active cell, the selected cells, an open editor, focus and the caret of a field stay. The picked cells go to `pickedCells` and show `data-picked`. An app turns it on and off, for example while the text of its field starts with `=`, and puts the address of the pick (`getRangeAddress`) into the text. The root shows `data-pick`. Defaults to false.
-- `pickedCells?` (`CellPick | null`): The cells of the last pick, as places in the grid like `cellRange`, or `null`. It goes back to `null` when `pickCells` goes off.
-- `defaultPickedCells?` (`CellPick | null`)
+- `pickedCells?` (`CellPick | null | undefined`): The cells of the last pick, as places in the grid like `cellRange`, or `null`. It goes back to `null` when `pickCells` goes off.
+- `defaultPickedCells?` (`CellPick | null | undefined`)
 - `cellSelection?` (`boolean`): Whether a person can select a range of cells, to copy it or to paste into it. Defaults to the `sheet` option.
 - `columnLetters?` (`boolean`): A row of letters above the header rows, as a spreadsheet has: A, B, C, then AA. It is the place where a person selects whole columns, as the row numbers of `rowNumberColumn()` are for whole rows: a press on a letter selects the cells of its column, with Shift the columns from the active cell to it, and a drag over letters selects those columns. Space on a letter selects its column, and Shift with an arrow takes the next columns. The cell above the row numbers selects every cell. A column that leads the table has an empty letter cell that selects nothing. A letter is the place of the column among the columns in view. The row is grid row 0: it counts in `aria-rowindex`, `aria-rowcount` and the rows of `cellRange`, and it sticks with `stickyHeader`. An export does not hold it. Selecting needs `cellSelection`; this option is not part of `sheet`. Defaults to false.
-- `cellRange?` (`CellRange | null`): The selected range of cells, from the cell where it started to the cell it reaches, or `null`. A cell is a place in the grid: `row` counts the header rows first, as `aria-rowindex` does, from 0. A range holds body rows only. It goes away when other rows or columns come to its places.
-- `defaultCellRange?` (`CellRange | null`)
+- `cellRange?` (`CellRange | null | undefined`): The selected range of cells, from the cell where it started to the cell it reaches, or `null`. A cell is a place in the grid: `row` counts the header rows first, as `aria-rowindex` does, from 0. A range holds body rows only. It goes away when other rows or columns come to its places.
+- `defaultCellRange?` (`CellRange | null | undefined`)
 - `manualSort?` (`boolean`): The rows come from a server in sort order. The table does not sort them. The `sort` state still changes, so the caller knows what to ask for.
 - `manualFilter?` (`boolean`): The rows come from a server with the search and the column filters applied. The table does not filter them. Facets and totals are of the rows that the table has; give `facets` for the choices of every row, and `totals` for the totals of every row.
 - `facets?` (`Readonly<Record<string, ColumnFacetsSource>>`): The facets of columns as the owner of the rows knows them, by column id. `getFacets` answers with them in place of what the rows of the table hold. A server that filters knows every value of a column; the rows that it sends hold only the values that pass.
 - `manualPage?` (`boolean`): The rows are one page from a server. The table shows them all, and the pages come from `rowCount`. Every other feature works on the rows that the table has: an export, the totals and "select all" are of this page. Give `totals` for the totals that the server knows.
-- `rowCount?` (`number`): How many rows the server has after its filter, for `manualPage`. Without it, a full page has a next page and a page that is not full is the last. An empty page after the first then sends the table one page back, so keep the rows of the page before, or set `loading`, while a page loads. `lastPage` needs the count.
+- `rowCount?` (`number | undefined`): How many rows the server has after its filter, for `manualPage`. Without it, a full page has a next page and a page that is not full is the last. An empty page after the first then sends the table one page back, so keep the rows of the page before, or set `loading`, while a page loads. `lastPage` needs the count.
 - `loading?` (`boolean`): Whether new rows are on their way. The table says so to assistive technology and keeps its rows.
 - `hasMore?` (`boolean`): Whether the server has more rows after the ones in `rows`. Give it to load rows while the person scrolls: when the end of the rows comes within one frame of the scroll frame, the table runs `onLoadMore`. Append the rows that come, and set `loading` while they load. A new sort, filter or grouping scrolls the frame up to the top of the table: replace the rows then. While it is true, `aria-rowcount` is -1, a count that is not known. As with `manualPage`, a formula cannot name a cell, and a new sort or filter empties the history. Not together with `manualPage`.
 
@@ -267,9 +267,9 @@ Column-specific keys take precedence over their generic counterparts. Each entry
 
 ### Attributes of generated elements
 
-- `rowAttrs?` (`(context: RowAttrsContext<Row>) => PartAttrs | undefined`): Attributes of a `tr` element.
-- `cellAttrs?` (`(context: CellAttrsContext<Row>) => PartAttrs | undefined`): Attributes of a `th` or `td` element.
-- `sectionAttrs?` (`{ head?: PartAttrs; body?: PartAttrs; foot?: PartAttrs }`): Attributes of the `thead`, `tbody` and `tfoot` elements.
+- `rowAttrs?` (`((context: RowAttrsContext<Row>) => PartAttrs | undefined) | undefined`): Attributes of a `tr` element.
+- `cellAttrs?` (`((context: CellAttrsContext<Row>) => PartAttrs | undefined) | undefined`): Attributes of a `th` or `td` element.
+- `sectionAttrs?` (`| { head?: PartAttrs | undefined; body?: PartAttrs | undefined; foot?: PartAttrs | undefined } | undefined`): Attributes of the `thead`, `tbody` and `tfoot` elements.
 
 ## Controller and ref
 

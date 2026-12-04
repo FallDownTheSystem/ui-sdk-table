@@ -12,12 +12,15 @@
 		"test:e2e": "pnpm --filter docs test:e2e && pnpm --filter adapter-tests test:e2e && pnpm --filter ui-sdk-table-web test:e2e",
 		"docs:write": "node apps/docs/plugins/docs/write.ts",
 		"size": "node scripts/sizes.ts",
-		"docs:build": "pnpm --filter docs exec vp build --base ./ && pnpm --filter ui-sdk-table-web build && node apps/docs/copy-web-modules.mjs"
+		"packs": "node scripts/packs.ts",
+		"docs:build": "pnpm --filter docs exec vp build --base ./ && pnpm --filter ui-sdk-table-web build:browser && node apps/docs/copy-web-modules.mjs"
 	},
 	"devDependencies": {
+		"@arethetypeswrong/core": "^0.18.5",
 		"@tsconfig/node24": "^24.0.6",
 		"@types/node": "^26.6.11",
 		"@vue/tsconfig": "^0.9.1",
+		"publint": "^0.3.25",
 		"typescript": "~6.0.3",
 		"vite": "catalog:",
 		"vite-plus": "catalog:",

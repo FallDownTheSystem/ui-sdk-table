@@ -28,4 +28,4 @@ Vue also retains its original `Table` export for existing applications. Its [fir
 
 **Shared composition** shows how `ui-sdk-table-core` builds the header, body, editor and footer from the same parts. Start there to see which decisions all five adapters share.
 
-To read the source offline, follow the `./reference` export in the installed adapter’s `package.json`. For the shared composition, open `node_modules/ui-sdk-table-core/dist/reference.js`.
+To read the source offline, open the source maps in the `dist` folder of the installed adapter: each `.js.map` holds the TypeScript source, with its comments, in `sourcesContent`. Start at `dist/reference.js.map`, or at the map of the file that `dist/reference.js` imports when it only passes a chunk on. The Svelte adapter ships its reference as `.svelte` files in `dist/reference`. For the shared composition, read `node_modules/ui-sdk-table-core/dist/reference.js.map` the same way.

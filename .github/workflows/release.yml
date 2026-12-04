@@ -27,6 +27,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # In the order of the publish: an adapter needs its version of the core on npm.
+      PACKAGES: core vue react svelte solid web
     steps:
       - name: Run release-please (open the release pull request, or tag a merged one)
         if: ${{ github.event.inputs.publish_current != 'true' }}
@@ -129,23 +132,15 @@ jobs:
         run: pnpm exec vp test run
 
       # A package ships `dist` only: the JavaScript, the `.d.ts` files and the
-      # standalone browser modules of the Web package.
-      - name: Build the packages
-        if: steps.gate.outputs.release_created == 'true'
-        run: pnpm build
-
-      # `pnpm pack` writes the version of the core package in place of
+      # standalone browser modules of the Web package. `pnpm pack` builds it
+      # (`prepack`), writes the version of the core package in place of
       # `workspace:*`, the versions of the catalog, and `publishConfig.exports`
-      # (the entries in `dist`) in place of `exports` (the source).
-      - name: Pack the packages
+      # (the entries in `dist`) in place of `exports` (the source). The script
+      # checks each tarball with publint and attw before anything is published.
+      - name: Build, pack and check the packages
         if: steps.gate.outputs.release_created == 'true'
         run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/packs"
-          for dir in core vue react svelte solid web; do
-            test -f "packages/$dir/dist/index.d.ts" || { echo "::error::packages/$dir has no build."; exit 1; }
-            (cd "packages/$dir" && pnpm pack --pack-destination "$RUNNER_TEMP/packs")
-          done
+          node scripts/packs.ts --out "$RUNNER_TEMP/packs" $PACKAGES
           ls -l "$RUNNER_TEMP/packs"
 
       # Pinned to npm 11: Trusted Publishing needs 11.5.1 or newer, and a
@@ -160,7 +155,7 @@ jobs:
         if: steps.gate.outputs.release_created == 'true'
         run: |
           set -euo pipefail
-          for dir in core vue react svelte solid web; do
+          for dir in $PACKAGES; do
             name=$(node -p "require('./packages/$dir/package.json').name")
             version=$(node -p "require('./packages/$dir/package.json').version")
             if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then

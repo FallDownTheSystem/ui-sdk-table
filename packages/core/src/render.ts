@@ -7,7 +7,6 @@
  * renderer loops over the plan with its own list, keys its own elements and
  * follows changes with its own reactivity.
  */
-import type { TypesOf } from '@ui-sdk/core'
 import { cellKey } from './edit/cells'
 import { editText } from './edit/value'
 import { cellValue, toText } from './rows/columns'
@@ -20,11 +19,8 @@ import {
 	type GroupPathEntry,
 	type RowPin,
 	type SortDirection,
-	type table,
+	type TableApi,
 } from './table'
-
-/** The api of a table, as `TableRoot` and the parts have it. */
-export type TableApi = TypesOf<typeof table>['api']
 
 /** The keys of the state that decide which rows and columns the table has. */
 export const tableStructureKeys = [
@@ -172,14 +168,14 @@ export function callerAttrs(attrs: PartAttrs | undefined): PartAttrs | undefined
 
 /** What the children of a part get: the state of the row part or of the cell part. */
 export type PartState = {
-	selected?: boolean
-	expanded?: boolean
-	editing?: boolean
-	checking?: boolean
-	error?: string
-	fillHandle?: boolean
-	format?: CellFormat
-	formula?: string
+	selected?: boolean | undefined
+	expanded?: boolean | undefined
+	editing?: boolean | undefined
+	checking?: boolean | undefined
+	error?: string | undefined
+	fillHandle?: boolean | undefined
+	format?: CellFormat | undefined
+	formula?: string | undefined
 }
 
 // ---------------------------------------------------------------------------

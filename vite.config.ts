@@ -26,6 +26,11 @@ export default defineConfig({
 		},
 	},
 	test: {
-		projects: ['packages/*', 'apps/docs'],
+		projects: [
+			'packages/*',
+			'apps/docs',
+			// The checks of the manifests and the build, which read every package.
+			{ test: { name: 'scripts', include: ['scripts/**/*.test.ts'] } },
+		],
 	},
 })
