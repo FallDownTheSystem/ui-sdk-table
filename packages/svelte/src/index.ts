@@ -1,11 +1,17 @@
-import { createController, type PropsOf, type StateOf, type TypesOf } from '@ui-sdk/core'
+import { createController, type PropsOf, type StateOf } from '@ui-sdk/core'
 import { createParts, type PartProps, type Parts } from '@ui-sdk/svelte/primitive'
 import type { Component, ComponentConstructorOptions, SvelteComponent } from 'svelte'
-import { table, type FlatRow, type TableController, type TableOptions } from 'ui-sdk-table-core'
+import {
+	table,
+	type FlatRow,
+	type TableApi,
+	type TableController,
+	type TableOptions,
+} from 'ui-sdk-table-core'
 import { tableElements } from 'ui-sdk-table-core/elements'
 
 // Named, so that a declaration file refers to `typeof table` and does not
-// write out the whole type of the api for each part.
+// write out the type of the primitive, its state and its slots, for each part.
 type TableParts = Parts<typeof table, typeof tableElements>
 type HeaderParts = Parts<typeof table, { cell: 'th' }>
 
@@ -27,11 +33,10 @@ const TableResizer: TableParts['Resizer'] = parts.Resizer
 
 const HeaderCell: HeaderParts['Cell'] = createParts(table, { cell: 'th' }).Cell
 
-type Api = TypesOf<typeof table>['api']
 type RowState = { selected: boolean; expanded: boolean; expandable: boolean; level: number }
 type CellState = {
-	format: ReturnType<Api['formatAt']>
-	totalFormats: ReturnType<Api['totalFormatsAt']>
+	format: ReturnType<TableApi['formatAt']>
+	totalFormats: ReturnType<TableApi['totalFormatsAt']>
 	editing: boolean
 	checking: boolean
 	error: string | undefined

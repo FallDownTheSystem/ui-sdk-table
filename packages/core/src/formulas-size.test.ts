@@ -24,8 +24,9 @@ type Node = {
  * 6,438 bytes of the render helpers (`tableLayout`, the `*Props` builders, `structureSnapshot`,
  * `tableOwnedAttrs`) and of the check of a header group in `selectColumnCells`, which are no glue.
  * 1,002 bytes of the state of now for every key (`createHeldState`, and the actions that read it), which are no glue.
+ * 19 bytes of the named factory of the api (`createTableApi`), which the type `TableApi` needs and which is no glue.
  */
-const BEFORE = 160_592
+const BEFORE = 160_611
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

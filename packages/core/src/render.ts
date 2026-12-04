@@ -7,7 +7,6 @@
  * renderer loops over the plan with its own list, keys its own elements and
  * follows changes with its own reactivity.
  */
-import type { TypesOf } from '@ui-sdk/core'
 import { cellKey } from './edit/cells'
 import { editText } from './edit/value'
 import { cellValue, toText } from './rows/columns'
@@ -20,11 +19,8 @@ import {
 	type GroupPathEntry,
 	type RowPin,
 	type SortDirection,
-	type table,
+	type TableApi,
 } from './table'
-
-/** The api of a table, as `TableRoot` and the parts have it. */
-export type TableApi = TypesOf<typeof table>['api']
 
 /** The keys of the state that decide which rows and columns the table has. */
 export const tableStructureKeys = [

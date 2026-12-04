@@ -1,7 +1,7 @@
 import { cellValue } from './rows/columns'
 import { table, type TableOptions } from './table'
 import type { ColumnDef, DataRow, GroupRow } from './rows/types'
-import type { GroupPathEntry } from './table'
+import type { GroupPathEntry, TableApi } from './table'
 import type { tableElements } from './elements'
 import {
 	callerAttrs,
@@ -35,7 +35,6 @@ import {
 	type PartAttrs,
 	type PartState,
 	type RowHeaderSlotProps,
-	type TableApi,
 } from './render'
 
 export type {
