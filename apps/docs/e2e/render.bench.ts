@@ -101,6 +101,7 @@ function scroll(page: Page): Promise<Scroll> {
 				let scrolled = 0
 				let first = 0
 				let last = 0
+				let ticks = 0
 				const onScroll = () => {
 					scrolled ||= performance.now()
 				}
@@ -108,6 +109,7 @@ function scroll(page: Page): Promise<Scroll> {
 				const tick = (time: number) => {
 					first ||= time
 					last = time
+					ticks++
 					// The scroll event of this move comes in the next frame.
 					frame.scrollTop += step
 					const channel = new MessageChannel()
@@ -117,7 +119,8 @@ function scroll(page: Page): Promise<Scroll> {
 						if (work.length < frames) requestAnimationFrame(tick)
 						else {
 							removeEventListener('scroll', onScroll, { capture: true })
-							resolve({ work, interval: (last - first) / (frames - 1) })
+							// The first frame has no scroll event, so there is one frame more than measured.
+							resolve({ work, interval: (last - first) / (ticks - 1) })
 						}
 					}
 					channel.port2.postMessage(null)
@@ -213,6 +216,7 @@ test('render, every adapter', async ({ browser, baseURL, viewport }) => {
 		const context = await browser.newContext({ baseURL, viewport })
 		const page = await context.newPage()
 		const table = await openScene(page, framework)
+		expect(await page.evaluate(() => typeof (window as Timing).gc)).toBe('function')
 		scenes.push({ framework, page, table, scrolls: [], edits: [], sorts: [] })
 	}
 
