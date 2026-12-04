@@ -6,15 +6,16 @@ import { sheetTable } from '../sheet/harness'
 // owner-held state key, and an undo comes in the same turn. A formula entry
 // will do this with `onCellEdit` and `cellFormulas`. The key does not exist
 // yet, so `cellFormats` stands in for it: it is held the same way (in
-// `sync`, outside `controlled`, read through `createTurnValue`).
+// `sync`, outside `controlled`, read through the state of now).
 //
 // What the proof found: `createChange` of UI SDK 0.1.0-beta.13 compares a new
 // value with the state of the last render, not with what it told the owner in
 // this turn. An owner that holds the key passes the value back at its next
 // render, so in one turn the state is still the value before the first
-// change, and a second change that goes back to it was "no change". The table
-// now reports such a change itself (`createHeldKey` of `edit/turn.ts`), so the
-// undo in the turn of the format is taken and the owner is told.
+// change, and a second change that goes back to it was "no change". The
+// `createChange` of the table reads the state of now (`createHeldState` of
+// `edit/turn.ts`), so the undo in the turn of the format is a change from the
+// value of the turn, and the owner is told.
 
 const ref = (rowId: string, columnId: string) => ({ rowId, columnId })
 
@@ -103,8 +104,8 @@ test('P2: an owner that refuses the change back is a refusal, and the step stays
 })
 
 // A choice of a total always makes a new object, so it never is the state
-// object of the last render: this case holds with and without the rule of
-// `createHeldKey`. It keeps the second key on the same path.
+// object of the last render: this case holds with and without the state of
+// now. It keeps the second key on the same path.
 test('P2: a choice of a total that the owner holds, and the choice back in the same turn', () => {
 	const told: unknown[] = []
 	const { view } = sheetTable({

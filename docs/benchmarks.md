@@ -56,34 +56,34 @@ BENCH=1 vp test run packages/core/src/sheet/sheet.perf --silent=false
 
 Each value is the median of 9 runs, in milliseconds, with a turn between the runs. The table has 50,000 rows of 5 columns and renders no cell, so the numbers are the work of the table itself. A block is 10,000 rows by 5 columns, 50,000 cells.
 
-| Operation | 2026-11-21 cloud, the code of `4d4e397` | 2026-11-21 cloud, with the writer, the history and the sheet keys | 2026-11-21 cloud, with the fill, the summary, the totals at run time and the cell formats |
-| --- | --- | --- | --- |
-| Paste of 50,000 cells, history off | 40.3 (39.2 to 44.1 in 5 runs) | 44.7 (41.5 to 49.2 in 5 runs) | 46.1 |
-| Two pastes of 50,000 cells in one turn | not measured | 91.7 | 95.4 |
-| Paste of 50,000 cells, history on (records a step) | not measured | 46.8 | 51.9 |
-| Undo of a step of 50,000 cells | not measured | 70.4 | 55.2 |
-| Redo of a step of 50,000 cells | not measured | 67.2 | 53.3 |
-| Clear of 50,000 cells (Delete), with its step | not measured | 35.6 | 36.7 |
-| Paste of 2 by 5 cells that repeats over 50,000 cells | not measured | 43.3 | 44.1 |
-| `getView` with a selection of 50,000 cells, first call | not measured | 0.17 | 0.19 |
-| `getView` with the same selection, again | not measured | 0.02 | 0.02 |
-| `applyEdits`, 50,000 edits on 50,000 rows | not measured | 7.2 | 7.7 |
-| `applyEdits`, the same edits on rows that were replaced | not measured | 8.9 | 11.1 |
-| Fill down of 49,999 cells from one line, with its step | not measured | not measured | 44.3 |
-| Fill down of 49,998 cells as a series from two lines | not measured | not measured | 51.5 |
-| Summary of 250,000 selected cells, first ask | not measured | not measured | 27.6 |
-| Summary of the same selection, again | not measured | not measured | 0.01 |
-| `setFormats`, one format for 50,000 cells of one column | not measured | not measured | 14.3 |
-| `setFormats`, a second property on the same 50,000 cells | not measured | not measured | 38.3 |
-| `setFormats`, a whole column over 50,000 cell formats | not measured | not measured | 44.8 |
-| `formatCells`, 50,000 cells (10,000 rows by 5 columns), with its step | not measured | not measured | 3.3 |
-| Undo of that format step | not measured | not measured | 0.19 |
-| `formatCells`, a whole column of 50,000 rows | not measured | not measured | 2.7 |
-| Change of the function of a total, then the totals | not measured | not measured | 4.9 |
-| The same with 25 groups, then the totals of each group | not measured | not measured | 21.3 |
-| Export of 250,000 texts, no cell format | not measured | not measured | 93.3 (85.1 in a second run; the code of `6bd796c`: 91.5, 90.0, 90.4) |
-| Export of 250,000 texts, one column with a format | not measured | not measured | 116.3 (124.8) |
-| Export of 250,000 texts, 49,999 cells with a format of their own | not measured | not measured | 147.1 (137.1) |
+| Operation | 2026-11-21 cloud, the code of `4d4e397` | 2026-11-21 cloud, with the writer, the history and the sheet keys | 2026-11-21 cloud, with the fill, the summary, the totals at run time and the cell formats | 2026-12-04 local, the code of `d38864b` | 2026-12-04 local, with the state of now for every key |
+| --- | --- | --- | --- | --- | --- |
+| Paste of 50,000 cells, history off | 40.3 (39.2 to 44.1 in 5 runs) | 44.7 (41.5 to 49.2 in 5 runs) | 46.1 | 17.1 | 17.2 |
+| Two pastes of 50,000 cells in one turn | not measured | 91.7 | 95.4 | 34.9 | 33.3 |
+| Paste of 50,000 cells, history on (records a step) | not measured | 46.8 | 51.9 | 17.7 | 17.9 |
+| Undo of a step of 50,000 cells | not measured | 70.4 | 55.2 | 17.6 | 18.0 (18.3, 18.4) |
+| Redo of a step of 50,000 cells | not measured | 67.2 | 53.3 | 16.5 | 16.3 (18.0, 17.1) |
+| Clear of 50,000 cells (Delete), with its step | not measured | 35.6 | 36.7 | 13.9 | 12.9 |
+| Paste of 2 by 5 cells that repeats over 50,000 cells | not measured | 43.3 | 44.1 | 16.6 | 16.4 |
+| `getView` with a selection of 50,000 cells, first call | not measured | 0.17 | 0.19 | 0.05 | 0.07 |
+| `getView` with the same selection, again | not measured | 0.02 | 0.02 | 0.01 | 0.01 |
+| `applyEdits`, 50,000 edits on 50,000 rows | not measured | 7.2 | 7.7 | 2.7 | 2.7 |
+| `applyEdits`, the same edits on rows that were replaced | not measured | 8.9 | 11.1 | 3.8 | 3.7 |
+| Fill down of 49,999 cells from one line, with its step | not measured | not measured | 44.3 | 16.8 | 15.4 |
+| Fill down of 49,998 cells as a series from two lines | not measured | not measured | 51.5 | 20.1 | 18.9 |
+| Summary of 250,000 selected cells, first ask | not measured | not measured | 27.6 | 11.1 | 10.3 |
+| Summary of the same selection, again | not measured | not measured | 0.01 | 0 | 0 |
+| `setFormats`, one format for 50,000 cells of one column | not measured | not measured | 14.3 | 6.9 | 6.8 |
+| `setFormats`, a second property on the same 50,000 cells | not measured | not measured | 38.3 | 15.1 | 14.6 |
+| `setFormats`, a whole column over 50,000 cell formats | not measured | not measured | 44.8 | 16.9 | 16.6 |
+| `formatCells`, 50,000 cells (10,000 rows by 5 columns), with its step | not measured | not measured | 3.3 | 1.6 | 1.4 |
+| Undo of that format step | not measured | not measured | 0.19 | 0.06 | 0.09 |
+| `formatCells`, a whole column of 50,000 rows | not measured | not measured | 2.7 | 1.8 | 1.7 |
+| Change of the function of a total, then the totals | not measured | not measured | 4.9 | 2.5 | 2.1 |
+| The same with 25 groups, then the totals of each group | not measured | not measured | 21.3 | 4.6 | 5.1 |
+| Export of 250,000 texts, no cell format | not measured | not measured | 93.3 (85.1 in a second run; the code of `6bd796c`: 91.5, 90.0, 90.4) | 49.6 | 52.3 |
+| Export of 250,000 texts, one column with a format | not measured | not measured | 116.3 (124.8) | 62.1 | 64.1 |
+| Export of 250,000 texts, 49,999 cells with a format of their own | not measured | not measured | 147.1 (137.1) | 67.4 | 68.2 |
 
 What the numbers show:
 
@@ -99,6 +99,7 @@ What the numbers show:
 - A format step in the history holds the value before and the value after, which share every object that did not change. Its undo is 0.19 ms for 50,000 cells, because the value before comes back whole when nothing else changed since.
 - A change of the function of a total runs the aggregate stage again and no other stage: about 5 ms for 50,000 rows, and about 21 ms with the totals of 25 groups.
 - A table without cell formats pays one test for each text. The export of 250,000 texts costs the same as before the formats (85 to 93 ms against 90 to 92 ms). With formats in the table, each text finds its format by row id and column id first: about 25 to 55 ms more for 250,000 texts, which is 0.1 to 0.2 microseconds for a cell. The format of a column and the format of a cell are merged one time for each pair of objects, not for each cell.
+- The state of now (`createHeldState`) is free outside an action and in an action with no held value. An action with a held value reads one cached object, and checks the held keys again only for new options: a first version that checked them at each read made the undo and the redo of 50,000 cells about 2.4 ms slower (20.0 and 18.9 ms). The last two columns are one computer on one day; the numbers in brackets are two more runs.
 
 ## Formulas, 50,000 rows
 
@@ -167,6 +168,15 @@ Each value is the median of 9 runs (5 for a parse), in milliseconds, on the clou
 | Slice 8: a paste of 49,999 formulas that each name another row | under 160 | 1,280 |
 | Slice 11: an Excel file of 50,000 rows and 4 columns, the results only (not compressed) | not estimated | 171 |
 | Slice 11: the same with 50,000 formulas in the file (`excelFormulas()`) | not estimated | 252 |
+| State of now (2026-12-04, another computer, one run each, `d38864b` to the change): set a formula of a column, then `getView` | no change | 0.30 to 0.38 |
+| State of now: the same while the table sorts by that column | no change | 40.0 to 39.8 |
+| State of now: one edit that 11 formulas read, 50,010 formula cells | no change | 0.03 to 0.03 |
+| State of now: a paste of 50,000 prices that 50,010 formulas read | no change | 107 to 114 |
+| State of now: a chain of 50,000 cells, one edit at the top | no change | 83.5 to 88.5 |
+| State of now: the check after 50,000 new prices | no change | 49.5 to 41.0 |
+| State of now: `recalculate`, every one of 50,000 formula cells | no change | 39.8 to 38.0 |
+| State of now: a fill of one same-row formula down 50,000 rows | no change | 179 to 191 |
+| State of now: a paste of 49,999 formulas that each name another row | no change | 432 to 406 |
 
 What the numbers show:
 

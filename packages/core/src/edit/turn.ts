@@ -65,87 +65,110 @@ export function createTurnValues(rows: () => unknown): TurnValues {
 	}
 }
 
-export type HeldChangeDetails<Reason extends string = string> = { reason: Reason; event?: Event }
-
-export type HeldKey<Value, Reason extends string = string> = TurnValue<Value> & {
+export type HeldState<State extends object> = {
+	/** The state of now inside an action, else the state of the store. */
+	get(): State
+	/** Runs an action of the table: in it, `get` gives the state of now. */
+	act<Result>(run: () => Result): Result
+	/** Runs a reaction to the store or to new options: in it, `get` gives the store, also inside an action. */
+	react<Result>(run: () => Result): Result
 	/**
-	 * Reports a new value of the key, and keeps it for the turn when it was
-	 * taken. Returns whether it was taken.
+	 * Holds a value that the table reported and that no listener refused.
+	 * `given` is what the owner passed for the key before the report.
 	 */
-	change(next: Value, details: HeldChangeDetails<Reason>): boolean
+	took(key: keyof State, value: unknown, given: unknown): void
 }
 
 /**
- * A state key that the owner can hold, read through `createTurnValue`, with
- * the one way to report a change of it.
+ * The state of now: the state of the store, with the values that the table
+ * reported in this turn and that the owner did not pass back yet.
  *
- * A change goes through `createChange`, as every change. But `createChange`
- * compares the new value with the state of the last render. In the turn of a
- * first change the owner has not passed its value back yet, so a second
- * change that goes back to the state (an undo of the first one) would be "no
- * change", and the owner would never hear it. Only in that case the change
- * is told with `dispatch`, which calls the listener without the comparison;
- * a canceled dispatch is a refusal.
+ * The store follows the owner, and an owner that holds a key passes the new
+ * value at its next render. A second action in the same turn (two calls from
+ * code, an undo after an undo) would start from the value before the first
+ * one, and the first change would be lost without a word: `createChange`
+ * compares with the store, and so does every reader of the store. So an
+ * action reads the state of now, and so does the `createChange` of the table.
+ *
+ * Only an action sees the held values. A part shows the store, and a
+ * reaction to the store reads the store: a value that the owner never takes
+ * must not reach the screen or a state that the table derives from it. The
+ * hold of a key ends when the owner passes a value for it, whatever value,
+ * and at the end of the turn. A key that the table keeps itself is never
+ * held: the store has its value at once.
  */
-export function createHeldKey<Value, Reason extends string>(keyed: {
-	/** What the owner passes for the key, or `undefined` when the table keeps it. */
-	given: () => Value | undefined
-	/** The state of the last render. */
-	state: () => Value
-	/** `createChange` for this key. */
-	change: (next: Value, details: HeldChangeDetails<Reason>) => boolean
-	/** `dispatch` of the listener of this key; returns whether it was canceled. */
-	dispatch: (next: Value, details: HeldChangeDetails<Reason>) => boolean
-}): HeldKey<Value, Reason> {
-	const turn = createTurnValue(keyed.given, keyed.state)
-	return {
-		...turn,
-		change(next, details) {
-			const told =
-				Object.is(next, keyed.state()) && !Object.is(next, turn.read())
-					? !keyed.dispatch(next, details)
-					: keyed.change(next, details)
-			if (told) turn.took(next)
-			return told
-		},
+export function createHeldState<State extends object>(keyed: {
+	store: () => State
+	/** The options of the owner: a key that it passes, or `undefined` when the table keeps the key. */
+	options: () => object
+	/** The keys that the table derives from the state, from the state of now. It may read `get`. */
+	derive?: (now: State) => Partial<State>
+}): HeldState<State> {
+	const held = new Map<keyof State, { given: unknown; value: unknown }>()
+	let acting = 0
+	let reacting = 0
+	let version = 0
+	let merged: { base: State; version: number; state: State } | undefined
+	let deriving: State | undefined
+	// A read in an action can come for every cell of a write: the held keys are checked again only for new options.
+	let checked: object | undefined
+
+	function get(): State {
+		const base = keyed.store()
+		if (!acting || reacting || !held.size) return base
+		if (deriving) return deriving
+		const options = keyed.options()
+		if (options !== checked) {
+			checked = options
+			for (const [key, entry] of held) {
+				if (Reflect.get(options, key) === entry.given) continue
+				held.delete(key)
+				version++
+			}
+		}
+		if (!held.size) return base
+		if (merged?.base === base && merged.version === version) return merged.state
+		const now: State = { ...base }
+		for (const [key, entry] of held) Reflect.set(now, key, entry.value)
+		deriving = now
+		try {
+			Object.assign(now, keyed.derive?.(now))
+		} finally {
+			deriving = undefined
+		}
+		merged = { base, version, state: now }
+		return now
 	}
-}
 
-export type TurnValue<Value> = {
-	/** The value of now: what the table reported in this turn, else what the state holds. */
-	read(): Value
-	/** Keeps a value that was reported and that no listener refused, until the turn ends or the owner passes a value. */
-	took(value: Value): void
-}
-
-/**
- * A state key that the owner holds, for the turn in which the table reported
- * a new value of it.
- *
- * The state follows the owner, and the owner passes the new value at its
- * next render. A second change in the same turn (two calls from code, an
- * undo after an undo) would start from the value before the first one, and
- * the first change would be lost without a word. So for one turn the table
- * starts from the value that it reported last.
- *
- * `given` is what the owner passes for the key, or `undefined` when the
- * table keeps the value itself: then the state is right at once and nothing
- * is held.
- */
-export function createTurnValue<Value>(given: () => unknown, now: () => Value): TurnValue<Value> {
-	let held: { given: unknown; value: Value } | undefined
 	return {
-		read() {
-			if (held && held.given !== given()) held = undefined
-			return held ? held.value : now()
+		get,
+		act(run) {
+			acting++
+			try {
+				return run()
+			} finally {
+				acting--
+			}
 		},
-		took(value) {
-			const passed = given()
-			if (passed === undefined) return
-			const mine = { given: passed, value }
-			held = mine
+		react(run) {
+			reacting++
+			try {
+				return run()
+			} finally {
+				reacting--
+			}
+		},
+		took(key, value, given) {
+			const passed: unknown = Reflect.get(keyed.options(), key)
+			// The table keeps the key, or the owner answered inside its listener.
+			if (passed === undefined || passed !== given) return
+			const entry = { given: passed, value }
+			held.set(key, entry)
+			version++
 			queueMicrotask(() => {
-				if (held === mine) held = undefined
+				if (held.get(key) !== entry) return
+				held.delete(key)
+				version++
 			})
 		},
 	}

@@ -23,8 +23,9 @@ type Node = {
  * With the body slot's row and header reads alone, 165,337 bytes at de4857a become 165,422 (+85).
  * 6,438 bytes of the render helpers (`tableLayout`, the `*Props` builders, `structureSnapshot`,
  * `tableOwnedAttrs`) and of the check of a header group in `selectColumnCells`, which are no glue.
+ * 1,002 bytes of the state of now for every key (`createHeldState`, and the actions that read it), which are no glue.
  */
-const BEFORE = 159_590
+const BEFORE = 160_592
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

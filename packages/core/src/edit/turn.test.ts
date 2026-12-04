@@ -1,47 +1,76 @@
 import { expect, test } from 'vite-plus/test'
-import { createTurnValue } from './turn'
+import { createHeldState } from './turn'
 
-test('a value that the owner holds is read as the table reported it, for one turn', async () => {
-	let given: string | undefined = 'first'
-	const state = { value: 'first' }
-	const held = createTurnValue(
-		() => given,
-		() => state.value,
-	)
-	expect(held.read()).toBe('first')
-	held.took('second')
-	// The owner did not pass the value back yet, and the state still holds the old one.
-	expect(held.read()).toBe('second')
-	held.took('third')
-	expect(held.read()).toBe('third')
+type State = { open: readonly string[]; count: number; first?: string }
 
-	// The turn is over and the owner passed nothing: the state is the truth again.
+function setup(owner: Partial<Record<keyof State, unknown>>, store: State) {
+	let options: object = { ...owner }
+	const held = createHeldState<State>({
+		store: () => store,
+		options: () => options,
+		derive: (now) => ({ first: now.open[0] }),
+	})
+	// The owner passes new options as a new object, as UI SDK holds them.
+	const pass = (next: Partial<Record<keyof State, unknown>>) => (options = { ...options, ...next })
+	return { held, pass }
+}
+
+test('an action reads a value that the owner holds as the table reported it, for one turn', async () => {
+	const store: State = { open: [], count: 0 }
+	const { held } = setup({ open: store.open }, store)
+	held.took('open', ['a'], store.open)
+	// The owner did not pass the value back yet, and the store still holds the old one.
+	expect(held.act(() => held.get().open)).toEqual(['a'])
+	held.took('open', ['a', 'b'], store.open)
+	expect(held.act(() => held.get().open)).toEqual(['a', 'b'])
+
+	// The turn is over and the owner passed nothing: the store is the truth again.
 	await Promise.resolve()
-	expect(held.read()).toBe('first')
+	expect(held.act(() => held.get())).toBe(store)
+})
+
+test('outside an action, and in a reaction inside one, the state is the store', () => {
+	const store: State = { open: [], count: 0 }
+	const { held } = setup({ open: store.open }, store)
+	held.took('open', ['a'], store.open)
+	expect(held.get()).toBe(store)
+	expect(held.act(() => held.react(() => held.get()))).toBe(store)
+})
+
+test('the keys that the table derives follow the state of now', () => {
+	const store: State = { open: [], count: 0 }
+	const { held } = setup({ open: store.open }, store)
+	held.took('open', ['a'], store.open)
+	const now = held.act(() => held.get())
+	expect(now.first).toBe('a')
+	// One object for the same held values, so a memo that reads it keeps its answer.
+	expect(held.act(() => held.get())).toBe(now)
 })
 
 test('a value from the owner ends the hold at once, whatever it is', () => {
-	let given: string | undefined = 'first'
-	const state = { value: 'first' }
-	const held = createTurnValue(
-		() => given,
-		() => state.value,
-	)
-	held.took('second')
+	const store: State = { open: [], count: 0 }
+	const { held, pass } = setup({ open: store.open }, store)
+	held.took('open', ['a'], store.open)
+	expect(held.act(() => held.get().open)).toEqual(['a'])
 	// The owner answered with a value of its own.
-	given = 'other'
-	state.value = 'other'
-	expect(held.read()).toBe('other')
+	pass({ open: ['other'] })
+	store.open = ['other']
+	expect(held.act(() => held.get().open)).toEqual(['other'])
 })
 
-test('a value that the table keeps itself is never held: the state is right at once', () => {
-	const state = { value: 'first' }
-	const held = createTurnValue(
-		() => undefined,
-		() => state.value,
-	)
-	held.took('second')
-	expect(held.read()).toBe('first')
-	state.value = 'second'
-	expect(held.read()).toBe('second')
+test('an owner that answered inside its listener is not held over', () => {
+	const store: State = { open: [], count: 0 }
+	const before = store.open
+	const { held, pass } = setup({ open: before }, store)
+	pass({ open: ['a', 'z'] })
+	store.open = ['a', 'z']
+	held.took('open', ['a'], before)
+	expect(held.act(() => held.get().open)).toEqual(['a', 'z'])
+})
+
+test('a value that the table keeps itself is never held: the store is right at once', () => {
+	const store: State = { open: [], count: 0 }
+	const { held } = setup({}, store)
+	held.took('count', 1, undefined)
+	expect(held.act(() => held.get())).toBe(store)
 })

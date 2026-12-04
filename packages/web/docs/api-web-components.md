@@ -128,7 +128,7 @@ Use the `default` form for initial state without owner updates. A commit reports
 - `rowpinningchange` (`UiDetailedChangeEvent<RowPinning, TableChangeDetails>`)
 - `columnaggregateschange` (`UiDetailedChangeEvent<Readonly<Record<string, AggregateName | null>>, TableChangeDetails>`)
 - `cellformatschange` (`UiDetailedChangeEvent<CellFormats, TableChangeDetails>`)
-- `cellformulaschange` (`UiDetailedChangeEvent<CellFormulas, ChangeDetails<"recalculate" | "undo" | "redo" | "press" | "item-press" | "list-navigation" | "input-change" | "imperative" | "reset" | "drag" | "move-key" | "resize-key" | "escape-key" | "shortcut" | "enter-key" | "tab-key" | "focus-out" | "paste" | "cut" | "clear" | "fill">>`)
+- `cellformulaschange` (`UiDetailedChangeEvent<CellFormulas, ChangeDetails<"recalculate" | "undo" | "redo" | "enter-key" | "tab-key" | "focus-out" | "paste" | "imperative" | "list-navigation" | "cut" | "clear" | "fill" | "press" | "item-press" | "input-change" | "reset" | "drag" | "move-key" | "resize-key" | "escape-key" | "shortcut">>`)
 - `pickedcellschange` (`UiDetailedChangeEvent<CellPick | null, TableChangeDetails>`)
 - `pickedcellscommit` (`UiDetailedChangeEvent<CellPick, TableCommitDetails>`)
 - `celledit` (`UiDetailedChangeEvent<readonly CellEdit<Row>[], TableEditDetails>`)

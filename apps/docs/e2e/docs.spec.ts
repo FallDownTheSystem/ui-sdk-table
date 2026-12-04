@@ -551,6 +551,18 @@ test('Rows: a folder opens, a detail row opens, a row pins, and the window jumps
 	await files.getByRole('button', { name: 'Folder docs' }).click()
 	await expect(files.locator('tbody tr')).toHaveCount(6)
 
+	// Two actions in one press: the second starts from the first, not from the last render.
+	const fromCode = page.locator('[data-example="tree-rows/from-code"]')
+	const offices = grid(page, 'tree-rows/from-code', 'Offices by region')
+	await fromCode.getByRole('button', { name: 'Show Germany' }).click()
+	await expect(offices.locator('tbody tr')).toHaveCount(6)
+	await expect(offices.locator('tbody')).toContainText('Berlin')
+	await expect(offices.locator('tbody')).toContainText('Munich')
+	await expect(fromCode.getByText('Open: eu, eu/de')).toBeVisible()
+	await fromCode.getByRole('button', { name: 'Close Europe' }).click()
+	await expect(offices.locator('tbody tr')).toHaveCount(2)
+	await expect(fromCode.getByText('Open: eu/de')).toBeVisible()
+
 	await page.goto('/?page=detail-rows')
 	const orders = grid(page, 'detail-rows/detail', 'Orders with notes')
 	await orders.getByRole('button', { name: 'Note of Sola' }).click()

@@ -98,7 +98,7 @@ import {
 	type ParseTexts,
 	type Checked,
 } from './edit'
-import { createHeldKey, createTurnValues } from './edit/turn'
+import { createHeldState, createTurnValues } from './edit/turn'
 import { fillValues } from './sheet/fill'
 import { moveFrom, type Move } from './sheet/moves'
 import { stepSize, type HistoryEntry, type TableStep } from './sheet/steps'
@@ -1519,9 +1519,48 @@ export const table = definePrimitive({
 		return synced
 	},
 	api: (context) => {
-		const state = () => context.store.get()
 		const options = () => context.options()
-		const change = createChange(context)
+		const held = createHeldState<TableState>({
+			store: () => context.store.get(),
+			options,
+			// A move reads the columns that a person can move, and those follow the order and the pins of now.
+			derive: (now) => {
+				const track = columnTrack(committed())
+				return sameContent(track, now.columnTrack) ? {} : { columnTrack: track }
+			},
+		})
+		/** The state of the last render, and inside an action the state of now (`createHeldState`). */
+		const state = () => held.get()
+		/**
+		 * The context of the code that computes a change: its store reads the
+		 * state of now, and a reaction to the store or to new options reads the
+		 * store. Only code that reads the store through `get`, `set` and
+		 * `subscribe` takes it: UI SDK finds a store by its object in places
+		 * (focus, popups), so a part or a behavior of those keeps `context`.
+		 */
+		const nowContext: typeof context = {
+			...context,
+			store: {
+				...context.store,
+				get: state,
+				subscribe: (listener) =>
+					context.store.subscribe((...args) => held.react(() => listener(...args))),
+			},
+			onOptions: (listener) =>
+				context.onOptions((next, synced) => held.react(() => listener(next, synced))),
+		}
+		/** `createChange` that holds a value that the owner took for the rest of the turn. */
+		function holdingChange(through: typeof context) {
+			const report = createChange(through)
+			const change: typeof report = (key, value, details) => {
+				const given = Reflect.get(options(), key)
+				const told = report(key, value, details)
+				if (told) held.took(key, value, given)
+				return told
+			}
+			return change
+		}
+		const change = holdingChange(nowContext)
 		const commit = createCommit(context)
 		const message = <Key extends keyof TableMessages>(key: Key): TableMessages[Key] =>
 			options().messages?.[key] ?? defaultMessages[key]
@@ -1536,7 +1575,7 @@ export const table = definePrimitive({
 		const pagesOf = (next: TableOptions) =>
 			`${next.manualPage}|${next.rowCount}|${next.loading}|${next.locale}`
 		let seenPages = pagesOf(options())
-		context.onOptions((next) => {
+		nowContext.onOptions((next) => {
 			// The count and the end of a load can come after the rows, and each
 			// can change the last page as new rows can. A locale and an engine
 			// change the texts of the view, so a listener of `subscribe` reads again.
@@ -1556,7 +1595,7 @@ export const table = definePrimitive({
 		})
 		// A person who cannot see the table hears that rows are on their way.
 		let wasLoading = options().loading ?? false
-		context.onOptions((next) => {
+		nowContext.onOptions((next) => {
 			const loading = next.loading ?? false
 			if (loading && !wasLoading) announce(message('loading')())
 			wasLoading = loading
@@ -1596,7 +1635,7 @@ export const table = definePrimitive({
 		// A new formula of a column gives the rows other values, as new columns do.
 		let seenColumnFormulas = state().cellFormulas.columns
 		context.onDestroy(
-			context.store.subscribe((liveOnly) => {
+			nowContext.store.subscribe((liveOnly) => {
 				if (liveOnly) return
 				const next = state().cellFormulas.columns
 				if (next === seenColumnFormulas) return
@@ -1701,27 +1740,6 @@ export const table = definePrimitive({
 		 * here, so the footer, the group rows, `getTotals` and an export agree.
 		 */
 		const aggregateOf = (column: ColumnDef) => pickAggregate(state().columnAggregates, column)
-		const aggregatesNow = createHeldKey<Record<string, AggregateName | null>, TableReason>({
-			given: () => options().columnAggregates,
-			state: () => state().columnAggregates,
-			change: (next, details) => change('columnAggregates', next, details),
-			dispatch: (next, details) => dispatch(context, 'onColumnAggregatesChange', next, details),
-		})
-		const formulasNow = createHeldKey<CellFormulas, TableReason | TableEditReason>({
-			given: () => options().cellFormulas,
-			state: () => state().cellFormulas,
-			change: (next, details) => change('cellFormulas', next, details),
-			dispatch: (next, details) => dispatch(context, 'onCellFormulasChange', next, details),
-		})
-		// The formats of now for a change that starts from them. What a cell
-		// shows is the state, which follows the owner.
-		const formatsNow = createHeldKey<CellFormats, TableReason>({
-			given: () => options().cellFormats,
-			state: () => state().cellFormats,
-			change: (next, details) => changeFormatsThrough('cellFormats', next, details),
-			dispatch: (next, details) => dispatch(formatsContext, 'onCellFormatsChange', next, details),
-		})
-
 		function totalText(column: ColumnDef, value: unknown): string {
 			const aggregate = aggregateOf(column)
 			const counts = aggregate === 'count' || aggregate === 'uniqueCount'
@@ -1912,7 +1930,7 @@ export const table = definePrimitive({
 			return !!node && (options().canSelect?.(node.row) ?? true)
 		}
 
-		const selection = createSelection(context, {
+		const selection = createSelection(nowContext, {
 			key: 'selected',
 			set: (value, details) => change('selected', value, details),
 			order: selectableOrder,
@@ -2111,7 +2129,7 @@ export const table = definePrimitive({
 		const resizable = (columnId: string) =>
 			layout().byId.get(columnId)?.resizable ?? options().resizable ?? false
 
-		const reorder = createColumnReorder(context, {
+		const reorder = createColumnReorder(nowContext, {
 			track: 'columnTrack',
 			draft: 'columnDrag',
 			set: (track, details) =>
@@ -2364,7 +2382,7 @@ export const table = definePrimitive({
 		const checkedValues = new Map<string, unknown>()
 		let checkQueued = false
 		let checkedRows = options().rows
-		context.onOptions((next) => {
+		nowContext.onOptions((next) => {
 			if (!next.formulas || next.rows === checkedRows) return
 			checkedRows = next.rows
 			if (checkQueued) return
@@ -2380,7 +2398,7 @@ export const table = definePrimitive({
 			const told = toldSince
 			toldSince = []
 			const found = engine()
-			const formulas = formulasNow.read()
+			const formulas = state().cellFormulas
 			if (destroyed || !found || before === after || !formulas.cells) return
 			if (options().manualPage ?? false) return
 			const checked = found.recheck({ before, after, told }, formulas, formulaSheet)
@@ -2418,7 +2436,7 @@ export const table = definePrimitive({
 			| undefined {
 			const found = engine()
 			if (!found || (options().manualPage ?? false)) return undefined
-			const before = formulasNow.read()
+			const before = state().cellFormulas
 			if (!before.cells && !edits.some((edit) => edit.formula !== undefined)) return undefined
 			const joined = found.join(
 				edits.map((edit) =>
@@ -2466,6 +2484,11 @@ export const table = definePrimitive({
 		 * after them: a value without its formula is a state that makes sense.
 		 */
 		function report(edits: CellEdit[], reason: string, event?: Event): boolean | string {
+			// A report can come after a check that took time, when the action that asked for it is over.
+			return held.act(() => reportEdits(edits, reason, event))
+		}
+
+		function reportEdits(edits: CellEdit[], reason: string, event?: Event): boolean | string {
 			const why = editReason(reason)
 			const joined = joinFormulas(edits)
 			if (typeof joined === 'string') return joined
@@ -2475,7 +2498,7 @@ export const table = definePrimitive({
 			const formulas =
 				joined &&
 				joined.after !== joined.before &&
-				formulasNow.change(joined.after, { reason: why, event })
+				change('cellFormulas', joined.after, { reason: why, event })
 					? { before: joined.before, after: joined.after, cells: joined.cells }
 					: undefined
 			if (historyOn()) {
@@ -2520,12 +2543,12 @@ export const table = definePrimitive({
 				// A step of formulas: the formulas that the step changed go back, and
 				// what the owner changed beside it since stays.
 				const { before, after } = step.formulas
-				const now = formulasNow.read()
+				const now = state().cellFormulas
 				const next =
 					direction === 'undo'
 						? requireFormulas().revertFormulas(now, after, before)
 						: requireFormulas().revertFormulas(now, before, after)
-				if (next !== now && !formulasNow.change(next, { reason: direction, event })) {
+				if (next !== now && !change('cellFormulas', next, { reason: direction, event })) {
 					return 'refused'
 				}
 				applied = { cells: 0, gone: 0, hidden: 0 }
@@ -2535,12 +2558,16 @@ export const table = definePrimitive({
 				// A step of formats: the formats that the step changed go back, and
 				// what the owner changed beside it since stays.
 				const { before, after, cells } = step.formats
-				const now = formatsNow.read()
+				const now = state().cellFormats
 				const next =
 					direction === 'undo'
 						? revertFormats(now, after, before)
 						: revertFormats(now, before, after)
-				if (next !== now && !formatsNow.change(next, { reason: direction, event })) return 'refused'
+				if (
+					next !== now &&
+					!changeFormatsThrough('cellFormats', next, { reason: direction, event })
+				)
+					return 'refused'
 				applied = { cells: next === now ? 0 : cells, gone: 0, hidden: 0 }
 				return 'done'
 			}
@@ -2577,13 +2604,13 @@ export const table = definePrimitive({
 			// The values first, then the formulas of the step, as the report had them.
 			if (step.formulas) {
 				const { before, after } = step.formulas
-				const now = formulasNow.read()
+				const now = state().cellFormulas
 				const engineNow = requireFormulas()
 				const next =
 					direction === 'undo'
 						? engineNow.revertFormulas(now, after, before)
 						: engineNow.revertFormulas(now, before, after)
-				if (next !== now) formulasNow.change(next, { reason: direction, event })
+				if (next !== now) change('cellFormulas', next, { reason: direction, event })
 			}
 			applied = { cells: edits.length, gone, hidden }
 			showCells(places)
@@ -3027,7 +3054,7 @@ export const table = definePrimitive({
 		})
 
 		const cellSelection = () => options().cellSelection ?? sheet()
-		const range = createTableRange(context, {
+		const range = createTableRange(nowContext, {
 			key: 'cellRange',
 			grid,
 			rows: rowCount,
@@ -3410,7 +3437,7 @@ export const table = definePrimitive({
 		}
 
 		const pickCells = () => options().pickCells ?? false
-		const picker = createCellPick<TableState>(context, {
+		const picker = createCellPick<TableState>(nowContext, {
 			key: 'pickedCells',
 			placeOf: placeOfElement,
 			limits: bodyLimits,
@@ -3455,7 +3482,7 @@ export const table = definePrimitive({
 			return false
 		}
 		// A pick is of the mode: the picked cells go when it goes off.
-		context.onOptions((next) => {
+		nowContext.onOptions((next) => {
 			if (!next.pickCells && state().pickedCells) {
 				queueMicrotask(() => change('pickedCells', null, { reason: 'reset' }))
 			}
@@ -3670,7 +3697,7 @@ export const table = definePrimitive({
 		// passes a new object on each render, and that is not a new list.
 		let seen = list()
 		context.onDestroy(
-			context.store.subscribe((liveOnly, _delivered, changed) => {
+			nowContext.store.subscribe((liveOnly, _delivered, changed) => {
 				if (liveOnly) return
 				const next = list()
 				const newList =
@@ -3786,7 +3813,7 @@ export const table = definePrimitive({
 			corners = undefined
 			change('cellRange', null, { reason: 'reset' })
 		}
-		context.onOptions(() => {
+		nowContext.onOptions(() => {
 			// The options are not in place yet when this runs, so the check waits one turn.
 			queueMicrotask(followColumns)
 			queueMicrotask(followRows)
@@ -3876,7 +3903,9 @@ export const table = definePrimitive({
 			const accepted =
 				text === searchOf(state().filter) ||
 				setFilter({ ...state().filter, search: text }, reason, event)
-			setSearchDraft(accepted && searchOf(state().filter) !== text ? text : null, false)
+			// The draft is for the screen, which shows the store until the owner passes the text back.
+			const shown = searchOf(context.store.get().filter)
+			setSearchDraft(accepted && shown !== text ? text : null, false)
 		}
 
 		// The text of a search field waits here for a pause in the typing.
@@ -3891,7 +3920,7 @@ export const table = definePrimitive({
 		// over a text that waits.
 		let seenSearch = searchOf(state().filter)
 		context.onDestroy(
-			context.store.subscribe((liveOnly) => {
+			nowContext.store.subscribe((liveOnly) => {
 				if (liveOnly) return
 				const now = searchOf(state().filter)
 				if (now === seenSearch) return
@@ -3951,13 +3980,13 @@ export const table = definePrimitive({
 				)
 			}
 			// The choice of now, also when the owner did not pass the last one back yet.
-			const current = aggregatesNow.read()
+			const current = state().columnAggregates
 			const has = found.id in current
 			if (aggregate === undefined ? !has : has && current[found.id] === aggregate) return
 			const next: Record<string, AggregateName | null> = { ...current }
 			if (aggregate === undefined) delete next[found.id]
 			else next[found.id] = aggregate
-			aggregatesNow.change(next, { reason: event ? 'item-press' : 'imperative', event })
+			change('columnAggregates', next, { reason: event ? 'item-press' : 'imperative', event })
 		}
 
 		function requireFormulas(): FormulaEngine {
@@ -4015,7 +4044,7 @@ export const table = definePrimitive({
 			formulas.cells?.[rowId]?.[columnId]
 		/** The formula of a cell of its own now, also one that this turn gave it. */
 		const formulaOf = (rowId: string, columnId: string) =>
-			formulaIn(formulasNow.read(), rowId, columnId)
+			formulaIn(state().cellFormulas, rowId, columnId)
 
 		type CopiedFormula = FormulaPlace & { formula: string }
 		/** The last copy of the table: its text, and the formulas of its cells. */
@@ -4041,7 +4070,7 @@ export const table = definePrimitive({
 		 * column, and a save changes the column.
 		 */
 		function columnFormulaAt(node: DataRow<unknown>, column: ColumnDef): string | undefined {
-			const formula = engine() ? formulasNow.read().columns?.[column.id] : undefined
+			const formula = engine() ? state().cellFormulas.columns?.[column.id] : undefined
 			const own = formula === undefined ? undefined : ownLeaves(ownColumns()).get(column.id)
 			return own && canEdit(node, own) ? formula : undefined
 		}
@@ -4060,7 +4089,7 @@ export const table = definePrimitive({
 			return (
 				!!engine() &&
 				column.allowFormula !== false &&
-				formulasNow.read().columns?.[column.id] === undefined &&
+				state().cellFormulas.columns?.[column.id] === undefined &&
 				canEdit(node, column)
 			)
 		}
@@ -4095,7 +4124,7 @@ export const table = definePrimitive({
 			if (!node || !column) return null
 			const at = { rowId, columnId }
 			const formula = formulaOf(rowId, columnId)
-			const ofColumn = formulasNow.read().columns?.[columnId]
+			const ofColumn = state().cellFormulas.columns?.[columnId]
 			if (own && formula === undefined) return null
 			const value = valueNow(node, column)
 			const error = isFormulaError(value) ? value : null
@@ -4169,7 +4198,7 @@ export const table = definePrimitive({
 		function readColumnFormula(columnId: string) {
 			const found = requireFormulas()
 			const target = formulaTarget(columnId, 'read the formula of')
-			const formula = formulasNow.read().columns?.[target.id]
+			const formula = state().cellFormulas.columns?.[target.id]
 			if (formula === undefined) return null
 			return {
 				formula,
@@ -4203,15 +4232,15 @@ export const table = definePrimitive({
 								target.id,
 								parsed.formula,
 								ownColumns(),
-								formulasNow.read().columns,
+								state().cellFormulas.columns,
 							)
 				if (issue) return issueText(found, issue)
 				if ('formula' in parsed) formula = parsed.formula
 			}
-			const before = formulasNow.read()
+			const before = state().cellFormulas
 			const next = found.setFormulas(before, { columns: [{ columnId: target.id, formula }] })
 			if (next === before) return
-			if (!formulasNow.change(next, { reason, event })) return message('editRefused')()
+			if (!change('cellFormulas', next, { reason, event })) return message('editRefused')()
 			if (historyOn()) {
 				history.record({
 					id: ++stepIds,
@@ -4489,7 +4518,7 @@ export const table = definePrimitive({
 			resetColumnPinning: () => resetColumns('columnPinning'),
 			setColumnAggregate: (columnId, aggregate) => chooseAggregate(columnId, aggregate),
 			getColumnFormula: (columnId) => readColumnFormula(columnId),
-			getFormulaSummary: (limit) => requireFormulas().summary(formulasNow.read(), limit),
+			getFormulaSummary: (limit) => requireFormulas().summary(state().cellFormulas, limit),
 			evaluateFormula: (formula, at) =>
 				requireFormulas().evaluateText(
 					formula,
@@ -4505,7 +4534,7 @@ export const table = definePrimitive({
 				if (options().manualPage ?? false) throw new Error(issueText(found, { code: 'noDocument' }))
 				const checked = found.recheck(
 					{ after: model.source().byId, told: [] },
-					formulasNow.read(),
+					state().cellFormulas,
 					formulaSheet,
 				)
 				if ('issues' in checked) throw new Error(entryRefusal(checked))
@@ -4997,7 +5026,7 @@ export const table = definePrimitive({
 			subscribe(listener) {
 				if (typeof listener !== 'function') throw new Error('`subscribe` takes a function.')
 				let active = true
-				const leave = context.store.subscribe((liveOnly, _delivered, changed) => {
+				const leave = nowContext.store.subscribe((liveOnly, _delivered, changed) => {
 					if (active && !liveOnly) listener(changed)
 				})
 				const stop = () => {
@@ -5165,7 +5194,7 @@ export const table = definePrimitive({
 						locale: () => options().locale,
 						...(engine() && {
 							formulaOf: (rowId: string, columnId: string) =>
-								formulaOf(rowId, columnId) ?? formulasNow.read().columns?.[columnId],
+								formulaOf(rowId, columnId) ?? state().cellFormulas.columns?.[columnId],
 							documentRows: formulaSheet.rowIds,
 						}),
 					},
@@ -5254,7 +5283,7 @@ export const table = definePrimitive({
 				// The number of a row can be the active cell, and a toolbar asks for
 				// the format of that one. It has none, which is an answer and no error.
 				if (found.rowHeader) return NO_FORMAT
-				return ownFormat(formatsNow.read(), String(rowId), found.id) ?? NO_FORMAT
+				return ownFormat(state().cellFormats, String(rowId), found.id) ?? NO_FORMAT
 			},
 			undo: () => travelOrThrow('undo'),
 			redo: () => travelOrThrow('redo'),
@@ -5431,8 +5460,8 @@ export const table = definePrimitive({
 		 * `tell` does for an edit.
 		 */
 		let formatSource: ChangeSource = 'programmatic'
-		const formatsContext = {
-			...context,
+		const formatsContext: typeof context = {
+			...nowContext,
 			options: () => ({
 				...options(),
 				onCellFormatsChange(value: CellFormats, details: TableChangeDetails) {
@@ -5441,7 +5470,7 @@ export const table = definePrimitive({
 				},
 			}),
 		}
-		const changeFormatsThrough = createChange(formatsContext)
+		const changeFormatsThrough = holdingChange(formatsContext)
 
 		/** Changes the formats. A change that was taken is one step of the history. */
 		function changeFormats(
@@ -5450,10 +5479,10 @@ export const table = definePrimitive({
 			reason: 'imperative' | 'shortcut',
 			event?: Event,
 		): boolean {
-			const before = formatsNow.read()
+			const before = state().cellFormats
 			if (next === before) return false
 			formatSource = 'programmatic'
-			if (!formatsNow.change(next, { reason, event })) return false
+			if (!changeFormatsThrough('cellFormats', next, { reason, event })) return false
 			if (historyOn()) {
 				history.record({
 					id: ++stepIds,
@@ -5473,7 +5502,7 @@ export const table = definePrimitive({
 			event?: Event,
 		): void {
 			const { place, cells } = formatPlace(target)
-			const next = setFormats(formatsNow.read(), place, patch)
+			const next = setFormats(state().cellFormats, place, patch)
 			if (changeFormats(next, cells, reason, event)) announce(message('cellsFormatted')({ cells }))
 		}
 
@@ -5510,7 +5539,7 @@ export const table = definePrimitive({
 			event?: Event,
 		): void {
 			const { place, whole } = formatPlace(undefined)
-			const formats = formatsNow.read()
+			const formats = state().cellFormats
 			const rowIds = 'rows' in place ? place.rows : [undefined]
 			const every = rowIds.every((rowId) =>
 				place.columns.every((id) => ownFormat(formats, rowId, id)?.[key] === true),
@@ -5745,11 +5774,35 @@ export const table = definePrimitive({
 			})
 		}
 
-		return {
-			...controller,
-			...rowActions,
-			...cellActions,
+		/**
+		 * The methods of a group, each run as an action, so that it starts from
+		 * the state of now: all of them, or the ones that `names` lists.
+		 */
+		function acting<Methods extends object>(
+			methods: Methods,
+			names: readonly (keyof Methods & string)[] = Object.keys(methods) as (keyof Methods &
+				string)[],
+		): Methods {
+			const scoped = { ...methods }
+			for (const name of names) {
+				const method: unknown = methods[name]
+				if (typeof method !== 'function') continue
+				Reflect.set(scoped, name, (...args: unknown[]) =>
+					held.act(() => Reflect.apply(method, methods, args)),
+				)
+			}
+			return scoped
+		}
+
+		// The reads of the screen are no actions: a part calls them as it
+		// renders, and a part shows the store. A file holds the text of the screen.
+		const { exportData, ...cellChanges } = cellActions
+		const api = {
+			...acting(controller),
+			...acting(rowActions),
+			...acting(cellChanges),
 			...readActions,
+			exportData,
 			edit,
 			range,
 			cellIdAt,
@@ -6047,6 +6100,27 @@ export const table = definePrimitive({
 			isFormulaColumn: (columnId: string) =>
 				!!engine() && state().cellFormulas.columns?.[columnId] !== undefined,
 		}
+		// What a part does on a key or a press, and what a slot prop does, is an action too.
+		return acting(api, [
+			'formatKeydown',
+			'editorKeydown',
+			'entryPress',
+			'saveEdit',
+			'onCopy',
+			'onPaste',
+			'onCut',
+			'sheetKeydown',
+			'historyKeydown',
+			'selectColumnCells',
+			'selectRowCells',
+			'letterKeydown',
+			'pressLetter',
+			'selectLetterColumn',
+			'startResize',
+			'resizeColumnBy',
+			'toggleGroupSelected',
+			'chooseAggregate',
+		])
 	},
 	slots: (slot) => ({
 		root: slot({
