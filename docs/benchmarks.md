@@ -279,7 +279,7 @@ What the numbers show:
 - Every adapter scrolls 50,000 rows at 60 frames in a second when the computer is quiet: the time between frames is 16.7 ms, and the 95th percentile of the work stays under the 16.7 ms of a frame. In the busy second run, only Svelte went over a frame in its slowest frames (16.8 ms between frames).
 - Svelte does the most work in each frame of a scroll in every run, about 1.5 times the work of Solid and 1.7 times that of Web Components. Web Components does the least; Vue, React and Solid are between them.
 - An edit paints in 10 to 20 ms on every adapter. Web Components is the fastest in every run, and Svelte the slowest, by less than 1.5 ms.
-- A sort paints in 31 to 53 ms. The sort itself is part of it on every adapter, so the adapters are closer together here than in a scroll. Web Components is the fastest in each run, and Svelte or React the slowest.
+- A sort paints in 31 to 52 ms. The sort itself is part of it on every adapter, so the adapters are closer together here than in a scroll. Web Components is the fastest in each run, and Svelte or React the slowest.
 - The parts of a table read the columns and the rows from a cache of one state (`perState` in `table.ts`). A run of the same day without it (the code of `f3e3381`) gave a scroll median of 6.7, 6.3, 7.7, 5.4 and 5.5 ms; edit and sort were the same.
 
 ## Rendering, 2,000 rows and 202 columns
