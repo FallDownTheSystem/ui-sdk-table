@@ -2,12 +2,15 @@ import process from 'node:process'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import {
 	cell,
+	cellSelector,
+	EDITOR,
 	FRAMEWORKS,
 	frameOf,
 	openScene,
 	ROW_HEIGHT,
 	SCORE,
-	scoreHeader,
+	scoreColumn,
+	scoreSort,
 } from './render-scene'
 import type { RenderFramework as Framework } from '../src/benchmark/render/ids'
 
@@ -56,21 +59,27 @@ async function arm(page: Page, type: 'click' | 'keydown', checks: readonly Check
 					return check.equals !== undefined ? value === check.equals : value !== check.differs
 				})
 			timing.renderTime = new Promise((resolve, reject) => {
+				const channel = new MessageChannel()
+				const close = () => {
+					channel.port1.close()
+					channel.port2.close()
+				}
+				const afterPaint = () => requestAnimationFrame(() => channel.port2.postMessage(null))
+				let start = 0
+				channel.port1.onmessage = () => {
+					const time = performance.now() - start
+					if (shown()) {
+						close()
+						resolve(time)
+					} else if (time > 10_000) {
+						close()
+						reject(new Error(`Not shown: ${JSON.stringify(checks)}`))
+					} else afterPaint()
+				}
 				addEventListener(
 					type,
 					() => {
-						const start = performance.now()
-						const afterPaint = () =>
-							requestAnimationFrame(() => {
-								const channel = new MessageChannel()
-								channel.port1.onmessage = () => {
-									const time = performance.now() - start
-									if (shown()) resolve(time)
-									else if (time > 10_000) reject(new Error(`Not shown: ${JSON.stringify(checks)}`))
-									else afterPaint()
-								}
-								channel.port2.postMessage(null)
-							})
+						start = performance.now()
 						afterPaint()
 					},
 					{ capture: true, once: true },
@@ -106,23 +115,25 @@ function scroll(page: Page): Promise<Scroll> {
 					scrolled ||= performance.now()
 				}
 				addEventListener('scroll', onScroll, { capture: true })
+				const channel = new MessageChannel()
+				channel.port1.onmessage = () => {
+					if (scrolled) work.push(performance.now() - scrolled)
+					scrolled = 0
+					if (work.length < frames) requestAnimationFrame(tick)
+					else {
+						removeEventListener('scroll', onScroll, { capture: true })
+						channel.port1.close()
+						channel.port2.close()
+						// The first frame has no scroll event, so there is one frame more than measured.
+						resolve({ work, interval: (last - first) / (ticks - 1) })
+					}
+				}
 				const tick = (time: number) => {
 					first ||= time
 					last = time
 					ticks++
 					// The scroll event of this move comes in the next frame.
 					frame.scrollTop += step
-					const channel = new MessageChannel()
-					channel.port1.onmessage = () => {
-						if (scrolled) work.push(performance.now() - scrolled)
-						scrolled = 0
-						if (work.length < frames) requestAnimationFrame(tick)
-						else {
-							removeEventListener('scroll', onScroll, { capture: true })
-							// The first frame has no scroll event, so there is one frame more than measured.
-							resolve({ work, interval: (last - first) / (ticks - 1) })
-						}
-					}
 					channel.port2.postMessage(null)
 				}
 				requestAnimationFrame(tick)
@@ -137,26 +148,38 @@ function percentile(values: readonly number[], rank: number): number {
 	return sorted[Math.max(0, Math.ceil((rank / 100) * sorted.length) - 1)] ?? Number.NaN
 }
 
-const OPERATIONS = [
-	'Scroll, main thread work per frame, median',
-	'Scroll, main thread work per frame, 95th percentile',
-	'Scroll, time between frames, mean',
-	'Edit a score, Enter to paint',
-	'Sort by Score, click to paint',
-] as const
-type Operation = (typeof OPERATIONS)[number]
+/** Every run of one adapter, the first of them the warm-up. */
+type Runs = { scrolls: Scroll[]; edits: number[]; sorts: number[] }
 
 /** One adapter in its own browser context, so its renderer process and its heap are its own. */
-type Scene = {
-	framework: Framework
-	page: Page
-	table: Locator
-	scrolls: Scroll[]
-	edits: number[]
-	sorts: number[]
-}
+type Scene = Runs & { framework: Framework; page: Page; table: Locator }
 
-async function scrollRun(scene: Scene, counted: boolean) {
+/** A line of the table that the run prints, from the counted runs of one adapter. */
+const MEASURES: readonly (readonly [string, (runs: Runs) => number])[] = [
+	[
+		'Scroll, main thread work per frame, median',
+		({ scrolls }) => median(scrolls.map((one) => median(one.work))),
+	],
+	[
+		'Scroll, main thread work per frame, 95th percentile',
+		({ scrolls }) => median(scrolls.map((one) => percentile(one.work, 95))),
+	],
+	[
+		'Scroll, time between frames, mean',
+		({ scrolls }) => median(scrolls.map((one) => one.interval)),
+	],
+	['Edit a score, Enter to paint', ({ edits }) => median(edits)],
+	['Sort by Score, click to paint', ({ sorts }) => median(sorts)],
+]
+
+/** Run 0 compiles the code of each path, so it is not counted. */
+const counted = ({ scrolls, edits, sorts }: Runs): Runs => ({
+	scrolls: scrolls.slice(1),
+	edits: edits.slice(1),
+	sorts: sorts.slice(1),
+})
+
+async function scrollRun(scene: Scene) {
 	const { page, table } = scene
 	await toTop(scene)
 	const result = await scroll(page)
@@ -165,7 +188,7 @@ async function scrollRun(scene: Scene, counted: boolean) {
 	await expect(
 		table.locator(`tr[aria-rowindex="${Math.floor(top / ROW_HEIGHT) + 2}"]`),
 	).toHaveCount(1)
-	if (counted) scene.scrolls.push(result)
+	scene.scrolls.push(result)
 	await toTop(scene)
 }
 
@@ -181,32 +204,30 @@ async function editRun(scene: Scene, run: number) {
 	const text = `${10 + run}.25`
 	await cell(table, row, SCORE).click()
 	await page.keyboard.type(text)
-	await expect(table.locator('[data-slot="table-editor"]')).toHaveValue(text)
+	await expect(table.locator(EDITOR)).toHaveValue(text)
 	await arm(page, 'keydown', [
-		{ selector: `tr[aria-rowindex="${row}"] > [aria-colindex="${SCORE}"]`, equals: text },
-		{ selector: '[data-slot="table-editor"]', absent: true },
+		{ selector: cellSelector(row, SCORE), equals: text },
+		{ selector: EDITOR, absent: true },
 	])
 	await page.keyboard.press('Enter')
-	const time = await timed(page)
-	if (run) scene.edits.push(time ?? Number.NaN)
+	scene.edits.push((await timed(page)) ?? Number.NaN)
 }
 
 /** Sorts by Score from the order of the data, and times the press. */
-async function sortRun(scene: Scene, run: number) {
+async function sortRun(scene: Scene) {
 	const { page, table } = scene
-	const header = table.getByRole('columnheader', { name: 'Score' })
+	const header = scoreColumn(table)
 	const before = await table.locator('tr[aria-rowindex="2"]').textContent()
 	await arm(page, 'click', [
-		{ selector: `th[aria-colindex="${SCORE}"]`, attribute: 'aria-sort', equals: 'ascending' },
+		{ selector: cellSelector(1, SCORE), attribute: 'aria-sort', equals: 'ascending' },
 		{ selector: 'tr[aria-rowindex="2"]', differs: before ?? '' },
 	])
-	await scoreHeader(table).click()
-	const time = await timed(page)
-	if (run) scene.sorts.push(time ?? Number.NaN)
+	await scoreSort(table).click()
+	scene.sorts.push((await timed(page)) ?? Number.NaN)
 	// Descending, then not sorted, so the next run sorts the rows in their first order again.
-	await scoreHeader(table).click()
+	await scoreSort(table).click()
 	await expect(header).toHaveAttribute('aria-sort', 'descending')
-	await scoreHeader(table).click()
+	await scoreSort(table).click()
 	await expect(header).toHaveAttribute('aria-sort', 'none')
 }
 
@@ -221,39 +242,26 @@ test('render, every adapter', async ({ browser, baseURL, viewport }) => {
 	}
 
 	// The adapters take turns, one run each, so a moment when the computer is
-	// busy with something else falls on all of them. Run 0 is not counted: it
-	// compiles the code of each path. Each round starts with another adapter.
+	// busy with something else falls on all of them. Each round starts with
+	// another adapter.
 	for (let run = 0; run <= RUNS; run++) {
 		for (let turn = 0; turn < scenes.length; turn++) {
 			const scene = scenes[(run + turn) % scenes.length]
 			if (!scene) continue
 			await scene.page.bringToFront()
-			await scrollRun(scene, run > 0)
+			await scrollRun(scene)
 			await editRun(scene, run)
-			await sortRun(scene, run)
+			await sortRun(scene)
 		}
 	}
 
-	const results = scenes.map(({ framework, scrolls, edits, sorts }) => ({
-		framework,
-		values: {
-			'Scroll, main thread work per frame, median': median(scrolls.map((one) => median(one.work))),
-			'Scroll, main thread work per frame, 95th percentile': median(
-				scrolls.map((one) => percentile(one.work, 95)),
-			),
-			'Scroll, time between frames, mean': median(scrolls.map((one) => one.interval)),
-			'Edit a score, Enter to paint': median(edits),
-			'Sort by Score, click to paint': median(sorts),
-		} satisfies Record<Operation, number>,
-	}))
 	const round = (value: number) => Math.round(value * 10) / 10
+	const results = scenes.map((scene) => [scene.framework, counted(scene)] as const)
 	console.table(
 		Object.fromEntries(
-			OPERATIONS.map((operation) => [
-				operation,
-				Object.fromEntries(
-					results.map(({ framework, values }) => [framework, round(values[operation])]),
-				),
+			MEASURES.map(([label, measure]) => [
+				label,
+				Object.fromEntries(results.map(([framework, runs]) => [framework, round(measure(runs))])),
 			]),
 		),
 	)

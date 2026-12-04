@@ -1,12 +1,14 @@
 import { expect, test } from '@playwright/test'
 import {
 	cell,
+	EDITOR,
 	FRAMEWORKS,
 	frameOf,
 	openScene,
 	ROW_HEIGHT,
 	SCORE,
-	scoreHeader,
+	scoreColumn,
+	scoreSort,
 } from './render-scene'
 
 // The scenes of the render benchmark (`render.bench.ts`) do what it measures,
@@ -29,14 +31,11 @@ for (const framework of FRAMEWORKS) {
 		await score.click()
 		await page.keyboard.type('12.25')
 		await page.keyboard.press('Enter')
-		await expect(table.locator('[data-slot="table-editor"]')).toHaveCount(0)
+		await expect(table.locator(EDITOR)).toHaveCount(0)
 		await expect(score).toHaveText('12.25')
 
-		await scoreHeader(table).click()
-		await expect(table.getByRole('columnheader', { name: 'Score' })).toHaveAttribute(
-			'aria-sort',
-			'ascending',
-		)
+		await scoreSort(table).click()
+		await expect(scoreColumn(table)).toHaveAttribute('aria-sort', 'ascending')
 		const first = Number(await cell(table, 2, SCORE).innerText())
 		const second = Number(await cell(table, 3, SCORE).innerText())
 		expect(first).toBeLessThanOrEqual(second)

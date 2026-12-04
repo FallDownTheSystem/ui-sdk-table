@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import NativePreview from '../docs/example-runtime/NativePreview.vue'
-import People from '../benchmark/render/People.vue'
-import { ROW_COUNT } from '../benchmark/render/scenario'
 import { renderFrameworks } from '../benchmark/render/frameworks'
-import type { RenderFramework } from '../benchmark/render/ids'
+import { ROW_COUNT, type RenderFramework } from '../benchmark/render/ids'
 
 const props = defineProps<{ framework: RenderFramework }>()
 const { title, runtime, load } = renderFrameworks[props.framework]
@@ -16,6 +14,5 @@ const { title, runtime, load } = renderFrameworks[props.framework]
 		render benchmark scrolls the frame, sorts by Score and edits a score here, with the same scene
 		on each adapter.
 	</p>
-	<People v-if="!runtime || !load" />
-	<NativePreview v-else :framework="runtime" :load="load" />
+	<NativePreview :framework="runtime" :load="load" />
 </template>

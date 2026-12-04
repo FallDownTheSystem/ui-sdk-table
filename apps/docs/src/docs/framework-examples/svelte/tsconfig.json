@@ -1,4 +1,4 @@
 {
 	"extends": "../../../../../../packages/svelte/tsconfig.json",
-	"include": ["**/*.svelte"]
+	"include": ["**/*.svelte", "../../../benchmark/render/svelte/**/*.svelte"]
 }

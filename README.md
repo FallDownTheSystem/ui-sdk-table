@@ -56,7 +56,7 @@ To add a tile:
 
 ## Versions and contributing
 
-Until UI SDK reaches 1.0, a breaking change raises the minor version and every other release is a patch. [Versions and stability](https://ui-sdk-table.fdts.dev/?page=versioning) explains the policy. [CONTRIBUTING.md](./CONTRIBUTING.md) explains how to report a problem and send a change.
+[Versions and stability](https://ui-sdk-table.fdts.dev/?page=versioning) explains what a new version can change. [CONTRIBUTING.md](./CONTRIBUTING.md) explains how to report a problem and send a change.
 
 ## Commands
 
