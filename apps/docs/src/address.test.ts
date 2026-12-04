@@ -82,16 +82,16 @@ describe('addresses', () => {
 		expect(pageAt('%E0%A4%A')).toBeUndefined()
 	})
 
-	test('the folder of a group without a page of its own opens its first page', () => {
-		expect(pageAt('docs/frameworks')).toEqual({ id: 'react', canonical: 'docs/frameworks/react' })
+	test('the folder of a group without a page of its own opens its first page, or the page of the default framework', () => {
+		expect(pageAt('docs/frameworks')).toEqual({ id: 'vue', canonical: 'docs/frameworks/vue' })
 		expect(pageAt('docs/reference/')).toEqual({
-			id: 'api-react',
-			canonical: 'docs/reference/react',
+			id: 'api-vue',
+			canonical: 'docs/reference/vue',
 		})
 		expect(redirectAddresses().slice(0, 3)).toEqual([
-			{ address: 'docs/frameworks', to: 'docs/frameworks/react', id: 'react' },
+			{ address: 'docs/frameworks', to: 'docs/frameworks/vue', id: 'vue' },
 			{ address: 'docs/data-sheet', to: 'docs/data-sheet/options', id: 'sheet-options' },
-			{ address: 'docs/reference', to: 'docs/reference/react', id: 'api-react' },
+			{ address: 'docs/reference', to: 'docs/reference/vue', id: 'api-vue' },
 		])
 	})
 
@@ -105,8 +105,8 @@ describe('addresses', () => {
 			canonical: 'docs/reference/vue',
 		})
 		expect(pageAt('docs/reference', 'auto')).toEqual({
-			id: 'api-react',
-			canonical: 'docs/reference/react',
+			id: 'api-vue',
+			canonical: 'docs/reference/vue',
 		})
 		expect(pageAt('docs/data-sheet', 'vue')).toEqual({
 			id: 'sheet-options',

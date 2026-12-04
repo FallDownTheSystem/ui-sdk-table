@@ -49,12 +49,12 @@ test('an old address ?page=<id> opens its page at the path of the page, with the
 		['/docs/guides/', '/docs/guides'],
 		['/docs/guides/styling/index.html', '/docs/guides/styling'],
 		['/docs/styling?x=1#right-to-left', '/docs/guides/styling?x=1#right-to-left'],
-		['/docs/frameworks', '/docs/frameworks/react'],
+		['/docs/frameworks', '/docs/frameworks/vue'],
 	] as const) {
 		await page.goto(from)
 		await expect(page, from).toHaveURL(new URL(to, page.url()).href)
 	}
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('React')
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vue')
 	await page.goto('/?page=sink&only=edit')
 	await expect(page).toHaveTitle('Sink · ui-sdk-table')
 	await page.goto('/?page=styling')

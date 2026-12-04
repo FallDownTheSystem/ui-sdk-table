@@ -1,5 +1,5 @@
 import { computed, shallowRef } from 'vue'
-import { frameworkChoices } from './nav'
+import { defaultFramework, frameworkChoices } from './nav'
 
 export { frameworkChoices }
 type Framework = (typeof frameworkChoices)[number]['id']
@@ -18,7 +18,7 @@ export function storedFramework(): Framework | undefined {
 	return undefined
 }
 
-export const setupFramework = shallowRef<Framework>(storedFramework() ?? 'vue')
+export const setupFramework = shallowRef<Framework>(storedFramework() ?? defaultFramework)
 export const selectedFramework = computed(
 	() =>
 		frameworkChoices.find((choice) => choice.id === setupFramework.value) ?? frameworkChoices[1],

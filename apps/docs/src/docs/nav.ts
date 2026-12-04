@@ -7,6 +7,8 @@ export const frameworkChoices = [
 ] as const
 
 export type FrameworkId = (typeof frameworkChoices)[number]['id']
+/** The framework of a visitor who chose none: the header, its links and the folders of the frameworks name it. */
+export const defaultFramework: FrameworkId = 'vue'
 export const architectureGuide = 'table-components'
 export const componentIds = [
 	'component-root',

@@ -1,5 +1,6 @@
 import { renderFrameworkIds, renderFrameworkTitles } from './benchmark/render/ids.ts'
 import {
+	defaultFramework,
 	frameworkChoices,
 	groups,
 	markdownFilename,
@@ -66,14 +67,12 @@ const groupFolders = new Map(
 /**
  * The page that the folder of a group opens: in a group with a page for each
  * framework (`docs/frameworks`, `docs/reference`), the page of the framework
- * that a person chose, as the Reference link of the header does; else the
- * first page of the group.
+ * that a person chose (`defaultFramework` when none), as the Reference link
+ * of the header does; else the first page of the group.
  */
 function folderPage(pages: readonly string[], framework?: string): string | undefined {
-	const chosen = frameworkChoices.some(({ id }) => id === framework)
-		? pages.find((id) => id === framework || id === `api-${framework}`)
-		: undefined
-	return chosen ?? pages[0]
+	const chosen = frameworkChoices.some(({ id }) => id === framework) ? framework : defaultFramework
+	return pages.find((id) => id === chosen || id === `api-${chosen}`) ?? pages[0]
 }
 
 /**

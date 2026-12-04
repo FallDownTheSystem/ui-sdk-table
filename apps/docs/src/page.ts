@@ -3,7 +3,7 @@ import { h, type Component } from 'vue'
 import { addressOf, markdownAddress, openAddress, tabTitle, testPages, titleOf } from './address'
 import { renderFrameworkIds } from './benchmark/render/ids'
 import type { SectionId } from './docs/nav'
-import { storedFramework } from './docs/setup-framework'
+import { setupFramework } from './docs/setup-framework'
 
 type Page = {
 	title: string
@@ -114,7 +114,8 @@ const opened = openAddress(
 		: location.pathname,
 	location.search.slice(1),
 	location.hash,
-	storedFramework(),
+	// The framework of the header, so a folder of the frameworks opens the page that its links name.
+	setupFramework.value,
 )
 
 // The links of the head are relative to the folder of the file that the host
