@@ -7,6 +7,7 @@
 		"apps/*/plugins/**/*.ts",
 		"apps/*/playwright.config.ts",
 		"apps/*/playwright.bench.config.ts",
+		"apps/*/playwright.static.config.ts",
 		"scripts/**/*.ts"
 	],
 	"compilerOptions": {
