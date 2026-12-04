@@ -68,7 +68,9 @@ export type PartAttrs = Record<string, unknown>
  * of the parts, and the attributes that carry its roles and its state. A
  * caller that could set them could show a row as selected that is not, or
  * give two rows one place. `aria-label` and `aria-hidden` stay the caller's:
- * they name a cell, and say nothing of its state.
+ * they name a cell, and say nothing of its state. `aria-colspan` is the
+ * table's only on a cell that the column window cuts (`callerAttrs` with
+ * `cut`): elsewhere the table writes none.
  */
 export const tableOwnedAttrs: ReadonlySet<string> = new Set([
 	'key',
@@ -85,7 +87,6 @@ export const tableOwnedAttrs: ReadonlySet<string> = new Set([
 	'aria-busy',
 	'aria-colcount',
 	'aria-colindex',
-	'aria-colspan',
 	'aria-description',
 	'aria-errormessage',
 	'aria-expanded',
@@ -153,12 +154,17 @@ export const tableOwnedAttrs: ReadonlySet<string> = new Set([
 	'data-sticky',
 ])
 
-/** The attributes of a caller without the names that belong to the table. */
-export function callerAttrs(attrs: PartAttrs | undefined): PartAttrs | undefined {
+/**
+ * The attributes of a caller without the names that belong to the table.
+ * `cut` is true for a cell that spans columns that the column window leaves
+ * out: the table writes its `aria-colspan` there, so the caller's goes too.
+ */
+export function callerAttrs(attrs: PartAttrs | undefined, cut = false): PartAttrs | undefined {
 	if (!attrs) return undefined
 	let kept: PartAttrs | undefined
 	for (const name in attrs) {
-		if (!tableOwnedAttrs.has(name.toLowerCase())) continue
+		const lower = name.toLowerCase()
+		if (!tableOwnedAttrs.has(lower) && !(cut && lower === 'aria-colspan')) continue
 		// Most answers hold a class and nothing of the table's: they pass as they are.
 		kept ??= { ...attrs }
 		delete kept[name]

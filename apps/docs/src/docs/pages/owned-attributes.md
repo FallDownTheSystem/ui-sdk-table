@@ -12,6 +12,7 @@ The table shows its roles and its state as attributes: `role`, `tabindex`, `aria
 - **One filter.** `callerAttrs(attrs)` gives the attributes without those names. It compares names in lower case, so `Aria-Selected` is dropped too.
 - **No copy when nothing is dropped.** An object that holds no owned name comes back as it is, so most answers (a class, a `data-*` name of your own) cost nothing.
 - **Names stay yours.** `aria-label` and `aria-hidden` are not on the list: they name a cell or hide it, and say nothing of its state.
+- **A cut cell.** `aria-colspan` is not on the list either: the table writes it only on a cell that spans columns that the [column window](./row-window.md#a-window-over-the-columns) leaves out. `callerAttrs(attrs, true)` drops it too; the reference passes `true` for such a cell, the one that has `span` in [the layout](./table-layout.md#the-column-window).
 - **Used by the reference.** `rowAttrs`, `cellAttrs` and `sectionAttrs` of the reference `Table` go through `callerAttrs` before the table spreads its own attributes, in every adapter.
 
 ## Use it

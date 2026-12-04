@@ -259,6 +259,31 @@ test('attributes of the caller cannot take the place of what the table sets itse
 	wrapper.unmount()
 })
 
+test('`aria-colspan` of the caller stays, but on a cell that the column window cuts', () => {
+	const own = mount(() =>
+		h(Table<Person>, { rows: people, columns, cellAttrs: () => ({ 'aria-colspan': '2' }) }),
+	)
+	expect(own.get('tbody td').attributes('aria-colspan')).toBe('2')
+	own.unmount()
+
+	// Thirty columns of 150 pixels: before the page tells where the frame is,
+	// it is 800 pixels wide, and the group over the last 24 columns is cut.
+	type Wide = { id: string }
+	const days = Array.from({ length: 30 }, (_item, day) => ({ id: `d${day}`, header: `Day ${day}` }))
+	const wide = mount(() =>
+		h(Table<Wide>, {
+			rows: [{ id: 'a' }],
+			columns: [...days.slice(0, 6), { id: 'later', header: 'Later', columns: days.slice(6) }],
+			columnWindow: true,
+			cellAttrs: () => ({ 'aria-colspan': '2' }),
+		}),
+	)
+	const group = wide.get('thead th[data-column="later"]')
+	expect(group.attributes('aria-colspan')).toBe('24')
+	expect(Number(group.attributes('colspan'))).toBeLessThan(24)
+	wide.unmount()
+})
+
 test('`subscribe` waits for the table when it is called before the table exists', async () => {
 	const controller = createTableController()
 	const seen: (readonly string[])[] = []
