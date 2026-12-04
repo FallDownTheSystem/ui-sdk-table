@@ -263,23 +263,24 @@ Each value is the median of 9 runs, in milliseconds, after one run that is not c
 - **Edit**: the editor of a score in the first screen holds a new value. The time runs from the keydown of Enter to the first frame that has painted the new value with the editor closed. The owner makes a new array of 50,000 rows, and the table runs its stages again.
 - **Sort**: a click on the header Score, from the order of the data to ascending, to the first painted frame that shows the sorted rows. The sort alone is "Sort by number" in "Row pipeline, 50,000 rows".
 
-The cells hold three runs of the command, two minutes apart, on 2026-12-04 on a development computer (AMD Ryzen 7 9800X3D, Windows 11, Chromium 159 of Playwright 1.65.2, the code of `b1ff66e`), while other work ran on the computer at times.
+The cells hold three runs of the command, one after the other, on 2026-12-04 on a development computer (AMD Ryzen 7 9800X3D, Windows 11, Chromium 159 of Playwright 1.65.2, the code of `618f012`), while other work ran on the computer at times.
 
 | Operation | Vue | React | Svelte | Solid | Web Components |
 | --- | --- | --- | --- | --- | --- |
-| Scroll, work of a frame, median | 6.8 / 7.0 / 10.9 | 6.1 / 6.5 / 10.3 | 10.6 / 10.7 / 14.6 | 5.3 / 5.6 / 9.3 | 5.5 / 5.7 / 9.2 |
-| Scroll, work of a frame, 95th percentile | 8.5 / 8.6 / 14.1 | 7.3 / 7.7 / 14.9 | 14.1 / 12.9 / 29.5 | 6.6 / 7.0 / 14.1 | 6.7 / 6.7 / 13.9 |
-| Scroll, time between frames, mean | 16.7 / 16.7 / 16.7 | 16.7 / 16.7 / 16.7 | 16.7 / 16.7 / 20.1 | 16.7 / 16.7 / 16.7 | 16.7 / 16.7 / 16.7 |
-| Edit a score, Enter to paint | 16.2 / 16.5 / 22.1 | 15.9 / 15.3 / 19.7 | 23.0 / 22.2 / 26.0 | 15.6 / 15.9 / 20.5 | 11.8 / 12.9 / 16.0 |
-| Sort by Score, click to paint | 37.5 / 39.7 / 50.4 | 40.5 / 41.0 / 58.1 | 47.4 / 48.4 / 66.0 | 37.4 / 35.4 / 55.7 | 35.0 / 36.8 / 46.4 |
+| Scroll, work of a frame, median | 4.9 / 7.5 / 5.4 | 5.0 / 7.2 / 5.2 | 6.5 / 10.0 / 7.1 | 4.4 / 6.6 / 5.0 | 3.9 / 5.9 / 4.3 |
+| Scroll, work of a frame, 95th percentile | 6.4 / 14.1 / 7.3 | 6.1 / 12.9 / 6.9 | 8.7 / 18.3 / 9.5 | 5.7 / 11.9 / 6.9 | 4.8 / 10.1 / 5.6 |
+| Scroll, time between frames, mean | 16.7 / 16.7 / 16.7 | 16.7 / 16.7 / 16.7 | 16.7 / 16.8 / 16.7 | 16.7 / 16.7 / 16.7 | 16.7 / 16.7 / 16.7 |
+| Edit a score, Enter to paint | 14.9 / 19.1 / 15.6 | 14.3 / 17.3 / 15.4 | 16.3 / 19.7 / 16.8 | 15.5 / 17.4 / 15.5 | 10.6 / 13.4 / 11.1 |
+| Sort by Score, click to paint | 35.5 / 48.3 / 43.0 | 38.4 / 47.5 / 44.0 | 41.4 / 52.2 / 43.8 | 34.4 / 45.8 / 37.3 | 31.3 / 43.5 / 36.3 |
 
 What the numbers show:
 
-- Compare the adapters within one run, where they took turns. The scroll values of the third run are 1.4 to 1.8 times those of the first on every adapter: the computer was busier then, not the code slower.
-- Every adapter scrolls 50,000 rows at 60 frames in a second when the computer is quiet: the time between frames is 16.7 ms, and the 95th percentile of the work stays under the 16.7 ms of a frame. In the busy third run, only Svelte went over a frame in its slowest frames and dropped frames (20.1 ms between frames).
-- Svelte does the most work in each frame of a scroll in every run, 1.6 to 2 times the work of Solid and Web Components. Solid and Web Components do the least; Vue and React are between them.
-- An edit paints in 12 to 22 ms on Vue, React, Solid and Web Components, and in 22 to 26 ms on Svelte. Web Components is the fastest in every run.
-- A sort paints in 35 to 66 ms. The sort itself is part of it on every adapter, so the adapters are closer together here than in a scroll. Solid or Web Components is the fastest and Svelte the slowest in each run.
+- Compare the adapters within one run, where they took turns. The scroll values of the second run are 1.4 to 1.6 times those of the first on every adapter: the computer was busier then, not the code slower.
+- Every adapter scrolls 50,000 rows at 60 frames in a second when the computer is quiet: the time between frames is 16.7 ms, and the 95th percentile of the work stays under the 16.7 ms of a frame. In the busy second run, only Svelte went over a frame in its slowest frames (16.8 ms between frames).
+- Svelte does the most work in each frame of a scroll in every run, about 1.5 times the work of Solid and 1.7 times that of Web Components. Web Components does the least; Vue, React and Solid are between them.
+- An edit paints in 10 to 20 ms on every adapter. Web Components is the fastest in every run, and Svelte the slowest, by less than 1.5 ms.
+- A sort paints in 31 to 53 ms. The sort itself is part of it on every adapter, so the adapters are closer together here than in a scroll. Web Components is the fastest in each run, and Svelte or React the slowest.
+- The parts of a table read the columns and the rows from a cache of one state (`perState` in `table.ts`). A run of the same day without it (the code of `f3e3381`) gave a scroll median of 6.7, 6.3, 7.7, 5.4 and 5.5 ms; edit and sort were the same.
 
 ## Rendering, 2,000 rows and 202 columns
 
