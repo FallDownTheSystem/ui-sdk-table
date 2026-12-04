@@ -208,6 +208,7 @@ vp run type-check # vue-tsc --build (authoritative for .vue files)
 vp test           # unit tests (packages/*, apps/docs, scripts)
 vp run test:e2e   # Playwright against apps/docs
 vp run build      # build the packages
+pnpm packs        # build, pack and check every package with publint and attw
 pnpm size         # after a build: sizes of the entries, budgets, the table of the Installation page
 ```
 
@@ -217,11 +218,11 @@ Run `vp check`, `vp run type-check` and `vp test` before you call work done; add
 
 - The core and all five adapters are released together at one version by release-please. Do not change a `version`, `.release-please-manifest.json` or `CHANGELOG.md` by hand, do not make a `vX.Y.Z` tag, and do not run `npm publish`.
 - A commit subject starts with a Conventional Commits type: `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `deps:` and `chore:` are in the changelog and release; `test:`, `ci:` and `build:` are hidden and release nothing. A commit that changes only `apps`, `docs`, `.github` or `.agents` is no part of a release.
-- A push to `master` that changes `packages/` starts the workflow. In one run, release-please opens the pull request `chore(master): release X.Y.Z`, the workflow merges it, release-please makes the tag and the GitHub release, and the workflow runs `check`, `type-check` and the unit tests, builds every package (with the standalone Web Components module), packs the packages with `pnpm pack` and publishes the core package before the adapters.
+- A push to `master` that changes `packages/` starts the workflow. In one run, release-please opens the pull request `chore(master): release X.Y.Z`, the workflow merges it, release-please makes the tag and the GitHub release, and the workflow runs `check`, `type-check` and the unit tests, builds, packs and checks every package with `pnpm packs` (with the standalone Web Components module) and publishes those tarballs, the core package before the adapters.
 - Before 1.0, a breaking change makes a minor version (`bump-minor-pre-major`) and every other release a patch, a `feat:` too (`bump-patch-for-minor-pre-major`). Mark a breaking change with `!` after the type or a `BREAKING CHANGE:` footer, and never write either in a commit that breaks nothing: release-please reads the body. A move to a newer UI SDK beta is breaking (`deps!:` or the footer) when any UI SDK API that the table uses changed in that beta, and a plain `deps:` patch otherwise. The policy for consumers is the docs page `versioning` (Versions and stability); change it with the config. The API freezes when UI SDK reaches 1.0; release-please never leaves 0.x by itself, so 1.0.0 needs a `Release-As: 1.0.0` footer in the body of a commit. After 1.0 the same two options do nothing and a release follows semantic versioning.
 - `CONTRIBUTING.md` repeats for an outside contributor the commands, the layers, the commit types and these release rules, and `.github/ISSUE_TEMPLATE` holds the bug and feature forms. Change them with the rule they repeat. No check reads an issue form, and GitHub hides a broken one without an error: compare a changed form with the schema of GitHub issue forms.
 - The publish uses npm Trusted Publishing (OIDC), with no token: each package has the trusted publisher `FallDownTheSystem/ui-sdk-table`, workflow `release.yml`, on npmjs.com. It needs npm 11.5.1 or newer.
-- A package holds `dist` (and `docs` for an adapter), never `src` (`files` of its `package.json`). The release runs `pnpm build` before `pnpm pack`, so a tarball without a build cannot be published.
+- A package holds `dist` (and `docs` for an adapter), never `src` (`files` of its `package.json`). Each package builds in `prepack`, so `pnpm pack` never packs one without a build. `pnpm packs` (`scripts/packs.ts`) packs as the release does and checks each tarball with publint (warnings fail) and attw (profile `esm-only`; an entry without `types`, a standalone module, is skipped). CI runs it, and the release publishes the tarballs that it checked.
 - The CI run of the release pull request ends with `failure` and no job: the pull request is merged within seconds, before a job starts. That is no fault. The merge is made by the workflow, so no CI run follows it on `master`.
 - A release that has a tag and is not on npm: run the workflow by hand with `publish_current`. It skips a package whose version npm has already.
 
@@ -233,7 +234,7 @@ Run `vp check`, `vp run type-check` and `vp test` before you call work done; add
 
 ## CI and dependency updates (`.github`)
 
-- `ci.yml` runs the six checks (`check`, `type-check`, the unit tests, the browser tests, `build`, the size budgets) on every pull request and every push to `master`.
+- `ci.yml` runs the six checks (`check`, `type-check`, the unit tests, the browser tests, the build with the check of the tarballs, the size budgets) on every pull request and every push to `master`.
 - Dependabot opens its pull requests on Monday at 06:00 UTC: one for the minor and patch updates of npm, one for those of the actions, and one for each major update. The job `dependabot` of `ci.yml` merges a minor or patch update after the checks pass, and starts the deploy of the docs. A major update gets the label `needs-review` and waits for a person.
 - `dependabot.yml` ignores `@ui-sdk/*`, the minor and major updates of `typescript`, and `vite-plus` with its `vite` alias, for the reasons under "Tooling facts that cost time". The weekly maintenance takes a new beta of UI SDK after it read what changed: the catalog, the two `peerDependencies` of each package and the version on the Installation page move together. Its commit is `deps!:` when any UI SDK API that the table uses changed in that beta (a minor version before 1.0), else `deps:`. Change the list when a reason is gone.
 - Do not bump another dependency by hand unless it cannot wait for Monday.

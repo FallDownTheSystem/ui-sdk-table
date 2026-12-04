@@ -32,7 +32,8 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vp pack src/index.ts src/reference.ts --platform neutral --dts"
+		"build": "vp pack src/index.ts src/reference.ts --platform neutral --dts",
+		"prepack": "pnpm run build"
 	},
 	"dependencies": {
 		"ui-sdk-table-core": "workspace:*"

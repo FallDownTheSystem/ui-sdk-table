@@ -57,7 +57,8 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vp pack src/index.ts src/reference.ts src/elements.ts src/export/index.ts src/formulas/index.ts --platform neutral --dts"
+		"build": "vp pack src/index.ts src/reference.ts src/elements.ts src/export/index.ts src/formulas/index.ts --platform neutral --dts",
+		"prepack": "pnpm run build"
 	},
 	"devDependencies": {
 		"@types/jsdom": "catalog:",

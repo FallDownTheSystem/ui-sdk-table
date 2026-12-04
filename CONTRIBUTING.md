@@ -50,6 +50,7 @@ pnpm type-check   # vue-tsc --build and the Svelte checks
 pnpm test         # unit tests
 pnpm test:e2e     # browser tests, when a page, a part or a key changed
 pnpm build        # build the packages
+pnpm packs        # build, pack and check every package as npm gets it
 ```
 
 ## Commits and releases
