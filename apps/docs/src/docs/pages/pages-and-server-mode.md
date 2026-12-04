@@ -60,4 +60,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 <AdapterReference />
 
-See the [Rows tiles](https://ui-sdk-table.fdts.dev/sink?only=rows) and the [Server tiles](https://ui-sdk-table.fdts.dev/sink?only=server) of the sink.
+See the [Rows tiles](../sink?only=rows) and the [Server tiles](../sink?only=server) of the sink.

@@ -70,4 +70,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 <AdapterReference />
 
-See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=more).
+See the [More tiles of the sink](../sink?only=more).

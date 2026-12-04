@@ -7,7 +7,14 @@ import {
 } from '../../src/docs/nav.ts'
 import { markdownAddress, relativeAddress } from '../../src/address.ts'
 import { splitFrameworkProse } from './framework-prose.ts'
-import { MARKER, rewritePageLinks, type DocPage, type Docs } from './source.ts'
+import {
+	MARKER,
+	rewritePageLinks,
+	rewriteSiteLinks,
+	SITE_URL,
+	type DocPage,
+	type Docs,
+} from './source.ts'
 import { readExampleVariants } from './variants.ts'
 
 export function docsFolder(adapter: string): URL {
@@ -58,8 +65,16 @@ function list(docs: Docs, level: string): string {
 		.join('\n\n')
 }
 
-/** The site serves these Markdown files directly; the Vue package includes them too. */
-export function packageFiles(docs: Docs, markdown = markdownOnce()): Map<string, string> {
+/** A link to a page of the site, as a file outside the site has it: with the domain. */
+const outside = (text: string) => rewriteSiteLinks(text, (address) => `${SITE_URL}${address}`)
+
+/**
+ * The site serves these Markdown files directly; the Vue package includes
+ * them too, so a link to a page of the site has the domain, which a package
+ * reaches from anywhere.
+ */
+export function packageFiles(docs: Docs, read = markdownOnce()): Map<string, string> {
+	const markdown = (page: DocPage) => outside(read(page))
 	const files = new Map<string, string>()
 	for (const page of docs.pages) files.set(`${page.id}.md`, markdown(page))
 
@@ -109,11 +124,16 @@ export function siteFiles(docs: Docs): Map<string, string> {
 			// The Get started pages and the pages at the path of a group (`docs/guides.md`) have
 			// the path of a file of the package already: the same page, which keeps its links.
 			if (files.has(path)) continue
-			const text = rewritePageLinks(markdown(page, framework), (id) => {
-				const target = pages.get(id)
-				return target && relativeAddress(path, markdownAddress(target, framework))
-			})
-			files.set(path, text)
+			const text = rewriteSiteLinks(markdown(page, framework), (address) =>
+				relativeAddress(path, address),
+			)
+			files.set(
+				path,
+				rewritePageLinks(text, (id) => {
+					const target = pages.get(id)
+					return target && relativeAddress(path, markdownAddress(target, framework))
+				}),
+			)
 		}
 	}
 	return files
@@ -229,7 +249,7 @@ export function installedDocs(docs: Docs): Map<string, Map<string, string>> {
 			const guide = guides.get(filename)
 			const text = guide ? markdown(guide, id) : allPages.get(filename)
 			if (!text) throw new Error(`Missing installed guide: ${filename}`)
-			const install = text.replace(
+			const install = outside(text).replace(
 				/^```bash setup-install\n[\s\S]*?^```$/m,
 				`\`\`\`bash\nnpm install ui-sdk-table-${adapter}\n\`\`\``,
 			)
@@ -237,9 +257,7 @@ export function installedDocs(docs: Docs): Map<string, Map<string, string>> {
 			files.set(
 				filename,
 				rewritePageLinks(install, (target) =>
-					filenames.has(`${target}.md`)
-						? undefined
-						: `https://ui-sdk-table.fdts.dev/docs/${target}.md`,
+					filenames.has(`${target}.md`) ? undefined : `${SITE_URL}docs/${target}.md`,
 				),
 			)
 		}

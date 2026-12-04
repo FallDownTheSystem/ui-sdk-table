@@ -74,7 +74,7 @@ While `pick-cells` is on, in the text field of the table's own editor:
 
 A field of the app gets the same keys by calling `movePick`. With `pick-cells` off, every key does what it does without the pick mode.
 
-See the [Formula tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=formula).
+See the [Formula tiles of the sink](../sink?only=formula).
 
 ## Names
 

@@ -65,8 +65,11 @@
 	display: flex;
 	align-items: center;
 }
-.header-sections {
+.header-framework {
 	margin-inline-start: 2.5rem;
+}
+.header-sections {
+	margin-inline-start: 1.5rem;
 }
 .header-sections [data-slot='navigation-menu-list'] {
 	gap: 1.5rem;
@@ -84,7 +87,7 @@
 	font: inherit;
 }
 .header-sections [data-slot='navigation-menu-link'],
-.header-sections .section-button {
+.header-framework .section-button {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.25rem;
@@ -92,7 +95,7 @@
 	color: var(--subtle);
 }
 .header-sections [data-slot='navigation-menu-link']:is(:hover, [data-current]),
-.header-sections .section-button:is(:hover, [data-current]) {
+.header-framework .section-button:is(:hover, [data-current]) {
 	color: var(--foreground);
 }
 .section-button svg {
@@ -753,8 +756,11 @@
 	}
 }
 @media (min-width: 64rem) and (max-width: 78rem) {
-	.header-sections {
+	.header-framework {
 		margin-inline-start: 1rem;
+	}
+	.header-sections {
+		margin-inline-start: 0.85rem;
 	}
 	.header-sections [data-slot='navigation-menu-list'] {
 		gap: 0.85rem;
@@ -769,11 +775,6 @@
 @media (width < 25rem) {
 	.header-actions .quickstart,
 	.header-actions .repository {
-		display: none;
-	}
-}
-@media (min-width: 25rem) {
-	.mobile-sections .small-repository {
 		display: none;
 	}
 }

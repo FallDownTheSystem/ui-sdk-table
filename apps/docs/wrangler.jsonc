@@ -5,5 +5,7 @@
 	"routes": [{ "pattern": "ui-sdk-table.fdts.dev", "custom_domain": true }],
 	"assets": {
 		"directory": "./dist",
+		// A path without a file gets `dist/404.html` and the status 404, as on GitHub Pages.
+		"not_found_handling": "404-page",
 	},
 }

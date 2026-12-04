@@ -9,7 +9,6 @@ import HomeStrip from './HomeStrip.vue'
 import HomeAsk from './HomeAsk.vue'
 import HomeOperate from './HomeOperate.vue'
 
-document.title = 'UI SDK Table'
 const desktop = matchMedia('(min-width:64rem)')
 const wide = shallowRef(desktop.matches)
 const resize = () => {

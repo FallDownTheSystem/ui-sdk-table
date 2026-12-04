@@ -30,4 +30,4 @@ A change that an agent made reaches the events as any change does, with `details
 
 - [Controller and view](./controller-and-view.md) lists every method.
 
-See the [More tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=more).
+See the [More tiles of the sink](../sink?only=more).

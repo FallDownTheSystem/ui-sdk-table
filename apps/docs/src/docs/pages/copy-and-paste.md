@@ -139,4 +139,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 <AdapterReference />
 
-See the [Sheet tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=sheet).
+See the [Sheet tiles of the sink](../sink?only=sheet).

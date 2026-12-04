@@ -52,4 +52,4 @@ For shared methods and result types, see [Controller](./reference-controller.md)
 
 <AdapterReference />
 
-See the [Group tiles of the sink](https://ui-sdk-table.fdts.dev/sink?only=group).
+See the [Group tiles of the sink](../sink?only=group).

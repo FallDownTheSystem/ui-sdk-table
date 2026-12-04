@@ -1,5 +1,11 @@
 import { renderFrameworkIds, renderFrameworkTitles } from './benchmark/render/ids.ts'
-import { groups, markdownFilename, movedPages, type FrameworkId } from './docs/nav.ts'
+import {
+	frameworkChoices,
+	groups,
+	markdownFilename,
+	movedPages,
+	type FrameworkId,
+} from './docs/nav.ts'
 
 // The addresses of the site. An address here has no leading slash and no
 // root: the same build is served at the root of a domain and in a folder of
@@ -52,9 +58,34 @@ const addressById = new Map<string, string>([
 
 const pageByAddress = new Map([...addressById].map(([id, address]) => [address, id]))
 
-/** The folder of a group without a page of its own opens the first page of the group. */
+/** The folder of a group without a page of its own opens a page of the group (`folderPage`). */
 const groupFolders = new Map(
-	groups.flatMap((group) => (pageByAddress.has(group.path) ? [] : [[group.path, group.pages[0]]])),
+	groups.flatMap((group) => (pageByAddress.has(group.path) ? [] : [[group.path, group.pages]])),
+)
+
+/**
+ * The page that the folder of a group opens: in a group with a page for each
+ * framework (`docs/frameworks`, `docs/reference`), the page of the framework
+ * that a person chose, as the Reference link of the header does; else the
+ * first page of the group.
+ */
+function folderPage(pages: readonly string[], framework?: string): string | undefined {
+	const chosen = frameworkChoices.some(({ id }) => id === framework)
+		? pages.find((id) => id === framework || id === `api-${framework}`)
+		: undefined
+	return chosen ?? pages[0]
+}
+
+/**
+ * The package docs stand at `docs/<id>.md`, and `llms.txt` links them so. The
+ * same path without `.md` is a guess at the page that is easy to make, so it
+ * opens the page at its address, unless it is an address or a folder already.
+ */
+const flatPages = new Map(
+	docEntries.flatMap(([id]) => {
+		const path = `docs/${id}`
+		return pageByAddress.has(path) || groupFolders.has(path) ? [] : [[path, id]]
+	}),
 )
 
 /** The address of a page of the site by its id: a page of the docs, `home`, `sink` or a test page. */
@@ -78,16 +109,29 @@ export function titleOf(id: string): string {
 	)
 }
 
+/** The title of the tab of a page: the name of the site on the landing page, else the title of the page with the name of the site. */
+export function tabTitle(id: string, title: string): string {
+	return id === 'home' ? title : `${title} · ui-sdk-table`
+}
+
 /** Every address of the site that has a page of its own, with the id of the page. */
 export function siteAddresses(): readonly { address: string; id: string }[] {
 	return [...pageByAddress].map(([address, id]) => ({ address, id }))
 }
 
-/** The addresses that open another address: the folder of a group without a page of its own, with the page it opens. */
+/**
+ * The paths that open another address, with the page they open when no
+ * framework was chosen: the folder of a group without a page of its own, and
+ * the path of the package docs of a page without `.md` (`docs/styling`).
+ */
 export function redirectAddresses(): readonly { address: string; to: string; id: string }[] {
-	return [...groupFolders].flatMap(([address, id]) =>
-		id ? [{ address, to: addressOf(id), id }] : [],
-	)
+	return [
+		...[...groupFolders].map(([address, pages]): [string, string | undefined] => [
+			address,
+			folderPage(pages),
+		]),
+		...flatPages,
+	].flatMap(([address, id]) => (id ? [{ address, to: addressOf(id), id }] : []))
 }
 
 /**
@@ -107,10 +151,14 @@ export function folderAddresses(): ReadonlySet<string> {
 /**
  * The page that a path of the site opens, the path without the root of the
  * site. `canonical` is the address that the page has: a trailing slash, an
- * `index.html` or a `.html` that a host shows is not part of it, and the
- * folder of a group opens its first page.
+ * `index.html` or a `.html` that a host shows is not part of it, the folder
+ * of a group opens a page of the group (the page of `framework` where the
+ * group has one), and a path of the package docs opens its page.
  */
-export function pageAt(path: string): { id: string; canonical: string } | undefined {
+export function pageAt(
+	path: string,
+	framework?: string,
+): { id: string; canonical: string } | undefined {
 	let decoded = path
 	try {
 		decoded = decodeURI(path)
@@ -123,14 +171,47 @@ export function pageAt(path: string): { id: string; canonical: string } | undefi
 		.replace(/\/+$/, '')
 	const id = pageByAddress.get(address)
 	if (id) return { id, canonical: address }
-	const first = groupFolders.get(address)
-	return first ? { id: first, canonical: addressOf(first) } : undefined
+	const folder = groupFolders.get(address)
+	const other = folder ? folderPage(folder, framework) : flatPages.get(address)
+	return other ? { id: other, canonical: addressOf(other) } : undefined
 }
 
 /**
- * The address of an old link `?page=<id>`, which the site had before it had
- * paths. A page that became another page (`movedPages`) opens the new one,
- * with its heading when the old link has none.
+ * The page that a path and a query open (`search` and `hash` as `location`
+ * has them, without `?`), with the address, query and hash that the browser
+ * shows for it. Links and bookmarks of the form `?page=<id>` exist outside the
+ * site, so a `page` parameter that names a page opens that page, and the other
+ * parameters stay with their text: a test page reads `&bars` as `bars`, not
+ * `bars=`. A `page` parameter that names no page is a parameter of the page
+ * at the path, and the query stays whole. `undefined`: the path is no address.
+ */
+export function openAddress(
+	path: string,
+	search: string,
+	hash: string,
+	framework?: string,
+): { id: string; address: string; search: string; hash: string } | undefined {
+	const parts = search.split('&').filter(Boolean)
+	// The name of a parameter is compared decoded, as `URLSearchParams` reads it.
+	const isPage = (part: string) => new URLSearchParams(part).has('page')
+	const old = parts.find(isPage)
+	const target =
+		old === undefined ? undefined : oldPageAddress(new URLSearchParams(old).get('page') ?? '')
+	if (target) {
+		return {
+			id: target.id,
+			address: target.address,
+			search: parts.filter((part) => !isPage(part)).join('&'),
+			hash: hash || (target.heading ? `#${target.heading}` : ''),
+		}
+	}
+	const found = pageAt(path, framework)
+	return found && { id: found.id, address: found.canonical, search, hash }
+}
+
+/**
+ * The address of a link `?page=<id>`. A page that became another page
+ * (`movedPages`) opens the new one, with its heading when the link has none.
  */
 export function oldPageAddress(
 	id: string,

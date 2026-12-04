@@ -4,9 +4,7 @@ import { currentPage, pages } from './page'
 import { readColorScheme } from './docs/color-scheme'
 
 // The page and its stylesheet are there before the app mounts, so the first render shows it as it is.
-async function props() {
-	const entry = pages[currentPage]
-	if (!entry) return {}
+async function props(entry: (typeof pages)[string]) {
 	const styles = entry.styles()
 	if (entry.kind === 'doc' || entry.kind === 'landing') {
 		document.documentElement.dataset.colorScheme = readColorScheme()
@@ -19,4 +17,6 @@ async function props() {
 	return { page: page.default }
 }
 
-createApp(App, await props()).mount('#app')
+// Without a page, the browser is on its way to the page of an unknown address.
+const entry = pages[currentPage]
+if (entry) createApp(App, await props(entry)).mount('#app')

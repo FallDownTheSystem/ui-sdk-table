@@ -1,5 +1,7 @@
-import { extname, resolve } from 'node:path'
-import { normalizePath, type Plugin } from 'vite'
+import { readFileSync } from 'node:fs'
+import { extname, join, resolve } from 'node:path'
+import { normalizePath, type Connect, type Plugin } from 'vite'
+import { pageAt } from '../../src/address.ts'
 import { frameworkChoices } from '../../src/docs/nav.ts'
 import { buildSearch } from './search.ts'
 import { referenceSources } from '../../src/docs/reference-sources.ts'
@@ -25,6 +27,32 @@ const referenceFiles = new Map<string, { path: string; file: string }>(
 				] as const,
 		),
 )
+
+/** The page of a path that the site does not have, in `public`, so the dev server and the build serve the same file. */
+const NOT_FOUND = '404.html'
+
+/**
+ * A middleware after those of Vite, which answer a path without a file of its
+ * own with `index.html`: such a path that `known` does not know (the path
+ * without the root of the site) gets the page `file` and the status 404, as
+ * the hosts answer it (GitHub Pages, and the Cloudflare assets with
+ * `not_found_handling: "404-page"`).
+ */
+function notFound(
+	base: string,
+	known: (path: string) => boolean,
+	file: string,
+): Connect.NextHandleFunction {
+	return (request, response, next) => {
+		if (request.url !== '/index.html') return next()
+		const path = (request.originalUrl ?? '').split(/[?#]/)[0] ?? ''
+		const inside = path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, '')
+		if (inside === 'index.html' || known(inside)) return next()
+		response.statusCode = 404
+		response.setHeader('Content-Type', 'text/html; charset=utf-8')
+		response.end(readFileSync(file))
+	}
+}
 
 /**
  * The docs pages of the site. Markdown becomes HTML here, at build time, so
@@ -86,8 +114,14 @@ export function docs(): Plugin {
 			if (id === `\0${INDEX}`) {
 				// Each page loads when it is asked for, with its examples.
 				const groups = docsNow().groups.map((group) => {
-					const pages = group.pages.map(({ id, title, description, topic }) => {
-						const fields = JSON.stringify({ id, title, description, topic }).slice(1, -1)
+					const pages = group.pages.map(({ id, title, description, topic, frameworkMarkdown }) => {
+						const fields = JSON.stringify({
+							id,
+							title,
+							description,
+							topic,
+							frameworkMarkdown,
+						}).slice(1, -1)
 						return `{ ${fields}, load: () => import(${JSON.stringify(PAGE + id)}) }`
 					})
 					return `{ title: ${JSON.stringify(group.title)}, section: ${JSON.stringify(group.section)}, pages: [${pages.join(', ')}] }`
@@ -142,6 +176,16 @@ export function docs(): Plugin {
 				response.setHeader('Content-Type', `${type}; charset=utf-8`)
 				response.end(text)
 			})
+			// The dev server has one `index.html` for every path, and the build one
+			// HTML file for each address; a path that is no address gets the same
+			// answer from both.
+			const page = join(server.config.publicDir, NOT_FOUND)
+			return () => server.middlewares.use(notFound(base, (path) => !!pageAt(path), page))
+		},
+		configurePreviewServer(server) {
+			// The build has a file for each address, so the preview answers like the hosts.
+			const page = resolve(server.config.root, server.config.build.outDir, NOT_FOUND)
+			return () => server.middlewares.use(notFound(base, (path) => path === '', page))
 		},
 		handleHotUpdate({ file, server }) {
 			// Any file can change what a page holds: a page, an example, `llms.md`, or the source

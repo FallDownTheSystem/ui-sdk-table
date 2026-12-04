@@ -3,7 +3,7 @@ import { addressOf, relativeAddress } from '../../src/address.ts'
 import { splitFrameworkProse } from './framework-prose.ts'
 import { fenceIcon } from './fence-icons.ts'
 import { createHighlighter, type Highlighter } from 'shiki'
-import { MARKER, rewritePageHref, slug, type DocPage } from './source.ts'
+import { MARKER, rewritePageHref, rewriteSiteHref, slug, type DocPage } from './source.ts'
 
 const themes = { light: 'github-light-default', dark: 'github-dark-default' } as const
 const LANGS = [
@@ -52,13 +52,19 @@ export type RenderedSegment =
 	| { example: string; code: string }
 
 /**
- * A link to another page of the docs, `./first-table.md#looks`, as an address
- * of the site, relative to the page `from`: the same build is served at the
- * root of a domain and in a folder, and the site makes the address of a page
+ * A link to another page of the docs, `./first-table.md#looks`, or to a page
+ * of the site without Markdown, `../sink?only=style`, as an address of the
+ * site, relative to the page `from`: the same build is served at the root of
+ * a domain and in a folder, and the site makes the address of a page
  * canonical before it shows the page.
  */
 export function docLink(href: string, from: string): string {
-	return rewritePageHref(href, (id) => relativeAddress(addressOf(from), addressOf(id)))
+	const page = addressOf(from)
+	// The link to a page of the site goes first: a relative address that it gives is no link to Markdown.
+	return rewritePageHref(
+		rewriteSiteHref(href, (address) => relativeAddress(page, address)),
+		(id) => relativeAddress(page, addressOf(id)),
+	)
 }
 
 function markdown(highlighted: Map<string, string>, headings: Heading[], from: string) {
