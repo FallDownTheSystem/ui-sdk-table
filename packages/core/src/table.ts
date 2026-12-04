@@ -1442,36 +1442,60 @@ const OPTION_KINDS = {
 	onLoadMore: 'callback',
 } satisfies PropSchema<TableOptions>
 
+/** The options that change the rows only: `revision` tells of them, and no part reads them in `attrs`. */
+const ROW_KEYS = [
+	'rows',
+	'searchMode',
+	'fuzzyThreshold',
+	'sortChildren',
+	'manualSort',
+	'manualFilter',
+] as const satisfies readonly (keyof TableOptions)[]
+
+/** The options that are no state and that no part reads in `attrs`, so a change of one tells no part. */
+const UNSEEN: readonly (keyof TableOptions)[] = [
+	...ROW_KEYS,
+	// They must give the same answer for the same row (`RowModelOptions`), and
+	// only the row model reads them, when its rows or its grouping change.
+	'getRowId',
+	'canGroup',
+	// Only an action, a timer or UI SDK itself reads them.
+	'controller',
+	'multiSort',
+	'alwaysSorted',
+	'searchDebounce',
+	// Only a read for a control beside the table: `getView` and `getFacets`.
+	'history',
+	'facets',
+]
+
 /**
- * The options that are no state and no callback. A part reads them through
- * the api, so `presentation` counts their changes, each by its identity: a
- * new function or object is a change. A key of the state contract has a
- * `default` option and reaches the parts as state. New `rows` come with
- * every edit, and `revision` tells of them. `getRowId` and `canGroup` must
- * give the same answer for the same row (`RowModelOptions`), and only the
- * row model reads them, when its rows or its grouping change: a new
- * function of either changes nothing on screen.
+ * The options that are no state, no callback and not `UNSEEN`. A part reads
+ * them through the api, so `presentation` counts their changes, each by its
+ * identity: a new function or object is a change. A key of the state
+ * contract has a `default` option and reaches the parts as state. A new
+ * option counts here until it is shown that no part reads it.
  */
 export const PRESENTATION_KEYS = (
 	Object.keys(OPTION_KINDS) as (keyof typeof OPTION_KINDS)[]
 ).filter(
 	(key) =>
-		key !== 'rows' &&
-		key !== 'getRowId' &&
-		key !== 'canGroup' &&
+		!UNSEEN.includes(key) &&
 		OPTION_KINDS[key] !== 'callback' &&
 		!key.startsWith('default') &&
 		!Object.hasOwn(OPTION_KINDS, `default${key.charAt(0).toUpperCase()}${key.slice(1)}`),
 )
 
 /**
- * The options whose change counts as new rows (`revision`). The count and the
- * end of a load can come after the rows, and each can change the last page
- * as new rows can. A locale and an engine change the texts of the view, so a
- * listener of `subscribe` reads again.
+ * The options whose change counts as new rows (`revision`), each by its
+ * identity: a reference table plans again, and a listener of `subscribe`
+ * reads the view again. They change which rows show, in what order and how
+ * many: the count and the end of a load can come after the rows, and each
+ * can change the last page as new rows can. A locale and an engine change
+ * the texts of the view.
  */
 const REVISION_KEYS = [
-	'rows',
+	...ROW_KEYS,
 	'columns',
 	'getChildren',
 	'formulas',
