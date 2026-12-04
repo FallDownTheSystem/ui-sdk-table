@@ -1,5 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, extname, join, resolve } from 'node:path'
+import { extname, resolve } from 'node:path'
 import { normalizePath, type Plugin } from 'vite'
 import { frameworkChoices } from '../../src/docs/nav.ts'
 import { buildSearch } from './search.ts'
@@ -8,7 +7,7 @@ import { siteFiles } from './files.ts'
 import { siteHtml } from './site-html.ts'
 import { highlight, renderPage } from './html.ts'
 import { readExampleVariants } from './variants.ts'
-import { DOCS_ROOT, readDocs, readText } from './source.ts'
+import { DOCS_ROOT, readDocs, readText, type Docs } from './source.ts'
 
 const INDEX = 'virtual:docs'
 const SEARCH = 'virtual:docs-search/'
@@ -38,10 +37,18 @@ export function docs(): Plugin {
 	let search: ReturnType<typeof buildSearch> | undefined
 	let base = '/'
 	const sources = new Map<string, { path: string; lang: string }>()
+	// The pages are read once for each build, and in the dev server once for each change of a file.
+	let readOnce: Docs | undefined
+	const docsNow = () => (readOnce ??= readDocs())
+	/** The Markdown files that the dev server serves, made on the first request after a change. */
+	let served: Map<string, string> | undefined
 	return {
 		name: 'docs',
 		configResolved(config) {
 			base = config.base
+		},
+		buildStart() {
+			readOnce = undefined
 		},
 		resolveId(id) {
 			if (
@@ -73,12 +80,12 @@ export function docs(): Plugin {
 				return `export default ${JSON.stringify(await highlight(readText(source.path).trim(), source.lang))}`
 			}
 			if (id.startsWith(`\0${SEARCH}`)) {
-				search ??= buildSearch(readDocs().pages)
+				search ??= buildSearch(docsNow().pages)
 				return `export default ${JSON.stringify(search[id.slice(SEARCH.length + 1)] ?? [])}`
 			}
 			if (id === `\0${INDEX}`) {
 				// Each page loads when it is asked for, with its examples.
-				const groups = readDocs().groups.map((group) => {
+				const groups = docsNow().groups.map((group) => {
 					const pages = group.pages.map(({ id, title, description, topic }) => {
 						const fields = JSON.stringify({ id, title, description, topic }).slice(1, -1)
 						return `{ ${fields}, load: () => import(${JSON.stringify(PAGE + id)}) }`
@@ -96,7 +103,7 @@ export function docs(): Plugin {
 				}`
 			}
 			if (!id.startsWith(`\0${PAGE}`)) return
-			const read = readDocs()
+			const read = docsNow()
 			const pageId = id.slice(PAGE.length + 1)
 			const page = read.pages.find((item) => item.id === pageId)
 			if (!page) throw new Error(`No docs page "${pageId}".`)
@@ -129,7 +136,7 @@ export function docs(): Plugin {
 		configureServer(server) {
 			server.middlewares.use((request, response, next) => {
 				const file = /^\/([\w./-]+\.(?:md|txt))$/.exec(request.url?.split(/[?#]/)[0] ?? '')?.[1]
-				const text = file ? siteFiles(readDocs()).get(file) : undefined
+				const text = file ? (served ??= siteFiles(docsNow())).get(file) : undefined
 				if (!file || text === undefined) return next()
 				const type = file.endsWith('.md') ? 'text/markdown' : 'text/plain'
 				response.setHeader('Content-Type', `${type}; charset=utf-8`)
@@ -137,6 +144,10 @@ export function docs(): Plugin {
 			})
 		},
 		handleHotUpdate({ file, server }) {
+			// Any file can change what a page holds: a page, an example, `llms.md`, or the source
+			// of a package that a reference list reads.
+			readOnce = undefined
+			served = undefined
 			for (const [id, entry] of referenceFiles) {
 				if (entry.file !== normalizePath(file)) continue
 				const listing = server.moduleGraph.getModuleById(`\0${id}`)
@@ -167,19 +178,24 @@ export function docs(): Plugin {
 			server.ws.send({ type: 'full-reload' })
 			return []
 		},
-		generateBundle() {
-			for (const [file, text] of siteFiles(readDocs())) {
-				this.emitFile({ type: 'asset', fileName: file, source: text })
-			}
-		},
-		writeBundle({ dir }) {
-			if (!dir) return
-			const template = readFileSync(join(dir, 'index.html'), 'utf8')
-			for (const [file, html] of siteHtml(template, readDocs(), base)) {
-				const path = join(dir, file)
-				mkdirSync(dirname(path), { recursive: true })
-				writeFileSync(path, html)
-			}
+		// After Vite has put `index.html` in the bundle, which is the template of the HTML file of each address.
+		generateBundle: {
+			order: 'post',
+			handler(_, bundle) {
+				const read = docsNow()
+				for (const [file, text] of siteFiles(read)) {
+					this.emitFile({ type: 'asset', fileName: file, source: text })
+				}
+				const index = bundle['index.html']
+				if (index?.type !== 'asset' || typeof index.source !== 'string')
+					throw new Error(
+						'The docs plugin found no index.html in the bundle to make the page of each address from.',
+					)
+				for (const [file, html] of siteHtml(index.source, read, base)) {
+					if (file === 'index.html') index.source = html
+					else this.emitFile({ type: 'asset', fileName: file, source: html })
+				}
+			},
 		},
 	}
 }
