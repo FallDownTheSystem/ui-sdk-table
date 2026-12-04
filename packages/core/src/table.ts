@@ -1324,7 +1324,11 @@ function columnTrack(layout: ColumnLayout): string[] {
 		.map((column) => column.id)
 }
 
-/** The kind of each option of the table, for the adapters. */
+/**
+ * The kind of each option of the table: the `options` schema of the
+ * primitive, from which an adapter learns how to pass each one (an attribute,
+ * a property, an event), and the list that `PRESENTATION_KEYS` is drawn from.
+ */
 const OPTION_KINDS = {
 	rows: 'value',
 	columns: 'value',
@@ -1591,32 +1595,29 @@ function createTableApi(context: TableContext) {
 	const entry = () => options().entry ?? false
 	const editableByDefault = () => options().editable ?? (sheet() || entry())
 
-	let seenRows = options().rows
-	let seenColumns = options().columns
-	let seenEngine = options().formulas
-	const pagesOf = (next: TableOptions) =>
-		`${next.manualPage}|${next.rowCount}|${next.loading}|${next.hasMore}|${next.locale}`
-	let seenPages = pagesOf(options())
 	let seenOptions = options()
 	nowContext.onOptions((next) => {
+		const seen = seenOptions
+		seenOptions = next
 		// The count and the end of a load can come after the rows, and each
 		// can change the last page as new rows can. A locale and an engine
 		// change the texts of the view, so a listener of `subscribe` reads again.
-		const pages = pagesOf(next)
 		const structure =
-			next.rows !== seenRows ||
-			next.columns !== seenColumns ||
-			next.formulas !== seenEngine ||
-			pages !== seenPages
+			next.rows !== seen.rows ||
+			next.columns !== seen.columns ||
+			next.formulas !== seen.formulas ||
+			next.manualPage !== seen.manualPage ||
+			next.rowCount !== seen.rowCount ||
+			next.loading !== seen.loading ||
+			next.hasMore !== seen.hasMore ||
+			next.locale !== seen.locale
 		// UI SDK tells a part of a change of state only. An option that a part
-		// reads in `attrs` would leave the parts on screen as they were.
-		const shown = PRESENTATION_KEYS.some((key) => !Object.is(next[key], seenOptions[key]))
-		seenOptions = next
+		// reads in `attrs` would leave the parts on screen as they were. The
+		// count is no key of `sync`: a key of `sync` reaches a part of Solid
+		// with the props, before the options are handed over, so the part would
+		// read the options before and never hear the change again.
+		const shown = PRESENTATION_KEYS.some((key) => !Object.is(next[key], seen[key]))
 		if (!structure && !shown) return
-		seenRows = next.rows
-		seenColumns = next.columns
-		seenEngine = next.formulas
-		seenPages = pages
 		// One write, so a part hears both at once.
 		context.store.set({
 			...(structure ? { revision: state().revision + 1 } : undefined),
