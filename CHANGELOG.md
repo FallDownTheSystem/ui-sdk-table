@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.3.1...v0.3.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* a place of the screen, and holds for each listener of a report ([3bcd5f3](https://github.com/FallDownTheSystem/ui-sdk-table/commit/3bcd5f3a31687c57e23edeb7bfe7327784f5fcfb))
+
 ## [0.3.1](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.3.0...v0.3.1) (2026-12-05)
 
 
