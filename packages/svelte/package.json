@@ -1,6 +1,6 @@
 {
 	"name": "@ui-sdk-table/svelte",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "Svelte 5 parts for the ui-sdk-table primitive.",
 	"license": "MIT",
 	"repository": {
