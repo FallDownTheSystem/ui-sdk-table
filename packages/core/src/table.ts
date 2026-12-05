@@ -1600,6 +1600,11 @@ function createTableApi(context: TableContext) {
 	})
 	/** The state of the last render, and inside an action the state of now (`createHeldState`). */
 	const state = () => held.get()
+	// A renderer renders a part inside the store write itself, and every
+	// behavior writes through this object, so the write is where the table
+	// tells and reads the store again, also inside an action.
+	const write = context.store.set.bind(context.store)
+	context.store.set = (...args) => held.react(() => write(...args))
 	/**
 	 * Keeps the answer of `read` while the state and the options are the same
 	 * objects. A part asks for the columns and the rows many times in one
@@ -1617,15 +1622,59 @@ function createTableApi(context: TableContext) {
 			return value
 		}
 	}
+	/** The name of the change listener of a key, as UI SDK calls it. */
+	const changeListener = (key: string) => `on${key.charAt(0).toUpperCase()}${key.slice(1)}Change`
+	/** The change listener that the table tells next, and the hold of its value. */
+	let telling: { name: string; hold: () => void } | undefined
+	const toldListeners = new WeakMap<object, Map<string, unknown>>()
+	/** A listener of the owner, run on the store; a change listener holds its value first (`holdingChange`). */
+	function toldListener(name: string, listener: (...args: unknown[]) => unknown) {
+		const named = toldListeners.get(listener) ?? new Map<string, unknown>()
+		toldListeners.set(listener, named)
+		const known = named.get(name)
+		if (known) return known
+		const told = (...args: unknown[]) => {
+			if (telling?.name === name) {
+				const { hold } = telling
+				telling = undefined
+				hold()
+			}
+			return held.react(() => Reflect.apply(listener, undefined, args))
+		}
+		named.set(name, told)
+		return told
+	}
+	const toldOptions = new WeakMap<TableOptions, TableOptions>()
+	/**
+	 * The options with each listener of the owner wrapped by `toldListener`.
+	 * A view, not a copy: an adapter can change its options object and pass
+	 * the same object again.
+	 */
+	function withToldListeners(given: TableOptions): TableOptions {
+		const known = toldOptions.get(given)
+		if (known) return known
+		const told = new Proxy(given, {
+			get(target, name, receiver) {
+				const value: unknown = Reflect.get(target, name, receiver)
+				return typeof name === 'string' && typeof value === 'function' && /^on[A-Z]/.test(name)
+					? toldListener(name, value as (...args: unknown[]) => unknown)
+					: value
+			},
+		})
+		toldOptions.set(given, told)
+		return told
+	}
 	/**
 	 * The context of the code that computes a change: its store reads the
-	 * state of now, and a reaction to the store or to new options reads the
-	 * store. Only code that reads the store through `get`, `set` and
-	 * `subscribe` takes it: UI SDK finds a store by its object in places
-	 * (focus, popups), so a part or a behavior of those keeps `context`.
+	 * state of now inside an action, a reaction to the store or to new
+	 * options reads the store, and a listener of the owner runs on the store.
+	 * Only code that reads the store through `get`, `set` and `subscribe`
+	 * takes it: UI SDK finds a store by its object in places (focus, popups),
+	 * so a part or a behavior of those keeps `context`.
 	 */
 	const nowContext: typeof context = {
 		...context,
+		options: () => withToldListeners(context.options()),
 		store: {
 			...context.store,
 			get: state,
@@ -1635,19 +1684,34 @@ function createTableApi(context: TableContext) {
 		onOptions: (listener) =>
 			context.onOptions((next, synced) => held.react(() => listener(next, synced))),
 	}
-	/** `createChange` that holds a value that the owner took for the rest of the turn. */
+	/**
+	 * `createChange` that compares with the state of now, also when a reaction
+	 * asks, and holds the value from the moment the owner is told it: an action
+	 * that the listener runs starts from it. A refusal gives the hold back.
+	 */
 	function holdingChange(through: typeof context) {
 		const report = createChange(through)
 		const change: typeof report = (key, value, details) => {
 			const given = Reflect.get(options(), key)
-			const told = report(key, value, details)
-			if (told) held.took(key, value, given)
-			return told
+			let release: (() => void) | undefined
+			const hold = () => (release = held.hold(key, value, given))
+			const own = given === undefined ? undefined : { name: changeListener(key), hold }
+			const outer = telling
+			telling = own
+			try {
+				const told = held.act(() => report(key, value, details))
+				// No listener heard it: an owner that holds the key without one still gets the value held.
+				if (told && own && telling === own) hold()
+				if (!told) release?.()
+				return told
+			} finally {
+				telling = outer
+			}
 		}
 		return change
 	}
 	const change = holdingChange(nowContext)
-	const commit = createCommit(context)
+	const commit = createCommit(nowContext)
 	const message = <Key extends keyof TableMessages>(key: Key): TableMessages[Key] =>
 		options().messages?.[key] ?? defaultMessages[key]
 	/** The rules of a data sheet, which are also a preset for the options under them. */
@@ -2219,7 +2283,7 @@ function createTableApi(context: TableContext) {
 			return { count: rows.length, first: rows[0]?.id, last: rows[rows.length - 1]?.id }
 		},
 		rows: () => model.source().rows,
-		ask: (end) => options().onLoadMore?.({ rowCount: end.count, lastRowId: end.last }),
+		ask: (end) => nowContext.options().onLoadMore?.({ rowCount: end.count, lastRowId: end.last }),
 	})
 	// Pages and a list that grows are two answers to one question: which rows the table has.
 	const oneServerMode = (next: TableOptions) => {
@@ -2606,7 +2670,7 @@ function createTableApi(context: TableContext) {
 			options: () => ({
 				onCellEdit(given: readonly CellEdit[], details: TableEditDetails) {
 					source = details.source
-					options().onCellEdit?.(given, details)
+					nowContext.options().onCellEdit?.(given, details)
 				},
 			}),
 		}
@@ -3956,15 +4020,20 @@ function createTableApi(context: TableContext) {
 			followColumns()
 			followRows()
 			followCells()
-			const page = state().page
 			// Fewer rows can mean fewer pages: new data, or a row that is pinned and leaves the list.
 			const fewer = changed.includes('revision') || changed.includes('rowPinning')
-			if (!page || (!newList && !fewer)) return
-			// A page that arrives together with the list is the page the caller wants,
-			// for example a filter and a page that both come from a URL.
-			const first = newList && !changed.includes('page')
-			const target = first ? 1 : Math.min(page.page, model.pageCount())
-			if (target !== page.page) change('page', { ...page, page: target }, { reason: 'reset' })
+			if (!newList && !fewer) return
+			// The new page is a change, so it starts from the page of now: an action
+			// in this turn can have moved the page that the owner holds.
+			held.act(() => {
+				const page = state().page
+				if (!page) return
+				// A page that arrives together with the list is the page the caller wants,
+				// for example a filter and a page that both come from a URL.
+				const first = newList && !changed.includes('page')
+				const target = first ? 1 : Math.min(page.page, model.pageCount())
+				if (target !== page.page) change('page', { ...page, page: target }, { reason: 'reset' })
+			})
 		}),
 	)
 
@@ -5722,7 +5791,7 @@ function createTableApi(context: TableContext) {
 			...options(),
 			onCellFormatsChange(value: CellFormats, details: TableChangeDetails) {
 				formatSource = details.source
-				options().onCellFormatsChange?.(value, details)
+				nowContext.options().onCellFormatsChange?.(value, details)
 			},
 		}),
 	}

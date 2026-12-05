@@ -18,10 +18,10 @@ function setup(owner: Partial<Record<keyof State, unknown>>, store: State) {
 test('an action reads a value that the owner holds as the table reported it, for one turn', async () => {
 	const store: State = { open: [], count: 0 }
 	const { held } = setup({ open: store.open }, store)
-	held.took('open', ['a'], store.open)
+	held.hold('open', ['a'], store.open)
 	// The owner did not pass the value back yet, and the store still holds the old one.
 	expect(held.act(() => held.get().open)).toEqual(['a'])
-	held.took('open', ['a', 'b'], store.open)
+	held.hold('open', ['a', 'b'], store.open)
 	expect(held.act(() => held.get().open)).toEqual(['a', 'b'])
 
 	// The turn is over and the owner passed nothing: the store is the truth again.
@@ -32,15 +32,36 @@ test('an action reads a value that the owner holds as the table reported it, for
 test('outside an action, and in a reaction inside one, the state is the store', () => {
 	const store: State = { open: [], count: 0 }
 	const { held } = setup({ open: store.open }, store)
-	held.took('open', ['a'], store.open)
+	held.hold('open', ['a'], store.open)
 	expect(held.get()).toBe(store)
 	expect(held.act(() => held.react(() => held.get()))).toBe(store)
+})
+
+test('an action that a reaction runs reads the state of now: the run that started last decides', () => {
+	const store: State = { open: [], count: 0 }
+	const { held } = setup({ open: store.open }, store)
+	held.hold('open', ['a'], store.open)
+	expect(held.react(() => held.act(() => held.get().open))).toEqual(['a'])
+	expect(held.act(() => held.react(() => held.act(() => held.get().open)))).toEqual(['a'])
+})
+
+test('a refusal releases its own hold, and leaves a hold that came after it for the key', () => {
+	const store: State = { open: [], count: 0 }
+	const { held } = setup({ open: store.open }, store)
+	const release = held.hold('open', ['a', 'b', 'c'], store.open)
+	// The listener of the owner ran an action of its own.
+	held.hold('open', ['a', 'b'], store.open)
+	release()
+	expect(held.act(() => held.get().open)).toEqual(['a', 'b'])
+	// A refused value gives the key back to the value before it.
+	held.hold('open', ['x'], store.open)()
+	expect(held.act(() => held.get().open)).toEqual(['a', 'b'])
 })
 
 test('the keys that the table derives follow the state of now', () => {
 	const store: State = { open: [], count: 0 }
 	const { held } = setup({ open: store.open }, store)
-	held.took('open', ['a'], store.open)
+	held.hold('open', ['a'], store.open)
 	const now = held.act(() => held.get())
 	expect(now.first).toBe('a')
 	// One object for the same held values, so a memo that reads it keeps its answer.
@@ -50,7 +71,7 @@ test('the keys that the table derives follow the state of now', () => {
 test('a value from the owner ends the hold at once, whatever it is', () => {
 	const store: State = { open: [], count: 0 }
 	const { held, pass } = setup({ open: store.open }, store)
-	held.took('open', ['a'], store.open)
+	held.hold('open', ['a'], store.open)
 	expect(held.act(() => held.get().open)).toEqual(['a'])
 	// The owner answered with a value of its own.
 	pass({ open: ['other'] })
@@ -64,13 +85,13 @@ test('an owner that answered inside its listener is not held over', () => {
 	const { held, pass } = setup({ open: before }, store)
 	pass({ open: ['a', 'z'] })
 	store.open = ['a', 'z']
-	held.took('open', ['a'], before)
+	held.hold('open', ['a'], before)
 	expect(held.act(() => held.get().open)).toEqual(['a', 'z'])
 })
 
 test('a value that the table keeps itself is never held: the store is right at once', () => {
 	const store: State = { open: [], count: 0 }
 	const { held } = setup({}, store)
-	held.took('count', 1, undefined)
+	held.hold('count', 1, undefined)
 	expect(held.act(() => held.get())).toBe(store)
 })

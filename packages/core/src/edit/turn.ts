@@ -68,15 +68,21 @@ export function createTurnValues(rows: () => unknown): TurnValues {
 export type HeldState<State extends object> = {
 	/** The state of now inside an action, else the state of the store. */
 	get(): State
-	/** Runs an action of the table: in it, `get` gives the state of now. */
+	/** Runs the code that computes a change: in it, `get` gives the state of now, also inside a reaction. */
 	act<Result>(run: () => Result): Result
-	/** Runs a reaction to the store or to new options: in it, `get` gives the store, also inside an action. */
+	/**
+	 * Runs what the table tells: a store write and the renders and reactions
+	 * that it starts, a listener of the owner. In it, `get` gives the store,
+	 * also inside an action. The run that started last decides.
+	 */
 	react<Result>(run: () => Result): Result
 	/**
-	 * Holds a value that the table reported and that no listener refused.
-	 * `given` is what the owner passed for the key before the report.
+	 * Holds a value that the table tells the owner, from that moment: an action
+	 * that the listener of the owner runs starts from it. `given` is what the
+	 * owner passed for the key before. Returns the release for a refusal, which
+	 * leaves a hold that came later for the key alone.
 	 */
-	took(key: keyof State, value: unknown, given: unknown): void
+	hold(key: keyof State, value: unknown, given: unknown): () => void
 }
 
 /**
@@ -90,12 +96,13 @@ export type HeldState<State extends object> = {
  * compares with the store, and so does every reader of the store. So an
  * action reads the state of now, and so does the `createChange` of the table.
  *
- * Only an action sees the held values. A part shows the store, and a
- * reaction to the store reads the store: a value that the owner never takes
- * must not reach the screen or a state that the table derives from it. The
- * hold of a key ends when the owner passes a value for it, whatever value,
- * and at the end of the turn. A key that the table keeps itself is never
- * held: the store has its value at once.
+ * Only the code that computes a change sees the held values. A part, a
+ * reaction to the store and a listener of the owner read the store: a value
+ * that the owner never takes must not reach the screen or a state that the
+ * table derives from it. A part of a renderer renders inside the store write
+ * itself, so the write runs in `react`. The hold of a key ends when the owner
+ * passes a value for it, whatever value, and at the end of the turn. A key
+ * that the table keeps itself is never held: the store has its value at once.
  */
 export function createHeldState<State extends object>(keyed: {
 	store: () => State
@@ -104,9 +111,10 @@ export function createHeldState<State extends object>(keyed: {
 	/** The keys that the table derives from the state, from the state of now. It may read `get`. */
 	derive?: (now: State) => Partial<State>
 }): HeldState<State> {
-	const held = new Map<keyof State, { given: unknown; value: unknown }>()
-	let acting = 0
-	let reacting = 0
+	type Entry = { given: unknown; value: unknown; before: Entry | undefined; ended?: true }
+	const held = new Map<keyof State, Entry>()
+	// Not two counters: an action inside a reaction inside an action reads now.
+	let now = false
 	let version = 0
 	let merged: { base: State; version: number; state: State } | undefined
 	let deriving: State | undefined
@@ -115,7 +123,7 @@ export function createHeldState<State extends object>(keyed: {
 
 	function get(): State {
 		const base = keyed.store()
-		if (!acting || reacting || !held.size) return base
+		if (!now || !held.size) return base
 		if (deriving) return deriving
 		const options = keyed.options()
 		if (options !== checked) {
@@ -128,48 +136,52 @@ export function createHeldState<State extends object>(keyed: {
 		}
 		if (!held.size) return base
 		if (merged?.base === base && merged.version === version) return merged.state
-		const now: State = { ...base }
-		for (const [key, entry] of held) Reflect.set(now, key, entry.value)
-		deriving = now
+		const state: State = { ...base }
+		for (const [key, entry] of held) Reflect.set(state, key, entry.value)
+		deriving = state
 		try {
-			Object.assign(now, keyed.derive?.(now))
+			Object.assign(state, keyed.derive?.(state))
 		} finally {
 			deriving = undefined
 		}
-		merged = { base, version, state: now }
-		return now
+		merged = { base, version, state }
+		return state
+	}
+
+	function within<Result>(reading: boolean, run: () => Result): Result {
+		const outer = now
+		now = reading
+		try {
+			return run()
+		} finally {
+			now = outer
+		}
+	}
+
+	/** Ends a hold. A hold that came later stays; one that came before comes back, for a refusal. */
+	function release(key: keyof State, entry: Entry, back: boolean): void {
+		if (held.get(key) !== entry) return
+		const before = back ? entry.before : undefined
+		if (before && !before.ended) held.set(key, before)
+		else held.delete(key)
+		version++
 	}
 
 	return {
 		get,
-		act(run) {
-			acting++
-			try {
-				return run()
-			} finally {
-				acting--
-			}
-		},
-		react(run) {
-			reacting++
-			try {
-				return run()
-			} finally {
-				reacting--
-			}
-		},
-		took(key, value, given) {
-			const passed: unknown = Reflect.get(keyed.options(), key)
-			// The table keeps the key, or the owner answered inside its listener.
-			if (passed === undefined || passed !== given) return
-			const entry = { given: passed, value }
+		act: (run) => within(true, run),
+		react: (run) => within(false, run),
+		hold(key, value, given) {
+			// The table keeps the key, or the owner passed another value already.
+			if (given === undefined || Reflect.get(keyed.options(), key) !== given) return () => {}
+			const entry: Entry = { given, value, before: held.get(key) }
 			held.set(key, entry)
 			version++
 			queueMicrotask(() => {
-				if (held.get(key) !== entry) return
-				held.delete(key)
-				version++
+				entry.ended = true
+				release(key, entry, false)
 			})
+			return () => release(key, entry, true)
 		},
 	}
 }
