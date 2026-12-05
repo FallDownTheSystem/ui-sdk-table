@@ -11,22 +11,39 @@ function setup(owner: Partial<Record<keyof State, unknown>>, store: State) {
 		derive: (now) => ({ first: now.open[0] }),
 	})
 	// The owner passes new options as a new object, as UI SDK holds them.
-	const pass = (next: Partial<Record<keyof State, unknown>>) => (options = { ...options, ...next })
+	const pass = (next: Partial<Record<keyof State, unknown>>) => {
+		options = { ...options, ...next }
+		held.passed(options)
+	}
 	return { held, pass }
 }
 
 test('an action reads a value that the owner holds as the table reported it, for one turn', async () => {
 	const store: State = { open: [], count: 0 }
 	const { held } = setup({ open: store.open }, store)
-	held.hold('open', ['a'], store.open)
+	held.hold('open', ['a'], store.open).settle()
 	// The owner did not pass the value back yet, and the store still holds the old one.
 	expect(held.act(() => held.get().open)).toEqual(['a'])
-	held.hold('open', ['a', 'b'], store.open)
+	held.hold('open', ['a', 'b'], store.open).settle()
 	expect(held.act(() => held.get().open)).toEqual(['a', 'b'])
 
 	// The turn is over and the owner passed nothing: the store is the truth again.
 	await Promise.resolve()
 	expect(held.act(() => held.get())).toBe(store)
+})
+
+test('a hold lasts past what the listener queued in its report, and a refusal after the report counts no more', async () => {
+	const store: State = { open: [], count: 0 }
+	const { held } = setup({ open: store.open }, store)
+	let canceled = false
+	const handle = held.hold('open', ['a'], store.open, () => canceled)
+	// The listener queues an action for later in the turn.
+	let seen: readonly string[] | undefined
+	queueMicrotask(() => (seen = held.act(() => held.get().open)))
+	handle.settle()
+	canceled = true
+	await Promise.resolve()
+	expect(seen).toEqual(['a'])
 })
 
 test('outside an action, and in a reaction inside one, the state is the store', () => {
@@ -48,13 +65,13 @@ test('an action that a reaction runs reads the state of now: the run that starte
 test('a refusal releases its own hold, and leaves a hold that came after it for the key', () => {
 	const store: State = { open: [], count: 0 }
 	const { held } = setup({ open: store.open }, store)
-	const release = held.hold('open', ['a', 'b', 'c'], store.open)
+	const outer = held.hold('open', ['a', 'b', 'c'], store.open)
 	// The listener of the owner ran an action of its own.
 	held.hold('open', ['a', 'b'], store.open)
-	release()
+	outer.release()
 	expect(held.act(() => held.get().open)).toEqual(['a', 'b'])
 	// A refused value gives the key back to the value before it.
-	held.hold('open', ['x'], store.open)()
+	held.hold('open', ['x'], store.open).release()
 	expect(held.act(() => held.get().open)).toEqual(['a', 'b'])
 })
 

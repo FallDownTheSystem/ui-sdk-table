@@ -42,10 +42,12 @@ type Node = {
  * and `presentation` leaves out `getRowId` and `canGroup`, which are no glue.
  * 214 bytes of the options that count as new rows or for nothing (`ROW_KEYS`, `UNSEEN`), of the copy of
  * the options seen last, and of the rows built again for a new `getChildren`, which are no glue.
- * 976 bytes of the state of now that only the code of a change reads (the store write and the
- * listeners of the owner on the store, the hold from the moment the owner is told), which are no glue.
+ * 2,170 bytes of the state of now that only the code of a change reads (the store write and the
+ * listeners of the owner on the store, the hold from the moment the owner is told until the turn
+ * after the report ends, given back on a refusal or a throw, checked at each pass of options, the
+ * reads for the caller of an action), which are no glue.
  */
-const BEFORE = 171_300
+const BEFORE = 172_494
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

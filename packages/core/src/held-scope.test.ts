@@ -111,6 +111,313 @@ test('two actions from a listener of `subscribe` keep both changes', () => {
 	instance.destroy()
 })
 
+test('an action in a listener that asks for the value of the report around it keeps the value the owner was told last', () => {
+	const told: (readonly string[])[] = []
+	let inside = false
+	const { instance, api } = create({
+		selection: 'multiple',
+		selected: [],
+		onSelectedChange: (value) => {
+			told.push(value)
+			if (inside || value.length !== 1) return
+			inside = true
+			// The second toggle asks for ['plan'] again, the value that the outer
+			// report tells: UI SDK tells it to no one, so ['plan', 'ship'] was last.
+			api.toggleSelected('ship')
+			api.toggleSelected('ship')
+		},
+	})
+	api.toggleSelected('plan')
+	expect(told.at(-1)).toEqual(['plan', 'ship'])
+	api.toggleSelected('test')
+	expect(told.at(-1)).toEqual(['plan', 'ship', 'test'])
+	instance.destroy()
+})
+
+test('a listener that throws refuses its value, and the next action starts from the one before', () => {
+	const told: (readonly string[])[] = []
+	const { instance, api } = create({
+		selection: 'multiple',
+		selected: [],
+		onSelectedChange: (value) => {
+			told.push(value)
+			if (value.includes('ship') && value.length === 2) throw new Error('No.')
+		},
+	})
+	api.toggleSelected('plan')
+	expect(() => api.toggleSelected('ship')).toThrow('No.')
+	api.toggleSelected('test')
+	expect(told.at(-1)).toEqual(['plan', 'test'])
+	instance.destroy()
+})
+
+test('frozen options with a listener still work', () => {
+	const told: (readonly string[])[] = []
+	const options = Object.freeze({
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		selection: 'multiple' as const,
+		selected: [] as string[],
+		onSelectedChange: (value: readonly string[]) => told.push(value),
+	})
+	const instance = table(options)
+	instance.api.toggleSelected('plan')
+	expect(told).toEqual([['plan']])
+	instance.destroy()
+})
+
+test('a listener that the table calls as a method of the options gets the object of the owner as `this`', () => {
+	const seen: unknown[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		editable: true,
+		onCellEdit() {
+			seen.push(this)
+		},
+	}
+	const instance = table(options)
+	// No check on the column: the edit is told at once.
+	void instance.api.editCell('plan', 'name', 'Plan it')
+	expect(seen).toHaveLength(1)
+	expect(seen[0]).toBe(options)
+	instance.destroy()
+})
+
+test('every pass of the same options object ends the hold, also a pass back to the value before', () => {
+	const told: (readonly string[])[] = []
+	const empty: string[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		selection: 'multiple',
+		selected: empty,
+		onSelectedChange: (value) => told.push(value),
+	}
+	const instance = table(options)
+	instance.api.toggleSelected('plan')
+	options.selected = ['plan']
+	instance.setOptions(options)
+	options.selected = empty
+	instance.setOptions(options)
+	instance.api.toggleSelected('ship')
+	expect(told.at(-1)).toEqual(['ship'])
+	instance.destroy()
+})
+
+test('options that leave a held key out end its hold, and options that pass it unchanged keep it', () => {
+	const told: (readonly string[])[] = []
+	const empty: string[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		selection: 'multiple',
+		selected: empty,
+		onSelectedChange: (value) => told.push(value),
+	}
+	const instance = table(options)
+	instance.api.toggleSelected('plan')
+	instance.setOptions({ ...options, loading: true })
+	instance.api.toggleSelected('ship')
+	expect(told.at(-1)).toEqual(['plan', 'ship'])
+	const { selected: _gone, ...rest } = options
+	instance.setOptions(rest)
+	instance.api.toggleSelected('test')
+	expect(instance.get().selected).toEqual(['test'])
+	instance.destroy()
+})
+
+test('a listener that refuses its value and then runs an action starts that action without it', () => {
+	const told: (readonly string[])[] = []
+	let once = true
+	const { instance, api } = create({
+		selection: 'multiple',
+		selected: [],
+		onSelectedChange: (value, details) => {
+			told.push(value)
+			if (!once) return
+			once = false
+			details.cancel()
+			api.toggleSelected('ship')
+		},
+	})
+	api.toggleSelected('plan')
+	expect(told).toEqual([['plan'], ['ship']])
+	instance.destroy()
+})
+
+test('a cancel that a listener calls after its report has ended refuses nothing', () => {
+	const told: (readonly string[])[] = []
+	let cancel: (() => void) | undefined
+	const { instance, api } = create({
+		selection: 'multiple',
+		selected: [],
+		onSelectedChange: (value, details) => {
+			told.push(value)
+			cancel ??= () => details.cancel()
+		},
+	})
+	api.toggleSelected('plan')
+	cancel?.()
+	api.toggleSelected('ship')
+	expect(told.at(-1)).toEqual(['plan', 'ship'])
+	instance.destroy()
+})
+
+test('an action that a listener queues for later in the turn starts from the value it was told', async () => {
+	const told: (readonly string[])[] = []
+	let once = true
+	const { instance, api } = create({
+		selection: 'multiple',
+		selected: [],
+		onSelectedChange: (value) => {
+			told.push(value)
+			if (!once) return
+			once = false
+			queueMicrotask(() => api.toggleSelected('ship'))
+		},
+	})
+	api.toggleSelected('plan')
+	await Promise.resolve()
+	expect(told.at(-1)).toEqual(['plan', 'ship'])
+	instance.destroy()
+})
+
+test('pages from a server stay on the page of the store when new rows come', () => {
+	const told: number[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		manualPage: true,
+		rowCount: 10,
+		page: { page: 1, pageSize: 10 },
+		onPageChange: (value) => {
+			if (value) told.push(value.page)
+		},
+	}
+	const instance = table(options)
+	instance.api.setPageSize(1)
+	instance.api.setPage(5)
+	instance.setOptions({ ...options, rows: [...tasks] })
+	expect(told.at(-1)).toBe(5)
+	instance.destroy()
+})
+
+test('new rows count the pages in the page size of now', () => {
+	const told: { page: number; pageSize: number }[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		page: { page: 1, pageSize: 10 },
+		onPageChange: (value) => {
+			if (value) told.push(value)
+		},
+	}
+	const instance = table(options)
+	instance.api.setPageSize(1)
+	instance.api.setPage(3)
+	instance.setOptions({ ...options, rows: [...tasks] })
+	expect(told.at(-1)).toEqual({ page: 3, pageSize: 1 })
+	instance.destroy()
+})
+
+test('a table that goes before the end of the turn tells no end of a pick', async () => {
+	const told: unknown[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		pickCells: true,
+		pickedCells: null,
+		onPickedCellsChange: (value) => told.push(value),
+	}
+	const instance = table(options)
+	const pick = { anchor: { row: 1, col: 0 }, end: { row: 1, col: 0 }, columns: false }
+	instance.setOptions({ ...options, pickCells: false, pickedCells: pick })
+	instance.destroy()
+	await Promise.resolve()
+	expect(told).toEqual([])
+})
+
+test('an owner that changes its options object and passes the same object again ends the hold', () => {
+	const told: (readonly string[])[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		selection: 'multiple',
+		selected: [],
+		onSelectedChange: (value) => told.push(value),
+	}
+	const instance = table(options)
+	instance.api.toggleSelected('plan')
+	instance.api.toggleSelected('ship')
+	options.selected = ['test']
+	instance.setOptions(options)
+	instance.api.toggleSelected('ship')
+	expect(told.at(-1)).toEqual(['test', 'ship'])
+	instance.destroy()
+})
+
+test('new rows count the pages of the list on the screen, not of a filter that the owner did not take', () => {
+	const told: number[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		page: { page: 2, pageSize: 1 },
+		onPageChange: (value) => {
+			if (value) told.push(value.page)
+		},
+		filter: { search: '' },
+		onFilterChange: () => {},
+	}
+	const instance = table(options)
+	// A search that finds nothing; the owner never passes it back.
+	instance.api.setSearch('nothing at all')
+	instance.setOptions({ ...options, rows: [...tasks] })
+	expect(told).toEqual([])
+	instance.destroy()
+})
+
+test('options that turn the pick mode off and bring a pick in one render still end the pick', async () => {
+	const told: unknown[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		pickCells: true,
+		pickedCells: null,
+		onPickedCellsChange: (value) => told.push(value),
+	}
+	const instance = table(options)
+	const pick = { anchor: { row: 1, col: 0 }, end: { row: 1, col: 0 }, columns: false }
+	instance.setOptions({ ...options, pickCells: false, pickedCells: pick })
+	await Promise.resolve()
+	expect(told).toEqual([null])
+	instance.destroy()
+})
+
+test('Space on a row after an action in the same turn keeps both changes', () => {
+	const told: (readonly string[])[] = []
+	const { instance, api } = create({
+		getChildren: undefined,
+		selection: 'multiple',
+		selected: [],
+		onSelectedChange: (value) => told.push(value),
+	})
+	api.select('plan')
+	api.pressSelect('ship', new KeyboardEvent('keydown', { key: ' ' }))
+	expect(told.at(-1)).toEqual(['plan', 'ship'])
+	instance.destroy()
+})
+
 test('a new filter sends the owner back to the first page from the page of now', () => {
 	const told: number[] = []
 	const { instance, api } = create({

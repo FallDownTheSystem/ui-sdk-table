@@ -57,34 +57,34 @@ BENCH=1 vp test run packages/core/src/sheet/sheet.perf --silent=false
 
 Each value is the median of 9 runs, in milliseconds, with a turn between the runs. The table has 50,000 rows of 5 columns and renders no cell, so the numbers are the work of the table itself. A block is 10,000 rows by 5 columns, 50,000 cells.
 
-| Operation | 2026-11-21 cloud, the code of `4d4e397` | 2026-11-21 cloud, with the writer, the history and the sheet keys | 2026-11-21 cloud, with the fill, the summary, the totals at run time and the cell formats | 2026-12-04 local, the code of `d38864b` | 2026-12-04 local, with the state of now for every key |
-| --- | --- | --- | --- | --- | --- |
-| Paste of 50,000 cells, history off | 40.3 (39.2 to 44.1 in 5 runs) | 44.7 (41.5 to 49.2 in 5 runs) | 46.1 | 17.1 | 17.2 |
-| Two pastes of 50,000 cells in one turn | not measured | 91.7 | 95.4 | 34.9 | 33.3 |
-| Paste of 50,000 cells, history on (records a step) | not measured | 46.8 | 51.9 | 17.7 | 17.9 |
-| Undo of a step of 50,000 cells | not measured | 70.4 | 55.2 | 17.6 | 18.0 (18.3, 18.4) |
-| Redo of a step of 50,000 cells | not measured | 67.2 | 53.3 | 16.5 | 16.3 (18.0, 17.1) |
-| Clear of 50,000 cells (Delete), with its step | not measured | 35.6 | 36.7 | 13.9 | 12.9 |
-| Paste of 2 by 5 cells that repeats over 50,000 cells | not measured | 43.3 | 44.1 | 16.6 | 16.4 |
-| `getView` with a selection of 50,000 cells, first call | not measured | 0.17 | 0.19 | 0.05 | 0.07 |
-| `getView` with the same selection, again | not measured | 0.02 | 0.02 | 0.01 | 0.01 |
-| `applyEdits`, 50,000 edits on 50,000 rows | not measured | 7.2 | 7.7 | 2.7 | 2.7 |
-| `applyEdits`, the same edits on rows that were replaced | not measured | 8.9 | 11.1 | 3.8 | 3.7 |
-| Fill down of 49,999 cells from one line, with its step | not measured | not measured | 44.3 | 16.8 | 15.4 |
-| Fill down of 49,998 cells as a series from two lines | not measured | not measured | 51.5 | 20.1 | 18.9 |
-| Summary of 250,000 selected cells, first ask | not measured | not measured | 27.6 | 11.1 | 10.3 |
-| Summary of the same selection, again | not measured | not measured | 0.01 | 0 | 0 |
-| `setFormats`, one format for 50,000 cells of one column | not measured | not measured | 14.3 | 6.9 | 6.8 |
-| `setFormats`, a second property on the same 50,000 cells | not measured | not measured | 38.3 | 15.1 | 14.6 |
-| `setFormats`, a whole column over 50,000 cell formats | not measured | not measured | 44.8 | 16.9 | 16.6 |
-| `formatCells`, 50,000 cells (10,000 rows by 5 columns), with its step | not measured | not measured | 3.3 | 1.6 | 1.4 |
-| Undo of that format step | not measured | not measured | 0.19 | 0.06 | 0.09 |
-| `formatCells`, a whole column of 50,000 rows | not measured | not measured | 2.7 | 1.8 | 1.7 |
-| Change of the function of a total, then the totals | not measured | not measured | 4.9 | 2.5 | 2.1 |
-| The same with 25 groups, then the totals of each group | not measured | not measured | 21.3 | 4.6 | 5.1 |
-| Export of 250,000 texts, no cell format | not measured | not measured | 93.3 (85.1 in a second run; the code of `6bd796c`: 91.5, 90.0, 90.4) | 49.6 | 52.3 |
-| Export of 250,000 texts, one column with a format | not measured | not measured | 116.3 (124.8) | 62.1 | 64.1 |
-| Export of 250,000 texts, 49,999 cells with a format of their own | not measured | not measured | 147.1 (137.1) | 67.4 | 68.2 |
+| Operation | 2026-11-21 cloud, the code of `4d4e397` | 2026-11-21 cloud, with the writer, the history and the sheet keys | 2026-11-21 cloud, with the fill, the summary, the totals at run time and the cell formats | 2026-12-04 local, the code of `d38864b` | 2026-12-04 local, with the state of now for every key | 2026-12-05 local, with the state of now for the code of a change only |
+| --- | --- | --- | --- | --- | --- | --- |
+| Paste of 50,000 cells, history off | 40.3 (39.2 to 44.1 in 5 runs) | 44.7 (41.5 to 49.2 in 5 runs) | 46.1 | 17.1 | 17.2 | 18.1 |
+| Two pastes of 50,000 cells in one turn | not measured | 91.7 | 95.4 | 34.9 | 33.3 | 34.8 |
+| Paste of 50,000 cells, history on (records a step) | not measured | 46.8 | 51.9 | 17.7 | 17.9 | 18.9 |
+| Undo of a step of 50,000 cells | not measured | 70.4 | 55.2 | 17.6 | 18.0 (18.3, 18.4) | 17.8 |
+| Redo of a step of 50,000 cells | not measured | 67.2 | 53.3 | 16.5 | 16.3 (18.0, 17.1) | 17.8 |
+| Clear of 50,000 cells (Delete), with its step | not measured | 35.6 | 36.7 | 13.9 | 12.9 | 13.5 |
+| Paste of 2 by 5 cells that repeats over 50,000 cells | not measured | 43.3 | 44.1 | 16.6 | 16.4 | 17.4 |
+| `getView` with a selection of 50,000 cells, first call | not measured | 0.17 | 0.19 | 0.05 | 0.07 | 0.04 |
+| `getView` with the same selection, again | not measured | 0.02 | 0.02 | 0.01 | 0.01 | 0.01 |
+| `applyEdits`, 50,000 edits on 50,000 rows | not measured | 7.2 | 7.7 | 2.7 | 2.7 | 2.8 |
+| `applyEdits`, the same edits on rows that were replaced | not measured | 8.9 | 11.1 | 3.8 | 3.7 | 4.0 |
+| Fill down of 49,999 cells from one line, with its step | not measured | not measured | 44.3 | 16.8 | 15.4 | 15.5 |
+| Fill down of 49,998 cells as a series from two lines | not measured | not measured | 51.5 | 20.1 | 18.9 | 19.1 |
+| Summary of 250,000 selected cells, first ask | not measured | not measured | 27.6 | 11.1 | 10.3 | 10.1 |
+| Summary of the same selection, again | not measured | not measured | 0.01 | 0 | 0 | 0 |
+| `setFormats`, one format for 50,000 cells of one column | not measured | not measured | 14.3 | 6.9 | 6.8 | 7.2 |
+| `setFormats`, a second property on the same 50,000 cells | not measured | not measured | 38.3 | 15.1 | 14.6 | 15.3 |
+| `setFormats`, a whole column over 50,000 cell formats | not measured | not measured | 44.8 | 16.9 | 16.6 | 17.8 |
+| `formatCells`, 50,000 cells (10,000 rows by 5 columns), with its step | not measured | not measured | 3.3 | 1.6 | 1.4 | 1.5 |
+| Undo of that format step | not measured | not measured | 0.19 | 0.06 | 0.09 | 0.09 |
+| `formatCells`, a whole column of 50,000 rows | not measured | not measured | 2.7 | 1.8 | 1.7 | 1.6 |
+| Change of the function of a total, then the totals | not measured | not measured | 4.9 | 2.5 | 2.1 | 2.1 |
+| The same with 25 groups, then the totals of each group | not measured | not measured | 21.3 | 4.6 | 5.1 | 5.2 |
+| Export of 250,000 texts, no cell format | not measured | not measured | 93.3 (85.1 in a second run; the code of `6bd796c`: 91.5, 90.0, 90.4) | 49.6 | 52.3 | 46.2 |
+| Export of 250,000 texts, one column with a format | not measured | not measured | 116.3 (124.8) | 62.1 | 64.1 | 60.2 |
+| Export of 250,000 texts, 49,999 cells with a format of their own | not measured | not measured | 147.1 (137.1) | 67.4 | 68.2 | 66.4 |
 
 What the numbers show:
 
