@@ -1,8 +1,13 @@
 import type { CellEdit } from './cells'
 
 export type TurnValues = {
-	/** Keeps the values of a report that no listener refused, until the turn ends or other rows come. */
-	add(edits: readonly CellEdit[]): void
+	/**
+	 * Keeps the values of a report from the moment its listener is told them,
+	 * until the turn ends or other rows come: an action that the listener runs
+	 * starts from them. `refused` says whether the listener refused them, and
+	 * counts until `keep`; `drop` is for a refusal.
+	 */
+	add(edits: readonly CellEdit[], refused?: () => boolean): { keep: () => void; drop: () => void }
 	/** The value of a cell that was reported in this turn, or `undefined` when the rows say it. */
 	read(rowId: string, columnId: string): { value: unknown } | undefined
 }
@@ -21,29 +26,45 @@ export type TurnValues = {
  * soon as other rows come, the table reads them again.
  */
 export function createTurnValues(rows: () => unknown): TurnValues {
+	type Report = { edits: readonly CellEdit[]; refused: (() => boolean) | undefined }
 	type Held = {
 		rows: unknown
-		reports: (readonly CellEdit[])[]
+		reports: Report[]
 		/** By row id, then by column id. Built at the first read: most turns have one report and no read. */
 		cells?: Map<string, Map<string, unknown>>
 		read: number
 	}
 	let held: Held | undefined
+	const none = { keep: () => {}, drop: () => {} }
+
+	/** Takes a report out, and the cells read from it with it. */
+	function remove(report: Report): void {
+		if (!held) return
+		const index = held.reports.indexOf(report)
+		if (index < 0) return
+		held.reports.splice(index, 1)
+		held.cells = undefined
+		held.read = 0
+	}
 
 	return {
-		add(edits) {
-			if (!edits.length) return
+		add(edits, refused) {
+			if (!edits.length) return none
 			const now = rows()
 			if (held && held.rows !== now) held = undefined
-			if (held) {
-				held.reports.push(edits)
-				return
+			const report: Report = { edits, refused }
+			if (held) held.reports.push(report)
+			else {
+				const mine: Held = { rows: now, reports: [report], read: 0 }
+				held = mine
+				queueMicrotask(() => {
+					if (held === mine) held = undefined
+				})
 			}
-			const mine: Held = { rows: now, reports: [edits], read: 0 }
-			held = mine
-			queueMicrotask(() => {
-				if (held === mine) held = undefined
-			})
+			return {
+				keep: () => (report.refused = undefined),
+				drop: () => remove(report),
+			}
 		},
 		read(rowId, columnId) {
 			if (!held) return undefined
@@ -51,9 +72,15 @@ export function createTurnValues(rows: () => unknown): TurnValues {
 				held = undefined
 				return undefined
 			}
+			// A listener can refuse its values and then run an action, before it returns.
+			if (held.reports.some((report) => report.refused?.())) {
+				held.reports = held.reports.filter((report) => !report.refused?.())
+				held.cells = undefined
+				held.read = 0
+			}
 			const cells = (held.cells ??= new Map())
 			for (; held.read < held.reports.length; held.read++) {
-				for (const edit of held.reports[held.read] ?? []) {
+				for (const edit of held.reports[held.read]?.edits ?? []) {
 					let row = cells.get(edit.rowId)
 					if (!row) cells.set(edit.rowId, (row = new Map()))
 					row.set(edit.columnId, edit.value)
@@ -83,6 +110,12 @@ export type HeldState<State extends object> = {
 	 */
 	read<Result>(run: () => Result): Result
 	/**
+	 * Runs a read of the screen: in it, `get` gives the store, also inside an
+	 * action. A place in the grid and the rows and columns at it are of the
+	 * screen.
+	 */
+	screen<Result>(run: () => Result): Result
+	/**
 	 * Holds a value that the table tells the owner, from that moment: an action
 	 * that the listener of the owner runs starts from it. `given` is what the
 	 * owner passed for the key before; `refused` says whether the listener
@@ -97,8 +130,6 @@ export type HeldState<State extends object> = {
 		given: unknown,
 		refused?: () => boolean,
 	): { release: () => void; settle: () => void }
-	/** The hold of a key now, as a token to compare: whether a hold came in between. */
-	holder(key: keyof State): unknown
 	/**
 	 * Options that the owner passed: a key that they pass with another value
 	 * than the held one was given, or no more, ends its hold. Every pass
@@ -125,6 +156,15 @@ export type HeldState<State extends object> = {
  * itself, so the write runs in `react`. The hold of a key ends when the owner
  * passes another value for it, or none, and at the end of the turn. A key
  * that the table keeps itself is never held: the store has its value at once.
+ *
+ * A place in the grid (the active cell, a range, the index of a row) is of
+ * the screen: the person chose it in the rows that the store shows, and
+ * during the turn the table cannot tell a value that the owner will pass
+ * from one that it ignores. So an action finds a place, and the row or the
+ * column at it, in the store (`screen`), and computes its change from the
+ * state of now. An action that names a row that the screen does not show
+ * yet finds every place from now: an owner that took the change shows the
+ * row there next.
  */
 export function createHeldState<State extends object>(keyed: {
 	store: () => State
@@ -197,6 +237,7 @@ export function createHeldState<State extends object>(keyed: {
 		act: (run) => within('act', run),
 		react: (run) => within('react', run),
 		read: (run) => (mode === 'react' ? run() : within('act', run)),
+		screen: (run) => (mode === 'act' ? within('react', run) : run()),
 		hold(key, value, given, refused) {
 			// The table keeps the key, or the owner passed another value already.
 			if (given === undefined || Reflect.get(keyed.options(), key) !== given) {
@@ -219,7 +260,6 @@ export function createHeldState<State extends object>(keyed: {
 				},
 			}
 		},
-		holder: (key) => held.get(key),
 		passed(options) {
 			// A Map keeps the walk right when it deletes the key that the walk is on.
 			for (const [key, entry] of held) {

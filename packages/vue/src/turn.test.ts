@@ -223,6 +223,25 @@ describe('a tree whose owner holds the open rows', () => {
 		expect(rows.at(2)?.text()).toBe('Berlin')
 	})
 
+	test('a scroll to a row that the owner opens in the same turn and renders next finds the row', async () => {
+		const open = ref<readonly string[]>([])
+		const controller = createTableController()
+		const wrapper = mount(() =>
+			h(Table<Place>, {
+				rows: places,
+				columns: placeColumns,
+				controller,
+				getChildren: (place: Place) => place.children,
+				expanded: open.value,
+				'onUpdate:expanded': (next: readonly string[]) => (open.value = next),
+			}),
+		)
+		controller.expand('eu')
+		expect(() => controller.scrollToRow('eu/de')).not.toThrow()
+		await nextTick()
+		expect(wrapper.findAll('tbody tr').at(1)?.text()).toContain('Germany')
+	})
+
 	test('a change that the owner does not take shows nowhere, and the next turn starts from the owner', async () => {
 		const told: (readonly string[])[] = []
 		const controller = createTableController()

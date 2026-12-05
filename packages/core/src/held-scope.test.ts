@@ -1,3 +1,4 @@
+import { observe } from '@ui-sdk/core/observe'
 import { expect, test } from 'vite-plus/test'
 import { table, type TableOptions } from './table'
 import type { ColumnDef } from './rows'
@@ -431,5 +432,225 @@ test('a new filter sends the owner back to the first page from the page of now',
 	// The table keeps the filter: the store changes at once, and the page goes back.
 	api.setSearch('a')
 	expect(told).toEqual([3, 1])
+	instance.destroy()
+})
+
+test('a read for the caller after its own action is the state of now, and a listener of `subscribe` reads the store', async () => {
+	const seen: unknown[] = []
+	const { instance, api } = create({
+		getChildren: undefined,
+		sheet: true,
+		cellFormats: {},
+		onCellFormatsChange: () => {},
+	})
+	api.selectCells({ rowId: 'plan', columnId: 'name' })
+	const stop = api.subscribe(() => seen.push(api.getCellFormat('plan', 'name')))
+	// The owner never passes the format back.
+	api.toggleCellFormat('bold')
+	expect(api.getCellFormat('plan', 'name')).toEqual({ bold: true })
+	api.selectCells({ rowId: 'ship', columnId: 'name' })
+	expect(seen.length).toBeGreaterThan(0)
+	for (const format of seen) expect(format).toEqual({})
+	await Promise.resolve()
+	expect(api.getCellFormat('plan', 'name')).toEqual({})
+	stop()
+	instance.destroy()
+})
+
+test('a rule of the owner and a listener of `observe` read the store, not a value that the owner did not take', () => {
+	const ruled: string[][] = []
+	const observed: string[][] = []
+	let ids = (): string[] => []
+	const stop = observe(() => observed.push(ids()))
+	const made = create({
+		expanded: [],
+		onExpandedChange: () => {},
+		selection: 'multiple',
+		canSelect: () => {
+			ruled.push(ids())
+			return true
+		},
+	})
+	ids = made.ids
+	made.api.expand('plan')
+	made.api.toggleSelected('ship')
+	stop()
+	expect(observed.length).toBeGreaterThan(0)
+	expect(ruled.length).toBeGreaterThan(0)
+	for (const rows of [...observed, ...ruled])
+		expect(rows).toEqual(['plan', 'ship', 'test', 'learn'])
+	made.instance.destroy()
+})
+
+test('an action in `onCellEdit` starts from the values of the report', () => {
+	const previous: unknown[] = []
+	let once = true
+	const { instance, api } = create({
+		getChildren: undefined,
+		editable: true,
+		onCellEdit: (edits) => {
+			previous.push(edits[0]?.previous)
+			if (!once) return
+			once = false
+			void api.editCell('plan', 'name', 'Plan C')
+		},
+	})
+	void api.editCell('plan', 'name', 'Plan B')
+	expect(previous).toEqual(['Plan', 'Plan B'])
+	instance.destroy()
+})
+
+test('a step that a listener records comes after the step of the report, and an undo takes it back first', () => {
+	const told: unknown[] = []
+	let once = true
+	const { instance, api } = create({
+		getChildren: undefined,
+		sheet: true,
+		cellFormats: {},
+		onCellFormatsChange: (value) => {
+			told.push(value)
+			if (!once) return
+			once = false
+			api.formatCells({ italic: true }, { from: { rowId: 'ship', columnId: 'name' } })
+		},
+	})
+	api.formatCells({ bold: true }, { from: { rowId: 'plan', columnId: 'name' } })
+	api.undo()
+	expect(told.at(-1)).toEqual({ cells: { plan: { name: { bold: true } } } })
+	instance.destroy()
+})
+
+test('an `observe` listener that gives the owner a listener and runs an action starts from the value of the report', () => {
+	const told: (readonly string[])[] = []
+	const options: TableOptions & { id: string } = {
+		id: 'tasks',
+		rows: tasks,
+		columns,
+		getChildren: childrenOf,
+		// The owner holds the key without a listener.
+		expanded: [],
+	}
+	let instance: ReturnType<typeof table> | undefined
+	let once = true
+	const stop = observe(() => {
+		if (!once || !instance) return
+		once = false
+		instance.setOptions({ ...options, onExpandedChange: (value) => told.push(value) })
+		instance.api.expand('draft')
+	})
+	instance = table(options)
+	instance.api.expand('plan')
+	stop()
+	expect(told).toEqual([['plan', 'draft']])
+	instance.destroy()
+})
+
+test('a cancel that an `observe` listener calls after the listener of the owner returned refuses nothing', () => {
+	const told: (readonly string[])[] = []
+	let cancel: (() => void) | undefined
+	let ids = (): string[] => []
+	const stop = observe(() => {
+		cancel?.()
+		ids()
+	})
+	const made = create({
+		expanded: [],
+		onExpandedChange: (value, details) => {
+			told.push(value)
+			cancel ??= () => details.cancel()
+		},
+	})
+	ids = made.ids
+	made.api.expand('plan')
+	stop()
+	made.api.expand('draft')
+	expect(told.at(-1)).toEqual(['plan', 'draft'])
+	made.instance.destroy()
+})
+
+// A place in the grid is of the screen. In these tests the owner holds the
+// open rows or the sort and never passes them back: the screen keeps its rows.
+
+test('an action that names a row finds its place on the screen, and the rows between places there', () => {
+	const formats: unknown[] = []
+	const { instance, api } = create({
+		expanded: [],
+		onExpandedChange: () => {},
+		editable: true,
+		cellFormats: {},
+		onCellFormatsChange: (value) => formats.push(value),
+	})
+	api.expand('plan')
+	api.startEdit('ship', 'name')
+	// The header row is row 0; `plan` shows without its child row.
+	expect(instance.get().active).toEqual({ row: 2, col: 0 })
+	api.formatCells(
+		{ bold: true },
+		{ from: { rowId: 'ship', columnId: 'name' }, to: { rowId: 'test', columnId: 'name' } },
+	)
+	expect(formats.at(-1)).toEqual({
+		cells: { ship: { name: { bold: true } }, test: { name: { bold: true } } },
+	})
+	instance.destroy()
+})
+
+type Tree = { id: string; name: string }
+const trees: Tree[] = [
+	{ id: 'a', name: 'Cedar' },
+	{ id: 'b', name: 'Birch' },
+	{ id: 'c', name: 'Aspen' },
+]
+
+function sorted() {
+	const reports: string[][] = []
+	const instance = table({
+		id: 'trees',
+		rows: trees,
+		columns: [{ id: 'name', sortable: true }],
+		sheet: true,
+		sort: [],
+		onSortChange: () => {},
+		onCellEdit: (edits) => reports.push(edits.map((edit) => edit.rowId)),
+	})
+	return { instance, api: instance.api, reports }
+}
+
+test('a paste, a clear and a cut after a sort in the same turn write the rows of the selected places on the screen', () => {
+	const { instance, api, reports } = sorted()
+	api.selectCells({ rowId: 'a', columnId: 'name' })
+	// The new order would put `c` first.
+	api.toggleSort('name')
+	void api.pasteCells('Oak')
+	void api.cutCells()
+	void api.pasteCells('Oak')
+	void api.clearCells()
+	expect(reports).toEqual([['a'], ['a'], ['a'], ['a']])
+	api.startEdit('b', 'name')
+	expect(instance.get().active).toEqual({ row: 2, col: 0 })
+	instance.destroy()
+})
+
+test('an action from a listener of `subscribe` reads the places of the screen too', () => {
+	const { instance, api, reports } = sorted()
+	let once = true
+	const stop = api.subscribe(() => {
+		if (!once) return
+		once = false
+		api.toggleSort('name')
+		void api.pasteCells('Oak')
+	})
+	api.selectCells({ rowId: 'a', columnId: 'name' })
+	stop()
+	expect(reports).toEqual([['a']])
+	instance.destroy()
+})
+
+test('a row that the screen does not show yet has the place that the rows of now give it', () => {
+	const { instance, api } = create({ expanded: [], onExpandedChange: () => {}, editable: true })
+	api.expand('plan')
+	// An owner that took the open row shows `draft` at its next render.
+	expect(() => api.scrollToRow('draft')).not.toThrow()
+	api.startEdit('draft', 'name')
+	expect(instance.get().active).toEqual({ row: 2, col: 0 })
 	instance.destroy()
 })

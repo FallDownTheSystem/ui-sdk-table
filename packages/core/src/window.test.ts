@@ -515,6 +515,33 @@ describe('row window', () => {
 		}
 	})
 
+	test('a row that is asked for after a sort in the same turn is reached where the screen shows it', async () => {
+		let scrollY = 0
+		vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(400)
+		vi.spyOn(window, 'scrollBy').mockImplementation(((move: ScrollToOptions) => {
+			scrollY += move.top ?? 0
+		}) as typeof window.scrollBy)
+		// The owner holds the sort and never passes it back.
+		const view = setup(
+			people(500),
+			{ rowWindow: true, rowHeight: 20, overscan: 2, sort: [], onSortChange: () => {} },
+			undefined,
+			spacers,
+		)
+		try {
+			const origin = view.part('spacer', 'gap-0') as HTMLElement
+			origin.getBoundingClientRect = () => ({ top: 100 - scrollY }) as DOMRect
+			await view.settle()
+			view.api.toggleSort('score')
+			view.api.toggleSort('score')
+			// The order of now would put row 300 at place 199.
+			view.api.scrollToRow('r300', 'start')
+			expect(scrollY).toBe(6100)
+		} finally {
+			view.unmount()
+		}
+	})
+
 	test('the window follows the frame, and a row that is asked for is reached in one scroll', async () => {
 		// The page is the frame here. The list starts 100 pixels under the top of the page.
 		let scrollY = 0

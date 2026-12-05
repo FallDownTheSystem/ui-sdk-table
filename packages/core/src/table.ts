@@ -1603,6 +1603,17 @@ function createTableApi(context: TableContext) {
 	context.onOptions((next) => held.passed(next))
 	/** The state of the last render, and inside an action the state of now (`createHeldState`). */
 	const state = () => held.get()
+	/** Whether the places of this action are of now: it named a row or a column that the screen does not show yet (`nameShown`). */
+	let placesOfNow = false
+	/**
+	 * A read of places in the grid, and of the rows and the columns at them:
+	 * those of the screen (the store), also inside an action. A place came
+	 * from the screen, and the table moves the active cell with its row when
+	 * other rows come. An action that named a row or a column that the
+	 * screen does not show yet reads them as they are now, where the owner
+	 * that took its change shows them next.
+	 */
+	const places = <Value>(read: () => Value): Value => (placesOfNow ? read() : held.screen(read))
 	// A renderer renders a part inside the store write itself, and every
 	// behavior writes through this object, so the write is where the table
 	// tells and reads the store again, also inside an action.
@@ -1627,15 +1638,13 @@ function createTableApi(context: TableContext) {
 	}
 	/** The name of the change listener of a key, as UI SDK calls it. */
 	const changeListener = (key: string) => `on${key.charAt(0).toUpperCase()}${key.slice(1)}Change`
-	/** Whether the listener that got these details refused the value, read when it is asked, until the report ends (`settle`). */
+	/** Whether the listener that got these details refused the value. */
 	const refusedBy = (details: unknown) => () =>
 		typeof details === 'object' && details !== null && Reflect.get(details, 'canceled') === true
-	/** The change listener that the table tells next: the hold of its value, and the mark of a listener that threw. */
-	let telling: { name: string; hold: (details?: unknown) => void; threw: () => void } | undefined
 	const toldListeners = new WeakMap<object, Map<string, unknown>>()
 	/** The options of the owner behind each view of `withToldListeners`. */
 	const givenOf = new WeakMap<object, TableOptions>()
-	/** A listener of the owner, run on the store; a change listener holds its value first (`holdingChange`). */
+	/** A listener of the owner, run on the store. */
 	function toldListener(name: string, listener: (...args: unknown[]) => unknown) {
 		const named = toldListeners.get(listener) ?? new Map<string, unknown>()
 		toldListeners.set(listener, named)
@@ -1644,18 +1653,8 @@ function createTableApi(context: TableContext) {
 		// A function, not an arrow: a listener that is a method of the options
 		// reads them as `this`, the object of the owner and not the view.
 		const told = function (this: unknown, ...args: unknown[]) {
-			const own = telling?.name === name ? telling : undefined
-			if (own) {
-				telling = undefined
-				own.hold(args[1])
-			}
 			const self = (typeof this === 'object' && this !== null && givenOf.get(this)) || this
-			try {
-				return held.react(() => Reflect.apply(listener, self, args))
-			} catch (error) {
-				own?.threw()
-				throw error
-			}
+			return held.react(() => Reflect.apply(listener, self, args))
 		}
 		named.set(name, told)
 		return told
@@ -1723,31 +1722,48 @@ function createTableApi(context: TableContext) {
 	/**
 	 * `createChange` that compares with the state of now, also when a reaction
 	 * asks, and holds the value from the moment the owner is told it: an action
-	 * that the listener runs starts from it. A refusal, also by a listener that
-	 * throws, gives the hold back.
+	 * that the listener runs starts from it. An owner that holds the key
+	 * without a listener gets the value held at the same moment. A refusal,
+	 * also by a listener that throws, gives the hold back; a cancel after the
+	 * listener returned refuses nothing, as for UI SDK. The rest of the report
+	 * (the store write, `observe` of UI SDK) runs on the store.
 	 */
 	function holdingChange(through: typeof context) {
-		const report = createChange(through)
+		/** The listener of the change that is told now, which UI SDK finds in the options. */
+		let telling: { name: string; listener: (...args: unknown[]) => void } | undefined
+		const report = createChange({
+			...through,
+			options: () => {
+				const given = through.options()
+				return telling
+					? Object.create(given, { [telling.name]: { value: telling.listener } })
+					: given
+			},
+			store: { ...through.store, get: () => held.act(state) },
+		})
 		const change: typeof report = (key, value, details) => {
 			const given = Reflect.get(options(), key)
+			const name = changeListener(key)
 			let handle: { release: () => void; settle: () => void } | undefined
 			let threw = false
-			const own =
-				given === undefined
-					? undefined
-					: {
-							name: changeListener(key),
-							hold: (told?: unknown) => {
-								handle = held.hold(key, value, given, refusedBy(told))
-							},
-							threw: () => (threw = true),
-						}
+			const listener = (...args: unknown[]) => {
+				const refused = refusedBy(args[1])
+				handle = held.hold(key, value, given, refused)
+				const own = through.options()
+				const heard: unknown = Reflect.get(own, name)
+				try {
+					if (typeof heard === 'function') Reflect.apply(heard, own, args)
+				} catch (error) {
+					threw = true
+					throw error
+				}
+				if (!refused()) handle.settle()
+			}
 			const outer = telling
-			const holder = held.holder(key)
-			telling = own
+			telling = { name, listener }
 			let told: boolean
 			try {
-				told = held.act(() => report(key, value, details))
+				told = held.react(() => report(key, value, details))
 			} catch (error) {
 				// Only the listener refuses by a throw: after it took the value, a throw elsewhere keeps the hold.
 				if (threw) handle?.release()
@@ -1756,9 +1772,6 @@ function createTableApi(context: TableContext) {
 			} finally {
 				telling = outer
 			}
-			// No listener heard it: an owner that holds the key without one still
-			// gets the value held, unless an action held another value meanwhile.
-			if (own && !handle && told && held.holder(key) === holder) own.hold(undefined)
 			if (told) handle?.settle()
 			else handle?.release()
 			return told
@@ -1856,7 +1869,7 @@ function createTableApi(context: TableContext) {
 	 * The columns as the table shows them. Every part reads the columns from
 	 * here, so the header, the cells, the footer and the keyboard agree.
 	 */
-	const layout = perState((): ColumnLayout => {
+	const layoutNow = perState((): ColumnLayout => {
 		const drag = state().columnDrag
 		if (!drag) return committed()
 		const order = stableOrder(state().columnOrder)
@@ -1867,6 +1880,8 @@ function createTableApi(context: TableContext) {
 			stablePinning(state().columnPinning),
 		)
 	})
+	/** The columns as the screen shows them (`places`). An action reads a definition or whether a column is visible now from `layoutNow`. */
+	const layout = () => places(layoutNow)
 	const headerMap = memo(headerCellMap)
 	/** The row of letters above the header rows: grid row 0 with `columnLetters`. */
 	const letterRowCount = () => (options().columnLetters ? 1 : 0)
@@ -1881,9 +1896,11 @@ function createTableApi(context: TableContext) {
 	const headerAt = (row: number, col: number) => headerMap(layout())[row - letterRowCount()]?.[col]
 
 	function column(id: string, purpose: string): ColumnDef {
-		const found = layout().byId.get(id)
+		const found = layoutNow().byId.get(id)
 		if (!found) {
-			throw new Error(`No column "${id}" to ${purpose}. Columns: ${listed(layout().byId.keys())}.`)
+			throw new Error(
+				`No column "${id}" to ${purpose}. Columns: ${listed(layoutNow().byId.keys())}.`,
+			)
 		}
 		return found
 	}
@@ -2087,7 +2104,9 @@ function createTableApi(context: TableContext) {
 			bottom: readonly FlatRow<unknown>[],
 		) => (top.length || bottom.length ? [...top, ...list, ...bottom] : list),
 	)
-	const bodyRows = perState(() => joinRows(pinned().top, model.flat(), pinned().bottom))
+	const rowsNow = perState(() => joinRows(pinned().top, model.flat(), pinned().bottom))
+	/** The rows of the body as the screen shows them (`places`). */
+	const bodyRows = () => places(rowsNow)
 
 	const flatIndex = memo(
 		(flat: readonly FlatRow<unknown>[]) => new Map(flat.map((row, index) => [row.id, index])),
@@ -2125,7 +2144,8 @@ function createTableApi(context: TableContext) {
 
 	function canSelect(id: string): boolean {
 		const node = model.rowById(id)
-		return !!node && (options().canSelect?.(node.row) ?? true)
+		// A rule of the owner reads the store, as a listener of the owner does.
+		return !!node && held.screen(() => options().canSelect?.(node.row) ?? true)
 	}
 
 	const selection = createSelection(nowContext, {
@@ -2144,7 +2164,8 @@ function createTableApi(context: TableContext) {
 		columns.some((column) => pickAggregate(chosen, column) !== undefined),
 	)
 	/** The footer is one row of column totals, and it exists when a column has a total. */
-	const footerRowCount = () => (hasTotals(layout().leaves, state().columnAggregates) ? 1 : 0)
+	const footerRowCount = () =>
+		places(() => (hasTotals(layout().leaves, state().columnAggregates) ? 1 : 0))
 	const rowCount = () => headerRowCount() + bodyRowCount() + footerRowCount()
 
 	// The totals of the owner, checked once for each object that the owner gives.
@@ -2227,7 +2248,7 @@ function createTableApi(context: TableContext) {
 	)
 	/** The columns that the label cell of a group row covers, or `undefined` when a group row is one wide cell. */
 	const groupSpan = () =>
-		labelSpan(layout(), options().groupTotals ?? true, state().columnAggregates)
+		places(() => labelSpan(layout(), options().groupTotals ?? true, state().columnAggregates))
 
 	/** What a cell of a group row is: its label, the total of a column, or the place of a column without one. */
 	const columnFormatNames = memo((columns: readonly ColumnDef[]) =>
@@ -2238,12 +2259,14 @@ function createTableApi(context: TableContext) {
 		row: number,
 		col: number,
 	): 'group-label' | 'group-total' | 'group-blank' | undefined {
-		const flat = bodyRows()[row - headerRowCount()]
-		if (flat?.node.kind !== 'group') return undefined
-		const span = groupSpan()
-		if (span === undefined || col < span) return 'group-label'
-		const leaf = layout().leaves[col]
-		return leaf && aggregateOf(leaf) !== undefined ? 'group-total' : 'group-blank'
+		return places(() => {
+			const flat = bodyRows()[row - headerRowCount()]
+			if (flat?.node.kind !== 'group') return undefined
+			const span = groupSpan()
+			if (span === undefined || col < span) return 'group-label'
+			const leaf = layout().leaves[col]
+			return leaf && aggregateOf(leaf) !== undefined ? 'group-total' : 'group-blank'
+		})
 	}
 
 	function area(cell: GridCell): GridArea {
@@ -2316,7 +2339,7 @@ function createTableApi(context: TableContext) {
 	const rowWindow = createRowWindow(context, {
 		key: 'rowWindow',
 		enabled: () => options().rowWindow ?? false,
-		rows: () => model.flat(),
+		rows: () => places(() => model.flat()),
 		// A detail row has a height of its own. So with detail rows, the rows
 		// are measured, and the one row height is what a row counts with before.
 		rowHeight: () => (options().hasDetail ? undefined : options().rowHeight),
@@ -2366,19 +2389,27 @@ function createTableApi(context: TableContext) {
 	const resizable = (columnId: string) =>
 		layout().byId.get(columnId)?.resizable ?? options().resizable ?? false
 
-	const reorder = createColumnReorder(nowContext, {
-		track: 'columnTrack',
-		draft: 'columnDrag',
-		set: (track, details) =>
-			change(
-				'columnOrder',
-				mergeColumnTrack(fullColumnOrder(definitions(), state().columnOrder), track),
-				details,
-			),
-		disabled: (columnId) => !reorderable(columnId),
-		label,
-		message: (event) => message('columnMoved')(event),
-	})
+	// A move computes a new order from the order of now: the pick, each
+	// step of its draft (which UI SDK computes again at each store write) and
+	// the drop, also on a pointer event that runs no action.
+	const reorder = createColumnReorder(
+		{ ...nowContext, store: { ...nowContext.store, get: () => held.act(state) } },
+		{
+			track: 'columnTrack',
+			draft: 'columnDrag',
+			set: (track, details) =>
+				held.act(() =>
+					change(
+						'columnOrder',
+						mergeColumnTrack(fullColumnOrder(definitions(), state().columnOrder), track),
+						details,
+					),
+				),
+			disabled: (columnId) => !reorderable(columnId),
+			label,
+			message: (event) => message('columnMoved')(event),
+		},
+	)
 
 	const columnWindowed = () => options().columnWindow ?? false
 	/**
@@ -2416,24 +2447,35 @@ function createTableApi(context: TableContext) {
 			}
 		}
 		frozen = widths
+		// A width that an action of this turn asked for is not on the screen yet.
+		const pending = state().columnWidths[columnId]
+		if (pending !== undefined && pending !== context.store.get().columnWidths[columnId]) {
+			return pending
+		}
 		return measured.get(columnId) ?? widthOf(columnId) ?? DEFAULT_COLUMN_WIDTH
 	}
 
+	// Each step of a drag computes new widths from the widths of now, also on
+	// a pointer event that runs no action.
 	const resize = createColumnResize(context, {
 		draft: 'columnResize',
-		set: (columnId, width, details) => {
-			const next = { ...frozen, ...state().columnWidths, [columnId]: Math.round(width) }
-			const accepted = change('columnWidths', next, details)
-			if (accepted) asked = next
-			return accepted
-		},
-		commit: (details) =>
-			commit('columnWidths', asked ?? state().columnWidths, {
-				reason: details.reason,
-				event: details.event,
+		set: (columnId, width, details) =>
+			held.act(() => {
+				const next = { ...frozen, ...state().columnWidths, [columnId]: Math.round(width) }
+				const accepted = change('columnWidths', next, details)
+				if (accepted) asked = next
+				return accepted
 			}),
-		snapshot: () => state().columnWidths,
-		restore: (snapshot, details) => change('columnWidths', snapshot as ColumnWidths, details),
+		commit: (details) =>
+			held.act(() =>
+				commit('columnWidths', asked ?? state().columnWidths, {
+					reason: details.reason,
+					event: details.event,
+				}),
+			),
+		snapshot: () => held.act(() => state().columnWidths),
+		restore: (snapshot, details) =>
+			held.act(() => change('columnWidths', snapshot as ColumnWidths, details)),
 		min: minWidthOf,
 		max: maxWidthOf,
 		step: () => RESIZE_STEP,
@@ -2590,14 +2632,14 @@ function createTableApi(context: TableContext) {
 		// The number of a row is its place, and no value of the data.
 		if (column.rowHeader) return false
 		const rule = column.editable ?? editableByDefault()
-		return typeof rule === 'function' ? rule(node.row) : rule
+		return typeof rule === 'function' ? held.screen(() => rule(node.row)) : rule
 	}
 
 	/** The data row and the column of a cell id, when both exist. */
 	function cellOf(id: string): { node: DataRow<unknown>; column: ColumnDef } | undefined {
 		const ref = parseCellKey(id)
 		const node = ref && model.rowById(ref.rowId)
-		const column = ref && layout().byId.get(ref.columnId)
+		const column = ref && layoutNow().byId.get(ref.columnId)
 		return node && column ? { node, column } : undefined
 	}
 
@@ -2721,17 +2763,29 @@ function createTableApi(context: TableContext) {
 		event?: Event,
 	): { refused: boolean; source: ChangeSource } {
 		let source: ChangeSource = 'programmatic'
+		// The values are held from the moment the listener is told them, so an
+		// action that it runs starts from them; a refusal takes them out.
+		let added: ReturnType<typeof turn.add> | undefined
 		const through = {
 			options: () => ({
 				onCellEdit(given: readonly CellEdit[], details: TableEditDetails) {
 					source = details.source
+					const refusedNow = refusedBy(details)
+					added = turn.add(edits, refusedNow)
 					nowContext.options().onCellEdit?.(given, details)
+					if (!refusedNow()) added.keep()
 				},
 			}),
 		}
-		const refused = dispatch(through, 'onCellEdit', edits, { reason, event })
-		if (!refused) {
-			turn.add(edits)
+		let refused: boolean
+		try {
+			refused = dispatch(through, 'onCellEdit', edits, { reason, event })
+		} catch (error) {
+			added?.drop()
+			throw error
+		}
+		if (refused) added?.drop()
+		else {
 			if (engine()) toldSince.push(edits)
 			// A cell that got a value by another way can get the value of a check again.
 			if (reason !== 'recalculate' && checkedValues.size) {
@@ -2779,7 +2833,7 @@ function createTableApi(context: TableContext) {
 	/** Reports what a check found, once for each value of a cell. Returns how many cells it reported. */
 	function reportCheck(results: readonly FormulaResult[]): number {
 		const edits: CellEdit[] = []
-		const columns = layout().byId
+		const columns = layoutNow().byId
 		for (const result of results) {
 			const key = cellKey(result.rowId, result.columnId)
 			if (checkedValues.has(key) && sameValue(checkedValues.get(key), result.value)) continue
@@ -2828,7 +2882,7 @@ function createTableApi(context: TableContext) {
 			if (lost || edit.formula === null) cells++
 			all.push(lost ? { ...edit, formula: null } : edit)
 		}
-		const columns = layout().byId
+		const columns = layoutNow().byId
 		for (const result of joined.results) {
 			const node = model.rowById(result.rowId)
 			const column = columns.get(result.columnId)
@@ -2863,29 +2917,30 @@ function createTableApi(context: TableContext) {
 		const joined = joinFormulas(edits)
 		if (typeof joined === 'string') return joined
 		const all = joined ? joined.edits : edits
-		const { refused, source } = tell(all, why, event)
-		if (refused) return true
-		const formulas =
-			joined &&
-			joined.after !== joined.before &&
-			change('cellFormulas', joined.after, { reason: why, event })
-				? { before: joined.before, after: joined.after, cells: joined.cells }
-				: undefined
-		if (historyOn()) {
-			history.record({
-				id: ++stepIds,
-				reason: why,
-				source,
-				cells: all.map((edit) => ({
-					rowId: edit.rowId,
-					columnId: edit.columnId,
-					before: edit.previous,
-					after: edit.value,
-				})),
-				...(formulas ? { formulas } : undefined),
-			})
-		}
-		return false
+		return reporting((own) => {
+			const { refused, source } = tell(all, why, event)
+			if (refused) return true
+			const formulas =
+				joined &&
+				joined.after !== joined.before &&
+				change('cellFormulas', joined.after, { reason: why, event })
+					? { before: joined.before, after: joined.after, cells: joined.cells }
+					: undefined
+			if (historyOn()) {
+				own({
+					reason: why,
+					source,
+					cells: all.map((edit) => ({
+						rowId: edit.rowId,
+						columnId: edit.columnId,
+						before: edit.previous,
+						after: edit.value,
+					})),
+					...(formulas ? { formulas } : undefined),
+				})
+			}
+			return false
+		})
 	}
 
 	const historyOn = () => (options().history ?? sheet()) !== false
@@ -2894,6 +2949,32 @@ function createTableApi(context: TableContext) {
 		return typeof given === 'object' && given !== null ? given : NO_LIMITS
 	}
 	let stepIds = 0
+	type NewStep = Omit<TableStep<TableStepReason>, 'id'>
+	/** The steps that the listeners of a report record while it runs (`reporting`). */
+	let laterSteps: NewStep[] | undefined
+	function record(step: NewStep): void {
+		if (laterSteps) laterSteps.push(step)
+		else history.record({ ...step, id: ++stepIds })
+	}
+	/**
+	 * Runs a report and records the step that `run` gives to `own`. A listener
+	 * of the report can run an action that records a step too: that step comes
+	 * after the step of the report, as its change did, so an undo takes it
+	 * back first.
+	 */
+	function reporting<Result>(run: (own: (step: NewStep) => void) => Result): Result {
+		const outer = laterSteps
+		const inner: NewStep[] = []
+		laterSteps = inner
+		let mine: NewStep | undefined
+		try {
+			return run((step) => (mine = step))
+		} finally {
+			laterSteps = outer
+			if (mine) record(mine)
+			for (const step of inner) record(step)
+		}
+	}
 	// What the last undo or redo did, for the words after it.
 	let applied: { cells: number; gone: number; hidden: number } | undefined
 
@@ -2940,7 +3021,7 @@ function createTableApi(context: TableContext) {
 		const places: GridCell[] = []
 		let gone = 0
 		let hidden = 0
-		const columns = layout().byId
+		const columns = layoutNow().byId
 		// The places are looked up without a cell id: a step can hold many thousands of cells.
 		const rowPlaces = flatIndex(bodyRows())
 		const columnPlaces = layout().index
@@ -4244,10 +4325,24 @@ function createTableApi(context: TableContext) {
 
 	function requireVisible(columnId: string, purpose: string): void {
 		column(columnId, purpose)
-		if (layout().index.has(columnId)) return
+		if (layoutNow().index.has(columnId)) {
+			nameShown(undefined, columnId)
+			return
+		}
 		throw new Error(
-			`Column "${columnId}" is hidden, so there is nothing to ${purpose}. Visible columns: ${listed(layout().index.keys())}.`,
+			`Column "${columnId}" is hidden, so there is nothing to ${purpose}. Visible columns: ${listed(layoutNow().index.keys())}.`,
 		)
+	}
+
+	/**
+	 * An action that names a row or a column that the screen does not show
+	 * yet reads every place after that as it is now (`places`). Call it
+	 * before the action reads a place.
+	 */
+	function nameShown(rowId?: string, columnId?: string): void {
+		if (placesOfNow) return
+		if (rowId !== undefined && !rowIndex().has(rowId)) placesOfNow = true
+		if (columnId !== undefined && !layout().index.has(columnId)) placesOfNow = true
 	}
 
 	function setSort(next: readonly SortRule[], reason: TableReason, event?: Event): void {
@@ -4380,7 +4475,7 @@ function createTableApi(context: TableContext) {
 		row: (rowId: string) => model.source().byId.get(rowId)?.row,
 		value: (rowId: string, columnId: string) => {
 			const node = model.source().byId.get(rowId)
-			const found = layout().byId.get(columnId)
+			const found = layoutNow().byId.get(columnId)
 			return node && found ? valueNow(node, found) : undefined
 		},
 		locale: () => options().locale,
@@ -4494,7 +4589,7 @@ function createTableApi(context: TableContext) {
 	function formulaView(rowId: string, columnId: string, own: boolean): FormulaView | null {
 		const found = requireFormulas()
 		const node = model.rowById(rowId)
-		const column = layout().byId.get(columnId)
+		const column = layoutNow().byId.get(columnId)
 		if (!node || !column) return null
 		const at = { rowId, columnId }
 		const formula = formulaOf(rowId, columnId)
@@ -4614,16 +4709,16 @@ function createTableApi(context: TableContext) {
 		const before = state().cellFormulas
 		const next = found.setFormulas(before, { columns: [{ columnId: target.id, formula }] })
 		if (next === before) return
-		if (!change('cellFormulas', next, { reason, event })) return message('editRefused')()
-		if (historyOn()) {
-			history.record({
-				id: ++stepIds,
+		return reporting((own) => {
+			if (!change('cellFormulas', next, { reason, event })) return message('editRefused')()
+			if (!historyOn()) return
+			own({
 				reason: 'formula',
 				source: event instanceof KeyboardEvent ? 'keyboard' : 'programmatic',
 				cells: [],
 				formulas: { before, after: next, cells: 0 },
 			})
-		}
+		})
 	}
 
 	function resetColumns(key: keyof typeof started): void {
@@ -4875,7 +4970,7 @@ function createTableApi(context: TableContext) {
 			}
 		},
 		hideAllColumns() {
-			const columns = layout()
+			const columns = layoutNow()
 			const next: Record<string, boolean> = { ...state().columnVisibility }
 			for (const found of columns.all) {
 				if (!isLead(found) && found.hideable !== false) next[found.id] = false
@@ -5448,6 +5543,7 @@ function createTableApi(context: TableContext) {
 					`A row scrolls to "start", "center", "end" or "nearest", not "${String(align)}".`,
 				)
 			}
+			nameShown(rowId)
 			const index = rowIndex().get(rowId)
 			if (index === undefined) {
 				requireRow(rowId, 'scroll to')
@@ -5484,18 +5580,27 @@ function createTableApi(context: TableContext) {
 		)
 	}
 
-	function requireCell(ref: CellRef, purpose: string): GridCell {
+	/** Checks a cell that an action names, before any place is read: both cells of a pair read their places in one way (`nameShown`). */
+	function nameCell(ref: CellRef, purpose: string): CellRef {
 		if (typeof ref?.rowId !== 'string' || typeof ref.columnId !== 'string') {
 			throw new Error('A cell is `{ rowId, columnId }`, with the id of a row and of a column.')
 		}
 		requireRow(ref.rowId, purpose)
 		requireVisible(ref.columnId, purpose)
+		nameShown(ref.rowId)
+		return ref
+	}
+
+	/** The place of a cell that `nameCell` checked. */
+	function cellPlace(ref: CellRef): GridCell {
 		const at = placeOf(cellKey(ref.rowId, ref.columnId))
 		if (at) return at
 		throw new Error(
 			`Row "${ref.rowId}" is not in the list now: a filter, a page or a closed parent row hides it.`,
 		)
 	}
+
+	const requireCell = (ref: CellRef, purpose: string): GridCell => cellPlace(nameCell(ref, purpose))
 
 	const cellActions: Pick<TableController, CellActions> = {
 		editCell(rowId, columnId, value) {
@@ -5541,8 +5646,10 @@ function createTableApi(context: TableContext) {
 		},
 		selectCells(from, to = from) {
 			requireCellSelection()
-			const anchor = requireCell(from, 'select')
-			const end = requireCell(to, 'select')
+			nameCell(from, 'select')
+			nameCell(to, 'select')
+			const anchor = cellPlace(from)
+			const end = cellPlace(to)
 			// The active cell is the start of a range. Focus that is outside the
 			// table stays there: a call from code must not take it from the
 			// person. Focus that is in the table goes with the active cell, or
@@ -5637,8 +5744,10 @@ function createTableApi(context: TableContext) {
 			requireCellSelection()
 			const first = layout().leaves[0]
 			if (!first) throw new Error('No column is in view, so there is no cell to select.')
-			const from = requireCell({ rowId: fromRowId, columnId: first.id }, 'select')
-			const to = requireCell({ rowId: toRowId, columnId: first.id }, 'select')
+			const fromRef = nameCell({ rowId: fromRowId, columnId: first.id }, 'select')
+			const toRef = nameCell({ rowId: toRowId, columnId: first.id }, 'select')
+			const from = cellPlace(fromRef)
+			const to = cellPlace(toRef)
 			range.selectRows(from.row, to.row, { reason: 'imperative' })
 			activeIntoRange()
 		},
@@ -5806,8 +5915,10 @@ function createTableApi(context: TableContext) {
 		}
 		let bounds: CellBounds | undefined
 		if (target) {
-			const from = requireCell(target.from, 'format')
-			const to = target.to === undefined ? from : requireCell(target.to, 'format')
+			const fromRef = nameCell(target.from, 'format')
+			const toRef = target.to === undefined ? fromRef : nameCell(target.to, 'format')
+			const from = cellPlace(fromRef)
+			const to = cellPlace(toRef)
 			formatColumn(target.from.columnId)
 			if (target.to) formatColumn(target.to.columnId)
 			bounds = {
@@ -5868,18 +5979,14 @@ function createTableApi(context: TableContext) {
 	): boolean {
 		const before = state().cellFormats
 		if (next === before) return false
-		formatSource = 'programmatic'
-		if (!changeFormatsThrough('cellFormats', next, { reason, event })) return false
-		if (historyOn()) {
-			history.record({
-				id: ++stepIds,
-				reason,
-				source: formatSource,
-				cells: [],
-				formats: { before, after: next, cells },
-			})
-		}
-		return true
+		return reporting((own) => {
+			formatSource = 'programmatic'
+			if (!changeFormatsThrough('cellFormats', next, { reason, event })) return false
+			if (historyOn()) {
+				own({ reason, source: formatSource, cells: [], formats: { before, after: next, cells } })
+			}
+			return true
+		})
 	}
 
 	function applyFormat(
@@ -6175,8 +6282,15 @@ function createTableApi(context: TableContext) {
 			if (typeof method !== 'function') continue
 			const reads = name.startsWith('get') || callerReads.has(name)
 			Reflect.set(scoped, name, (...args: unknown[]) => {
+				// Each action starts with the places of the screen.
+				const outer = placesOfNow
+				placesOfNow = false
 				const call = () => Reflect.apply(method, methods, args)
-				return reads ? held.read(call) : held.act(call)
+				try {
+					return reads ? held.read(call) : held.act(call)
+				} finally {
+					placesOfNow = outer
+				}
 			})
 		}
 		return scoped

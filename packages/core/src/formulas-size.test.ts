@@ -46,8 +46,12 @@ type Node = {
  * listeners of the owner on the store, the hold from the moment the owner is told until the turn
  * after the report ends, given back on a refusal or a throw, checked at each pass of options, the
  * reads for the caller of an action), which are no glue.
+ * 1,227 bytes of the places of the screen inside an action (`places`, `layoutNow`, `nameShown`),
+ * the values of `onCellEdit` held from the moment the listener is told them, the steps that a
+ * listener records after the step of its report (`reporting`), and the move and the resize that
+ * compute from the order and the widths of now, which are no glue.
  */
-const BEFORE = 172_494
+const BEFORE = 173_721
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

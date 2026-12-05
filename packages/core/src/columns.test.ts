@@ -1,5 +1,5 @@
 import { mount } from '@ui-sdk/core/testing'
-import { describe, expect, test } from 'vite-plus/test'
+import { describe, expect, test, vi } from 'vite-plus/test'
 import { headerCellMap, layoutColumns, mergeColumnTrack } from './columns/layout'
 import type { ColumnDef } from './rows'
 import { table, type TableOptions } from './table'
@@ -70,6 +70,10 @@ function setup(
 	}
 	return view
 }
+
+/** A key on an element now, in this turn: `view.keys` waits a turn after each key. */
+const press = (el: Element, key: string) =>
+	el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
 
 /** A `style` attribute without the spaces that the test page adds. */
 const style = (el: Element | undefined) => (el?.getAttribute('style') ?? '').replaceAll(' ', '')
@@ -308,6 +312,26 @@ describe('column order', () => {
 			view.unmount()
 		}
 	})
+
+	test('a move by the keyboard after a move in the same turn starts from the order of now', () => {
+		const seen: unknown[] = []
+		const view = setup(flat, {
+			reorderable: true,
+			columnOrder: [],
+			onColumnOrderChange: (value) => seen.push(value),
+		})
+		try {
+			view.api.moveColumn('name', 1)
+			const cell = view.part('cell', 'h|score') as HTMLElement
+			for (const key of [' ', 'ArrowLeft', ' ']) press(cell, key)
+			expect(seen).toEqual([
+				['team', 'name', 'role', 'score'],
+				['team', 'name', 'score', 'role'],
+			])
+		} finally {
+			view.unmount()
+		}
+	})
 })
 
 describe('column resize', () => {
@@ -383,6 +407,42 @@ describe('column resize', () => {
 			// The arrows on the handle did not move the active cell.
 			expect(view.state.active).toBeNull()
 		} finally {
+			view.unmount()
+		}
+	})
+
+	test('two arrow keys in one turn start the second step from the width of the first', () => {
+		const seen: unknown[] = []
+		const view = setup(flat, {
+			resizable: true,
+			columnWidths: {},
+			onColumnWidthsChange: (value) => seen.push(value.score),
+		})
+		try {
+			const handle = view.part('resizer', 'score') as HTMLElement
+			press(handle, 'ArrowRight')
+			press(handle, 'ArrowRight')
+			expect(seen).toEqual([90, 100])
+		} finally {
+			view.unmount()
+		}
+	})
+
+	test('a drag keeps the width that a key gave another column while the owner has not passed it back', async () => {
+		// The owner takes each width and renders later: the turn lasts the whole drag.
+		vi.useFakeTimers({ toFake: ['queueMicrotask'] })
+		const seen: unknown[] = []
+		const view = setup(flat, {
+			resizable: true,
+			columnWidths: {},
+			onColumnWidthsChange: (value) => seen.push(value),
+		})
+		try {
+			press(view.part('resizer', 'score') as HTMLElement, 'ArrowRight')
+			await view.drag(view.part('resizer', 'name') as HTMLElement, { by: { x: 30, y: 0 } })
+			expect(seen.at(-1)).toMatchObject({ name: 150, score: 90 })
+		} finally {
+			vi.useRealTimers()
 			view.unmount()
 		}
 	})
