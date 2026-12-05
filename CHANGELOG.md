@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.3.0...v0.3.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* holds that follow the owner's listener, pass and cancel ([0edc301](https://github.com/FallDownTheSystem/ui-sdk-table/commit/0edc301f6dee4899df48ef3d9a03227b6db78062))
+* the state of now reaches only the code that computes a change ([602610b](https://github.com/FallDownTheSystem/ui-sdk-table/commit/602610b71229e98c49a3734996d173113fee5a02))
+
 ## [0.3.0](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.2.13...v0.3.0) (2026-12-04)
 
 
