@@ -180,6 +180,7 @@ describe.runIf(requested)('formulas with 50,000 rows, before the engine', () => 
 		results['one report of the 50,000 balances of the chain'] = await median((round) => {
 			void view.api.pasteCells(chain[round] ?? '')
 		})
+		// oxlint-disable-next-line typescript/no-meaningless-void-operator -- marks the column of the destructuring as read
 		void balance
 
 		view.unmount()
