@@ -60,8 +60,8 @@
 		"vite-plus": "catalog:"
 	},
 	"peerDependencies": {
-		"@ui-sdk/core": "0.1.0-beta.23",
-		"@ui-sdk/svelte": "0.1.0-beta.23",
+		"@ui-sdk/core": "0.1.0-beta.24",
+		"@ui-sdk/svelte": "0.1.0-beta.24",
 		"svelte": "^5.33.0"
 	}
 }
