@@ -50,8 +50,9 @@ type Node = {
  * the values of `onCellEdit` held from the moment the listener is told them, the steps that a
  * listener records after the step of its report (`reporting`), and the move and the resize that
  * compute from the order and the widths of now, which are no glue.
+ * 250 bytes of `createTableController`, which moved from the adapters into the core, which are no glue.
  */
-const BEFORE = 173_721
+const BEFORE = 173_971
 /** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
 const LIMIT = 12_270
 

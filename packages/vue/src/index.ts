@@ -37,7 +37,7 @@ export {
 	type TableProps,
 	type TableSlots,
 } from './table'
-export { createTableController } from './controller'
+export { createTableController } from '@ui-sdk-table/core'
 export { useTableSearch, type TableSearch } from './search'
 export { useTableView } from './view'
 export { useEditDraft, type EditDraft, type EditDraftOptions, type EditDraftSave } from './draft'

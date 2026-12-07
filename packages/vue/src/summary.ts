@@ -45,7 +45,7 @@ export function useSelectionSummary(
 			count()
 		} else later.call()
 	}
-	// A plain controller of UI SDK answers with nothing before its table exists.
+	// A controller answers with nothing while no table is attached.
 	const stop: (() => void) | undefined = controller.subscribe(read)
 	read()
 	if (getCurrentScope()) {

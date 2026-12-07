@@ -44,7 +44,7 @@ export function useTableSearch(controller: TableController): TableSearch {
 		text.value = view.search
 		pending.value = view.searchPending
 	}
-	// A plain controller of UI SDK answers with nothing before its table exists.
+	// A controller answers with nothing while no table is attached.
 	const stop: (() => void) | undefined = controller.subscribe(read)
 	read()
 	if (stop && getCurrentScope()) onScopeDispose(stop)

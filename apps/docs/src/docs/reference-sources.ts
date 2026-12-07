@@ -14,7 +14,6 @@ export const referenceSources = {
 			'Vue component: renders the shared composition with Vue parts and slots.',
 		),
 		source('vue/src/parts.ts', 'The Vue parts used by the component.'),
-		source('vue/src/controller.ts', 'Connects the mounted table to a Vue controller.'),
 		source('vue/src/reference.ts', 'Public entry: re-exports the component from table.ts.'),
 	],
 	react: [

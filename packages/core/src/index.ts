@@ -1,3 +1,4 @@
+export { createTableController } from './controller'
 export { createDebounce, type Debounce, type DebounceOptions } from './debounce'
 export * from './edit'
 export * from './format'

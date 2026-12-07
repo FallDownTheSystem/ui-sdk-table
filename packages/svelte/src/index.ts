@@ -1,13 +1,7 @@
-import { createController, type PropsOf, type StateOf } from '@ui-sdk/core'
+import { type PropsOf, type StateOf } from '@ui-sdk/core'
 import { createParts, type PartProps, type Parts } from '@ui-sdk/svelte/primitive'
 import type { Component, ComponentConstructorOptions, SvelteComponent } from 'svelte'
-import {
-	table,
-	type FlatRow,
-	type TableApi,
-	type TableController,
-	type TableOptions,
-} from '@ui-sdk-table/core'
+import { table, type FlatRow, type TableApi, type TableOptions } from '@ui-sdk-table/core'
 import { tableElements } from '@ui-sdk-table/core/elements'
 
 // Named, so that a declaration file refers to `typeof table` and does not
@@ -83,9 +77,7 @@ interface GenericBody {
 }
 const TableBody = Body as GenericBody
 
-export function createTableController() {
-	return createController<TableController>()
-}
+export { createTableController } from '@ui-sdk-table/core'
 
 export {
 	TableRoot as Table,

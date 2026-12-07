@@ -1,5 +1,4 @@
 import { usePart, usePrimitive, type PrimitiveHandle } from '@ui-sdk/vue/primitive'
-import { tableArrived } from './controller'
 import {
 	table as tablePrimitive,
 	type CellEdit,
@@ -28,7 +27,6 @@ import {
 	defineComponent,
 	h,
 	onBeforeUnmount,
-	onMounted,
 	shallowRef,
 	Text,
 	type ComponentObjectPropsOptions,
@@ -365,7 +363,6 @@ const TableImpl = defineComponent(
 		context.expose({ api } satisfies { api: TableController })
 
 		// A listener that was given to the controller before this table existed starts now.
-		onMounted(() => tableArrived(props.controller))
 
 		// The rows and the columns come from the api, and the api is not reactive.
 		// So this ref holds the snapshot of the keys that decide which rows and
