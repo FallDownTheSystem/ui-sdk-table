@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.3](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.3.2...v0.3.3) (2026-12-07)
+
+
+### Dependencies
+
+* **deps:** bump the npm-minor-and-patch group with 3 updates ([#25](https://github.com/FallDownTheSystem/ui-sdk-table/issues/25)) ([ed713ae](https://github.com/FallDownTheSystem/ui-sdk-table/commit/ed713ae56d31a36ef1e8f1eb0063b052809298d4))
+* take vite-plus 1.9.0 with the vite alias on vite-plus-core 8.4.0 ([#27](https://github.com/FallDownTheSystem/ui-sdk-table/issues/27)) ([fd4fe2e](https://github.com/FallDownTheSystem/ui-sdk-table/commit/fd4fe2e8cf6f4c377231498858f2c176f3defadd))
+
 ## [0.3.2](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.3.1...v0.3.2) (2026-12-05)
 
 
