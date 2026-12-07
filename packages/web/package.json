@@ -1,6 +1,6 @@
 {
 	"name": "@ui-sdk-table/web",
-	"version": "0.3.3",
+	"version": "0.4.0",
 	"description": "Headless Web Components for the ui-sdk-table primitive.",
 	"license": "MIT",
 	"repository": {

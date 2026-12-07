@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.3.3...v0.4.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* the subscribe of createController of UI SDK now calls its listener when the table attaches and when it detaches.
+
+### Dependencies
+
+* take UI SDK 0.1.0-beta.24 ([#26](https://github.com/FallDownTheSystem/ui-sdk-table/issues/26)) ([1d2364d](https://github.com/FallDownTheSystem/ui-sdk-table/commit/1d2364d17949dc30e019588ae1b2d7cd21dd5a95))
+
 ## [0.3.3](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.3.2...v0.3.3) (2026-12-07)
 
 
