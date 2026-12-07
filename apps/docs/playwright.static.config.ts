@@ -37,7 +37,9 @@ export default defineConfig({
 			timeout: 240_000,
 		},
 		{
-			command: `pnpm exec vp preview --outDir ${out} --base /ui-sdk-table/ --port ${folderPort} --strictPort`,
+			// Vite+ refuses a second preview of one project unless the lock is bypassed;
+			// this one serves the same build in a folder on purpose.
+			command: `pnpm exec vp preview --outDir ${out} --base /ui-sdk-table/ --port ${folderPort} --strictPort --bypass-lock`,
 			port: folderPort,
 			reuseExistingServer: false,
 			timeout: 60_000,
