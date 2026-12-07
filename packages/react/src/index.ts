@@ -1,13 +1,9 @@
 'use client'
 
-import { createController, type StateOf } from '@ui-sdk/core'
+import { type StateOf } from '@ui-sdk/core'
 import { createParts, type PartProps, type Parts } from '@ui-sdk/react/primitive'
-import { table, type FlatRow, type TableController, type TableOptions } from '@ui-sdk-table/core'
+import { table, type FlatRow, type TableOptions } from '@ui-sdk-table/core'
 import { tableElements } from '@ui-sdk-table/core/elements'
-
-export function createTableController() {
-	return createController<TableController>()
-}
 
 // Named, so that a declaration file refers to `typeof table` and does not
 // write out the type of the primitive, its state and its slots, for each part.
@@ -46,6 +42,8 @@ export type TableRootProps<Row = unknown> = TableOptions<Row> &
 	Omit<Parameters<typeof Root>[0], keyof TableOptions>
 // The renderer erases the row type; rows, column accessors and callbacks must agree at the call site.
 const TableRoot = Root as <Row>(props: TableRootProps<Row>) => ReturnType<typeof Root>
+
+export { createTableController } from '@ui-sdk-table/core'
 
 export {
 	TableRoot,

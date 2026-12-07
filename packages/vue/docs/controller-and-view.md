@@ -63,11 +63,11 @@ Use these methods to build controls:
 
 A method that gets a wrong argument throws a message that lists the valid values, such as `No column "age" to sort by. Columns: name, score.`
 
-Vue’s reference table also supports subscribing before mount. The listener runs once when the table arrives and again after changes. If you mount a replacement table with the same controller, the listener follows it.
+A controller of `createTableController` takes a `subscribe` before the table mounts. The listener runs with no key (`[]`) when a table attaches and again when it detaches, and with the changed keys after each change in between. If you mount a replacement table with the same controller, the listener follows it.
 
 ## The view
 
-Call `getView()` for the current state. To keep a control in sync, read once when the table is ready, then read again in a `subscribe` listener. Call the returned function when the control is removed.
+Call `getView()` for the current state. On a controller it is `undefined` while no table is attached, also after the table unmounts. To keep a control in sync, read it in a `subscribe` listener and allow for `undefined`. Call the returned function when the control is removed.
 
 | Field | What it holds |
 | --- | --- |

@@ -284,7 +284,7 @@ test('`aria-colspan` of the caller stays, but on a cell that the column window c
 	wide.unmount()
 })
 
-test('`subscribe` waits for the table when it is called before the table exists', async () => {
+test('`subscribe` runs with no key when the table attaches and when it detaches', async () => {
 	const controller = createTableController()
 	const seen: (readonly string[])[] = []
 	const stop = controller.subscribe((changed) => seen.push(changed))
@@ -313,10 +313,25 @@ test('`subscribe` waits for the table when it is called before the table exists'
 	controller.sortBy('name', 'asc')
 	expect(seen).toHaveLength(3)
 	wrapper.unmount()
-	// The table is gone: its listeners are released, and a call does nothing.
+	// The table is gone: the listener runs once more with no key, and there is no view.
+	expect(seen).toHaveLength(4)
+	expect(seen[3]).toEqual([])
+	expect(controller.getView()).toBeUndefined()
+	// A call does nothing now.
 	controller.sortBy('name', 'desc')
-	expect(seen).toHaveLength(3)
+	expect(seen).toHaveLength(4)
+
+	// The listener stays with the controller: the next table that attaches calls it again.
+	const next = mount(() => h(Table<Person>, { rows: people, columns, controller }), {
+		attachTo: document.body,
+	})
+	await nextTick()
+	expect(seen).toHaveLength(5)
+	expect(seen[4]).toEqual([])
+	expect(controller.getView().rowCount).toBe(people.length)
 	later()
+	next.unmount()
+	expect(seen).toHaveLength(5)
 })
 
 test('the footer slot gets the totals of every column', () => {

@@ -24,7 +24,7 @@ export function useTableView(
 		const next: TableView | undefined = controller.getView()
 		if (next) view.value = next
 	}
-	// A plain controller of UI SDK answers with nothing before its table exists.
+	// A controller answers with nothing while no table is attached.
 	const stop: (() => void) | undefined = controller.subscribe(read)
 	read()
 	if (stop && getCurrentScope()) onScopeDispose(stop)

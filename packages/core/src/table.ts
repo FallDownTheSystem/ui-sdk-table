@@ -608,6 +608,8 @@ export type TableController = {
 	 * Runs the listener after each change of the state, of the rows or of the
 	 * columns, with the keys of the state that changed. Returns the function
 	 * that stops it. A table that is destroyed stops every listener itself.
+	 * On a controller of `createTableController`, the listener also runs with
+	 * no key (`[]`) when a table attaches and when it detaches.
 	 * An option that changes no rows, such as `selection` or `totals`, is no
 	 * change here: the owner that changes it reads again itself.
 	 */

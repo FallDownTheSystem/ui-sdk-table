@@ -565,7 +565,7 @@ describe('useTableSearch', () => {
 	test('with `v-model:filter`, the field never jumps back to the text before while the owner passes the new one', async () => {
 		const { wrapper, type, value, controller, names } = field(ref<FilterState>({ search: 'alice' }))
 		const shown: string[] = []
-		controller.subscribe(() => shown.push(controller.getView().search))
+		const stop = controller.subscribe(() => shown.push(controller.getView().search))
 		// The field was made before the table, and has the text of the table from its first render on.
 		await nextTick()
 		expect(value()).toBe('alice')
@@ -582,6 +582,8 @@ describe('useTableSearch', () => {
 		await nextTick()
 		expect(names()).toEqual(['Alice', 'Edward', 'Hannah'])
 		expect(shown).not.toContain('alice')
+		// The listener also runs when the table leaves, and there is no view then.
+		stop()
 		wrapper.unmount()
 	})
 
