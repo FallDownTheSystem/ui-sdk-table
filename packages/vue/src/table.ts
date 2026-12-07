@@ -377,6 +377,7 @@ const TableImpl = defineComponent(
 		onBeforeUnmount(handle.instance.subscribe(() => (structure.value = snapshot())))
 		return () => {
 			const { rowAttrs, cellAttrs, sectionAttrs } = props
+			// oxlint-disable-next-line typescript/no-meaningless-void-operator -- the read makes the render follow the ref
 			void structure.value
 			// A new function at each render: the root part then renders its content again.
 			return h(RootPart, { handle, ...attrs }, () =>
