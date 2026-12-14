@@ -129,6 +129,11 @@ export function createTableGrid<State extends object>(
 	let line: GridCell | undefined
 	let reached: GridCell | undefined
 	let bound: HTMLElement | undefined
+	// The cell that a key moved to, until focus reaches a cell. A cell that is not
+	// rendered yet makes UI SDK wait for it, and it puts the active cell back when
+	// focus goes elsewhere first: also when the render that brings the cell blurs
+	// the cell that had focus. The look after a change then goes on to this cell.
+	let waiting: GridCell | undefined
 
 	function target(
 		event: { key: string; ctrlKey?: boolean; metaKey?: boolean },
@@ -189,11 +194,14 @@ export function createTableGrid<State extends object>(
 		if (active && cell.row === active.row && cell.col === active.col) return false
 		line = next
 		reached = { row: cell.row, col: cell.col }
+		const had = bound?.ownerDocument.activeElement
 		byKey = true
 		try {
 			return grid.focus(reached, { reason: 'list-navigation', event, shift })
 		} finally {
 			byKey = false
+			// Focus that stayed where it was waits for a cell that is not rendered yet.
+			waiting = had && had === bound?.ownerDocument.activeElement ? reached : undefined
 		}
 	}
 
@@ -277,6 +285,7 @@ export function createTableGrid<State extends object>(
 				const from = event.relatedTarget
 				if (!(target instanceof HTMLElement)) return
 				if (ownCell(target)) {
+					waiting = undefined
 					// A browser does not scroll for focus when the element is inside the
 					// scroll frame, also when a pinned column or a sticky header covers
 					// it there. A scroll into view counts the scroll margin of the cell,
@@ -307,6 +316,7 @@ export function createTableGrid<State extends object>(
 			// the page itself: from the last stop of the page, or onto a text. The
 			// look that still waits would bring focus back into the table.
 			const leave = () => {
+				waiting = undefined
 				if (!check) return
 				view?.cancelAnimationFrame(check)
 				check = 0
@@ -330,7 +340,10 @@ export function createTableGrid<State extends object>(
 					check = 0
 					const now = page.activeElement
 					if (now && now !== page.body && now.isConnected) return
-					tabStop()?.focus({ preventScroll: true })
+					const cell = waiting
+					waiting = undefined
+					if (cell) grid.focus(cell, { reason: 'list-navigation' })
+					if (!root.contains(page.activeElement)) tabStop()?.focus({ preventScroll: true })
 				})
 			})
 
