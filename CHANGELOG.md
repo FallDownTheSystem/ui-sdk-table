@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.4.0...v0.5.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* UI SDK APIs that the table uses changed in beta.25.
+
+### Dependencies
+
+* bump motion from 14.14.0 to 15.0.2 ([#31](https://github.com/FallDownTheSystem/ui-sdk-table/issues/31)) ([e9b4d9c](https://github.com/FallDownTheSystem/ui-sdk-table/commit/e9b4d9cc7565b6ba0598903795e6576a8ec60861))
+* **deps:** bump the npm-minor-and-patch group with 9 updates ([#30](https://github.com/FallDownTheSystem/ui-sdk-table/issues/30)) ([5e7d47c](https://github.com/FallDownTheSystem/ui-sdk-table/commit/5e7d47c64cee7413bfdd649d1f6f5df608e3c304))
+* take UI SDK 0.1.0-beta.25 ([#32](https://github.com/FallDownTheSystem/ui-sdk-table/issues/32)) ([4f7bddc](https://github.com/FallDownTheSystem/ui-sdk-table/commit/4f7bddc2eb88e59d390824ea3543b7f344d45a07))
+
 ## [0.4.0](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.3.3...v0.4.0) (2026-12-07)
 
 
