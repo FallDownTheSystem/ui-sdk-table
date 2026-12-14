@@ -53,8 +53,12 @@ type Node = {
  * 250 bytes of `createTableController`, which moved from the adapters into the core, which are no glue.
  */
 const BEFORE = 173_971
-/** 12,000, and 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`, `getReferenceMarks`). */
-const LIMIT = 12_270
+/**
+ * 12,000, 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`,
+ * `getReferenceMarks`), and 70 for the reads without arguments with which the agent of UI SDK
+ * checks `setCellFormula` and `setColumnFormula`.
+ */
+const LIMIT = 12_340
 
 async function node(): Promise<Node> {
 	// The core has no types of Node, so the modules are named at run time.
