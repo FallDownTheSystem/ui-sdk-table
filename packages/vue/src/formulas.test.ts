@@ -388,6 +388,17 @@ test('an agent reads and writes formulas with actions, and a wrong argument name
 	)
 	expect(() => controller.evaluateFormula('=1')).toThrow('No cell is active')
 	expect(() => controller.setCellFormula('zz', 'total', '=1')).toThrow('No row "zz"')
+
+	// The agent checks a step of `set…` through `get…` with no argument; a read that names only a row still throws.
+	expect(controller.getCellFormula(undefined as never, undefined as never)).toBeNull()
+	expect(() => controller.getCellFormula('c', undefined as never)).toThrow('Columns:')
+	const column = await agent.act({
+		steps: [{ ref: 'Sums', action: 'setColumnFormula', args: ['sum', '=[price]+1'] }],
+	})
+	expect(column.error?.message).toBeUndefined()
+	expect(column.ok).toBe(true)
+	await nextTick()
+	expect(controller.getColumnFormula('sum')).toMatchObject({ formula: '=[price]+1' })
 })
 
 test('the snapshot of an agent is as large with 300 formula cells as without them', () => {

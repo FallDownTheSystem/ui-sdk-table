@@ -448,7 +448,8 @@ export type TableController = {
 	 * The formula of a computed column, as a person reads it (the headers of
 	 * the columns, the signs of the locale) and in the stored form, or `null`
 	 * for a column without one. `error` says why the formula gives an error
-	 * in every row. Needs the `formulas` option.
+	 * in every row. `null` without a column: the agent of UI SDK reads it so
+	 * around `setColumnFormula`. Needs the `formulas` option.
 	 */
 	getColumnFormula(columnId: string): { formula: string; text: string; error: string | null } | null
 	/**
@@ -470,7 +471,8 @@ export type TableController = {
 	/**
 	 * The formula of a cell: the stored form, the text as a person reads it,
 	 * the address, the value and the words of its error. `null` for a cell
-	 * without a formula of its own. Needs the `formulas` option.
+	 * without a formula of its own, and without a row and a column: the agent
+	 * of UI SDK reads it so around `setCellFormula`. Needs the `formulas` option.
 	 */
 	getCellFormula(rowId: string, columnId: string): FormulaView | null
 	/**
@@ -4989,7 +4991,12 @@ function createTableApi(context: TableContext) {
 		resetColumnOrder: () => resetColumns('columnOrder'),
 		resetColumnPinning: () => resetColumns('columnPinning'),
 		setColumnAggregate: (columnId, aggregate) => chooseAggregate(columnId, aggregate),
-		getColumnFormula: (columnId) => readColumnFormula(columnId),
+		getColumnFormula(columnId) {
+			// The agent of UI SDK checks `setColumnFormula` through this read, with no argument.
+			if (columnId !== undefined) return readColumnFormula(columnId)
+			requireFormulas()
+			return null
+		},
 		getFormulaSummary: (limit) => requireFormulas().summary(state().cellFormulas, limit),
 		evaluateFormula: (formula, at) =>
 			requireFormulas().evaluateText(formula, formulaAt(at, 'evaluate a formula at'), formulaSheet),
@@ -5014,6 +5021,8 @@ function createTableApi(context: TableContext) {
 		},
 		getCellFormula(rowId, columnId) {
 			requireFormulas()
+			// The agent of UI SDK checks `setCellFormula` through this read, with no arguments.
+			if (rowId === undefined && columnId === undefined) return null
 			const node = requireRow(String(rowId), 'read the formula of')
 			const target = formulaTarget(columnId, 'read the formula of')
 			return formulaView(node.id, target.id, true)

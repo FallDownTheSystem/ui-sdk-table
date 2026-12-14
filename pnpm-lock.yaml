@@ -34,23 +34,23 @@ catalogs:
       specifier: ^19.3.0
       version: 19.3.0
     '@ui-sdk/core':
-      specifier: 0.1.0-beta.24
-      version: 0.1.0-beta.24
+      specifier: 0.1.0-beta.25
+      version: 0.1.0-beta.25
     '@ui-sdk/react':
-      specifier: 0.1.0-beta.24
-      version: 0.1.0-beta.24
+      specifier: 0.1.0-beta.25
+      version: 0.1.0-beta.25
     '@ui-sdk/solid':
-      specifier: 0.1.0-beta.24
-      version: 0.1.0-beta.24
+      specifier: 0.1.0-beta.25
+      version: 0.1.0-beta.25
     '@ui-sdk/svelte':
-      specifier: 0.1.0-beta.24
-      version: 0.1.0-beta.24
+      specifier: 0.1.0-beta.25
+      version: 0.1.0-beta.25
     '@ui-sdk/vue':
-      specifier: 0.1.0-beta.24
-      version: 0.1.0-beta.24
+      specifier: 0.1.0-beta.25
+      version: 0.1.0-beta.25
     '@ui-sdk/web':
-      specifier: 0.1.0-beta.24
-      version: 0.1.0-beta.24
+      specifier: 0.1.0-beta.25
+      version: 0.1.0-beta.25
     '@vitejs/plugin-vue':
       specifier: ^6.1.1
       version: 6.1.1
@@ -145,13 +145,13 @@ importers:
         version: 2.0.4
       '@solidjs/vite-plugin':
         specifier: 'catalog:'
-        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(solid-js@2.0.5)
+        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(solid-js@2.0.5)
       '@solidjs/web':
         specifier: 'catalog:'
         version: 2.0.5(solid-js@2.0.5)
       '@sveltejs/vite-plugin-svelte':
         specifier: 'catalog:'
-        version: 7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(svelte@5.60.2)
+        version: 7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(svelte@5.60.2)
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -169,16 +169,16 @@ importers:
         version: link:../../packages/svelte
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24
+        version: 0.1.0-beta.25
       '@ui-sdk/react':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.1.0-beta.25(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.25)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@ui-sdk/solid':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.24)(solid-js@2.0.5)
+        version: 0.1.0-beta.25(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.25)(solid-js@2.0.5)
       '@ui-sdk/svelte':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)(svelte@5.60.2)
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(svelte@5.60.2)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -223,22 +223,22 @@ importers:
         version: link:../../packages/web
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24
+        version: 0.1.0-beta.25
       '@ui-sdk/react':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.1.0-beta.25(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.25)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@ui-sdk/solid':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.24)(solid-js@2.0.5)
+        version: 0.1.0-beta.25(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.25)(solid-js@2.0.5)
       '@ui-sdk/svelte':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)(svelte@5.60.2)
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(svelte@5.60.2)
       '@ui-sdk/vue':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)(vue@3.5.47(typescript@6.0.3))
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(vue@3.5.47(typescript@6.0.3))
       '@ui-sdk/web':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)
       motion:
         specifier: 'catalog:'
         version: 15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -266,10 +266,10 @@ importers:
         version: 2.0.4
       '@solidjs/vite-plugin':
         specifier: 'catalog:'
-        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(solid-js@2.0.5)
+        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(solid-js@2.0.5)
       '@sveltejs/vite-plugin-svelte':
         specifier: 'catalog:'
-        version: 7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(svelte@5.60.2)
+        version: 7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(svelte@5.60.2)
       '@types/jsdom':
         specifier: 'catalog:'
         version: 30.0.0
@@ -281,7 +281,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
-        version: 6.1.1(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
+        version: 6.1.1(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
       '@vue/test-utils':
         specifier: 'catalog:'
         version: 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
@@ -314,7 +314,7 @@ importers:
         version: 30.0.0
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24
+        version: 0.1.0-beta.25
       jsdom:
         specifier: 'catalog:'
         version: 31.2.0
@@ -339,10 +339,10 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24
+        version: 0.1.0-beta.25
       '@ui-sdk/react':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.1.0-beta.25(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.25)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       jsdom:
         specifier: 'catalog:'
         version: 31.2.0
@@ -370,16 +370,16 @@ importers:
         version: 2.0.4
       '@solidjs/vite-plugin':
         specifier: 'catalog:'
-        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(solid-js@2.0.5)
+        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(solid-js@2.0.5)
       '@solidjs/web':
         specifier: 'catalog:'
         version: 2.0.5(solid-js@2.0.5)
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24
+        version: 0.1.0-beta.25
       '@ui-sdk/solid':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.24)(solid-js@2.0.5)
+        version: 0.1.0-beta.25(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.25)(solid-js@2.0.5)
       jsdom:
         specifier: 'catalog:'
         version: 31.2.0
@@ -404,13 +404,13 @@ importers:
         version: 3.0.3(svelte@5.60.2)(typescript@6.0.3)
       '@sveltejs/vite-plugin-svelte':
         specifier: 'catalog:'
-        version: 7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(svelte@5.60.2)
+        version: 7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(svelte@5.60.2)
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24
+        version: 0.1.0-beta.25
       '@ui-sdk/svelte':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)(svelte@5.60.2)
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(svelte@5.60.2)
       jsdom:
         specifier: 'catalog:'
         version: 31.2.0
@@ -438,13 +438,13 @@ importers:
         version: 30.0.0
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24
+        version: 0.1.0-beta.25
       '@ui-sdk/vue':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)(vue@3.5.47(typescript@6.0.3))
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(vue@3.5.47(typescript@6.0.3))
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
-        version: 6.1.1(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
+        version: 6.1.1(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
       '@vue/test-utils':
         specifier: 'catalog:'
         version: 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
@@ -472,10 +472,10 @@ importers:
         version: 1.66.0
       '@ui-sdk/core':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24
+        version: 0.1.0-beta.25
       '@ui-sdk/web':
         specifier: 'catalog:'
-        version: 0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)
       jsdom:
         specifier: 'catalog:'
         version: 31.2.0
@@ -1093,39 +1093,39 @@ packages:
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
 
-  '@ui-sdk/core@0.1.0-beta.24':
-    resolution: {integrity: sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ==}
+  '@ui-sdk/core@0.1.0-beta.25':
+    resolution: {integrity: sha512-hKF2mFYdD+nzW8j6M38wXeLPWz/EP1D3DsoXN0XEjnRxTXNgTJvoAiL+MOl7xoqMPqMGQAeKx2shNeRB0xh7yg==}
 
-  '@ui-sdk/react@0.1.0-beta.24':
-    resolution: {integrity: sha512-6vYEgrOlZV+pj9JD4+f2WSAgLlq1ILoX6COdzfB0dawks/mnlcOUWGRVlWJd2mFVYkf5YMfMA841D6rrrCPHcA==}
+  '@ui-sdk/react@0.1.0-beta.25':
+    resolution: {integrity: sha512-v6gJ/VvMJRU0ZjKA6NJ5tqICrembZ4WC8VMY+Yzc+SbnWAZvM3WqKs8v1Q9/UqnWdTaGE4Gfdm8OcgPdfJS+cw==}
     peerDependencies:
       '@types/react': '>=19.2.10'
-      '@ui-sdk/core': ^0.1.0-beta.24
+      '@ui-sdk/core': ^0.1.0-beta.25
       react: '>=19'
       react-dom: '>=19'
     peerDependenciesMeta:
       '@types/react':
         optional: true
 
-  '@ui-sdk/solid@0.1.0-beta.24':
-    resolution: {integrity: sha512-vHX09309+T0dYnfc4vfmcv26n6gLIVRAl0zHqJvI31Y4QuoOv/WiClCyjrl/n3EbnH43Eabgi30FUtfGpOu5OA==}
+  '@ui-sdk/solid@0.1.0-beta.25':
+    resolution: {integrity: sha512-i14FCV6qxYTUyC5GJdd32rNYm7ixmPwnq8yM4Ajkt7rc/26/YX0YxuGgqjFc8TGkhoNW55uWp8dUxcVx9nK5jw==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
-      '@ui-sdk/core': ^0.1.0-beta.24
+      '@ui-sdk/core': ^0.1.0-beta.25
       solid-js: ^2.0.0
 
-  '@ui-sdk/svelte@0.1.0-beta.24':
-    resolution: {integrity: sha512-VNHYO/npisyTYitb7oAkfzTXEV1NU8rbcU3am1UJRPFrcwCb8HZ1vF/i4QGHJ88QY6k935G+4tCYQoin+1yTSQ==}
+  '@ui-sdk/svelte@0.1.0-beta.25':
+    resolution: {integrity: sha512-fqzDbWSZOjIqOz/bEMKee1BI2Ocsa/7/QTmBOdTYgg6EYjtgHvrrqeSBr6abRxOCLTfpk6DLM+X2BE5vGTqBmg==}
     peerDependencies:
-      '@ui-sdk/core': ^0.1.0-beta.24
+      '@ui-sdk/core': ^0.1.0-beta.25
       svelte: '>=5.33'
 
-  '@ui-sdk/vue@0.1.0-beta.24':
-    resolution: {integrity: sha512-Da9sZh1ljIzIQd8IdNDeyQA9pJ37i7aB3BMUBEvSWRsU7zI6K4Nfn3RZgJL/zHhMbS66ngPLRB+k+s6dRh5qnA==}
+  '@ui-sdk/vue@0.1.0-beta.25':
+    resolution: {integrity: sha512-+ch8HcKgLM9t9xrxzKCe0+D49ekKrjDhWpXx1HFKWUXN7w10tHzpLaA0XhKeJXBI0Ga5rywzcpvgBda63uVRsQ==}
     peerDependencies:
       '@nuxt/kit': ^4.0.0 || ^5.0.0-0
       '@nuxt/schema': ^4.0.0 || ^5.0.0-0
-      '@ui-sdk/core': ^0.1.0-beta.24
+      '@ui-sdk/core': ^0.1.0-beta.25
       nuxt: ^4.0.0 || ^5.0.0-0
       vue: '>=3.5'
     peerDependenciesMeta:
@@ -1136,10 +1136,10 @@ packages:
       nuxt:
         optional: true
 
-  '@ui-sdk/web@0.1.0-beta.24':
-    resolution: {integrity: sha512-xP2LkmX+xFFJ/RutTKvtl5lVGIDo/EVg9Jtt2xpGakeiwk2iGJPwic2YWf8ZpTlSfQnKUvf1jeEs6gRPTuAmAA==}
+  '@ui-sdk/web@0.1.0-beta.25':
+    resolution: {integrity: sha512-Nb2uax3QkYkQjvpL48hMmSv/7BV1HYeYFnUcvjSwuKAnvm2ZVbkp+Qsfu7y03f127N+vg/RD5HjufzkUJDLSDw==}
     peerDependencies:
-      '@ui-sdk/core': ^0.1.0-beta.24
+      '@ui-sdk/core': ^0.1.0-beta.25
 
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
@@ -2654,7 +2654,7 @@ snapshots:
 
   '@solidjs/signals@2.0.5': {}
 
-  '@solidjs/vite-plugin@3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(solid-js@2.0.5)':
+  '@solidjs/vite-plugin@3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(solid-js@2.0.5)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@solidjs/compiler': 2.0.4
@@ -2663,7 +2663,7 @@ snapshots:
       merge-anything: 5.1.7
       solid-js: 2.0.5
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))'
-      vitefu: 1.1.4(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))
+      vitefu: 1.1.4(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))
 
   '@solidjs/web@2.0.5(solid-js@2.0.5)':
     dependencies:
@@ -2687,12 +2687,12 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@sveltejs/vite-plugin-svelte@7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(svelte@5.60.2)':
+  '@sveltejs/vite-plugin-svelte@7.3.3(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(svelte@5.60.2)':
     dependencies:
       obug: 3.0.0
       svelte: 5.60.2
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))'
-      vitefu: 1.1.4(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))
+      vitefu: 1.1.4(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))
 
   '@testing-library/dom@10.4.2':
     dependencies:
@@ -2786,39 +2786,39 @@ snapshots:
 
   '@types/unist@3.0.3': {}
 
-  '@ui-sdk/core@0.1.0-beta.24': {}
+  '@ui-sdk/core@0.1.0-beta.25': {}
 
-  '@ui-sdk/react@0.1.0-beta.24(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@ui-sdk/react@0.1.0-beta.25(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.25)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.24
+      '@ui-sdk/core': 0.1.0-beta.25
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@ui-sdk/solid@0.1.0-beta.24(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.24)(solid-js@2.0.5)':
+  '@ui-sdk/solid@0.1.0-beta.25(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.25)(solid-js@2.0.5)':
     dependencies:
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
-      '@ui-sdk/core': 0.1.0-beta.24
+      '@ui-sdk/core': 0.1.0-beta.25
       solid-js: 2.0.5
 
-  '@ui-sdk/svelte@0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)(svelte@5.60.2)':
+  '@ui-sdk/svelte@0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(svelte@5.60.2)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.24
+      '@ui-sdk/core': 0.1.0-beta.25
       svelte: 5.60.2
 
-  '@ui-sdk/vue@0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)(vue@3.5.47(typescript@6.0.3))':
+  '@ui-sdk/vue@0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.24
+      '@ui-sdk/core': 0.1.0-beta.25
       vue: 3.5.47(typescript@6.0.3)
 
-  '@ui-sdk/web@0.1.0-beta.24(@ui-sdk/core@0.1.0-beta.24)':
+  '@ui-sdk/web@0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.24
+      '@ui-sdk/core': 0.1.0-beta.25
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitejs/plugin-vue@6.1.1(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
+  '@vitejs/plugin-vue@6.1.1(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))'
@@ -3858,7 +3858,7 @@ snapshots:
       - vue-tsc
       - yaml
 
-  vitefu@1.1.4(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))):
+  vitefu@1.1.4(@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))):
     optionalDependencies:
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))'
 
