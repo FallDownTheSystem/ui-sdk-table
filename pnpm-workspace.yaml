@@ -4,10 +4,10 @@ packages:
 
 # One place for the versions that every package must share.
 catalog:
-  '@playwright/test': ^1.65.2
-  '@solidjs/compiler': 2.0.3
+  '@playwright/test': ^1.66.0
+  '@solidjs/compiler': 2.0.4
   '@solidjs/vite-plugin': 3.0.1
-  '@solidjs/web': 2.0.4
+  '@solidjs/web': 2.0.5
   '@sveltejs/package': ^3.0.3
   '@sveltejs/vite-plugin-svelte': ^7.3.3
   '@types/jsdom': ^30.0.0
@@ -21,14 +21,14 @@ catalog:
   '@ui-sdk/web': 0.1.0-beta.24
   '@vitejs/plugin-vue': ^6.1.1
   '@vue/test-utils': ^2.6.0
-  geist: 1.9.2
-  jsdom: ^31.0.1
+  geist: 1.10.0
+  jsdom: ^31.2.0
   markdown-it: ^15.0.3
   motion: ^14.14.0
   react: ^19.3.1
   react-dom: ^19.3.1
-  shiki: ^4.6.0
-  solid-js: 2.0.4
+  shiki: ^4.6.1
+  solid-js: 2.0.5
   ssf: 0.11.2
   svelte: ^5.60.2
   svelte-check: ^4.7.9
