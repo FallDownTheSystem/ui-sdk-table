@@ -252,8 +252,12 @@ test('a UI SDK switch in a cell: Enter goes in, its keys are its own, Escape com
 	await expect(page.getByRole('button', { name: 'Clear the list' })).toBeFocused()
 	await page.keyboard.press('Shift+Tab')
 	await expect(cell(table, 4, 6)).toBeFocused()
-	// After the keys, the switch has the tab index that its own component gave it.
-	await expect(control).toHaveAttribute('tabindex', '0')
+	// After the keys, the switch has the tab index that its own component gave it, as a switch
+	// that the keys never reached has. A native button needs none to be a tab stop.
+	const other = cell(table, 5, 6).getByRole('switch')
+	await expect.poll(() => other.getAttribute('tabindex')).not.toBe('-1')
+	const own = await other.getAttribute('tabindex')
+	await expect.poll(() => control.getAttribute('tabindex')).toBe(own)
 })
 
 test('Shift with an arrow key selects cells, and never a header or a footer cell', async ({
