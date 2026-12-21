@@ -50,9 +50,9 @@ Each entry whole, minified and compressed with gzip, as a bundler adds it to you
 | `@ui-sdk-table/vue/export` | 22.3 kB | 8.5 kB |
 | `@ui-sdk-table/vue/formulas` | 70.3 kB | 23.6 kB |
 | `@ui-sdk-table/web` | 174.6 kB | 58.6 kB |
-| `@ui-sdk-table/web/browser` | 267.9 kB | 91.6 kB |
+| `@ui-sdk-table/web/browser` | 268.1 kB | 91.7 kB |
 | `@ui-sdk-table/web/reference` | 189.2 kB | 63.3 kB |
-| `@ui-sdk-table/web/reference/browser` | 282.4 kB | 96.3 kB |
+| `@ui-sdk-table/web/reference/browser` | 282.7 kB | 96.3 kB |
 
 ## Package entries
 

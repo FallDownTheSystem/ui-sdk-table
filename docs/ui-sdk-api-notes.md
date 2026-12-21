@@ -1,6 +1,6 @@
 # UI SDK API notes for the table primitive
 
-Applies to `@ui-sdk/core@0.1.0-beta.25` and `@ui-sdk/vue@0.1.0-beta.25` (`vue` peer `>=3.5`, `@ui-sdk/core` peer `^0.1.0-beta.25`). The notes were written against beta.13; the changes of beta.14 to beta.23 touch none of the experimental behaviors that the table wraps. Beta.24 calls a listener of `createController` on attach and detach. In beta.25, a keyboard move of `createReorder` goes back when focus leaves the item, and `ReorderDraft.keys` is empty after a drop while the draft waits for the owner.
+Applies to `@ui-sdk/core@0.1.0-beta.26` and `@ui-sdk/vue@0.1.0-beta.26` (`vue` peer `>=3.5`, `@ui-sdk/core` peer `^0.1.0-beta.26`). The notes were written against beta.13; the changes of beta.14 to beta.23 touch none of the experimental behaviors that the table wraps. Beta.24 calls a listener of `createController` on attach and detach. In beta.25, a keyboard move of `createReorder` goes back when focus leaves the item, and `ReorderDraft.keys` is empty after a drop while the draft waits for the owner. In beta.26, `createGridFocus` keeps waiting for a cell that is not rendered when the render blurs the cell that had focus in the same task.
 Sources: the shipped `.d.ts` files, `@ui-sdk/vue/docs/{llms.txt,core.md,rendering.md,custom-parts.md,agents.md}`, `docs/proof/RESULT.md` and `docs/proof/src/proofs/*`.
 Anything not confirmed by docs or types says "unconfirmed". Compiled `dist/*.js` was not read, so runtime behavior that only the JS shows is unconfirmed.
 
