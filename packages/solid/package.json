@@ -51,8 +51,8 @@
 	},
 	"peerDependencies": {
 		"@solidjs/web": "^2.0.0",
-		"@ui-sdk/core": "0.1.0-beta.25",
-		"@ui-sdk/solid": "0.1.0-beta.25",
+		"@ui-sdk/core": "0.1.0-beta.26",
+		"@ui-sdk/solid": "0.1.0-beta.26",
 		"solid-js": "^2.0.0"
 	}
 }
