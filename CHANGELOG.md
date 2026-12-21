@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.5.0...v0.5.1) (2026-12-21)
+
+
+### Dependencies
+
+* **deps:** bump the npm-minor-and-patch group with 9 updates ([#34](https://github.com/FallDownTheSystem/ui-sdk-table/issues/34)) ([972bb21](https://github.com/FallDownTheSystem/ui-sdk-table/commit/972bb213d9cc458476f0c4a047e66e86e7e96dde))
+* take UI SDK 0.1.0-beta.26 ([#35](https://github.com/FallDownTheSystem/ui-sdk-table/issues/35)) ([15392b2](https://github.com/FallDownTheSystem/ui-sdk-table/commit/15392b2ffc172e11e9cfe70b932d4917586e60d9))
+
 ## [0.5.0](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.4.0...v0.5.0) (2026-12-14)
 
 
