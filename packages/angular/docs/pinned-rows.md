@@ -139,7 +139,7 @@ A pinned row has `data-pinned` and `data-sticky` with its edge. Style it as a st
 }
 ```
 
-The full rules, with pinned columns, are in [Styling](https://ui-sdk-table.fdts.dev/docs/styling.md#sticky-rows-and-pinned-columns).
+The full rules, with pinned columns, are in [Styling](./styling.md#sticky-rows-and-pinned-columns).
 
 ### Let a person pin
 

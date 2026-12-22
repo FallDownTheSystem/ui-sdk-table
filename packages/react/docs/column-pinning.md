@@ -134,7 +134,7 @@ The table marks what sticks; the style makes it stick. A pinned cell has `data-p
 }
 ```
 
-[Styling](https://ui-sdk-table.fdts.dev/docs/styling.md#sticky-rows-and-pinned-columns) has the whole rule, with sticky rows: where a pinned column meets a sticky row, their shared cell goes above both layers.
+[Styling](./styling.md#sticky-rows-and-pinned-columns) has the whole rule, with sticky rows: where a pinned column meets a sticky row, their shared cell goes above both layers.
 
 ### Pin from code
 

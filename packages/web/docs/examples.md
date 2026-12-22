@@ -33,7 +33,7 @@ If an example returns a cleanup function, call it before you remove the host. Fo
 
 ## Styling
 
-- [styling/sticky](./examples-styling.md#sticky)
+- [styling/sticky](./styling.md)
 
 ## State and events
 

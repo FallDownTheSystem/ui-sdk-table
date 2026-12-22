@@ -22,6 +22,16 @@ With npm, use `npm install` instead of `pnpm add`. For a plain HTML page without
 
 The adapter and your app must share one compatible copy of UI SDK. npm and pnpm normally install missing peers automatically. If your project disables automatic peer installation, check the adapter’s `peerDependencies` and install the listed peers. Resolve any conflict before you continue.
 
+## Import the UI SDK layer
+
+Import `layer.css` of UI SDK first in the global stylesheet of your app, above `@import "tailwindcss"` if you use Tailwind CSS:
+
+```css
+@import '@ui-sdk/core/layer.css';
+```
+
+The table has no styles of its own, but UI SDK adds a little CSS for some behaviors and for the controls beside a table, in a cascade layer named `ui-sdk`. The file declares that layer before every other one, so your styles win over it. It also holds the rules that HTML from a server needs before the page hydrates, such as the one that keeps closed content hidden. It replaces a line `@layer ui-sdk;`.
+
 ## JavaScript and types
 
 The packages ship JavaScript with type declarations (`.d.ts`). Any bundler can use them, and the compiler options of your app, strict or loose, do not reach into the library. TypeScript reads the declarations with `moduleResolution` set to `bundler`, as a Vite project has it. The Svelte package ships its components as `.svelte` files, which the Svelte plugin of your bundler compiles. The Angular package is compiled in the partial mode of a library, which the Angular CLI finishes for your version of Angular.
@@ -34,27 +44,27 @@ Each entry whole, minified and compressed with gzip, as a bundler adds it to you
 
 | Entry | Minified | Gzip |
 | --- | --- | --- |
-| `@ui-sdk-table/angular` | 191.2 kB | 61.9 kB |
-| `@ui-sdk-table/angular/reference` | 212.2 kB | 67.5 kB |
-| `@ui-sdk-table/core` | 185.7 kB | 62.5 kB |
+| `@ui-sdk-table/angular` | 191.3 kB | 62.0 kB |
+| `@ui-sdk-table/angular/reference` | 212.3 kB | 67.6 kB |
+| `@ui-sdk-table/core` | 185.9 kB | 62.5 kB |
 | `@ui-sdk-table/core/elements` | 0.3 kB | 0.2 kB |
-| `@ui-sdk-table/core/reference` | 185.6 kB | 61.9 kB |
+| `@ui-sdk-table/core/reference` | 185.7 kB | 61.9 kB |
 | `@ui-sdk-table/core/export` | 22.3 kB | 8.5 kB |
 | `@ui-sdk-table/core/formulas` | 69.3 kB | 23.2 kB |
-| `@ui-sdk-table/react` | 174.6 kB | 58.7 kB |
-| `@ui-sdk-table/react/reference` | 187.1 kB | 62.5 kB |
-| `@ui-sdk-table/solid` | 174.6 kB | 58.7 kB |
-| `@ui-sdk-table/solid/reference` | 187.6 kB | 62.7 kB |
-| `@ui-sdk-table/svelte` | 174.6 kB | 58.7 kB |
-| `@ui-sdk-table/svelte/reference` | 191.4 kB | 63.7 kB |
-| `@ui-sdk-table/vue` | 197.4 kB | 66.0 kB |
-| `@ui-sdk-table/vue/reference` | 189.8 kB | 63.3 kB |
+| `@ui-sdk-table/react` | 174.7 kB | 58.7 kB |
+| `@ui-sdk-table/react/reference` | 187.2 kB | 62.5 kB |
+| `@ui-sdk-table/solid` | 174.7 kB | 58.7 kB |
+| `@ui-sdk-table/solid/reference` | 187.7 kB | 62.7 kB |
+| `@ui-sdk-table/svelte` | 174.7 kB | 58.7 kB |
+| `@ui-sdk-table/svelte/reference` | 191.6 kB | 63.8 kB |
+| `@ui-sdk-table/vue` | 197.6 kB | 66.0 kB |
+| `@ui-sdk-table/vue/reference` | 189.9 kB | 63.4 kB |
 | `@ui-sdk-table/vue/export` | 22.3 kB | 8.5 kB |
 | `@ui-sdk-table/vue/formulas` | 70.3 kB | 23.6 kB |
-| `@ui-sdk-table/web` | 174.6 kB | 58.6 kB |
-| `@ui-sdk-table/web/browser` | 268.1 kB | 91.7 kB |
-| `@ui-sdk-table/web/reference` | 189.2 kB | 63.3 kB |
-| `@ui-sdk-table/web/reference/browser` | 282.7 kB | 96.3 kB |
+| `@ui-sdk-table/web` | 174.8 kB | 58.6 kB |
+| `@ui-sdk-table/web/browser` | 268.2 kB | 91.7 kB |
+| `@ui-sdk-table/web/reference` | 189.4 kB | 63.3 kB |
+| `@ui-sdk-table/web/reference/browser` | 282.8 kB | 96.4 kB |
 
 ## Package entries
 

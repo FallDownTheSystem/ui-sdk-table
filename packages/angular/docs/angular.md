@@ -111,19 +111,7 @@ See [Controller and view](./controller-and-view.md) for what the view holds.
 
 ## Give every part a class
 
-`providePartAttributes` of UI SDK gives attributes to the parts of every table below a component, or in the whole app from `bootstrapApplication`. The function gets the name of the slot, and a signal that it reads updates the parts:
-
-```angular-ts
-import { providePartAttributes } from '@ui-sdk/angular/primitive'
-import { table } from '@ui-sdk-table/core'
-
-@Component({
-	// …
-	providers: [providePartAttributes(table, (slot) => ({ class: `people-${slot}` }))],
-})
-```
-
-A class on the element itself stays beside it.
+Put `providePartAttributes` of UI SDK in the `providers` of a component, or of the whole app in `bootstrapApplication`. A signal that the function reads updates the parts, and a class on the element itself stays beside the one it gives. [Styling](./styling.md#give-every-part-its-classes) has the example.
 
 ## Optional reference composition
 

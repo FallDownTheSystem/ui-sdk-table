@@ -22,7 +22,7 @@ The head binds a `rowgroup` to the pinning and sticky-row behaviors. It does not
 
 ## Try it
 
-[Scroll a table with sticky headings and totals](https://ui-sdk-table.fdts.dev/docs/styling.md).
+[Scroll a table with sticky headings and totals](./styling.md).
 
 ## API
 

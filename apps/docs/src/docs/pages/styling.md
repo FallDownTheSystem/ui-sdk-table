@@ -102,6 +102,155 @@ The table marks what sticks. The style makes it stick. Which rows stick is on [P
 - Where a pinned column meets a sticky row, draw their shared cell above both layers. Otherwise a heading can slide over the station name.
 - A cell that gets focus scrolls into view. Give the cells `scroll-margin-block: var(--table-sticky-top-size, 0) var(--table-sticky-bottom-size, 0)` and `scroll-margin-inline: var(--table-pin-start-size, 0) var(--table-pin-end-size, 0)`, so it stops beside what sticks and not under it.
 
+## Give every part its classes
+
+A design system often styles with classes, as Tailwind CSS does. UI SDK can give each part of a table its classes from one place around the table, so you need no component of your own around each part. Pass it the `table` primitive and a function of the slot. This example styles every table inside it:
+
+<!-- framework:react -->
+```tsx
+import { table } from '@ui-sdk-table/core'
+import { PartAttributesProvider, type PartAttributes } from '@ui-sdk/react/primitive'
+import type { ReactNode } from 'react'
+
+const classes: Record<string, string> = {
+	root: 'w-full text-sm',
+	row: 'border-b data-selected:bg-blue-50',
+	cell: 'px-3 py-2 text-start',
+}
+
+const themed: PartAttributes<typeof table> = (slot, props) => ({
+	...props,
+	className: [classes[slot], props.className].filter(Boolean).join(' '),
+})
+
+export function TableTheme({ children }: { children: ReactNode }) {
+	return (
+		<PartAttributesProvider primitive={table} attributes={themed}>
+			{children}
+		</PartAttributesProvider>
+	)
+}
+```
+<!-- /framework -->
+
+<!-- framework:vue -->
+```vue
+<script setup lang="ts">
+import { table } from '@ui-sdk-table/core'
+import { providePartAttributes } from '@ui-sdk/vue/primitive'
+
+const classes: Record<string, string> = {
+	root: 'w-full text-sm',
+	row: 'border-b data-selected:bg-blue-50',
+	cell: 'px-3 py-2 text-start',
+}
+
+providePartAttributes(table, (slot, attributes) => ({
+	...attributes,
+	class: [classes[slot], attributes.class],
+}))
+</script>
+
+<template>
+	<slot />
+</template>
+```
+<!-- /framework -->
+
+<!-- framework:svelte -->
+```svelte
+<script lang="ts">
+	import { table } from '@ui-sdk-table/core'
+	import { providePartAttributes } from '@ui-sdk/svelte/primitive'
+	import type { Snippet } from 'svelte'
+
+	let { children }: { children: Snippet } = $props()
+
+	const classes: Record<string, string> = {
+		root: 'w-full text-sm',
+		row: 'border-b data-selected:bg-blue-50',
+		cell: 'px-3 py-2 text-start',
+	}
+
+	providePartAttributes(table, (slot, attributes) => ({
+		...attributes,
+		class: [classes[slot], attributes.class],
+	}))
+</script>
+
+{@render children()}
+```
+<!-- /framework -->
+
+<!-- framework:solid -->
+```tsx
+import { table } from '@ui-sdk-table/core'
+import { PartAttributesProvider } from '@ui-sdk/solid/primitive'
+import type { ParentProps } from 'solid-js'
+
+const classes: Record<string, string> = {
+	root: 'w-full text-sm',
+	row: 'border-b data-selected:bg-blue-50',
+	cell: 'px-3 py-2 text-start',
+}
+
+export function TableTheme(props: ParentProps) {
+	return (
+		<PartAttributesProvider
+			primitive={table}
+			attributes={(slot, given) => ({ ...given, class: [classes[slot], given.class] })}
+		>
+			{props.children}
+		</PartAttributesProvider>
+	)
+}
+```
+<!-- /framework -->
+
+<!-- framework:angular -->
+```angular-ts
+import { Component } from '@angular/core'
+import { table } from '@ui-sdk-table/core'
+import { providePartAttributes } from '@ui-sdk/angular/primitive'
+
+const classes: Record<string, string> = {
+	root: 'w-full text-sm',
+	row: 'border-b data-selected:bg-blue-50',
+	cell: 'px-3 py-2 text-start',
+}
+
+@Component({
+	selector: 'app-table-theme',
+	template: '<ng-content />',
+	providers: [providePartAttributes(table, (slot) => ({ class: classes[slot] }))],
+})
+export class TableTheme {}
+```
+<!-- /framework -->
+
+<!-- framework:web-components -->
+```ts
+import { table } from '@ui-sdk-table/core'
+import { providePartAttributes } from '@ui-sdk/web'
+
+const classes: Record<string, string> = {
+	root: 'w-full text-sm',
+	row: 'border-b data-selected:bg-blue-50',
+	cell: 'px-3 py-2 text-start',
+}
+
+providePartAttributes(document.body, table, (slot) => ({ class: classes[slot] }))
+```
+<!-- /framework -->
+
+- The name of a slot is its `data-slot` without `table-`, and `root` for the table itself.
+- It works for the native parts and for the [reference table](./reference-implementation.md).
+- Header cells and body cells have the same slot, `cell`. Tell them apart in CSS (`th`, `td`), or give a class to one kind of cell with `cellAttrs` of the reference table.
+- The function runs for each part that renders, so keep it cheap: read constants, and leave state to selectors such as `data-selected`.
+- `table` comes from `@ui-sdk-table/core`. Add that package to your app, at the version of the adapter: the function reaches only the parts that were made from the same copy.
+
+UI SDK describes the function in full on its page Custom Parts, such as [the one for Vue](https://ui-sdk.dev/docs/vue/custom-parts#give-parts-their-attributes).
+
 ## Right to left
 
 Set `dir="rtl"` on the page or a parent. The arrow keys follow the reading direction, and a pin to the start sticks at the right edge. Use logical properties, such as `inset-inline-start`, in your style.

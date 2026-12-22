@@ -22,7 +22,7 @@ Start with the [Angular parts](./angular.md). Each link opens a complete example
 
 ## Styling
 
-- [styling/sticky](./examples-styling.md#sticky)
+- [styling/sticky](./styling.md)
 
 ## State and events
 

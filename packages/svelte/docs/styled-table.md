@@ -153,7 +153,7 @@ Type an author into the search field, take Year out of the table with its box, a
 ## The order of the work
 
 1. **The wrapper.** Wrap your renderer’s table and forward its options, change events and custom cell content. Expose its controller so the controls can read and change the same table.
-2. **The looks of the table.** Style the parts by `data-slot` and the state by `data-*` and `aria-*` attributes. See [Styling](https://ui-sdk-table.fdts.dev/docs/styling.md).
+2. **The looks of the table.** Style the parts by `data-slot` and the state by `data-*` and `aria-*` attributes. See [Styling](./styling.md).
 3. **The controls beside the table.** A toolbar, a search field, filters, a column menu, the pages, an export menu. Read the current view with `getView()`, follow changes with `subscribe()`, and call the controller when a control changes.
 4. **The sheet controls**, when the app needs them: a sheet toolbar, a formula bar, a summary of the selected cells.
 5. **The words.** Pass `messages` with the texts of your language.
@@ -169,7 +169,7 @@ Type an author into the search field, take Year out of the table with its box, a
 
 ## Looks
 
-- **What the library gives:** `data-slot` on every part, state as attributes, the CSS variables of widths, pins and sticky rows. See [Styling](https://ui-sdk-table.fdts.dev/docs/styling.md).
+- **What the library gives:** `data-slot` on every part, state as attributes, the CSS variables of widths, pins and sticky rows. See [Styling](./styling.md).
 - **What the app writes:** one place for the classes of the design system. A class reaches a row or a cell through `rowAttrs` and `cellAttrs`, which get the `kind` of the row or cell (`header`, `row`, `cell`, `foot`, `group`, `group-total`, `detail`, `empty`, `letters`, `letter`). A caller cannot replace a state attribute of the table with them.
 - A state shows through a selector of an attribute, such as `[data-pinned]` or `[aria-selected='true']`, never through a class that a script switches.
 - A cell that sticks needs an opaque background, so the rows under it do not show through.

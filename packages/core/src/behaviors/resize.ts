@@ -25,10 +25,17 @@ type Drag = {
 	accepted?: boolean
 }
 
+/** The keys that a resize handle takes. */
+export const RESIZE_KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'] as const
+
 export type ColumnResize<State> = {
 	/** Starts a drag of the resize handle of a column. `from` is the width the column has on the screen. */
 	pointerdown(event: PointerEvent, columnId: string, handle: HTMLElement, from: number): void
-	/** Handles an arrow key on the resize handle. Returns `true` when the key is used. */
+	/**
+	 * Handles a key on the resize handle: the arrows, Page Up and Page Down
+	 * change the width by a step, Home and End go to the limits. Returns `true`
+	 * when the key is used.
+	 */
 	keydown(event: KeyboardEvent, columnId: string, handle: HTMLElement, from: number): boolean
 	/** Changes a width by a number of pixels, as an arrow key does. Returns whether it changed. */
 	resizeBy(columnId: string, delta: number, from: number, details: ColumnResizeDetails): boolean
@@ -69,7 +76,7 @@ export function createColumnResize<State extends object>(
 		max: (columnId: string) => number | undefined
 		/** The pixels that one arrow key changes a width by. Defaults to 1. */
 		step?: () => number
-		/** The pixels for an arrow key with Shift. Defaults to 1. */
+		/** The pixels for an arrow key with Shift, Page Up and Page Down. Defaults to 1. */
 		largeStep?: () => number
 		label?: (columnId: string) => string | undefined
 		message?: (message: { columnId: string; label: string; width: number }) => string
@@ -109,6 +116,7 @@ export function createColumnResize<State extends object>(
 		// No `step` here: for `createResize` a step is also the grid that a drag
 		// lands on, and a column must end on the pixel where the pointer is. The
 		// arrow keys take their steps from `keydown` below.
+		largeStep: () => options.largeStep?.() ?? 1,
 		label: options.label,
 		message: (event) => {
 			const width = Math.round(event.box.width)
@@ -140,15 +148,19 @@ export function createColumnResize<State extends object>(
 		}),
 	)
 
+	function start(columnId: string, from: number): void {
+		current = { columnId, from }
+		drag = undefined
+		pressed = undefined
+	}
+
 	function resizeBy(
 		columnId: string,
 		delta: number,
 		from: number,
 		details: ColumnResizeDetails,
 	): boolean {
-		current = { columnId, from }
-		drag = undefined
-		pressed = undefined
+		start(columnId, from)
 		return resize.resizeBy(columnId, 'e', delta, 0, {
 			reason: details.reason === 'escape-key' ? 'imperative' : details.reason,
 			event: details.event,
@@ -168,8 +180,12 @@ export function createColumnResize<State extends object>(
 			resize.pointerdown(event, columnId, edge(handle), handle)
 		},
 		keydown(event, columnId, handle, from) {
-			if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return false
 			if (event.altKey || event.ctrlKey || event.metaKey) return false
+			if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+				if (!RESIZE_KEYS.some((key) => key === event.key)) return false
+				start(columnId, from)
+				return resize.keydown(event, columnId, edge(handle))
+			}
 			event.preventDefault()
 			const step = (event.shiftKey ? options.largeStep?.() : options.step?.()) ?? 1
 			const wider = (event.key === 'ArrowRight') !== isRTL(handle)

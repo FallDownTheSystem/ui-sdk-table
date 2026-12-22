@@ -180,7 +180,7 @@ Web Components with a bundler: @ui-sdk/web and @ui-sdk-table/web
 
 Use the npm latest release of the table adapter. Read its published peerDependencies and those of its table core. Install @ui-sdk/core and the matching UI SDK adapter at the versions those peers require. Honor exact peer versions. Reuse compatible framework packages. If a release is missing or incompatible, stop and explain; do not force peer resolution or change release-age settings.
 
-For plain HTML without a bundler, do not add a framework or package manager. Load https://ui-sdk.dev/web.js and https://cdn.jsdelivr.net/npm/@ui-sdk-table/web@latest/dist/table.js as modules, or serve the local table build’s dist/table.js next to the HTML. Check that both modules are available. The UI SDK module alone does not register the table. Read the Web Components guide for the plain HTML setup.
+For plain HTML without a bundler, do not add a framework or package manager. Pin each module to one exact release, so the page keeps running the code you checked: take the UI SDK address with a version, such as https://ui-sdk.dev/web@<version>.js, from https://ui-sdk.dev/web.md, and use the output of `npm view @ui-sdk-table/web version` in https://cdn.jsdelivr.net/npm/@ui-sdk-table/web@<version>/dist/table.js. Do not use web.js or @latest, which follow the newest release. Load both as modules, or serve the local table build’s dist/table.js next to the HTML. Check that both modules are available. The UI SDK module alone does not register the table. Read the Web Components guide for the plain HTML setup.
 
 Follow the ui-sdk and ui-sdk-table skills if installed. If the project uses npm packages, read the installed adapters’ docs/llms.txt files. Report which packages or browser modules you used.
 ```

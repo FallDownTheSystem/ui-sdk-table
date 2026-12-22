@@ -52,8 +52,9 @@ type Node = {
  * compute from the order and the widths of now, which are no glue.
  * 250 bytes of `createTableController`, which moved from the adapters into the core, which are no glue.
  * 204 bytes of the cell that a key moved to while it is not rendered (`waiting` of the grid), which are no glue.
+ * 144 bytes of Home, End, Page Up and Page Down on the handle of a column (`RESIZE_KEYS`), which are no glue.
  */
-const BEFORE = 174_175
+const BEFORE = 174_319
 /**
  * 12,000, 270 bytes for the shells of a formula writer (`getRangeAddress`, `getFormulaReferences`,
  * `getReferenceMarks`), and 70 for the reads without arguments with which the agent of UI SDK

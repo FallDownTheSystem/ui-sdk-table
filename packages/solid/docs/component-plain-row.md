@@ -22,7 +22,7 @@ The primitive supplies role `row` and sets `aria-rowindex` to `index + 1`. A foo
 
 ## Try it
 
-[Scroll a table with sticky headings and totals](https://ui-sdk-table.fdts.dev/docs/styling.md).
+[Scroll a table with sticky headings and totals](./styling.md).
 
 ## API
 
