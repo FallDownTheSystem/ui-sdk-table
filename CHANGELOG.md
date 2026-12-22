@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.2](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.5.1...v0.5.2) (2026-12-22)
+
+
+### Features
+
+* Home, End, Page Up and Page Down on the handle of a column ([4942692](https://github.com/FallDownTheSystem/ui-sdk-table/commit/494269236d6d1f86984530589a5e75c9e83c3d34))
+
+
+### Documentation
+
+* pin the browser modules, import the UI SDK layer and give every part its classes ([07392e2](https://github.com/FallDownTheSystem/ui-sdk-table/commit/07392e229fb287b2624727358ce31b5665bb7a5b))
+
 ## [0.5.1](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.5.0...v0.5.1) (2026-12-21)
 
 
