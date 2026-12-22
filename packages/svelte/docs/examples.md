@@ -22,7 +22,7 @@ Start with the [Svelte parts](./svelte.md). Each link opens a complete example s
 
 ## Styling
 
-- [styling/sticky](./examples-styling.md#sticky)
+- [styling/sticky](./styling.md)
 
 ## State and events
 

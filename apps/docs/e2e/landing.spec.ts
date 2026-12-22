@@ -101,8 +101,8 @@ for (const [name, adapter] of [
 			expect(text).toContain(phrase)
 		for (const instruction of [
 			'plain HTML',
-			'ui-sdk.dev/web.js',
-			'@ui-sdk-table/web@latest/dist/table.js',
+			'ui-sdk.dev/web@<version>.js',
+			'@ui-sdk-table/web@<version>/dist/table.js',
 		])
 			expect(text.includes(instruction)).toBe(adapter === 'web')
 		expect(text).not.toMatch(/@[\d~^]/)

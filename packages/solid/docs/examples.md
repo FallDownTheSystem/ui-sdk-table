@@ -22,7 +22,7 @@ Start with the [Solid parts](./solid.md). Each link opens a complete example sou
 
 ## Styling
 
-- [styling/sticky](./examples-styling.md#sticky)
+- [styling/sticky](./styling.md)
 
 ## State and events
 

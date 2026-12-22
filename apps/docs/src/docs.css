@@ -1,6 +1,8 @@
-@layer ui-sdk, preview;
+@import '@ui-sdk/core/layer.css';
 @import './docs-tokens.css';
 @import './fill-preview.css';
+
+@layer preview;
 
 @font-face {
 	font-family: 'Geist';
