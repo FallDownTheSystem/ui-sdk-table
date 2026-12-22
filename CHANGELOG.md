@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.5.2...v0.5.3) (2026-12-22)
+
+
+### Miscellaneous
+
+* the Angular package joins at the version of the others ([9e0193b](https://github.com/FallDownTheSystem/ui-sdk-table/commit/9e0193bd852ed61ff1c6fbd961f051bbc20ca6fb))
+
 ## [0.5.2](https://github.com/FallDownTheSystem/ui-sdk-table/compare/v0.5.1...v0.5.2) (2026-12-22)
 
 
