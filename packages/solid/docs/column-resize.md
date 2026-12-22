@@ -69,7 +69,7 @@ Drag the line at the end of the Title header to the right: the column grows unde
 ## What it does
 
 - **Dragging.** Each header cell has a handle at its end edge. A drag changes the width of that column under the pointer, and the other columns keep theirs.
-- **Keyboard.** The handle is a focusable separator: the left and right arrows change the width by 10 pixels, by 50 with Shift. Alt with an arrow does the same from the header cell.
+- **Keyboard.** The handle is a focusable separator: the left and right arrows change the width by 10 pixels, by 50 with Shift. Page Up and Page Down change it by 50, and Home and End go to the smallest and the largest width. Alt with an arrow does the same from the header cell.
 - **Limits.** A width stays between the smallest and the largest width of the column.
 - **Steps and an end.** Each step of a drag is a change, and the end of a drag is one commit, which is the moment to save.
 - **Announcements.** A screen reader hears the new width, such as "Title, 240 pixels wide."
@@ -156,6 +156,9 @@ A log viewer with two layouts, one for reading messages and one for comparing se
 | --- | --- |
 | Left or Right, on a handle | Makes the column narrower or wider by 10 pixels |
 | Shift with Left or Right, on a handle | By 50 pixels |
+| Page Up or Page Down, on a handle | Makes the column wider or narrower by 50 pixels |
+| Home, on a handle | Gives the column its smallest width |
+| End, on a handle | Gives the column its largest width. Without a `maxWidth` or `columnMaxWidth`, it does nothing |
 | Alt with Left or Right, on a header cell | Makes the column narrower or wider by 10 pixels, with Shift by 50 |
 | Escape, during a drag | Ends the drag and puts the widths back |
 

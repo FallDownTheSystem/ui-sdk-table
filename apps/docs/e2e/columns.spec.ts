@@ -206,6 +206,15 @@ test('a column resizes by its handle, by keys, and inside its limits', async ({ 
 	await resizer(table, 'team').focus()
 	await page.keyboard.press('ArrowRight')
 	expect(await width(header(table, 'team'))).toBe(110)
+	await page.keyboard.press('PageUp')
+	expect(await width(header(table, 'team'))).toBe(160)
+	await page.keyboard.press('PageDown')
+	expect(await width(header(table, 'team'))).toBe(110)
+	await page.keyboard.press('Home')
+	await expect(resizer(table, 'team')).toHaveAttribute(
+		'aria-valuenow',
+		(await resizer(table, 'team').getAttribute('aria-valuemin')) ?? '',
+	)
 	await expect(resizer(table, 'team')).toBeFocused()
 
 	await page.getByRole('button', { name: 'Reset widths' }).click()

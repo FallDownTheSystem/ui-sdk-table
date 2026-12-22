@@ -68,7 +68,7 @@ import type {
 	FormulaSummaryLine,
 	FormulaView,
 } from './formula/types'
-import { createColumnResize, type ResizeDraft } from './behaviors/resize'
+import { createColumnResize, RESIZE_KEYS, type ResizeDraft } from './behaviors/resize'
 import { createLoadMore } from './behaviors/more'
 import { createStickyRows } from './behaviors/sticky'
 import {
@@ -7545,7 +7545,7 @@ export const table = definePrimitive({
 			props: { value: 'string' },
 			role: 'separator',
 			focus: 'tab-stop',
-			keys: ['ArrowLeft', 'ArrowRight', 'shift+ArrowLeft', 'shift+ArrowRight'],
+			keys: [...RESIZE_KEYS, 'shift+ArrowLeft', 'shift+ArrowRight'],
 			selects: selects({
 				...QUIET,
 				columnWidths: ({ key }) => [key],
@@ -7587,8 +7587,8 @@ export const table = definePrimitive({
 				},
 				keydown: (event, { api, key, el }) => {
 					if (!el) return
-					if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-					// The arrow belongs to the handle, not to the grid around it.
+					if (!RESIZE_KEYS.some((key) => key === event.key)) return
+					// The key belongs to the handle, not to the grid around it.
 					event.stopPropagation()
 					if (event.altKey || event.ctrlKey || event.metaKey) return
 					api.resize.keydown(event, key, el, api.startResize(key))

@@ -411,6 +411,47 @@ describe('column resize', () => {
 		}
 	})
 
+	test('Home and End on the handle go to the limits, Page Up and Page Down take a large step', async () => {
+		const commits: unknown[] = []
+		const view = setup(flat, {
+			resizable: true,
+			onColumnWidthsCommit: (value) => commits.push(value.score),
+		})
+		try {
+			const handle = view.part('resizer', 'score') as HTMLElement
+			const cell = view.part('cell', 'h|score') as HTMLElement
+			handle.focus()
+			const widthAfter = async (key: string) => {
+				await view.keys(key)
+				const width = view.state.columnWidths.score ?? 0
+				cell.getBoundingClientRect = () => ({ width, height: 20 }) as DOMRect
+				return width
+			}
+			expect(await widthAfter('End')).toBe(200)
+			expect(view.changes.at(-1)).toMatchObject({ key: 'columnWidths', reason: 'resize-key' })
+			expect(await widthAfter('PageDown')).toBe(150)
+			expect(await widthAfter('PageUp')).toBe(200)
+			expect(await widthAfter('Home')).toBe(60)
+			expect(commits).toEqual([200, 150, 200, 60])
+			expect(view.announced.at(-1)).toBe('Score, 60 pixels wide.')
+			expect(view.state.active).toBeNull()
+		} finally {
+			view.unmount()
+		}
+	})
+
+	test('End on the handle of a column without a largest width changes nothing', () => {
+		const view = setup(flat, { resizable: true })
+		try {
+			// The key stays the browser's: the event is not prevented.
+			expect(press(view.part('resizer', 'name') as HTMLElement, 'End')).toBe(true)
+			expect(view.state.columnWidths.name).toBeUndefined()
+			expect(view.changes).toEqual([])
+		} finally {
+			view.unmount()
+		}
+	})
+
 	test('two arrow keys in one turn start the second step from the width of the first', () => {
 		const seen: unknown[] = []
 		const view = setup(flat, {
