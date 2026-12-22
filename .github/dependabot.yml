@@ -9,6 +9,10 @@ updates:
       timezone: Etc/UTC
     open-pull-requests-limit: 10
     versioning-strategy: increase
+    # The same age as `minimumReleaseAge` of `pnpm-workspace.yaml`: a younger
+    # version in the lockfile makes every update fail.
+    cooldown:
+      default-days: 3
     ignore:
       # UI SDK is pinned to an exact beta. The weekly maintenance reads what a
       # new beta changes before it takes it.

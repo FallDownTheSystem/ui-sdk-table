@@ -242,6 +242,7 @@ Run `vp check`, `vp run type-check` and `vp test` before you call work done; add
 - Dependabot opens its pull requests on Monday at 06:00 UTC: one for the minor and patch updates of npm, one for those of the actions, and one for each major update. The job `dependabot` of `ci.yml` merges a minor or patch update after the checks pass, and starts the deploy of the docs. A major update gets the label `needs-review` and waits for a person.
 - `dependabot.yml` ignores `@ui-sdk/*`, the minor and major updates of `typescript`, and `vite-plus` with its `vite` alias, for the reasons under "Tooling facts that cost time". The weekly maintenance takes a new beta of UI SDK after it read what changed: the catalog, the two `peerDependencies` of each package and the version on the Installation page move together. Its commit is `deps!:` when any UI SDK API that the table uses changed in that beta (a minor version before 1.0), else `deps:`. Change the list when a reason is gone.
 - Do not bump another dependency by hand unless it cannot wait for Monday.
+- `minimumReleaseAge` of `pnpm-workspace.yaml` and `cooldown` of `dependabot.yml` are both 3 days. Dependabot resolves the whole lockfile with that age, so one younger version in it, also a transitive one, fails every npm update with `ERR_PNPM_NO_MATURE_MATCHING_VERSION`. A version that cannot wait goes in `minimumReleaseAgeExclude` with its exact version, and Dependabot fails until it is old enough.
 
 ## Tooling facts that cost time
 
