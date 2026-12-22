@@ -75,6 +75,11 @@ const examples = [
 	},
 	{ label: 'Solid', file: 'People.tsx', code: jsx('solid') },
 	{
+		label: 'Angular',
+		file: 'people.ts',
+		code: `import { Component } from '@angular/core'\n${componentImport('angular')}\n\n${data}\n\n@Component({\n  selector: 'app-people',\n  imports: [Table],\n  template: \`\n    <table uiReferenceTable aria-label="People"\n      [rows]="rows" [columns]="columns"\n      selection="multiple" [defaultSelected]="['ada']"></table>\n  \`,\n})\nexport class People {\n  rows = rows\n  columns = columns\n}`,
+	},
+	{
 		label: 'Web Components',
 		file: 'index.html',
 		code: `<script type="module">\nimport './table-reference.js'\n\n${data}\n\nconst grid = document.createElement('ui-reference-table')\ngrid.setAttribute('aria-label', 'People')\ngrid.selection = 'multiple'\ngrid.defaultSelected = ['ada']\ngrid.columns = columns\ngrid.rows = rows\ndocument.body.append(grid)\n${endScript}`,

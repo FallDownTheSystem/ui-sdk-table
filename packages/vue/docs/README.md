@@ -16,6 +16,7 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 - [Vue](./vue.md): Compose your app’s table from native Vue parts, with slots for its content and bindings for its state.
 - [Svelte](./svelte.md): Use Svelte snippets to render the table's sorted rows and bind the selected ids to your app.
 - [Solid](./solid.md): Render the table’s sorted row model with a keyed `For` and control selection with a Solid signal.
+- [Angular](./angular.md): Put the parts of the table on your own elements as directives, render the visible rows with `@for`, and bind the selected ids to a signal.
 - [Web Components](./web-components.md): Use the table primitive from plain HTML with custom elements, JavaScript properties and DOM events.
 
 ## Guides
@@ -46,7 +47,7 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 
 - [Agents](./agents.md): Let an agent find a table on the page, read it and act on it, with the same actions that a person has.
 - [WebMCP](./webmcp.md): Let a coding agent in your terminal, such as Claude Code or Codex, read and use a table that is open in your browser.
-- [Skills](./skills.md): Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid or Web Components.
+- [Skills](./skills.md): Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid, Angular or Web Components.
 
 ## Components
 
@@ -98,6 +99,7 @@ Start with [llms.txt](./llms.txt): what the library is and the conventions every
 - [Vue API reference](./api-vue.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/vue`.
 - [Svelte API reference](./api-svelte.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/svelte`.
 - [Solid API reference](./api-solid.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/solid`.
+- [Angular API reference](./api-angular.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/angular`.
 - [Web Components API reference](./api-web-components.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/web`.
 - [Vue reference Table](./reference-table.md): The props, events and slots of the complete `Table` from `@ui-sdk-table/vue/reference`, including each slot’s arguments.
 - [ColumnDef](./reference-columns.md): Every key of a column definition, and the shapes of the state that names columns.

@@ -4,15 +4,24 @@ packages:
 
 # One place for the versions that every package must share.
 catalog:
+  '@angular/common': ^21.2.28
+  '@angular/compiler': ^21.2.28
+  '@angular/compiler-cli': ^21.2.28
+  '@angular/core': ^21.2.28
+  '@angular/platform-browser': ^21.2.28
+  '@angular/platform-server': ^21.2.28
+  '@babel/core': 7.29.7
   '@playwright/test': ^1.66.1
   '@solidjs/compiler': 2.0.4
   '@solidjs/vite-plugin': 3.0.1
   '@solidjs/web': 2.0.5
   '@sveltejs/package': ^3.0.3
   '@sveltejs/vite-plugin-svelte': ^7.3.3
+  '@types/babel__core': ^7.20.5
   '@types/jsdom': ^30.0.0
   '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
+  '@ui-sdk/angular': 0.1.0-beta.26
   '@ui-sdk/core': 0.1.0-beta.26
   '@ui-sdk/react': 0.1.0-beta.26
   '@ui-sdk/solid': 0.1.0-beta.26
@@ -27,6 +36,7 @@ catalog:
   motion: ^15.0.3
   react: ^19.3.1
   react-dom: ^19.3.1
+  rxjs: ^7.8.2
   shiki: ^4.6.1
   solid-js: 2.0.5
   ssf: 0.11.2
@@ -35,6 +45,7 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   vite-plus: ^1.9.0
   vue: ^3.5.47
+  zone.js: ~0.16.4
 
 # Every package that asks for vite gets the Vite+ core, so one Vite runs. A
 # package with a Vite plugin must also list `vite` itself: pnpm resolves a

@@ -1,6 +1,6 @@
 # Skills
 
-Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid or Web Components.
+Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid, Angular or Web Components.
 
 The table skill helps the agent choose parts from your app’s adapter. The separate `ui-sdk` skill helps it build the controls around the table, such as a search field or a column menu. Neither skill installs a table in your app. For that, see [Installation](./installation.md). To let an agent **operate a running table** instead of writing its code, follow UI SDK’s [Connect an agent](https://ui-sdk.dev/docs/agents/connect-an-agent) and the [table actions example](https://ui-sdk-table.fdts.dev/docs/agents.md#connect-an-agent). For an agent in your terminal, such as Claude Code or Codex, see [WebMCP](./webmcp.md).
 
@@ -20,7 +20,7 @@ If your app uses UI SDK controls around the table, also install the `ui-sdk` ski
 npx skills@latest add vercel-labs/ui --skill ui-sdk
 ```
 
-If your agent doesn’t support skills, point it at [the table skill](https://github.com/FallDownTheSystem/ui-sdk-table/blob/master/skills/ui-sdk-table/SKILL.md) and the `references/` directory beside it. The table skill lives in the repository, not in the npm adapter. Each adapter ships its own guide at `node_modules/@ui-sdk-table/<adapter>/docs/llms.txt`; replace `<adapter>` with `react`, `vue`, `svelte`, `solid` or `web`. UI SDK also ships its version-matched skill at `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`.
+If your agent doesn’t support skills, point it at [the table skill](https://github.com/FallDownTheSystem/ui-sdk-table/blob/master/skills/ui-sdk-table/SKILL.md) and the `references/` directory beside it. The table skill lives in the repository, not in the npm adapter. Each adapter ships its own guide at `node_modules/@ui-sdk-table/<adapter>/docs/llms.txt`; replace `<adapter>` with `react`, `vue`, `svelte`, `solid`, `angular` or `web`. UI SDK also ships its version-matched skill at `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`.
 
 ## Use the skill
 

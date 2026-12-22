@@ -22,7 +22,7 @@ The browser tests need Chromium once: `pnpm --filter docs exec playwright instal
 | Folder | What it holds | It imports |
 | --- | --- | --- |
 | `packages/core` | The table primitive, its behaviors and pure row helpers. No framework. | `@ui-sdk/core` only |
-| `packages/vue`, `packages/react`, `packages/svelte`, `packages/solid`, `packages/web` | The parts of each framework. | the core and the matching UI SDK renderer |
+| `packages/vue`, `packages/react`, `packages/svelte`, `packages/solid`, `packages/angular`, `packages/web` | The parts of each framework. | the core and the matching UI SDK renderer |
 | `apps/docs` | The docs site, the sink page, test pages and the browser tests. | everything |
 
 Never import against these arrows. The library holds logic and no looks: state, keys, attributes, CSS variables and data for the controls around a table. A change that only gives looks belongs to the app that uses the table.
@@ -46,7 +46,7 @@ Run these before you open a pull request. CI runs the same checks on every pull 
 
 ```bash
 pnpm check        # format, lint and type-aware lint
-pnpm type-check   # vue-tsc --build and the Svelte checks
+pnpm type-check   # vue-tsc --build and the Svelte and Angular checks
 pnpm test         # unit tests
 pnpm test:e2e     # browser tests, when a page, a part or a key changed
 pnpm build        # build the packages

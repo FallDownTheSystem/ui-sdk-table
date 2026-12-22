@@ -1,0 +1,11 @@
+{
+	"extends": "../docs/src/docs/framework-examples/angular/tsconfig.json",
+	"include": [
+		"src/angular.ts",
+		"src/angular-modes.ts",
+		"../docs/src/docs/framework-examples/angular/table-components/parts.ts"
+	],
+	"compilerOptions": {
+		"tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.adapter-tests-angular.tsbuildinfo"
+	}
+}

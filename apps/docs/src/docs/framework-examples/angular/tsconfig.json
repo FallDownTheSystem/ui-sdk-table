@@ -1,0 +1,11 @@
+{
+	"extends": "../../../../../../packages/angular/tsconfig.json",
+	"include": ["**/*.ts", "../../../benchmark/render/angular/**/*.ts"],
+	"compilerOptions": {
+		"paths": {
+			"@ui-sdk-table/angular": ["../../../../../../packages/angular/src/index.ts"],
+			"@ui-sdk-table/angular/reference": ["../../../../../../packages/angular/src/reference.ts"]
+		},
+		"tsBuildInfoFile": "../../../../../../node_modules/.tmp/tsconfig.docs-angular.tsbuildinfo"
+	}
+}

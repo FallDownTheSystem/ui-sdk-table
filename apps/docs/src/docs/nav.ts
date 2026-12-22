@@ -3,6 +3,7 @@ export const frameworkChoices = [
 	{ id: 'vue', name: 'Vue', adapter: 'vue' },
 	{ id: 'svelte', name: 'Svelte', adapter: 'svelte' },
 	{ id: 'solid', name: 'Solid', adapter: 'solid' },
+	{ id: 'angular', name: 'Angular', adapter: 'angular' },
 	{ id: 'web-components', name: 'Web Components', adapter: 'web' },
 ] as const
 

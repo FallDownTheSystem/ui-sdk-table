@@ -4,7 +4,7 @@
 
 [Docs](https://ui-sdk-table.fdts.dev/) · [npm](https://www.npmjs.com/org/ui-sdk-table) · [GitHub](https://github.com/FallDownTheSystem/ui-sdk-table) · [Changelog](https://github.com/FallDownTheSystem/ui-sdk-table/blob/master/CHANGELOG.md)
 
-A library of composable table and data grid behaviors for React, Vue, Svelte, Solid and Web Components. People use the keyboard or pointer; agents can operate the same primitive through its actions.
+A library of composable table and data grid behaviors for React, Vue, Svelte, Solid, Angular and Web Components. People use the keyboard or pointer; agents can operate the same primitive through its actions.
 
 Start with the [UI SDK docs](https://ui-sdk.dev/docs) to learn about reusable interaction behaviors. UI SDK Table adds row and column logic, then connects it to those behaviors. It is an independent extension, not an official UI SDK or Vercel project. See [Installation](https://ui-sdk-table.fdts.dev/docs/installation) to choose an adapter.
 
@@ -17,6 +17,7 @@ Start with the [UI SDK docs](https://ui-sdk.dev/docs) to learn about reusable in
 | [`@ui-sdk-table/react`](https://www.npmjs.com/package/@ui-sdk-table/react) | [![npm](https://img.shields.io/npm/v/@ui-sdk-table/react)](https://www.npmjs.com/package/@ui-sdk-table/react) | React parts. |
 | [`@ui-sdk-table/svelte`](https://www.npmjs.com/package/@ui-sdk-table/svelte) | [![npm](https://img.shields.io/npm/v/@ui-sdk-table/svelte)](https://www.npmjs.com/package/@ui-sdk-table/svelte) | Svelte parts. |
 | [`@ui-sdk-table/solid`](https://www.npmjs.com/package/@ui-sdk-table/solid) | [![npm](https://img.shields.io/npm/v/@ui-sdk-table/solid)](https://www.npmjs.com/package/@ui-sdk-table/solid) | Solid parts. |
+| [`@ui-sdk-table/angular`](https://www.npmjs.com/package/@ui-sdk-table/angular) | [![npm](https://img.shields.io/npm/v/@ui-sdk-table/angular)](https://www.npmjs.com/package/@ui-sdk-table/angular) | Angular directives. |
 | [`@ui-sdk-table/web`](https://www.npmjs.com/package/@ui-sdk-table/web) | [![npm](https://img.shields.io/npm/v/@ui-sdk-table/web)](https://www.npmjs.com/package/@ui-sdk-table/web) | Custom elements and a standalone browser module. |
 
 ## What it gives
@@ -35,7 +36,7 @@ The styled table is the work of the consumer. The library renders elements with 
 | --- | --- |
 | `packages/core` | Framework-free: the table primitive, behaviors and pure row helpers. Depends on `@ui-sdk/core` only. |
 | `packages/vue` | Vue parts for the primitive: slots, `v-model`, controllers. |
-| `packages/react`, `packages/svelte`, `packages/solid` | Native table parts for each framework, built with its UI SDK renderer. |
+| `packages/react`, `packages/svelte`, `packages/solid`, `packages/angular` | Native table parts for each framework, built with its UI SDK renderer. |
 | `packages/web` | Custom elements and a standalone browser module. |
 | `apps/docs` | The docs site: the pages of the docs, the sink page, test pages with plain CSS, the benchmark page and browser tests. |
 | `docs/proof` | A frozen copy of the feasibility proof for UI SDK behaviors on a real `<table>`. |

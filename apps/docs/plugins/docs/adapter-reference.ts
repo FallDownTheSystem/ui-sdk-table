@@ -7,6 +7,7 @@ const names = {
 	react: 'React',
 	svelte: 'Svelte',
 	solid: 'Solid',
+	angular: 'Angular',
 	web: 'Web Components',
 	vue: 'Vue',
 }
@@ -62,6 +63,15 @@ const conventions = {
 			'Use `bind:selected` for two-way selection. An `onSelectedChange(next, details)` callback can call `details.cancel()` before the binding changes. For initial state without a binding, pass `defaultSelected`.',
 		reference:
 			'The reference `ReferenceProps<Row>` adds `snippets?: TableSnippets<Row>`. Define a named Svelte snippet, then pass it in `snippets`, for example `snippets={{ cell }}`. A snippet receives the same argument as its named content field below.',
+	},
+	angular: {
+		root: 'The root entry exports `Table` as an alias for `TableRoot`, the directive for `<table uiTable>`. Write the elements of the parts inside it yourself. The separate `/reference` entry exports a component named `Table`, for `<table uiReferenceTable>`, that renders the complete structure.',
+		content:
+			'Each part is an attribute directive on an element that you write. Export it to a template variable to read its state, for example `#cell="uiTableCell"` and `cell.state().editing`. `TableBody` gives the visible rows and the header row count in `state()`, and `body()` of the root gives them with your row type. Add each directive to the `imports` of your component.',
+		state:
+			'Bind a signal with `[(selected)]="selected"`, or pass `[selected]` and accept the value in `(selectedChange)`. `(beforeSelectedChange)` runs first: `$event` holds the details of the change and the new `value`, and `$event.cancel()` refuses it. `(cellEdit)` emits the edits in `$event.value`, and a commit emits its details with `value`.',
+		reference:
+			'Fill a place with `<ng-template uiTableSlot="cell" let-cell>`, or a column-specific name such as `uiTableSlot="col-name"`. The directive is `TableSlot`. `let-cell` reads the argument named below. Pass your rows to `[uiTableSlotRows]` to give `cell.row` the type of your rows.',
 	},
 	web: {
 		root: 'Call `defineTableElements()` to register `<ui-table>` and its parts. Compose their light DOM children yourself. Call `defineReferenceTable()` from `/reference` to register `<ui-reference-table>` with the complete structure.',
@@ -143,6 +153,13 @@ function generate() {
 					)
 		return `- ${inline(s.name + (s.flags & ts.SymbolFlags.Optional ? '?' : ''))} (${inline(type)})${doc(s) ? `: ${doc(s)}` : ''}`
 	}
+	/** The outputs of the root directive, as a template names them. */
+	const outputs = (file: string) =>
+		fields(file, 'TableRoot').flatMap((s) => {
+			const type = checker.typeToString(typeOf(s), undefined, ts.TypeFormatFlags.NoTruncation)
+			const value = /^OutputEmitterRef<([\s\S]+)>$/.exec(type)?.[1]
+			return value ? [`- ${inline(`(${s.name})`)} (${inline(value)}): ${doc(s)}`] : []
+		})
 	const options = fields(core('index.ts'), 'TableOptions')
 	const table = exported(core('index.ts'), 'table')
 	const slots = typeOf(table).getProperty('slots')
@@ -182,10 +199,16 @@ function generate() {
 					adapter === 'web' ? (name === 'root' ? 'ui-table' : `ui-table-${name}`) : component
 				const details = props ? ` Inputs: ${inline(props)}.` : ''
 				const output = adapter === 'web' ? '' : ` → ${inline(`<${native.value}>`)}`
+				const attribute = (name: string) =>
+					adapter === 'angular'
+						? ` Attribute: ${inline(name === 'TableRoot' ? 'uiTable' : `ui${name}`)}.`
+						: ''
 				return [
-					`- ${inline(label)}${output}.${details}`,
+					`- ${inline(label)}${output}.${attribute(component)}${details}`,
 					...(adapter !== 'web' && name === 'cell'
-						? [`- \`TableHeaderCell\` → \`<th>\`.${details} Set \`header\` for a column header.`]
+						? [
+								`- \`TableHeaderCell\` → \`<th>\`.${attribute('TableHeaderCell')}${details} Set \`header\` for a column header.`,
+							]
 						: []),
 				]
 			})
@@ -241,13 +264,16 @@ function generate() {
 		})
 		const web = adapter === 'web'
 		const vue = adapter === 'vue'
+		const angular = adapter === 'angular'
 		const callbacks = options.filter((s) => /^on[A-Z]/.test(s.name))
 		const callbackNames = new Set(callbacks.map((s) => s.name))
 		const events = web
 			? fields(root.file, 'TableEvents').map((s) => member(s, true))
 			: vue
 				? fields(root.file, 'TableEmits').map((s) => member(s))
-				: callbacks.map((s) => member(s))
+				: angular
+					? outputs(root.file)
+					: callbacks.map((s) => member(s))
 		const page = [
 			`# ${names[adapter]} API reference`,
 			`Public imports, parts, state changes and content contracts for ${inline(root.name)}.`,
@@ -262,7 +288,9 @@ function generate() {
 				? 'Properties on `TableElement<Row>` and `ReferenceTableElement<Row>`; use `api`, not a `controller` property.'
 				: vue
 					? 'These are the shared options of the reference `TableProps<Row>`; the reference also accepts the attribute hooks below.'
-					: 'The root accepts `TableOptions<Row>` and native table props. The reference also accepts the attribute hooks below.',
+					: angular
+						? 'Each option is an input of `uiTable` and of `uiReferenceTable`, with the name of the option. A boolean input takes the bare attribute, such as `editable`. The reference also has the attribute hooks below as inputs.'
+						: 'The root accepts `TableOptions<Row>` and native table props. The reference also accepts the attribute hooks below.',
 			options
 				.filter((s) => !callbackNames.has(s.name) && (!web || s.name !== 'controller'))
 				.map((s) => member(s))

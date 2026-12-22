@@ -20,6 +20,7 @@ React: @ui-sdk/react and @ui-sdk-table/react
 Vue: @ui-sdk/vue and @ui-sdk-table/vue
 Svelte: @ui-sdk/svelte and @ui-sdk-table/svelte
 Solid: @ui-sdk/solid and @ui-sdk-table/solid
+Angular: @ui-sdk/angular and @ui-sdk-table/angular
 Web Components with a bundler: @ui-sdk/web and @ui-sdk-table/web
 
 Use the npm latest release of the table adapter. Read its published peerDependencies and those of its table core. Install @ui-sdk/core and the matching UI SDK adapter at the versions those peers require. Honor exact peer versions. Reuse compatible framework packages. If a release is missing or incompatible, stop and explain; do not force peer resolution or change release-age settings.
@@ -47,4 +48,4 @@ Sorting changes row order. Selection tracks row IDs, so it stays with the same r
 
 ## Set it up yourself
 
-Use [Installation](./installation.md) for manual commands and peer dependencies. Follow the guide for [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md) or [Web Components](./web-components.md) for a first table written in that framework.
+Use [Installation](./installation.md) for manual commands and peer dependencies. Follow the guide for [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md), [Angular](./angular.md) or [Web Components](./web-components.md) for a first table written in that framework.

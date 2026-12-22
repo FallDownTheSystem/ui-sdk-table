@@ -20,7 +20,7 @@ Register the parts with `defineTableElements()` from `@ui-sdk-table/web`, or loa
 
 ## Behavior and changes
 
-The part is a focusable vertical separator with an accessible name and current width. Drag with the primary pointer or focus the handle and press Left or Right; Shift takes a larger step. The handle keeps those arrow keys out of grid navigation. The root reports width changes during the gesture (`onColumnWidthsChange`) and reports its end separately (`onColumnWidthsCommit`), including after a keyboard step. On the custom element, listen for `columnwidthschange` and `columnwidthscommit` instead.
+The part is a focusable vertical separator with an accessible name and current width. Drag with the primary pointer or focus the handle and press Left or Right; Shift takes a larger step. The handle keeps those arrow keys out of grid navigation. The root reports width changes during the gesture (`onColumnWidthsChange`) and reports its end separately (`onColumnWidthsCommit`), including after a keyboard step. In Angular, listen for `(columnWidthsChange)` and `(columnWidthsCommit)`. On the custom element, listen for `columnwidthschange` and `columnwidthscommit` instead.
 
 ## Try it
 

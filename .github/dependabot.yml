@@ -18,6 +18,13 @@ updates:
         update-types:
           - version-update:semver-major
           - version-update:semver-minor
+      # The Angular adapter is built with the oldest Angular that it supports: an
+      # app links a library only with the same or a newer Angular.
+      - dependency-name: '@angular/*'
+        update-types:
+          - version-update:semver-major
+      # The linker of Angular brings its own Babel, and the two must be one.
+      - dependency-name: '@babel/core'
       # `vite-plus` needs one exact version of the Vite+ core, and `vite` is an
       # alias for that core in the catalog and the overrides of
       # `pnpm-workspace.yaml`. An update of `vite-plus` alone fails its checks

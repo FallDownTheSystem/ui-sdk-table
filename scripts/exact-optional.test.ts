@@ -32,6 +32,7 @@ import type {
 	TableOptions,
 } from '@ui-sdk-table/core'
 import type { PartAttrs, TableAttrsProps } from '@ui-sdk-table/core/reference'
+import type { TableRoot as AngularRoot } from '@ui-sdk-table/angular'
 import type { TableRootProps as ReactProps } from '@ui-sdk-table/react'
 import type { TableRootProps as SolidProps } from '@ui-sdk-table/solid'
 import type { TableRootProps as SvelteProps } from '@ui-sdk-table/svelte'
@@ -83,6 +84,10 @@ export const react: ReactProps<Row> = controlled
 export const solid: SolidProps<Row> = controlled
 export const svelte: SvelteProps<Row> = controlled
 export const vue: VueProps<Row> = controlled
+// An input is a signal, whose value is what a template can bind.
+export const angular: {
+	[Key in keyof typeof controlled]: ReturnType<AngularRoot<Row>[Key]>
+} = controlled
 
 export const attrs: TableAttrsProps<Row> = {
 	rowAttrs: held<() => PartAttrs | undefined>(),

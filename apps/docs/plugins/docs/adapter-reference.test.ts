@@ -7,9 +7,9 @@ import { beforeAll, expect, test } from 'vite-plus/test'
 import { adapterReference } from './adapter-reference.ts'
 
 const packages = fileURLToPath(new URL('../../../../packages/', import.meta.url))
-const adapters = ['react', 'solid', 'svelte', 'vue', 'web'] as const
+const adapters = ['angular', 'react', 'solid', 'svelte', 'vue', 'web'] as const
 
-// Building the five compiler graphs can exceed a single test's budget on a busy CI worker.
+// Building the compiler graphs of every adapter can exceed a single test's budget on a busy CI worker.
 beforeAll(() => {
 	adapterReference('react')
 }, 30_000)
@@ -43,6 +43,7 @@ function barrel(file: string): string[] {
 		if (
 			(ts.isTypeAliasDeclaration(s) ||
 				ts.isInterfaceDeclaration(s) ||
+				ts.isClassDeclaration(s) ||
 				ts.isFunctionDeclaration(s)) &&
 			s.name
 		)
@@ -83,7 +84,9 @@ test.each(adapters)(
 	'%s describes its own state and content contracts, without inherited HTML trivia',
 	(adapter) => {
 		const page = adapterReference(adapter)
-		expect(page).toMatch(/^# (?:React|Solid|Svelte|Vue|Web Components) API reference\n\n[^\n]+\n/)
+		expect(page).toMatch(
+			/^# (?:Angular|React|Solid|Svelte|Vue|Web Components) API reference\n\n[^\n]+\n/,
+		)
 		for (const input of ['rows?', 'defaultSort?', 'columnWidths?', 'getRowId?', 'sectionAttrs?'])
 			expect(page).toContain('`' + input + '`')
 		expect(page).toContain('`group-total-{column id}`: `GroupTotalSlotProps<Row>`')
@@ -91,7 +94,7 @@ test.each(adapters)(
 	},
 )
 
-test.each(['react', 'svelte', 'solid', 'web'] as const)(
+test.each(['react', 'svelte', 'solid', 'angular', 'web'] as const)(
 	'%s does not advertise Vue bindings or composables',
 	(adapter) => {
 		const page = adapterReference(adapter)
@@ -116,6 +119,18 @@ test('Vue documents the instance, models and composables', () => {
 	expect(page).toContain('`update:selected`')
 	expect(page).toContain('`TableInstance<Row>`')
 	expect(page).toContain('`useEditDraft` (value)')
+})
+
+test('Angular documents the attributes, the outputs and the templates', () => {
+	const page = adapterReference('angular')
+	expect(page).toContain('`TableRoot` → `<table>`. Attribute: `uiTable`.')
+	expect(page).toContain('`TableHeaderCell` → `<th>`. Attribute: `uiTableHeaderCell`.')
+	expect(page).toContain('`(sortChange)` (`readonly SortRule[]`)')
+	expect(page).toContain('`(beforeSortChange)` (`TableChange<readonly SortRule[]>`)')
+	expect(page).toContain('`(cellEdit)` (`TableCellEdit<Row>`)')
+	expect(page).toContain('`Table` as an alias for `TableRoot`')
+	expect(page).toContain('uiTableSlot="col-name"')
+	expect(page).not.toContain('`onSelectedChange?`')
 })
 
 test('Web Components document native event detail, renderers and the element API', () => {

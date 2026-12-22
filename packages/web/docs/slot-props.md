@@ -137,7 +137,7 @@ Read the plan with `tableLayout(api)` and render each row and cell with its part
 
 ### Pass the state of the parts
 
-A row part and a cell part hand their state to their content: a scoped slot in Vue, a function as children in React and Solid, a `children` snippet in Svelte. Pass those states to the builder:
+A row part and a cell part hand their state to their content: a scoped slot in Vue, a function as children in React and Solid, a `children` snippet in Svelte, the `state` signal of the directive in Angular. Pass those states to the builder:
 
 ```ts
 import { cellProps } from '@ui-sdk-table/core'

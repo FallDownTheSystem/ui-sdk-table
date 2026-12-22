@@ -198,6 +198,7 @@ React: @ui-sdk/react and @ui-sdk-table/react
 Vue: @ui-sdk/vue and @ui-sdk-table/vue
 Svelte: @ui-sdk/svelte and @ui-sdk-table/svelte
 Solid: @ui-sdk/solid and @ui-sdk-table/solid
+Angular: @ui-sdk/angular and @ui-sdk-table/angular
 Web Components with a bundler: @ui-sdk/web and @ui-sdk-table/web
 
 Use the npm latest release of the table adapter. Read its published peerDependencies and those of its table core. Install @ui-sdk/core and the matching UI SDK adapter at the versions those peers require. Honor exact peer versions. Reuse compatible framework packages. If a release is missing or incompatible, stop and explain; do not force peer resolution or change release-age settings.
@@ -225,7 +226,7 @@ Sorting changes row order. Selection tracks row IDs, so it stays with the same r
 
 ### Set it up yourself
 
-Use [Installation](./installation.md) for manual commands and peer dependencies. Follow the guide for [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md) or [Web Components](./web-components.md) for a first table written in that framework.
+Use [Installation](./installation.md) for manual commands and peer dependencies. Follow the guide for [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md), [Angular](./angular.md) or [Web Components](./web-components.md) for a first table written in that framework.
 
 ## Installation
 
@@ -241,7 +242,7 @@ Run the command for the framework your app uses. An unversioned package name ins
 npm install @ui-sdk-table/vue
 ```
 
-The React package is `@ui-sdk-table/react`. Use `@ui-sdk-table/vue`, `@ui-sdk-table/svelte`, `@ui-sdk-table/solid` or `@ui-sdk-table/web` for the other frameworks. Then build your first table in [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md) or [Web Components](./web-components.md).
+The React package is `@ui-sdk-table/react`. Use `@ui-sdk-table/vue`, `@ui-sdk-table/svelte`, `@ui-sdk-table/solid`, `@ui-sdk-table/angular` or `@ui-sdk-table/web` for the other frameworks. Then build your first table in [React](./react.md), [Vue](./vue.md), [Svelte](./svelte.md), [Solid](./solid.md), [Angular](./angular.md) or [Web Components](./web-components.md).
 
 These commands target released packages. If you use docs from an unreleased branch, use the workspace packages until the matching release reaches npm.
 
@@ -253,7 +254,7 @@ The adapter and your app must share one compatible copy of UI SDK. npm and pnpm 
 
 ### JavaScript and types
 
-The packages ship JavaScript with type declarations (`.d.ts`). Any bundler can use them, and the compiler options of your app, strict or loose, do not reach into the library. TypeScript reads the declarations with `moduleResolution` set to `bundler`, as a Vite project has it. The Svelte package ships its components as `.svelte` files, which the Svelte plugin of your bundler compiles.
+The packages ship JavaScript with type declarations (`.d.ts`). Any bundler can use them, and the compiler options of your app, strict or loose, do not reach into the library. TypeScript reads the declarations with `moduleResolution` set to `bundler`, as a Vite project has it. The Svelte package ships its components as `.svelte` files, which the Svelte plugin of your bundler compiles. The Angular package is compiled in the partial mode of a library, which the Angular CLI finishes for your version of Angular.
 
 The code uses ES2023 built-ins, such as `toSorted`, so it runs in browsers that have them.
 
@@ -263,6 +264,8 @@ Each entry whole, minified and compressed with gzip, as a bundler adds it to you
 
 | Entry | Minified | Gzip |
 | --- | --- | --- |
+| `@ui-sdk-table/angular` | 191.2 kB | 61.9 kB |
+| `@ui-sdk-table/angular/reference` | 212.2 kB | 67.5 kB |
 | `@ui-sdk-table/core` | 185.7 kB | 62.5 kB |
 | `@ui-sdk-table/core/elements` | 0.3 kB | 0.2 kB |
 | `@ui-sdk-table/core/reference` | 185.6 kB | 61.9 kB |
@@ -468,6 +471,7 @@ The rules of a scoped style reach the elements of the table through `:deep()`, b
 - [Vue](./vue.md): Compose your app’s table from native Vue parts, with slots for its content and bindings for its state.
 - [Svelte](./svelte.md): Use Svelte snippets to render the table's sorted rows and bind the selected ids to your app.
 - [Solid](./solid.md): Render the table’s sorted row model with a keyed `For` and control selection with a Solid signal.
+- [Angular](./angular.md): Put the parts of the table on your own elements as directives, render the visible rows with `@for`, and bind the selected ids to a signal.
 - [Web Components](./web-components.md): Use the table primitive from plain HTML with custom elements, JavaScript properties and DOM events.
 
 ### Guides
@@ -498,7 +502,7 @@ The rules of a scoped style reach the elements of the table through `:deep()`, b
 
 - [Agents](./agents.md): Let an agent find a table on the page, read it and act on it, with the same actions that a person has.
 - [WebMCP](./webmcp.md): Let a coding agent in your terminal, such as Claude Code or Codex, read and use a table that is open in your browser.
-- [Skills](./skills.md): Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid or Web Components.
+- [Skills](./skills.md): Use the `ui-sdk-table` skill to help a coding agent build and test an interactive table in React, Vue, Svelte, Solid, Angular or Web Components.
 
 ### Components
 
@@ -550,6 +554,7 @@ The rules of a scoped style reach the elements of the table through `:deep()`, b
 - [Vue API reference](./api-vue.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/vue`.
 - [Svelte API reference](./api-svelte.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/svelte`.
 - [Solid API reference](./api-solid.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/solid`.
+- [Angular API reference](./api-angular.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/angular`.
 - [Web Components API reference](./api-web-components.md): Public imports, parts, state changes and content contracts for `@ui-sdk-table/web`.
 - [Vue reference Table](./reference-table.md): The props, events and slots of the complete `Table` from `@ui-sdk-table/vue/reference`, including each slot’s arguments.
 - [ColumnDef](./reference-columns.md): Every key of a column definition, and the shapes of the state that names columns.

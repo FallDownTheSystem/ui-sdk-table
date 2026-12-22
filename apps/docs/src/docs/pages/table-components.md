@@ -55,6 +55,12 @@ In Solid, put JSX children inside `TableCell`, or use its child function to read
 
 <!-- /framework -->
 
+<!-- framework:angular -->
+
+In Angular, put content inside the element with `uiTableCell`, and export the directive (`#cell="uiTableCell"`) to read its `state()`. The reference `Table` from `@ui-sdk-table/angular/reference` takes templates: `<ng-template uiTableSlot="col-name" let-cell><strong>{{ cell.text }}</strong></ng-template>` changes just the `name` column. To control selection with a signal, write `[(selected)]="selected"`.
+
+<!-- /framework -->
+
 <!-- framework:web-components -->
 
 With Web Components, put text or DOM nodes inside `<ui-table-cell>`; a primitive slot isn't an HTML `<slot>`. For a complete table, `defineReferenceTable()` from `@ui-sdk-table/web/reference` registers `<ui-reference-table>`. Assign `grid.renderers = { 'col-name': ({ text }) => text.toUpperCase() }` on that element to change just the `name` column. To control selection, set `grid.selected`, listen for `selectedchange` on the root, and assign accepted `event.detail.value` values back to the property.
@@ -88,6 +94,12 @@ Import `TableRoot`, `TableRow` and `TableCell` from `@ui-sdk-table/svelte`. Pass
 <!-- framework:solid -->
 
 Import `TableRoot`, `TableRow` and `TableCell` from `@ui-sdk-table/solid`. Pass `rows={planets} columns={columns}` with `Planet[]` and `ColumnDef<Planet>[]`. To follow the model, read `body.rows` in a `<TableBody<Planet>>` child function and key `<For each={body.rows} keyed={entry => entry.id}>` by row id. In its callback, `value={entry().id}` identifies the row and `index={body.headerRowCount + i()}` tracks its position. See the [Solid guide](./solid.md) and [Solid API](./api-solid.md).
+
+<!-- /framework -->
+
+<!-- framework:angular -->
+
+Import `TableRoot`, `TableRow` and `TableCell` from `@ui-sdk-table/angular` and add them to the `imports` of your component. Write `<table uiTable [rows]="planets" [columns]="columns">` with `Planet[]` and `ColumnDef<Planet>[]`. To follow the model, export the root (`#table="uiTable"`) and loop with `@for (entry of table.body().rows; track entry.id)`. In the loop, `[value]="entry.id"` identifies the row and `[index]="table.body().headerRowCount + $index"` tracks its position. See the [Angular guide](./angular.md) and [Angular API](./api-angular.md).
 
 <!-- /framework -->
 

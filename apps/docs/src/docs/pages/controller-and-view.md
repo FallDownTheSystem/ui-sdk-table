@@ -24,6 +24,10 @@ Import `createTableController` from `@ui-sdk-table/solid`. Create the controller
 Import `createTableController` from `@ui-sdk-table/vue`. Create the controller in setup and pass it as `:controller="controller"`.
 <!-- /framework -->
 
+<!-- framework:angular -->
+Import `createTableController` from `@ui-sdk-table/angular`. Create the controller in a field of the component and pass it as `[controller]="controller"`.
+<!-- /framework -->
+
 <!-- framework:web-components -->
 Read `table.api` after the element is connected. There’s no separate controller to create or pass to the element.
 <!-- /framework -->

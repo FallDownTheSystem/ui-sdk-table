@@ -163,6 +163,29 @@ const layout = createMemo(() => {
 ```
 <!-- /framework -->
 
+<!-- framework:angular -->
+Find the root with `viewChild`, keep the snapshot in a signal, which compares by identity, and read it in a `computed`. The root has its inputs after the first render, so subscribe in `afterRenderEffect`:
+
+```ts
+readonly grid = viewChild.required(TableRoot)
+readonly structure = signal<readonly unknown[]>([])
+readonly layout = computed(() => {
+	this.structure()
+	return tableLayout(this.grid().handle.api)
+})
+
+constructor() {
+	afterRenderEffect((onCleanup) => {
+		const { instance } = this.grid().handle
+		const snapshot = structureSnapshot(instance)
+		const changed = () => this.structure.set(snapshot())
+		onCleanup(instance.subscribe(changed))
+		untracked(changed)
+	})
+}
+```
+<!-- /framework -->
+
 <!-- framework:web-components -->
 Compare the snapshot yourself in the listener and render again when it changed. The reference element does the same in `reference-dom.ts`, and batches the render in a microtask:
 

@@ -31,7 +31,8 @@
 				{ "type": "json", "path": "packages/react/package.json", "jsonpath": "$.version" },
 				{ "type": "json", "path": "packages/svelte/package.json", "jsonpath": "$.version" },
 				{ "type": "json", "path": "packages/solid/package.json", "jsonpath": "$.version" },
-				{ "type": "json", "path": "packages/web/package.json", "jsonpath": "$.version" }
+				{ "type": "json", "path": "packages/web/package.json", "jsonpath": "$.version" },
+				{ "type": "json", "path": "packages/angular/package.json", "jsonpath": "$.version" }
 			]
 		}
 	}

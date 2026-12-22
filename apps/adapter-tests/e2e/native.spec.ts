@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const adapter of ['react', 'svelte', 'solid']) {
+for (const adapter of ['react', 'svelte', 'solid', 'angular']) {
 	test(`${adapter}: navigate, sort, select by stable ID, and unmount`, async ({ page }) => {
 		const errors: string[] = []
 		page.on('pageerror', (error) => errors.push(error.message))

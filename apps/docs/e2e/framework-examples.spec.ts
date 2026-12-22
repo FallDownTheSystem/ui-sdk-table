@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
+for (const framework of ['vue', 'react', 'svelte', 'solid', 'angular', 'web-components']) {
 	test(`${framework}: history actions fit on one line on a phone`, async ({ page }) => {
 		await page.setViewportSize({ width: 320, height: 800 })
 		await page.addInitScript(
@@ -22,6 +22,7 @@ for (const [id, label, adapter] of [
 	['react', 'React', 'react'],
 	['svelte', 'Svelte', 'svelte'],
 	['solid', 'Solid', 'solid'],
+	['angular', 'Angular', 'angular'],
 	['web-components', 'Web Components', 'web'],
 ] as const) {
 	test(`${label} runs its preview, copies its source, and resets its sort`, async ({ page }) => {

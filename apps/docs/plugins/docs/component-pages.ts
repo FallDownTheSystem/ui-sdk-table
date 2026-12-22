@@ -14,8 +14,15 @@ type Part = {
 }
 
 // Literal component tags often read alike; bindings and state reads stay in the renderer's syntax.
-function markup(jsx: string, vue: string, web: string, svelte = jsx, solid = jsx): Markup {
-	return { react: jsx, vue, svelte, solid, 'web-components': web }
+function markup(
+	jsx: string,
+	vue: string,
+	web: string,
+	angular: string,
+	svelte = jsx,
+	solid = jsx,
+): Markup {
+	return { react: jsx, vue, svelte, solid, angular, 'web-components': web }
 }
 
 const partsExample = '[Move between planets with the arrow keys](./table-components.md).'
@@ -41,6 +48,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableRoot aria-label="Orders" rows={orders} columns={columns}\n  selection="multiple" selected={selected} onSelectedChange={setSelected}>\n  <TableBody />\n</TableRoot>',
 				'<TableRoot aria-label="Orders" :rows="orders" :columns="columns"\n  selection="multiple" v-model:selected="selected">\n  <TableBody />\n</TableRoot>',
 				'<ui-table aria-label="Orders" selection="multiple"><ui-table-body></ui-table-body></ui-table>\n<script type="module">\n  const grid = document.querySelector(\'ui-table\')\n  grid.rows = orders\n  grid.columns = columns\n  grid.selected = []\n  grid.addEventListener(\'selectedchange\', event => { grid.selected = event.detail.value })\n</script>',
+				'<table uiTable aria-label="Orders" [rows]="orders" [columns]="columns"\n  selection="multiple" [(selected)]="selected">\n  <tbody uiTableBody></tbody>\n</table>',
 				'<TableRoot aria-label="Orders" rows={orders} {columns} selection="multiple" bind:selected>\n  <TableBody />\n</TableRoot>',
 				'<TableRoot aria-label="Orders" rows={orders} columns={columns}\n  selection="multiple" selected={selected()} onSelectedChange={next => setSelected(next)}>\n  <TableBody />\n</TableRoot>',
 			),
@@ -52,6 +60,8 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 					'The generic root accepts `Order[]` and `ColumnDef<Order>[]`. Bind selection to a `$state<string[]>([])` variable.',
 				solid:
 					'The generic root accepts `Order[]` and `ColumnDef<Order>[]`. Read the selected ids from the signal and accept changes through its setter.',
+				angular:
+					'The generic root takes its row type from `[rows]`, and accepts `ColumnDef<Order>[]`. `[(selected)]` takes a `signal<string[]>([])`. `(beforeSelectedChange)` can refuse a change with `$event.cancel()`.',
 				'web-components':
 					'Assign arrays as properties, not JSON attributes. A typed `TableElement<Order>` accepts `ColumnDef<Order>[]`; the inferred tag type uses `unknown`. Change events do not bubble: listen on the root and use `event.preventDefault()` to refuse a cancelable request.',
 			},
@@ -71,6 +81,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableHead><TableHeaderRow value="head" index={0} /></TableHead>',
 				'<TableHead><TableHeaderRow value="head" :index="0" /></TableHead>',
 				'<ui-table-head>\n  <ui-table-header-row value="head" index="0"></ui-table-header-row>\n</ui-table-head>',
+				'<thead uiTableHead>\n  <tr uiTableHeaderRow value="head" [index]="0"></tr>\n</thead>',
 			),
 			example: stickyExample,
 		},
@@ -87,6 +98,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableHeaderRow value="head" index={0}>\n  <TableHeaderCell value="head:price" header row={0} col={0}>Price</TableHeaderCell>\n</TableHeaderRow>',
 				'<TableHeaderRow value="head" :index="0">\n  <TableHeaderCell value="head:price" header :row="0" :col="0">Price</TableHeaderCell>\n</TableHeaderRow>',
 				'<ui-table-header-row value="head" index="0">\n  <ui-table-cell value="head:price" header row="0" col="0">Price</ui-table-cell>\n</ui-table-header-row>',
+				'<tr uiTableHeaderRow value="head" [index]="0">\n  <th uiTableHeaderCell value="head:price" header [row]="0" [col]="0">Price</th>\n</tr>',
 			),
 			example: stickyExample,
 		},
@@ -94,7 +106,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 			name: 'TableHeaderCell',
 			summary: 'Render a heading that participates in grid focus, sorting and column operations.',
 			composition:
-				'Place a header cell inside a header row. It uses the same primitive slot as a [data cell](./component-cell.md). The component adapters render a `th`; the custom element uses the `header` property on the ordinary cell tag. Put the column label here, and a [resizer](./component-resizer.md) if this leaf column can resize.',
+				'Place a header cell inside a header row. It uses the same primitive slot as a [data cell](./component-cell.md). The component adapters render a `th`, and in Angular you write it with `uiTableHeaderCell`; the custom element uses the `header` property on the ordinary cell tag. Put the column label here, and a [resizer](./component-resizer.md) if this leaf column can resize.',
 			inputs:
 				'`value: string` identifies the part; key a heading by column id, never by visual position. `row: number` and `col: number` locate its first grid position (both start at zero). Set `header` to give the cell the `columnheader` role: choosing a `th` alone does not set that role. Optional numeric `colspan` and `rowspan` default to one. With `columnWindow`, pass the `span` of the plan too: the columns of the markup that a header group covers. For a row-header column in the body, omit `header`.',
 			behavior:
@@ -103,6 +115,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableHeaderCell value="head:price" header row={0} col={0}>Price</TableHeaderCell>',
 				'<TableHeaderCell value="head:price" header :row="0" :col="0">Price</TableHeaderCell>',
 				'<ui-table-cell value="head:price" header row="0" col="0">Price</ui-table-cell>',
+				'<th uiTableHeaderCell value="head:price" header [row]="0" [col]="0">Price</th>',
 			),
 			example: widthsExample,
 		},
@@ -120,6 +133,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableBody<Order>>{body => body.rows.map((flat, i) => (\n  <TableRow key={flat.id} value={flat.id} index={body.headerRowCount + i} />\n))}</TableBody>',
 				'<TableBody v-slot="{ state }">\n  <TableRow v-for="(flat, i) in state.rows" :key="flat.id" :value="flat.id" :index="state.headerRowCount + i" />\n</TableBody>',
 				"<ui-table-body></ui-table-body>\n<script type=\"module\">\n  const grid = document.querySelector('ui-table')\n  const body = grid.querySelector('ui-table-body')\n  const start = grid.api.headerRowCount()\n  body.replaceChildren(...grid.api.rows().map((flat, i) => {\n    const row = document.createElement('ui-table-row')\n    row.value = flat.id\n    row.index = start + i\n    return row\n  }))\n</script>",
+				'<table uiTable #table="uiTable" aria-label="Orders" [rows]="orders" [columns]="columns">\n  <tbody uiTableBody>\n    @for (flat of table.body().rows; track flat.id) {\n      <tr uiTableRow [value]="flat.id" [index]="table.body().headerRowCount + $index"></tr>\n    }\n  </tbody>\n</table>',
 				'<script lang="ts">\n  import { TableBody, TableRow } from \'@ui-sdk-table/svelte\'\n  const OrderBody = TableBody<Order>\n</script>\n<OrderBody>\n  {#snippet children({ rows, headerRowCount })}\n    {#each rows as flat, i (flat.id)}\n      <TableRow value={flat.id} index={headerRowCount + i} />\n    {/each}\n  {/snippet}\n</OrderBody>',
 				'<TableBody<Order>>{body => (\n  <For each={body.rows} keyed={flat => flat.id}>{(flat, i) => (\n    <TableRow value={flat().id} index={body.headerRowCount + i()} />\n  )}</For>\n)}</TableBody>',
 			),
@@ -138,6 +152,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableRow key={flat.id} value={flat.id} index={index}>\n  <TableCell value={cellId} row={index} col={0}>{text}</TableCell>\n</TableRow>',
 				'<TableRow :key="flat.id" :value="flat.id" :index="index">\n  <TableCell :value="cellId" :row="index" :col="0">{{ text }}</TableCell>\n</TableRow>',
 				'<ui-table-row value="order-7" index="1">\n  <ui-table-cell value="order-7:price" row="1" col="0">12</ui-table-cell>\n</ui-table-row>',
+				'<tr uiTableRow [value]="flat.id" [index]="index">\n  <td uiTableCell [value]="cellId" [row]="index" [col]="0">{{ text }}</td>\n</tr>',
 				'<TableRow value={flat.id} {index}>\n  <TableCell value={cellId} row={index} col={0}>{text}</TableCell>\n</TableRow>',
 				'<TableRow value={flat().id} index={index()}>\n  <TableCell value={cellId()} row={index()} col={0}>{text()}</TableCell>\n</TableRow>',
 			),
@@ -157,6 +172,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableCell value={cellId} row={index} col={0}>{text}</TableCell>',
 				'<TableCell :value="cellId" :row="index" :col="0">{{ text }}</TableCell>',
 				'<ui-table-cell value="order-7:price" row="1" col="0">12</ui-table-cell>',
+				'<td uiTableCell [value]="cellId" [row]="index" [col]="0">{{ text }}</td>',
 			),
 			example: partsExample,
 		},
@@ -173,6 +189,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableFoot><TablePlainRow footer index={footerIndex} /></TableFoot>',
 				'<TableFoot><TablePlainRow footer :index="footerIndex" /></TableFoot>',
 				'<ui-table-foot>\n  <ui-table-plain-row footer index="4"></ui-table-plain-row>\n</ui-table-foot>',
+				'<tfoot uiTableFoot>\n  <tr uiTablePlainRow footer [index]="footerIndex"></tr>\n</tfoot>',
 			),
 			example: '[Compare the footer total with a group total](./groups-and-totals.md).',
 		},
@@ -189,6 +206,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<colgroup><TableCol value="price" /></colgroup>',
 				'<colgroup><TableCol value="price" /></colgroup>',
 				'<ui-table-col value="price"></ui-table-col>',
+				'<colgroup><col uiTableCol value="price" /></colgroup>',
 			),
 			example: widthsExample,
 		},
@@ -205,6 +223,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TablePlainRow index={1}><TableCell value="empty" row={1} col={0}>No orders</TableCell></TablePlainRow>',
 				'<TablePlainRow :index="1"><TableCell value="empty" :row="1" :col="0">No orders</TableCell></TablePlainRow>',
 				'<ui-table-plain-row index="1">\n  <ui-table-cell value="empty" row="1" col="0">No orders</ui-table-cell>\n</ui-table-plain-row>',
+				'<tr uiTablePlainRow [index]="1">\n  <td uiTableCell value="empty" [row]="1" [col]="0">No orders</td>\n</tr>',
 			),
 			example: stickyExample,
 		},
@@ -221,6 +240,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableSpacer value="gap-0" size={gapHeight} />',
 				'<TableSpacer value="gap-0" :size="gapHeight" />',
 				'<ui-table-spacer value="gap-0" size="144"></ui-table-spacer>',
+				'<tr uiTableSpacer value="gap-0" [size]="gapHeight"></tr>',
 			),
 			example: windowExample,
 		},
@@ -237,6 +257,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<colgroup><TableColSpacer value="gap-1" size={gapWidth} /></colgroup>',
 				'<colgroup><TableColSpacer value="gap-1" :size="gapWidth" /></colgroup>',
 				'<ui-table-col-spacer value="gap-1" size="3300"></ui-table-col-spacer>',
+				'<colgroup><col uiTableColSpacer value="gap-1" [size]="gapWidth" /></colgroup>',
 			),
 			example: columnsExample,
 		},
@@ -253,6 +274,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableCellSpacer value="gap-0" size={0} />',
 				'<TableCellSpacer value="gap-0" :size="0" />',
 				'<ui-table-cell-spacer value="gap-0" size="0"></ui-table-cell-spacer>',
+				'<td uiTableCellSpacer value="gap-0" [size]="0"></td>',
 			),
 			example: columnsExample,
 		},
@@ -270,6 +292,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				"<TableEditor value={cellKey(order.id, 'price')} />",
 				'<TableEditor :value="cellKey(order.id, \'price\')" />',
 				'<ui-table-editor value=\'["order-7","price"]\'><input></ui-table-editor>',
+				'<td uiTableCell #cell="uiTableCell" [value]="cellId" [row]="index" [col]="0">\n  @if (cell.state().editing) {\n    <input uiTableEditor [value]="cellId" />\n  }\n</td>',
 			),
 			example: editExample,
 		},
@@ -286,6 +309,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableEditError value={cellId}>{error}</TableEditError>',
 				'<TableEditError v-if="error" :value="cellId">{{ error }}</TableEditError>',
 				'<ui-table-edit-error value=\'["order-7","price"]\'>Price must be positive.</ui-table-edit-error>',
+				'@if (cell.state().error; as error) {\n  <span uiTableEditError [value]="cellId">{{ error }}</span>\n}',
 			),
 			example: editExample,
 		},
@@ -302,6 +326,7 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 				'<TableFillHandle />',
 				'<TableFillHandle />',
 				'<ui-table-fill-handle></ui-table-fill-handle>',
+				'@if (cell.state().fillHandle) {\n  <span uiTableFillHandle></span>\n}',
 			),
 			example: '[Drag the square to extend a series](./fill-handle.md).',
 		},
@@ -314,11 +339,12 @@ const parts: ReadonlyMap<string, Part> = new Map<string, Part>(
 			inputs:
 				'`value: string` is the column id, not a pixel width. The root’s `columnWidths` and the column definition supply the width; minimum and maximum widths constrain it. Inspect `data-column` on the handle and `data-dragging` during a drag.',
 			behavior:
-				'The part is a focusable vertical separator with an accessible name and current width. Drag with the primary pointer or focus the handle and press Left or Right; Shift takes a larger step. The handle keeps those arrow keys out of grid navigation. The root reports width changes during the gesture (`onColumnWidthsChange`) and reports its end separately (`onColumnWidthsCommit`), including after a keyboard step. On the custom element, listen for `columnwidthschange` and `columnwidthscommit` instead.',
+				'The part is a focusable vertical separator with an accessible name and current width. Drag with the primary pointer or focus the handle and press Left or Right; Shift takes a larger step. The handle keeps those arrow keys out of grid navigation. The root reports width changes during the gesture (`onColumnWidthsChange`) and reports its end separately (`onColumnWidthsCommit`), including after a keyboard step. In Angular, listen for `(columnWidthsChange)` and `(columnWidthsCommit)`. On the custom element, listen for `columnwidthschange` and `columnwidthscommit` instead.',
 			markup: markup(
 				'<TableHeaderCell header value="head:price" row={0} col={0}>\n  Price <TableResizer value="price" />\n</TableHeaderCell>',
 				'<TableHeaderCell header value="head:price" :row="0" :col="0">\n  Price <TableResizer value="price" />\n</TableHeaderCell>',
 				'<ui-table-cell header value="head:price" row="0" col="0">\n  Price <ui-table-resizer value="price"></ui-table-resizer>\n</ui-table-cell>',
+				'<th uiTableHeaderCell header value="head:price" [row]="0" [col]="0">\n  Price <span uiTableResizer value="price"></span>\n</th>',
 			),
 			example: widthsExample,
 		},
@@ -330,6 +356,7 @@ const languages: Record<Framework, string> = {
 	vue: 'vue',
 	svelte: 'svelte',
 	solid: 'tsx',
+	angular: 'angular-html',
 	'web-components': 'html',
 }
 

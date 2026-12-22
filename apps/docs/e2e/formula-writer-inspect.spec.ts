@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
+for (const framework of ['vue', 'react', 'svelte', 'solid', 'angular', 'web-components']) {
 	test(`${framework}: inspecting a formula does not start a reference pick`, async ({ page }) => {
 		await page.addInitScript(
 			(id) => localStorage.setItem('ui-sdk-table:setup-framework', id),

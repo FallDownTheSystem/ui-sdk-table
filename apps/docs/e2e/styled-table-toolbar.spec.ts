@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
+for (const framework of ['vue', 'react', 'svelte', 'solid', 'angular', 'web-components']) {
 	for (const colorScheme of ['light', 'dark'] as const) {
 		test(`${framework}: the book toolbar and pager fit at both widths in ${colorScheme}`, async ({
 			page,

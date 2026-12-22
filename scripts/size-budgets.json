@@ -6,6 +6,10 @@
 		"./export": 9000,
 		"./formulas": 24500
 	},
+	"angular": {
+		".": 4100,
+		"./reference": 6400
+	},
 	"react": {
 		".": 500,
 		"./reference": 900

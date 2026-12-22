@@ -2,13 +2,22 @@ import { options } from './people'
 import { mountParts } from './parts'
 
 async function start() {
+	const mode = new URLSearchParams(location.search).get('angular')
+	const page = document.querySelector('main')
+	if (mode && page) {
+		// Zone.js patches the browser, so it comes before every other module.
+		if (mode !== 'zoneless') await import('zone.js')
+		await (await import('./angular-modes')).start(page, mode)
+		return
+	}
 	const adapters = {
+		angular: () => import('./angular'),
 		react: () => import('./react'),
 		solid: () => import('./solid'),
 		svelte: () => import('./svelte'),
 	}
 	const name = new URLSearchParams(location.search).get('adapter')
-	if (name !== 'react' && name !== 'solid' && name !== 'svelte') return
+	if (name !== 'angular' && name !== 'react' && name !== 'solid' && name !== 'svelte') return
 	const adapter = await adapters[name]()
 	const host = document.querySelector('main')
 	const selected = document.querySelector('output[aria-label="Selected row IDs"]')

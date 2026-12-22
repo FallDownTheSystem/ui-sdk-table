@@ -1,12 +1,13 @@
 import { renderFrameworkTitles as titles, type RenderFramework } from './ids'
 
 // A glob, so the type check of the docs app does not follow these files: the
-// React and Solid scenes are TSX that the configs of the framework examples check.
+// scenes of the other frameworks are files that the configs of the framework examples check.
 const scenes = import.meta.glob<{ default: unknown }>([
 	'./People.vue',
 	'./react/People.tsx',
 	'./svelte/People.svelte',
 	'./solid/People.tsx',
+	'./angular/People.ts',
 	'./web/people.ts',
 ])
 
@@ -22,5 +23,6 @@ export const renderFrameworks = {
 	react: { title: titles.react, runtime: 'react', load: scene('./react/People.tsx') },
 	svelte: { title: titles.svelte, runtime: 'svelte', load: scene('./svelte/People.svelte') },
 	solid: { title: titles.solid, runtime: 'solid', load: scene('./solid/People.tsx') },
+	angular: { title: titles.angular, runtime: 'angular', load: scene('./angular/People.ts') },
 	web: { title: titles.web, runtime: 'web-components', load: scene('./web/people.ts') },
 } as const satisfies Record<RenderFramework, unknown>

@@ -2,7 +2,7 @@
 // `scenario.ts` would be 50,000 objects built for nothing.
 
 /** The adapters of the render benchmark. The page of one is `test/render-<id>`. */
-export const renderFrameworkIds = ['vue', 'react', 'svelte', 'solid', 'web'] as const
+export const renderFrameworkIds = ['vue', 'react', 'svelte', 'solid', 'angular', 'web'] as const
 
 export type RenderFramework = (typeof renderFrameworkIds)[number]
 
@@ -11,6 +11,7 @@ export const renderFrameworkTitles: Readonly<Record<RenderFramework, string>> = 
 	react: 'React',
 	svelte: 'Svelte',
 	solid: 'Solid',
+	angular: 'Angular',
 	web: 'Web Components',
 }
 

@@ -1,0 +1,64 @@
+{
+	"name": "@ui-sdk-table/angular",
+	"version": "0.5.1",
+	"description": "Headless Angular directives for the ui-sdk-table primitive.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/FallDownTheSystem/ui-sdk-table.git",
+		"directory": "packages/angular"
+	},
+	"files": [
+		"dist",
+		"docs"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": "./src/index.ts",
+		"./reference": "./src/reference.ts"
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"./reference": {
+				"types": "./dist/reference.d.ts",
+				"default": "./dist/reference.js"
+			}
+		},
+		"access": "public"
+	},
+	"scripts": {
+		"build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && ngc -p tsconfig.build.json",
+		"prepack": "pnpm run build",
+		"type-check": "ngc -p tsconfig.json --noEmit"
+	},
+	"dependencies": {
+		"@ui-sdk-table/core": "workspace:*"
+	},
+	"devDependencies": {
+		"@angular/common": "catalog:",
+		"@angular/compiler": "catalog:",
+		"@angular/compiler-cli": "catalog:",
+		"@angular/core": "catalog:",
+		"@angular/platform-browser": "catalog:",
+		"@angular/platform-server": "catalog:",
+		"@babel/core": "catalog:",
+		"@types/babel__core": "catalog:",
+		"@ui-sdk/angular": "catalog:",
+		"@ui-sdk/core": "catalog:",
+		"jsdom": "catalog:",
+		"rxjs": "catalog:",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
+	},
+	"peerDependencies": {
+		"@angular/common": "^21.0.0 || ^22.0.0",
+		"@angular/core": "^21.0.0 || ^22.0.0",
+		"@ui-sdk/angular": "0.1.0-beta.26",
+		"@ui-sdk/core": "0.1.0-beta.26"
+	}
+}

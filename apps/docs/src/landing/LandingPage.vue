@@ -91,8 +91,8 @@ const behaviors = [
 			<header>
 				<h2>We built a table library <br />to get you started.</h2>
 				<p>
-					Every table uses the same behaviors. Use them in React, Vue, Svelte, Solid, and Web
-					Components.
+					Every table uses the same behaviors. Use them in React, Vue, Svelte, Solid, Angular, and
+					Web Components.
 				</p>
 			</header>
 			<HomeStrip />

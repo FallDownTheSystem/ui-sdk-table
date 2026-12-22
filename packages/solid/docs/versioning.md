@@ -6,7 +6,7 @@ UI SDK Table builds on UI SDK, which is still in beta. Until UI SDK reaches 1.0,
 
 ## One version for every package
 
-The core and the five adapters are released together, at one version. An adapter depends on the core of its own version, so the adapter is the only table package your app installs.
+The core and the six adapters are released together, at one version. An adapter depends on the core of its own version, so the adapter is the only table package your app installs.
 
 ## Before 1.0
 

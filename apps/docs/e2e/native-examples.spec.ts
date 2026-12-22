@@ -17,7 +17,7 @@ const pages = readdirSync(examples, { withFileTypes: true })
 			),
 	}))
 
-for (const framework of ['react', 'svelte', 'solid', 'web-components']) {
+for (const framework of ['react', 'svelte', 'solid', 'angular', 'web-components']) {
 	test(`${framework} renders a native grid in every shared feature example`, async ({ page }) => {
 		test.setTimeout(180_000)
 		const errors: string[] = []

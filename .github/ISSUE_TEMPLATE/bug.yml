@@ -16,6 +16,7 @@ body:
         - Vue
         - Svelte
         - Solid
+        - Angular
         - Web Components
         - Web Components without a bundler (standalone module)
         - The core alone

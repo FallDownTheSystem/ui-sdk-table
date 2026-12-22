@@ -200,6 +200,7 @@ test('the setup prompt remembers the framework and the manual command matches th
 		['React', 'react'],
 		['Vue', 'vue'],
 		['Solid', 'solid'],
+		['Angular', 'angular'],
 		['Svelte', 'svelte'],
 		['Web Components', 'web'],
 	] as const) {
@@ -257,7 +258,7 @@ test('fill previews paint the target and its edge before pointer release in both
 test('each framework link opens its own guide and marks that page current', async ({ page }) => {
 	await page.goto('/docs')
 	const group = page.getByRole('list', { name: 'Frameworks', exact: true })
-	for (const id of ['react', 'vue', 'svelte', 'solid', 'web-components']) {
+	for (const id of ['react', 'vue', 'svelte', 'solid', 'angular', 'web-components']) {
 		const link = group.locator(`a[href="/${addressOf(id)}"]`)
 		const title = await link.innerText()
 		await link.click()

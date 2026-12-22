@@ -6,7 +6,7 @@ async function rect(locator: Locator) {
 	return bounds
 }
 
-for (const framework of ['vue', 'react', 'svelte', 'solid', 'web-components']) {
+for (const framework of ['vue', 'react', 'svelte', 'solid', 'angular', 'web-components']) {
 	test(`${framework}: preview controls wrap and leave space above and below tables`, async ({
 		page,
 	}) => {

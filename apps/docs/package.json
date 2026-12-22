@@ -10,13 +10,18 @@
 		"bench:render": "playwright test -c playwright.bench.config.ts"
 	},
 	"dependencies": {
+		"@angular/common": "catalog:",
+		"@angular/core": "catalog:",
+		"@angular/platform-browser": "catalog:",
 		"@solidjs/web": "catalog:",
+		"@ui-sdk-table/angular": "workspace:*",
 		"@ui-sdk-table/core": "workspace:*",
 		"@ui-sdk-table/react": "workspace:*",
 		"@ui-sdk-table/solid": "workspace:*",
 		"@ui-sdk-table/svelte": "workspace:*",
 		"@ui-sdk-table/vue": "workspace:*",
 		"@ui-sdk-table/web": "workspace:*",
+		"@ui-sdk/angular": "catalog:",
 		"@ui-sdk/core": "catalog:",
 		"@ui-sdk/react": "catalog:",
 		"@ui-sdk/solid": "catalog:",
@@ -31,6 +36,8 @@
 		"vue": "catalog:"
 	},
 	"devDependencies": {
+		"@angular/compiler": "catalog:",
+		"@angular/compiler-cli": "catalog:",
 		"@playwright/test": "catalog:",
 		"@solidjs/compiler": "catalog:",
 		"@solidjs/vite-plugin": "catalog:",

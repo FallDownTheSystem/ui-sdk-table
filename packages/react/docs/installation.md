@@ -12,7 +12,7 @@ Run the command for the framework your app uses. An unversioned package name ins
 npm install @ui-sdk-table/react
 ```
 
-The React package is `@ui-sdk-table/react`. Use `@ui-sdk-table/vue`, `@ui-sdk-table/svelte`, `@ui-sdk-table/solid` or `@ui-sdk-table/web` for the other frameworks. Then build your first table in [React](./react.md), [Vue](https://ui-sdk-table.fdts.dev/docs/vue.md), [Svelte](https://ui-sdk-table.fdts.dev/docs/svelte.md), [Solid](https://ui-sdk-table.fdts.dev/docs/solid.md) or [Web Components](https://ui-sdk-table.fdts.dev/docs/web-components.md).
+The React package is `@ui-sdk-table/react`. Use `@ui-sdk-table/vue`, `@ui-sdk-table/svelte`, `@ui-sdk-table/solid`, `@ui-sdk-table/angular` or `@ui-sdk-table/web` for the other frameworks. Then build your first table in [React](./react.md), [Vue](https://ui-sdk-table.fdts.dev/docs/vue.md), [Svelte](https://ui-sdk-table.fdts.dev/docs/svelte.md), [Solid](https://ui-sdk-table.fdts.dev/docs/solid.md), [Angular](https://ui-sdk-table.fdts.dev/docs/angular.md) or [Web Components](https://ui-sdk-table.fdts.dev/docs/web-components.md).
 
 These commands target released packages. If you use docs from an unreleased branch, use the workspace packages until the matching release reaches npm.
 
@@ -24,7 +24,7 @@ The adapter and your app must share one compatible copy of UI SDK. npm and pnpm 
 
 ## JavaScript and types
 
-The packages ship JavaScript with type declarations (`.d.ts`). Any bundler can use them, and the compiler options of your app, strict or loose, do not reach into the library. TypeScript reads the declarations with `moduleResolution` set to `bundler`, as a Vite project has it. The Svelte package ships its components as `.svelte` files, which the Svelte plugin of your bundler compiles.
+The packages ship JavaScript with type declarations (`.d.ts`). Any bundler can use them, and the compiler options of your app, strict or loose, do not reach into the library. TypeScript reads the declarations with `moduleResolution` set to `bundler`, as a Vite project has it. The Svelte package ships its components as `.svelte` files, which the Svelte plugin of your bundler compiles. The Angular package is compiled in the partial mode of a library, which the Angular CLI finishes for your version of Angular.
 
 The code uses ES2023 built-ins, such as `toSorted`, so it runs in browsers that have them.
 
@@ -34,6 +34,8 @@ Each entry whole, minified and compressed with gzip, as a bundler adds it to you
 
 | Entry | Minified | Gzip |
 | --- | --- | --- |
+| `@ui-sdk-table/angular` | 191.2 kB | 61.9 kB |
+| `@ui-sdk-table/angular/reference` | 212.2 kB | 67.5 kB |
 | `@ui-sdk-table/core` | 185.7 kB | 62.5 kB |
 | `@ui-sdk-table/core/elements` | 0.3 kB | 0.2 kB |
 | `@ui-sdk-table/core/reference` | 185.6 kB | 61.9 kB |

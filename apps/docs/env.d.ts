@@ -43,7 +43,7 @@ declare module 'virtual:docs' {
 		component: Component
 		variants: Partial<
 			Record<
-				'react' | 'svelte' | 'solid' | 'web-components',
+				'react' | 'svelte' | 'solid' | 'angular' | 'web-components',
 				{
 					file: string
 					loadCode: () => Promise<string>

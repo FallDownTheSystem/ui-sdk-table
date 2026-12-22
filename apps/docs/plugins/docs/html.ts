@@ -9,6 +9,8 @@ const themes = { light: 'github-light-default', dark: 'github-dark-default' } as
 const LANGS = [
 	'vue',
 	'svelte',
+	'angular-ts',
+	'angular-html',
 	'tsx',
 	'jsx',
 	'ts',

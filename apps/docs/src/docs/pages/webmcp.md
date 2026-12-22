@@ -56,6 +56,15 @@ const unregister = registerTools(agent, { allow: (step) => !step.confirm })
 ```
 <!-- /framework -->
 
+<!-- framework:angular -->
+```ts
+import { createAgent, registerTools } from '@ui-sdk/angular/agent'
+
+const agent = createAgent()
+const unregister = registerTools(agent, { allow: (step) => !step.confirm })
+```
+<!-- /framework -->
+
 <!-- framework:web-components -->
 ```ts
 import { createAgent, registerTools } from '@ui-sdk/web/agent'

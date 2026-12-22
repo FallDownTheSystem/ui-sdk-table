@@ -6,6 +6,7 @@ const runtimes = {
 	react: () => import('./react'),
 	svelte: () => import('./svelte'),
 	solid: () => import('./solid'),
+	angular: () => import('./angular'),
 	'web-components': () => import('./web'),
 }
 const props = defineProps<{

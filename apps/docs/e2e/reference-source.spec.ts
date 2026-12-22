@@ -7,6 +7,7 @@ const frameworks = [
 	['React', 'react'],
 	['Svelte', 'svelte'],
 	['Solid', 'solid'],
+	['Angular', 'angular'],
 	['Web Components', 'web'],
 ] as const
 

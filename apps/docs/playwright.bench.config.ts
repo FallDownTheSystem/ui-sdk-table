@@ -4,7 +4,7 @@ import process from 'node:process'
 import { defineConfig, devices } from '@playwright/test'
 
 // The render benchmark measures the production build: the development builds
-// of React, Vue, Svelte and Solid check more than a person's browser runs, and
+// of React, Vue, Svelte, Solid and Angular check more than a person's browser runs, and
 // not by the same amount. One worker, so no other page takes the processor.
 const port = 5187
 const out = 'dist/bench'

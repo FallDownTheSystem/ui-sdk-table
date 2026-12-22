@@ -1,7 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test'
 import { contrastOf, installContrast } from './contrast'
 
-for (const framework of ['vue', 'react', 'solid', 'svelte', 'web-components']) {
+for (const framework of ['vue', 'react', 'solid', 'svelte', 'angular', 'web-components']) {
 	for (const [width, colorScheme] of [
 		[1440, 'dark'],
 		[390, 'light'],

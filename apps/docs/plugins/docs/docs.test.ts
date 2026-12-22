@@ -124,7 +124,7 @@ describe('the docs of the package', () => {
 			expect(local?.get('llms.txt')).toContain(`](./${guide}.md)`)
 			for (const markdown of [local?.get(`${guide}.md`), site.get(markdownAddress(page, id))]) {
 				expect(markdown).toContain(`@ui-sdk-table/${adapter}`)
-				expect(markdown?.match(/^```\w+ title="parts\./gm)).toHaveLength(1)
+				expect(markdown?.match(/^```[\w-]+ title="parts\./gm)).toHaveLength(1)
 				expect(markdown).not.toContain('<!-- framework:')
 				expect(markdown?.includes('title="parts.vue"')).toBe(id === 'vue')
 			}
@@ -199,7 +199,7 @@ describe('the docs of the package', () => {
 
 	test('installation uses the default release of each framework package', () => {
 		const install = files.get('installation.md') ?? ''
-		for (const framework of ['react', 'vue', 'svelte', 'solid', 'web']) {
+		for (const framework of ['react', 'vue', 'svelte', 'solid', 'angular', 'web']) {
 			expect(install).toContain(`\`@ui-sdk-table/${framework}\``)
 		}
 		expect(files.get('introduction.md')).not.toMatch(/pinned to|from GitHub/i)
@@ -410,7 +410,7 @@ describe('the examples', () => {
 				const hero = page.examples[0]
 				if (!hero) return [`${page.id}: no example`]
 				const have = readExampleVariants(hero.name).map((variant) => variant.framework)
-				return have.length === 4
+				return have.length === frameworkChoices.length - 1
 					? []
 					: [`${page.id}: ${hero.name} has ${have.join(', ') || 'Vue only'}`]
 			})
@@ -420,7 +420,7 @@ describe('the examples', () => {
 	test('an example has a variant in every framework or in Vue alone', () => {
 		const partial = exampleNames().filter((name) => {
 			const count = readExampleVariants(name).length
-			return count > 0 && count < 4
+			return count > 0 && count < frameworkChoices.length - 1
 		})
 		expect(partial).toEqual([])
 	})
@@ -500,7 +500,7 @@ describe('the skill', () => {
 
 	test('routes each framework to a shipped adapter with an opt-in reference entry', () => {
 		const skill = texts.get('SKILL.md') ?? ''
-		for (const adapter of ['react', 'vue', 'svelte', 'solid', 'web']) {
+		for (const adapter of ['react', 'vue', 'svelte', 'solid', 'angular', 'web']) {
 			const manifest: { name: string; exports: Record<string, unknown> } = JSON.parse(
 				readText(new URL('../package.json', docsFolder(adapter))),
 			)

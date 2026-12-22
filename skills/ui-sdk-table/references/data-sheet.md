@@ -20,4 +20,4 @@ When working on Vue’s complete composition or adapting its source, `@ui-sdk-ta
 | Optional `@ui-sdk-table/vue/formulas` engine, functions and formula errors | `docs/sheet-formulas.md`, `docs/reference-formulas.md` |
 | Exporting formulas in Excel files | `docs/excel-formulas.md` |
 
-For React, Svelte, Solid or Web Components, open the selected adapter’s `docs/examples.md`. Look under Editing for validation and drafts, Formulas for computed cells, or A formula writer for the formula input. Each link opens native source for that adapter. Use the imports in that file; do not install Vue to implement a sheet.
+For React, Svelte, Solid, Angular or Web Components, open the selected adapter’s `docs/examples.md`. Look under Editing for validation and drafts, Formulas for computed cells, or A formula writer for the formula input. Each link opens native source for that adapter. Use the imports in that file; do not install Vue to implement a sheet.

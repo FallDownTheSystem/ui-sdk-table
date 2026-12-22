@@ -4,6 +4,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 import vue from '@vitejs/plugin-vue'
 import { transformWithOxc, type Plugin } from 'vite'
 import { defineConfig } from 'vite-plus'
+import { angular, partlyCompiled } from '../../packages/angular/compile.ts'
 import { docs } from './plugins/docs/index.ts'
 import { sinkUses } from './plugins/sink-uses'
 
@@ -32,6 +33,7 @@ export default defineConfig({
 			'@solidjs/web',
 			'react',
 			'react-dom',
+			'@angular/core',
 			'@ui-sdk/core',
 		],
 	},
@@ -39,7 +41,7 @@ export default defineConfig({
 		// The Solid plugin keeps `@ui-sdk/solid` out of the pre-bundle, so it
 		// imports the files of `@ui-sdk/core`. A pre-bundled core would be a second
 		// copy, and a store made by one copy is unknown to the other.
-		exclude: ['@ui-sdk/core'],
+		exclude: ['@ui-sdk/core', ...partlyCompiled],
 		// The docs plugin loads the framework examples through virtual modules,
 		// which the scan from `index.html` does not follow. A dependency found
 		// later makes Vite reload every open page, also a page in the middle of a
@@ -49,6 +51,11 @@ export default defineConfig({
 		include: ['react/jsx-runtime'],
 	},
 	plugins: [
+		angular(
+			fileURLToPath(
+				new URL('./src/docs/framework-examples/angular/tsconfig.json', import.meta.url),
+			),
+		),
 		reactExamples,
 		solid({ exclude: NATIVE_SOURCES.map((folder) => `**/${folder}/react/**/*.tsx`) }),
 		svelte(),

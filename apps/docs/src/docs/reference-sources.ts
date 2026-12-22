@@ -50,6 +50,14 @@ export const referenceSources = {
 		),
 		source('solid/src/index.ts', 'The Solid parts used by the component.'),
 	],
+	angular: [
+		source(
+			'angular/src/reference.ts',
+			'Angular component: renders the shared composition with Angular parts and templates.',
+		),
+		source('angular/src/index.ts', 'The Angular parts used by the component.'),
+		source('angular/src/bindings.ts', 'How attributes become options, and changes become outputs.'),
+	],
 	'web-components': [
 		source(
 			'web/src/reference.ts',

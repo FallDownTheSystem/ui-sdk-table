@@ -7,6 +7,8 @@
 		"test:e2e": "playwright test"
 	},
 	"devDependencies": {
+		"@angular/core": "catalog:",
+		"@angular/platform-browser": "catalog:",
 		"@playwright/test": "catalog:",
 		"@solidjs/compiler": "catalog:",
 		"@solidjs/vite-plugin": "catalog:",
@@ -14,9 +16,12 @@
 		"@sveltejs/vite-plugin-svelte": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
+		"@ui-sdk-table/angular": "workspace:*",
+		"@ui-sdk-table/core": "workspace:*",
 		"@ui-sdk-table/react": "workspace:*",
 		"@ui-sdk-table/solid": "workspace:*",
 		"@ui-sdk-table/svelte": "workspace:*",
+		"@ui-sdk/angular": "catalog:",
 		"@ui-sdk/core": "catalog:",
 		"@ui-sdk/react": "catalog:",
 		"@ui-sdk/solid": "catalog:",
@@ -26,6 +31,7 @@
 		"solid-js": "catalog:",
 		"svelte": "catalog:",
 		"vite": "catalog:",
-		"vite-plus": "catalog:"
+		"vite-plus": "catalog:",
+		"zone.js": "catalog:"
 	}
 }

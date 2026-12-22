@@ -22,6 +22,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { rolldown, type Plugin } from 'vite/rolldown'
+import { linkAngular, production } from '../packages/angular/compile.ts'
 
 type Target = string | { default?: string; svelte?: string; types?: string }
 type Manifest = {
@@ -113,6 +114,12 @@ const compileSvelte: Plugin = {
 	},
 }
 
+// The Angular package ships partly compiled; the build of an app finishes it.
+const link: Plugin = {
+	name: 'link-angular',
+	transform: (code, id) => linkAngular(code, id),
+}
+
 const label = (entry: Entry) =>
 	entry.subpath === '.' ? entry.name : `${entry.name}${entry.subpath.slice(1)}`
 
@@ -128,6 +135,7 @@ async function bundled(entry: Entry, external: (name: string) => boolean): Promi
 		input,
 		platform: 'browser',
 		logLevel: 'silent',
+		transform: { define: production },
 		plugins: [
 			{
 				name: 'entry',
@@ -137,6 +145,7 @@ async function bundled(entry: Entry, external: (name: string) => boolean): Promi
 			},
 			resolveBuilt(external),
 			compileSvelte,
+			link,
 		],
 	})
 	try {

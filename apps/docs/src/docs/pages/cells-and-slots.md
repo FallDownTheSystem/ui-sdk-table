@@ -20,6 +20,10 @@ Pass JSX functions in the reference `Table`’s `slots` prop, for example `slots
 Define a snippet for the badge and pass it in the reference `Table`’s `snippets` prop, keyed by `'col-state'`.
 <!-- /framework -->
 
+<!-- framework:angular -->
+Put a template in the reference `Table`, for example `<ng-template uiTableSlot="col-state" let-cell><mark>{{ cell.text }}</mark></ng-template>`. `let-cell` holds what the last column of the list below names.
+<!-- /framework -->
+
 <!-- framework:web-components -->
 Set `table.renderers` on the reference element. A `'col-state'` renderer can return a `mark` element whose `textContent` is the cell’s `text`.
 <!-- /framework -->

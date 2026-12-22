@@ -88,7 +88,7 @@ for (const [name, adapter] of [
 			'\r\n',
 			'\n',
 		)
-		for (const pkg of ['vue', 'web', 'svelte', 'solid', 'react']) {
+		for (const pkg of ['vue', 'web', 'svelte', 'solid', 'angular', 'react']) {
 			expect(text.includes(`@ui-sdk/${pkg} and @ui-sdk-table/${pkg}`)).toBe(pkg === adapter)
 		}
 		for (const phrase of [

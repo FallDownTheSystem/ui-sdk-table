@@ -2,9 +2,10 @@
 // the workspace reads), `publishConfig.exports` (the build, which `pnpm pack`
 // writes in its place) and the files of its `vp pack` build. tsdown can write
 // the first two from the third (`exports.devExports`), but the Svelte package
-// is built by `svelte-package` and the standalone files of the Web package by
-// `vp build`, so a generated map would cover four packages and still need a
-// hand-written part. This test holds the three lists together for all six.
+// is built by `svelte-package`, the Angular package by the compiler of Angular
+// and the standalone files of the Web package by `vp build`, so a generated
+// map would cover four packages and still need a hand-written part. This test
+// holds the three lists together for all seven.
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -65,11 +66,17 @@ function publishedOf(target: Target): Target {
 
 /**
  * The source files that the build of a package writes an entry for: the
- * files of its `vp pack` command, and every file of `src` for `svelte-package`.
+ * files of its `vp pack` command, and every file of `src` for `svelte-package`
+ * and for `ngc`.
  */
 function builtSources(manifest: Manifest, sources: string[]): string[] {
 	const scripts = Object.values(manifest.scripts ?? {})
-	if (scripts.some((script) => script.includes('svelte-package --input src '))) return sources
+	if (
+		scripts.some((script) =>
+			/svelte-package --input src |ngc -p tsconfig\.build\.json/.test(script),
+		)
+	)
+		return sources
 	const command = scripts.find((script) => script.includes('vp pack ')) ?? ''
 	const args = command.slice(command.indexOf('vp pack ') + 'vp pack '.length).split(/\s+/)
 	const end = args.findIndex((arg) => arg.startsWith('-') || arg === '&&')

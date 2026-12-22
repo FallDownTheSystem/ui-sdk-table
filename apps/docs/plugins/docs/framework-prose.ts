@@ -8,6 +8,7 @@ const referenceTerms = {
 	vue: 'props, events and scoped slots',
 	svelte: 'props, bindings and snippets',
 	solid: 'props, callbacks and JSX children',
+	angular: 'directives, inputs, outputs and templates',
 	'web-components': 'custom elements, properties and DOM events',
 }
 
