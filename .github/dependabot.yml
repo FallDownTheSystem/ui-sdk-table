@@ -27,6 +27,11 @@ updates:
       - dependency-name: '@angular/*'
         update-types:
           - version-update:semver-major
+      # @sveltejs/package 4 depends on TypeScript 7, which brings a second
+      # vue-tsc and vite-plus, and `vue-tsc --build` crashes (#41).
+      - dependency-name: '@sveltejs/package'
+        update-types:
+          - version-update:semver-major
       # The linker of Angular brings its own Babel, and the two must be one.
       - dependency-name: '@babel/core'
       # `vite-plus` needs one exact version of the Vite+ core, and `vite` is an
